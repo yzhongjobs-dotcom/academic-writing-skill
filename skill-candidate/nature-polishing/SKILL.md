@@ -116,6 +116,21 @@ facts, shared integrity and terminology rules, or current venue requirements.
 When a generic or Nature-style preference would erase a technical condition,
 preserve the condition and report the resulting style choice.
 
+For robotics or control papers written or revised part by part with the
+author (Method, Appendix, algorithm box, contributions, Abstract, Conclusion,
+or revisions of an existing Introduction), first load
+`../nature-shared/core/robotics-paper-workflow.md` and follow its steps for
+each part: locate, read settled content, find exemplars, confirm a Chinese
+logic skeleton, write, self-check, independent review, report, write in.
+Within it, load as needed:
+`../nature-shared/core/robotics-method-section.md` for Method, Appendix and
+algorithm box; `../nature-shared/core/robotics-contributions-abstract.md` for
+contributions, the Abstract, the Introduction's method paragraph and the
+Conclusion; `../nature-shared/core/robotics-expression-ledger.md` for every
+English sentence and the self-check. These files apply together with
+`robotics-main-text.md` and do not replace the robotics Introduction files for
+a new Introduction.
+
 ### 5. Reach for references only when needed
 
 The files under `references/` are deep references, not defaults. Open them on demand per the `references.on_demand` table in the manifest, for example when the user explicitly asks for phrasebank-style alternatives or a stricter style audit.

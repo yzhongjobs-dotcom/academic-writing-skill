@@ -33,6 +33,11 @@ Use this package only as a dependency of another installed Nature skill.
 - Use `core/nature-abstract.md` for corpus-derived Nature-style
   discovery-centred abstract compression, claim hierarchy, selective numeric
   support, and field-level payoff; do not present it as official journal policy.
+- Load `core/robotics-paper-workflow.md` when nature-writing or
+  nature-polishing writes or revises a robotics or control paper part by part
+  with the author. It routes to `core/robotics-method-section.md`,
+  `core/robotics-contributions-abstract.md` and
+  `core/robotics-expression-ledger.md`.
 - Load `core/robotics-main-text.md` only when nature-writing or
   nature-polishing requests it for a robotics-centred manuscript body. It
   refines domain decisions without overriding source facts, shared integrity

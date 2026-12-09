@@ -27,6 +27,14 @@ core:
       path: core/robotics-introduction-expression.md
     - condition: nature-writing or nature-polishing requests shared robotics manuscript-body decisions for a robotics-centred body section or paragraph group, whole-manuscript reasoning, Related Work, or Chinese-to-English; not incidental examples, title/abstract-only, submission administration, or layout
       path: core/robotics-main-text.md
+    - condition: nature-writing or nature-polishing writes or revises a robotics or control paper part by part with the author (Method, Appendix, algorithm box, contributions, Abstract, Conclusion, or revision of an existing Introduction); entry point with the per-part steps, report format and checklist
+      path: core/robotics-paper-workflow.md
+    - condition: selected by robotics-paper-workflow for Method, Appendix or algorithm box organization and expression
+      path: core/robotics-method-section.md
+    - condition: selected by robotics-paper-workflow for packaging, contribution statements, Abstract, the Introduction's method paragraph or Conclusion
+      path: core/robotics-contributions-abstract.md
+    - condition: selected by robotics-paper-workflow for English sentence rules and the expression self-check
+      path: core/robotics-expression-ledger.md
     - condition: shared ethics, safety, authorship, disclosure, or non-invention guardrails are needed
       path: core/ethics.md
     - condition: human or animal ethics, clinical research, reporting summaries, image integrity, structures, chemistry, taxonomy, geological, archaeological, or palaeontological compliance is involved
