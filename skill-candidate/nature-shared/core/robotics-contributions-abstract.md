@@ -93,10 +93,14 @@ not support.
   gives its function and the broad class it belongs to (for example, a
   data-driven model or a controller) and what it does for the system. The
   second gives its essence as the concept with distinguishing modifiers, as
-  properties, without narrating the mechanism. Every property in the essence
-  sentence must fail to hold for the closest existing method; a property all
-  methods of the class share (such as sharing among similar states for any
-  GP) cannot serve as the essence. In the Abstract, express the essence by
+  properties, without narrating the mechanism. The essence sentence covers
+  every part or dimension of the concept as defined in the Method, and, if
+  the component is updated during operation, how it is updated. The
+  properties together must distinguish it from the closest method; one
+  property may be shared if the combination is not, but a sentence made only
+  of shared properties fails. The subject is the component itself, not its
+  output, and method-internal terms of a borrowed tool (posterior, conditioned
+  on, kernel, inducing points) stay out of the Abstract. In the Abstract, express the essence by
   modifiers that describe the concept's properties, not by the concept name
   used in the contributions (see Section 4). A component without its
   function breaks the logic.
@@ -122,6 +126,8 @@ not support.
     wording;
   - Method: the precise definition with its equation;
   - Conclusion: the capability.
+- When a revision renames a term in the Method, revise every Abstract or
+  contribution phrase built on the old term in the same report.
 - The Method must define every concept named elsewhere; a term that appears in
   the Abstract or contributions but not in the Method is left hanging.
 

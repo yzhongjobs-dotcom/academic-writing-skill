@@ -49,13 +49,14 @@ content must always be the author's own.
     spatial periodicity, thus, the disturbance can be considered as a function
     of the position as discussed in [26]."
 - **Rules:**
-  - Make a class of methods the subject (for example, "Learning-based impedance
-    methods"), with citations, rather than singling out one paper.
+  - Make a class of methods the subject, spelled out in full, with citations,
+    rather than singling out one paper.
   - State the problem through its mechanism: a fact of the task or data,
     what it makes happen, and the consequence (property, then process, then
-    effect). The consequence is an observable effect on learning or on the
-    system (performance, stability, convergence), not a degree adverb such as
-    "excessively". A statement of what the prior method lacks ("ignores",
+    effect). The consequence is an observable behavior of learning or of the
+    system in plain words (for example, oscillation or slower convergence),
+    not a degree adverb such as "excessively" and not an analysis quantity the
+    paper does not define (such as an "effective gain"). A statement of what the prior method lacks ("ignores",
     "does not account for", "depends only on") is not a mechanism. Link the
     cause and the remedy through the same object: the design sentence names
     the phenomenon it removes. Do not judge the other work or exaggerate its
@@ -100,6 +101,14 @@ content must always be the author's own.
   that causes the problem; if a part is where the problem arises, say how the
   whole construct removes it. The where clause gives only identity and size;
   do not append roles to the end of a where clause.
+- **Opening with the prediction or law.** When the core paragraph must open
+  with the prediction or the law, that first sentence still names the
+  base-method mechanism the construct embeds. A sentence stating only what a
+  quantity is conditioned on, with the construct's name as the only new
+  element, fails the novelty test.
+- **Keep the insight.** Removing a derivation-style preamble does not remove its
+  insight. Move the insight into the main clause, with the mechanism or
+  construct as subject and a verb that states what it does.
 - **Novelty test.** An expert who reads only the first sentence of the
   paragraph must be able to tell what is new. Otherwise rewrite that sentence.
 - **Accuracy of the insight.** Every clause of the insight must be true of the
