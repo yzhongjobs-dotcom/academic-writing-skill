@@ -53,7 +53,9 @@ content must always be the author's own.
     methods"), with citations, rather than singling out one paper.
   - State the problem through its mechanism: a fact of the task or data,
     what it makes happen, and the consequence (property, then process, then
-    effect). A statement of what the prior method lacks ("ignores",
+    effect). The consequence is an observable effect on learning or on the
+    system (performance, stability, convergence), not a degree adverb such as
+    "excessively". A statement of what the prior method lacks ("ignores",
     "does not account for", "depends only on") is not a mechanism. Link the
     cause and the remedy through the same object: the design sentence names
     the phenomenon it removes. Do not judge the other work or exaggerate its
@@ -66,10 +68,11 @@ content must always be the author's own.
 ## 3. Introducing the core construct
 
 - **Skeleton.** The paragraph has four moves:
-  1. an insight or limitation, in one sentence. For a borrowed tool, the
-     insight is the property of the tool that makes the paper's idea
-     realizable (for example, what its output is determined by), so that doing
-     one thing to the tool is the same as realizing the idea;
+  1. the idea itself, in one sentence: which mechanism of the base method is
+     given to or embedded in the tool, and through which named construct. A
+     property of the borrowed tool may appear only as a means (a prepositional
+     phrase), never as a "Since/Because + tool property" preamble followed by
+     "X is constructed as Y";
   2. the construction, with the mechanism as subject and a verb such as
      augment, introduce or exploit;
   3. the defining equation with a short where clause;
@@ -89,10 +92,14 @@ content must always be the author's own.
   means inside the construction sentence. Do not first describe how the tool is
   used originally and then how it is extended. Even when the tool is not the
   author's, the way it is used is the contribution and must read as natural.
-- **Roles of the parts.** State why each part is needed and what it provides in
-  body sentences before the equation, with the part's name as subject and the
-  reason taken from the method's principle. The where clause gives only
-  identity and size; do not append roles to the end of a where clause.
+- **Roles of the parts.** First place all parts in one conceptual frame in one
+  sentence (what they achieve together). Add at most one more sentence on the
+  individual parts if needed; do not give each part its own sentence. The
+  roles must match the problem and the remedy stated in the subsection
+  opening: a part must not be described in the same words as the mechanism
+  that causes the problem; if a part is where the problem arises, say how the
+  whole construct removes it. The where clause gives only identity and size;
+  do not append roles to the end of a where clause.
 - **Novelty test.** An expert who reads only the first sentence of the
   paragraph must be able to tell what is new. Otherwise rewrite that sentence.
 - **Accuracy of the insight.** Every clause of the insight must be true of the

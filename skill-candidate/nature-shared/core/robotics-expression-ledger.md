@@ -48,6 +48,8 @@ iterations and time instants, or restates the equation in words.
 - Write key quantities as name plus symbol.
 - A new method as subject takes "is developed/designed/proposed to …", not a
   bare present tense such as "X predicts".
+- Every modifier must hold for its own head noun; do not move a property of a
+  module (such as "sparse") onto one of its components.
 - Avoid dangling modifiers: the subject of an introductory "By …" phrase must
   be the subject of the sentence.
 - Plain words over fancy ones: "successive" rather than "adjacent"; avoid
@@ -90,3 +92,6 @@ words: a rejected structure rewritten with new words is still rejected.
 | P10. Informal reference | "Here, …"; "the term in parentheses"; "Equation (15)" | informal |
 | P11. Wrong attribution or overstated criticism | "Inspired by [6], …" when not inspired; "over-update" for a prior method's problem | false or too strong |
 | P12. Words that are not plain | "adjacent" ("successive" accepted); "anchor"; "retrieve" | not plain |
+| P13. A such that or so that clause carrying the main claim | "X is designed for impedance learning such that the impedance information propagated by the ILC recursion can be preserved"; "is based on a memory such that the impedance can be shared" | long, unprofessional; state the claim in the main clause |
+| P14. A "Since + general property of the borrowed tool" preamble followed by "X is constructed as / realized through Y" | "Since the fast-AGP prediction is a posterior mean conditioned on the stored samples, the ILC recursion is embedded through the construction of the conditioning set." | reads as a derivation; not high-level; state the idea directly |
+| P15. Listing a construct's parts one sentence each | "Because …, a sample block … is introduced as the iteration dimension. The sliding window … retains … as the time dimension …" | narration; the essence is buried |
