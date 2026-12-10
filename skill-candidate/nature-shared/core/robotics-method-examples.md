@@ -9,7 +9,7 @@ instructions and author requirements stay in force (requirements 4, 5 and 9 to
 estimation chains, method choice and modelling assumptions around an equation.
 
 The cards are organized in three layers: how a Method section progresses
-(M01–M02), the paragraphs that carry a Method (M03–M10) and sentence patterns
+(M01–M02), the paragraphs that carry a Method (M03–M10, M12) and sentence patterns
 with what to leave out (M11). Each card quotes complete original sentences,
 states the function of each sentence and what transfers. The science of an
 exemplar never transfers. Quotations only join layout line breaks and repair
@@ -21,11 +21,14 @@ How to use the cards:
    solves, how the problem arises, what it leads to, how the design resolves
    it), then of the paragraph at hand.
 2. Pick the card whose paragraph function matches: opening a subsection,
-   motivating a design detail, introducing a new construct, closing a gap with
-   a borrowed tool, presenting an equation, stating a property.
+   continuing from the previous section's result, motivating a design detail,
+   introducing a new construct, closing a gap with a borrowed tool, presenting
+   an equation, stating a property. Judge a card sentence by what it does in
+   its paragraph, not by its sentence pattern.
 3. Imitate the logic and the expression of the whole paragraph together, with
-   the author's content, and compare the draft with the card at the same level
-   of detail (sentence count, length, subject of each sentence).
+   the author's content. Each sentence of the draft follows one main card
+   sentence; compare it with that sentence at the same level of detail (length,
+   subject, verb) and check that a fact is stated once in the paragraph.
 
 Main anchors: L03 (M01, M08, M09) for a learning law built step by step; C01
 (M05, M07) for constructs introduced from an insight; P11 (M02, M04) and P03
@@ -106,7 +109,9 @@ Dynamic Movement Primitives*, TNNLS 30(3), 2019 (P17), §IV, PDF p.5.
 **What transfers.** A subsection opens with a class of methods or a practical
 condition, not with one named paper. The limit is stated through its cause,
 and the design follows in a purpose clause or an "In this paper" sentence. The
-whole opening takes two to four sentences.
+whole opening takes two to four sentences. A section that continues from the
+result of the previous section (from a theorem to the algorithm that uses it,
+for example) opens from that result instead, as in M12.
 
 **Author-approved realization (TCYB revision, §III-A opening, 2026-12-09).**
 
@@ -232,7 +237,9 @@ uᶠₚ(t) = g(νₚ₋₁(t)) (13).
 **What transfers.** Before an equation, one sentence gives its purpose or its
 input ("To", "Given"); a design choice that needs a reason gets one because
 clause with a citation; after the equation, one where clause gives each
-symbol's identity. Data from a previous trial or iteration are identified in
+symbol's identity, with its value or the reason for it when the text needs
+them. A sentence that relates the new quantities to the concept they build
+follows the where clause. Data from a previous trial or iteration are identified in
 the where clause only by where they come from.
 
 ### M10｜After a result: one sentence of meaning, remarks for discussion (K16, R13, L03)
@@ -255,6 +262,31 @@ sentence and is not made a proposition; a property that matters is announced
 ("This is formalized in the following theorem") and proved. After a
 proposition, at most two sentences give its meaning. Discussion, practical
 notes and limitations go to remarks.
+
+### M12｜A section that opens from the previous section's result (K16, R13)
+
+**Source 1.** K16, §IV-B "Validating Impedance Profiles", PDF p.4, first three
+sentences.
+
+> The stability conditions presented in the previous section are constraints only on the stiffness and damping profiles. This means that it can be directly incorporated in an optimization or learning procedure, which is often utilized to generate impedance profiles. The outcome of these algorithms can hence be guaranteed to result in stable control.
+
+**Source 2.** R13, §IV, PDF p.8, opening.
+
+> In this section, we first learn an original ADS ẋ = o(x) with a desired equilibrium point, i.e., o(0) = 0, using a modified Gaussian process regression (GPR) algorithm [47]. Then, we introduce an approach to formulate a GAS ADS by combining the original ADS and the NEUM learned in the previous section.
+
+| Position | Function |
+|---|---|
+| K16 s1 | The previous result, described by what kind of object it is ("constraints only on the stiffness and damping profiles") |
+| K16 s2 | What that kind of object permits (it can be incorporated in an optimization) |
+| K16 s3 | What the use of the result guarantees |
+| R13 s1–s2 | What the section does first and then, with the previous section's construct named as an input |
+
+**What transfers.** When a section builds on a theorem or construct of the
+previous section, the first sentence states the previous result by its kind
+(constraints, a function, a condition), the next says what this permits, and
+the design follows; two or three sentences carry the transition. The previous
+result is not restated in full, and the details of the new problem (its
+constraints, its objective) go to the equation and the text after it.
 
 ## Layer 3. Sentences and omissions
 

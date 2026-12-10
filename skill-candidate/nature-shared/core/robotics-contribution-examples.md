@@ -19,12 +19,15 @@ PDF pages count from the first page of the file.
 How to use the cards:
 1. Settle in Chinese what the contribution is: the design, the closest work
    and the principle in which they differ, and the evidence for the effect.
-2. Pick the one or two cards whose type of advance matches (new design,
-   improvement of an existing method, borrowed tool used in a new way, relaxed
-   condition, new formulation) and imitate their logic, sentence count and
-   wording together.
-3. Compare the draft with the card at the same level of detail: length, number
-   of sentences, where the comparison sits, which verb carries the effect.
+2. Pick the card whose type of advance matches (new design, improvement of an
+   existing method, borrowed tool used in a new way, relaxed condition, new
+   formulation) by what its sentences do, not by their sentence patterns, and
+   imitate its logic, sentence count and wording together. An item that names
+   the closest work follows K04.
+3. Each sentence of the draft follows one main card sentence. Compare the draft
+   with that sentence at the same level of detail: length, where the
+   comparison sits, which verb carries the effect, and whether the feature
+   that defines the card (for K04, the parallel principle clauses) is kept.
 
 Main anchors: P05 (K01) and Fuzzy2023 (K02) for the numbered list and its
 lead-in; C01 (K04) for a contribution positioned against the closest work.
@@ -83,8 +86,9 @@ object of the change (an assumption that is relaxed, a requirement that is
 removed), described by what it assumes, not by a judgment. A second sentence
 opened by "Then," adds the consequence of the first.
 
-**Boundaries.** The source joins design and guarantee with a semicolon in item
-1; write the guarantee as its own sentence or a such that clause instead.
+**Boundaries.** E26 in robotics-introduction-expression.md gives an adapted
+version of these items; this card quotes the original. The source joins
+design and guarantee with a semicolon in item 1; write the guarantee as its own sentence or a such that clause instead.
 
 ### K03｜Contributions written into a paragraph (P17)
 
@@ -128,7 +132,9 @@ Systems*, RA-L 1(1), 2016 (C01), §I, PDF p.1.
 the same grammatical form as the paper's principle, so the reader sees the
 difference without any judgment. The effect follows in a separate short
 sentence. This is the pattern for a contribution that must name the closest
-work.
+work; when the closest works are of two kinds, the contrast clause names the
+principle they share. The source's "this allows to" is written as "this allows
+X to".
 
 **Author-approved realization (TCYB revision, contribution (i)).** Imitating
 s2 and s3, with the paper's own concept name (see requirement 6):
@@ -216,6 +222,8 @@ In the table, "..." marks the slot for the author's own content.
 | Lead-in | "The main contributions of this article can be summarized as follows."; "The major contributions of our work can be listed as follows." | P05, Fuzzy2023 |
 
 **Length.** In P05 and Fuzzy2023 an item is one or two sentences of about 20
-to 40 words, and all items of a list have the same level of detail. The effect
+to 40 words, and all items of a list have the same level of detail. An item
+that also carries the K04 contrast with the closest work runs to two sentences
+of about 45 to 60 words (C01 s2–s3 are 56 words). The effect
 verb matches the evidence: "proved" and "guaranteed" follow a proof, measured
 improvements follow experiments.

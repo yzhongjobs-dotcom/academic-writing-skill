@@ -118,7 +118,11 @@ examples and analysis for this realization. Each item identifies an actual
 contribution, the earlier need it addresses and its supported role or effect.
 Choose item count and grouping from those scientific relationships. Use P17 I08
 and E24 for responsibility and effect within the items, and P05/Fuzzy for the
-lead and numbered realization. Deliver the complete Introduction in the
+lead and numbered realization. For each item, also read the card of
+[robotics-contribution-examples.md](robotics-contribution-examples.md) that
+matches its type of advance (K04 when the item is positioned against the
+closest work) and author requirements 6 to 8 in
+[robotics-writing-examples.md](robotics-writing-examples.md#author-requirements-for-abstracts-contributions-method-and-revisions). Deliver the complete Introduction in the
 requesting skill's format.
 
 Adapt a continuous expression unit from its English and analysis together.

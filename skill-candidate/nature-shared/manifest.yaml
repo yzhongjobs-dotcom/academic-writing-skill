@@ -17,7 +17,7 @@ core:
       path: core/scientific-expression.md
     - condition: nature-writing or nature-polishing handles a robotics-centred abstract or other body, overall reasoning, standalone paragraph, or feedback, including Chinese-to-English; read common instructions and task index then selected A cards for abstract or B cards for body; exclude Introduction-only, incidental robotics, title-only, submission administration, and layout
       path: core/robotics-writing-examples.md
-    - condition: selected by the robotics task index for contribution statements, as a numbered list or a contribution paragraph; read the card matching the type of advance
+    - condition: selected by the robotics task index or the robotics Introduction index for contribution statements, as a numbered list or a contribution paragraph; read the card matching the type of advance
       path: core/robotics-contribution-examples.md
     - condition: selected by the robotics task index for a robotics Method section or Method paragraph; read the section-progression, paragraph or sentence card matching the current part
       path: core/robotics-method-examples.md
