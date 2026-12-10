@@ -38,10 +38,13 @@ pass cannot replace reading and adapting the concrete English.
   sentence. Split overloaded clauses while keeping each condition with the
   guarantee it limits. Length diagnoses information load; there is no fixed
   sentence-length or voice ratio.
-- Omit Here-style signposting. In robotics-centred Introduction, choose sentence
-  openings by their scientific task, applicable source construction and actual
-  clarity; a gerund or participial opening can carry a clear scientific relation.
-  For other prose, omit participial or gerund sentence openings.
+- Omit Here-style signposting. In a robotics-centred Introduction or Method,
+  choose sentence openings by their scientific task, applicable source
+  construction and actual clarity; a gerund or participial opening can carry a
+  clear scientific relation, as the lead-ins "Given ..., we present" (R13) and
+  "Using ... in (12), we obtain" do before an equation, and "Here," may open the
+  sentence that defines the symbols of a displayed equation (M13). For other
+  prose, omit participial or gerund sentence openings.
   Use an explicit subject and finite verb; express meaningful conditions or
   manner in ordinary clauses without losing their relation. Use sentences,
   not colons or semicolons, to state and connect prose claims. Preserve

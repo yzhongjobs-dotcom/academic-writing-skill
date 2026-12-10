@@ -76,7 +76,12 @@ revisions, and they work through the examples, not as a checklist.
    with nothing added only for formal rigor.
 4. The Method presents the algorithm and its theory. Engineering measures such
    as clipping, mirror descent or prior-mean settings go to the experimental
-   setup when they are needed at all.
+   setup when they are needed at all. The core construct is carried to the
+   formulas that compute with it (for a learner fed with designed data, its
+   posterior and the statistics the new data enter, as in M13), not stopped at
+   an abstract conditional expectation. An inherited, non-core module gets
+   only its maintenance action and the formula the text needs; quantities
+   defined in the appendix are not expanded again.
 5. Propositions and lemmas carry core guarantees. A special-case relation, a
    property of a design detail or a known property of a borrowed module takes
    at most one sentence.
@@ -124,14 +129,18 @@ revisions, and they work through the examples, not as a checklist.
     logic of the whole section before writing it paragraph by paragraph, and
     discuss one part at a time.
 16. Each reported change gives its position and role in the section, the
-    exemplar text, the original and its Chinese translation, the revision and
+    exemplar text with its logic, the paper's own algorithm logic, a
+    selective-transfer table with two columns (what is imitated and what is
+    not, each with its reason), the original and its Chinese translation, the revision and
     its Chinese translation (changes in bold, an entirely new paragraph not
     bolded), one sentence of reason, and the other places that must change with
     it. Context is neither too long nor too short, translations are complete,
     formulas are rendered, and no ellipses are used.
 17. A draft is reviewed independently before it is reported. Each comment from
     the author is answered by re-analyzing against these requirements, and text
-    enters the manuscript only after the author confirms it.
+    enters the manuscript only after the author confirms it. A difference found
+    between the code or implementation and the text is reported to the author,
+    and enters the text only when the author authorizes that change.
 18. Judge a draft in this order: logic and content first, then novelty and the
     level of the packaging, then expression.
 
@@ -233,7 +242,7 @@ A cards use the author's current abstract selections and retained local illustra
 | 摘要 | A06 默认语言锚点；A07 核心对象／验证实现；A02、A04、A05 主要参考；A01、A03、A08 按需补充 | Paragraph 至 Phrase／Word，并核对全文承诺；按本文贡献选择具体英文及信息取舍，不强制同一结构 |
 | 引言／文献段落组 | [B15 默认表达锚点；B16–B18 按需补充](robotics-introduction-examples.md#selection) | 整节任务、完整段落、连续句与具体表达：按作者任务、信息条件、性能目标或组件依赖选读正向实例，生成与复核使用同一材料 |
 | 贡献点（列表或贡献段） | [robotics-contribution-examples.md](robotics-contribution-examples.md)：K01、K02 列表，K04 对照最接近工作；B03 贡献段 | 整块／单条／句与词：按进展类型（新设计、改进已有方法、借用工具、放宽条件、新表述）选卡，模仿逻辑、句数与措辞 |
-| Method 整节与段落 | [robotics-method-examples.md](robotics-method-examples.md)：M01、M02 整节推进；M03–M10、M12 段落；M11 句式与省略 | 整节／段落／句：小节开头、设计细节动机、新构造、缺口与借用工具、公式前后、结果之后 |
+| Method 整节与段落 | [robotics-method-examples.md](robotics-method-examples.md)：M01、M02、M14 整节推进（M14 按算法依赖排序）；M03–M10、M12、M13 段落（M13 用设计的数据集改写学习器的预测）；M11 句式与省略 | 整节／段落／句：小节开头、设计细节动机、新构造、缺口与借用工具、公式前后、结果之后 |
 | 方法段／公式前后 | B04、B06、B07；组合控制按需 B14；与 M09 合用 | Paragraph／连续句／Sentence：目的到输入输出、新条件到修正、目标到公式解释 |
 | 科学决策的理由 | B05 | Paragraph 至 Phrase／Word：已有可行路线、实际限制、方法选择 |
 | 条件保证／判据 | B08、B09 | Section／连续句／Sentence：前提与结论、上下界及修正判据的范围 |

@@ -9,8 +9,8 @@ instructions and author requirements stay in force (requirements 4, 5 and 9 to
 estimation chains, method choice and modelling assumptions around an equation.
 
 The cards are organized in three layers: how a Method section progresses
-(M01–M02), the paragraphs that carry a Method (M03–M10, M12) and sentence patterns
-with what to leave out (M11). Each card quotes complete original sentences,
+(M01, M02, M14), the paragraphs that carry a Method (M03–M10, M12, M13) and
+sentence patterns with what to leave out (M11). Each card quotes complete original sentences,
 states the function of each sentence and what transfers. The science of an
 exemplar never transfers. Quotations only join layout line breaks and repair
 hyphenation; an equation that interrupts a quotation is marked as such. PDF
@@ -26,7 +26,9 @@ How to use the cards:
    continuing from the previous section's result, motivating a design detail,
    introducing a new construct, closing a gap with a borrowed tool, presenting
    an equation, stating a property. Judge a card sentence by what it does in
-   its paragraph, not by its sentence pattern.
+   its paragraph, not by its sentence pattern. Set the exemplar's steps beside
+   the steps of the paper's algorithm and decide, each with a reason, what is
+   imitated and what is not (requirement 16).
 3. Imitate the logic and the expression of the whole paragraph together, with
    the author's content. Each sentence of the draft follows one main card
    sentence; compare it with that sentence at the same level of detail (length,
@@ -34,7 +36,9 @@ How to use the cards:
 
 Main anchors: L03 (M01, M08, M09) for a learning law built step by step; C01
 (M05, M07) for constructs introduced from an insight; P11 (M02, M04) and P03
-(M03) for subsection openings.
+(M03) for subsection openings; T02 and P05 (M14) for the order of a learning
+subsection; R13 (M13) for a learner whose prediction is rewritten with a
+designed data set.
 
 ## Layer 1. Section progression
 
@@ -80,6 +84,33 @@ property that makes the extension possible and names the earlier design it
 modifies; the equations follow in the order model, control, learning law, and
 the motivation of a design detail comes right after the law it explains.
 
+### M14｜A learning subsection ordered by what each step needs (T02, P05)
+
+**Source 1.** Li et al., *Impedance Learning-Based Adaptive Force Tracking for
+Robot on Unknown Terrains*, T-RO 41, 2025 (T02; P10 in the author's notes),
+§II-C "DRL for Impedance Learning", PDF pp.4–5.
+
+**Source 2.** Jiang et al., *Composite-Learning-Based Adaptive Neural Control
+for Dual-Arm Robots With Relative Motion*, TNNLS 33(3), 2022 (P05), §III-B
+"Composite Learning", PDF p.6.
+
+| Step | T02 §II-C | P05 §III-B |
+|---|---|---|
+| What is modelled | "The control signal consists of two parts u(t) = uf(t) + ub(t)" (12) | "The RBFNN is constructed to approximate f(xc) as f(xc) = ŴᵀS" (43) |
+| The data the learner uses | "uf p(t) = g(νp−1(t))" (13), "where νp−1(t) is the regression vector containing the signals recorded during the previous trial", and its components (14) | "To improve the learning performance of the neural weights, the following auxiliary term is introduced to design the learning law:" P and Q with the forgetting constant γ (44) |
+| What is computed from them | the MLP output (15) and its evaluation, observations, reward and Q-function (16)–(19), and the cost (20)–(21) | "Then, let us define a novel predication error as" ε = Q(t) − P(t)Ŵ (45), with ε = P(t)W̃ + εa (46) |
+| The update law | "the gradient of the expected cost concerning the controller hyperparameters θp is computed as" Δθp = −η∂Jcost/∂θp (22) | "The neural weight adaptation law is designed as follows:" (48), with the projection (49) |
+| Discussion | Remark 1 after (14): why the regression vector holds the input and the state | Remark 4 after (44): why the forgetting factor is used; Remark 5 after (49) |
+
+**What transfers.** The equations of a learning subsection follow the
+algorithm's dependency: the model, the data the prediction uses, the
+prediction or error computed from those data, the update law that uses it,
+and, for a learner with a persistent model, the maintenance of that model.
+Each quantity is defined before the equation that uses it, so a designed data
+set comes right before the prediction it changes, not after the update law. A
+reason for a choice of data goes to a remark after its equation when it needs
+more than one sentence.
+
 ## Layer 2. Paragraphs
 
 ### M03｜Subsection opening: the method class, its limit, the proposed design (P03, P17)
@@ -115,13 +146,19 @@ whole opening takes two to four sentences. A section that continues from the
 result of the previous section (from a theorem to the algorithm that uses it,
 for example) opens from that result instead, as in M12.
 
-**Author-approved realization (TCYB revision, §III-A opening, 2026-12-09).**
+**Author-approved realization (TCYB revision, §III-A opening, approved
+2026-12-09, consequence revised 2026-12-10).**
 
-> Gaussian process methods share the impedance learned at similar robot states to improve the learning efficiency of the ILC [5], [6]. However, since successive time instants have similar states, each update is inherited by the next instant and accumulates along time, which may cause oscillation. To avoid this accumulation, an ILC-informed fast-AGP is developed based on [26], which embeds the ILC recursion into the GP prediction through a time–iteration memory.
+> Gaussian process methods share the impedance learned at similar robot states to improve the learning efficiency of the ILC [5], [6]. However, since successive time instants have similar states, each update is inherited by the next instant and accumulates along time, which may cause excessive impedance updates. To avoid this accumulation, an ILC-informed fast-AGP is developed based on [26], which embeds the ILC recursion into the GP prediction through a time–iteration memory.
 
 It follows P03 for the class and its mechanism-level limit and P17 for the
 purpose clause; the author asked that the opening address the method class
-("Gaussian process methods") rather than one paper.
+("Gaussian process methods") rather than one paper. The consequence was first
+"which may cause oscillation"; the author changed it to "excessive impedance
+updates" because that is the direct result of the mechanism, while oscillation
+is a stronger effect that depends on conditions and should not be attributed
+to the existing methods in general. "may" stays, because the excess can occur
+but does not always occur.
 
 Drafts the author rejected for the same paper, with the reason in the
 author's words (2026-12-09):
@@ -185,18 +222,11 @@ sentence states what it enables, and the borrowed name comes last with its
 sources. The subject of the key sentences is the fact or the construct, and the
 verbs say what they do (provide, exploit, store, release).
 
-### M06｜Limitation, mechanism, result (L09, R13)
+### M06｜Limitation, mechanism, result (L09)
 
 **Source 1.** Peng, Chen and Yang, TNNLS 33(9), 2022 (L09), §II-D-2, PDF p.3.
 
 > In a deterministic learning theory, it has been pointed out that approximation of unknown functions can be achieved by local RBFNN (ŴᵀS) with the convergence of tracking errors [42]. However, activation responses are small for the NN nodes whose centers are far from the input, as shown in Fig. 2. When this happens, the learning ability of the RBFNN could not guarantee the desired approximation performance since not enough NN nodes can be used to accumulate the learning the ability. To solve this, the developed RBFNN learning framework can automatically place new NN nodes with centers close to input trajectory and discard the NN nodes that have little responses to the activation function during the learning period, as shown in Fig. 2. After that, the network will have a compact set N1 to cover the input trajectory. According to Lemma 1, the dynamic RBFNN could achieve the desired approximation performance.
-
-**Source 2.** Jin et al., *Learning a Flexible Neural Energy Function With a
-Unique Minimum for Globally Stable and Accurate Demonstration Learning*, T-RO
-39(6), 2023 (R13), PDF p.9; equation (37) precedes the quotation and (38)
-follows it.
-
-> The estimation of the true ADS can be set as ẋ = μ(x) = [μ1(x), . . . , μdx(x)]ᵀ, which can be used as the original ADS. However, we cannot ensure that the learned original ADS will have a desired equilibrium point. This issue can be solved by introducing a determined input–output pair (0, 0) into the demonstration set, and we denote the novel demonstration set as D̄. We can then rewrite (36) as
 
 | Position | Function |
 |---|---|
@@ -204,14 +234,12 @@ follows it.
 | L09 s2–s3 | The limitation and its consequence |
 | L09 s4 | "To solve this," the mechanism with concrete verbs (place, discard) |
 | L09 s5–s6 | The result and the guarantee it restores |
-| R13 s2 | The limitation in one sentence |
-| R13 s3 | What is added to the data set, and the name of the new set |
-| R13 s4 | The new set enters the equations directly |
 
-**What transfers.** A modification of data or structure is written as
-limitation, then what is added or removed, then the result. A new data set is
-named in the sentence that introduces it and then appears in an equation; how
-many samples it holds or how it is truncated is not explained in the text.
+**What transfers.** A modification of a structure is written as limitation,
+then what is added or removed, then the result. When the modification is a
+data set that changes a learner's prediction, use M13: it carries the change
+through the equations of the prediction, which one sentence pattern cannot
+do.
 
 ### M07｜The next construct from the shortfall of the previous one (C01)
 
@@ -304,6 +332,103 @@ the design follows; two or three sentences carry the transition. The previous
 result is not restated in full, and the details of the new problem (its
 constraints, its objective) go to the equation and the text after it.
 
+### M13｜A learner's prediction rewritten with a designed data set (R13)
+
+**Source.** Jin et al., *Learning a Flexible Neural Energy Function With a
+Unique Minimum for Globally Stable and Accurate Demonstration Learning*, T-RO
+39(6), 2023 (R13), §IV-A "Learning GPR-Based Original ADS With the Desired
+Equilibrium Point", PDF p.9, equations (34)–(40), then Proposition 6.
+
+The subsection first states the base model and its posterior on the original
+data. It opens "Given the demonstration set D = {x_{t,n}, ẋ_{t,n}} with size
+M, we assume that the observations ẋ_{t,n} are generated from a disturbed ADS
+as follows:" (34) $\dot x_{t,n}=g_T(x)+\phi_{t,n}$; states that each
+component follows a GP whose mean and kernel "are defined as" (35)
+$m_i(x)=0$, $k_i(x,x')=\sigma^2_{ker,i}\exp[-\tfrac12(x-x')^T\Sigma_i^{-1}(x-x')]$;
+gives the joint Gaussian distribution of a query output and the data outputs
+(36); and gives the posterior (37), whose mean is
+$\mu_i(x^*)=m_i(x^*)+\vec k_i^T(x^*)(K_i+\sigma^2_{no}I)^{-1}(\vec{\dot x}_i-\vec m_i)$.
+The paragraph that changes the data set follows, quoted whole with its
+equations:
+
+> The estimation of the true ADS can be set as ẋ = μ(x) = [μ1(x), . . . , μdx(x)]ᵀ, which can be used as the original ADS. However, we cannot ensure that the learned original ADS will have a desired equilibrium point. This issue can be solved by introducing a determined input–output pair (0, 0) into the demonstration set, and we denote the novel demonstration set as D̄. We can then rewrite (36) as
+>
+> $$\begin{bmatrix}\dot x_i^*\\ \vec{\dot x}_i\\ 0\end{bmatrix}\sim\mathcal N\left(\begin{bmatrix}m_i^*\\ \vec m_i\\ 0\end{bmatrix},\begin{bmatrix}k_i(x^*,x^*)&\vec k_i^T(x^*)&k_i(x^*,0)\\ \vec k_i(x^*)&K_i+\sigma^2_{no}I&\vec k_i(0)\\ k_i(0,x^*)&\vec k_i^T(0)&k_i(0,0)\end{bmatrix}\right) \quad (38)$$
+>
+> and compute the novel mean function of the posterior as
+>
+> $$\mu'_i(x^*)=m_i(x^*)+\vec k_i'^T(x^*)K_i'^{-1}(\vec{\dot x}'_i-\vec m'_i) \quad (39)$$
+>
+> where
+>
+> $$\vec k_i'^T(x^*)=[\vec k_i^T(x^*)\ \ k_i(x^*,0)],\quad K'_i=\begin{bmatrix}K_i+\sigma^2_{no}I&\vec k_i(0)\\ \vec k_i^T(0)&k_i(0,0)\end{bmatrix},\quad \vec{\dot x}_i'^T=[\vec{\dot x}_i^T\ \ 0],\ \vec m_i'^T=[\vec m_i^T\ \ 0]. \quad (40)$$
+>
+> We can then formulate the original ADS as ẋ = o(x) = [μ′1(x), . . . , μ′dx(x)]ᵀ. We will show that the original ADS has the desired equilibrium point, i.e., o(0) = 0.
+
+| Position | Function |
+|---|---|
+| (34) | What is learned, and the data it is learned from |
+| (35) | The GP model: mean and kernel |
+| (36)–(37) | The joint distribution on the original data and the posterior it gives |
+| s1 | The output of the original model |
+| s2 "However," | The limitation of that output, in one sentence |
+| s3 "This issue can be solved by introducing ..., and we denote ..." | The samples added to the data set, and the name of the new set |
+| (38) "We can then rewrite (36) as" | The new joint distribution: where the added samples enter |
+| (39) "and compute the novel mean function of the posterior as" | The new posterior mean, in the same form as (37) |
+| (40) "where" | Each new block written from the original blocks and the added samples |
+| s4 "We can then formulate" | The algorithm's output, built from the new posterior |
+| s5 and Proposition 6 | The property the new set gives, announced and then proved |
+
+**What transfers and what does not.**
+
+| Transfers | Does not transfer |
+|---|---|
+| The organization of the mathematics: base model, the designed data set named and written as an equation, the prediction rewritten on that set, each new term defined, the algorithm's output taken from the new prediction | The sentence "This issue can be solved by introducing"; the author rejected a subsection opening built on it (M03, 2026-12-09) |
+| The level of disclosure: the reader can follow the added samples into the formula that computes the prediction | Stopping at an abstract conditional expectation over the new set, which hides how the added samples and their weights enter |
+| The prediction is written in the computational form of the learner the paper actually uses (sparse, weighted or online), with its statistics | The standard GPR joint distribution and posterior, when the paper's learner is a different one |
+| New terms defined from the existing ones in one where block | The exemplar's result, assumptions and proof; the paper's own theory takes their place |
+| The step R13 does not need: a learner with a persistent model is followed by its maintenance (M14) | Repeating in words why the data were chosen once the opening has stated the purpose |
+
+**Author-approved realization (TCYB revision, §III-A, commits 730899b,
+4186b29 and 0869dd5, 2026-12-10).** After the opening (M03) and the GP model
+(13), the conditioning set, the posterior and its statistics, and the learning
+law follow in that order; the maintenance paragraph comes after the law.
+
+> To preserve the impedance information propagated by the ILC recursion, we condition the GP prediction on a time–iteration memory formed by the sliding window and a forward sample block from the previous iteration:
+>
+> $$\widetilde X_t=X_{t-1}\cup\big\{(\mathcal Z^{j-1}(t+i),y^{j-1}(t+i)):0\le i\le\ell\big\} \quad (14)$$
+>
+> where $X_{t-1}$ is the sliding window of length $T$ before the current impedance update and $\ell$ denotes the forward horizon of the sample block.
+>
+> Given $\widetilde X_t$ and an inducing set $r$, the posterior mean of fast-AGP can be computed as
+>
+> $$\widehat y_t=\sigma_n^{-2}k_{r*}^{T}\left(K_{rr}+\sigma_n^{-2}\widetilde A_t\right)^{-1}\widetilde b_t \quad (15)$$
+>
+> where
+>
+> $$\widetilde A_t=K_{r\widetilde X_t}\widetilde\Lambda_t K_{\widetilde X_t r},\quad \widetilde b_t=K_{r\widetilde X_t}\widetilde\Lambda_t\widetilde{\boldsymbol y}_t,\quad \widetilde\Lambda_t=\operatorname{diag}(\Lambda_{t-1},W_t). \quad (16)$$
+>
+> Here, $K_{ab}$ denotes the kernel matrix between the inputs in $a$ and $b$, $k_{r*}=K_{r\mathcal Z(t)}$, and $\widetilde{\boldsymbol y}_t$ is the vector of impedance labels in $\widetilde X_t$. For a window $X_s$ with $n_s=|X_s|$ samples ordered from oldest to newest, $\Lambda_s=\operatorname{diag}(\lambda^{n_s-1},\ldots,1)$, where $0<\lambda\leq1$ is the forgetting factor. The diagonal matrix $W_t$ contains the positive weights of the forward sample block.
+>
+> Using the posterior means $\hat{\mathcal B}_d(t)$ and $\hat{\mathcal S}_d(t)$ in the ILC law in (12), we obtain the impedance learning law with fast-AGP as follows:
+>
+> $$\mathcal B_d^j(t)=\hat{\mathcal B}_d(t)-\gamma_{\mathcal B}\dot e^j(t)\big(\dot\nu^j(t)-\dot\nu_d(t)\big)^T,\quad \mathcal S_d^j(t)=\hat{\mathcal S}_d(t)-\gamma_{\mathcal S}e^j(t)\big(\dot\nu^j(t)-\dot\nu_d(t)\big)^T \quad (17)$$
+>
+> After each impedance update, the GP model is incrementally updated by incorporating the new sample $(\mathcal Z(t),y^j(t))$ into the sliding window $X_t$. To adapt the inducing set to the updated window, we define
+>
+> $$S_{\mathrm{tot}}=\operatorname{tr}\left[\Lambda_t\left(K_{X_tX_t}-K_{X_tr}K_{rr}^{-1}K_{rX_t}\right)\right]. \quad (18)$$
+>
+> The input $\mathcal Z(t)$ is added to $r$ if $S_{\mathrm{tot}}>S_{\mathrm{th,tot}}$, and the least relevant inducing point is removed if $|r|>L$. The overall procedure is summarized in Algorithm 1, with its computational complexity analyzed in the Appendix. Compared with IL-SOGP [6], the improved learning efficiency is achieved at the expense of higher per-step computational cost.
+
+| R13 | This realization |
+|---|---|
+| D̄, the demonstration set with (0, 0) added | $\widetilde X_t$ (14), the window with the forward block added, named by its concept in the sentence before the equation |
+| (38), the new joint distribution | not copied: the learner is a sparse weighted GP, so the new samples show in the statistics (16) |
+| (39), the new posterior mean | (15), the fast-AGP posterior on $\widetilde X_t$ |
+| (40), the new blocks | (16) and the "Here" sentence: kernel matrices, labels, window weights and block weights |
+| o(x) from the new posterior | (17), the ILC law that starts from the posterior means |
+| none | (18) and Algorithm 1: maintenance of the persistent window and inducing set, with only the score the text uses; the deletion criterion stays in the Appendix |
+
 ## Layer 3. Sentences and omissions
 
 ### M11｜Sentence patterns and what the exemplars leave out
@@ -316,7 +441,7 @@ In the table, "..." marks the slot for the author's own content.
 | Reason for a choice | "Because arbitrary selection of Md(t) may cause instability [42], it is fixed ..." | L03 |
 | Link to the previous construct | "While the selective damping in Section III-A allowed ..., it can not ..." | C01 |
 | Gap and tool | "... is not available. The betterment scheme in Lemma 1 is adopted to cope with this problem" | L03 |
-| New construct | "This fact can be exploited by augmenting ... with ..."; "This issue can be solved by introducing ... into ..., and we denote ... as ..." | C01, R13 |
+| New construct | "This fact can be exploited by augmenting ... with ..."; "This issue can be solved by introducing ... into ..., and we denote ... as ..." (for a data set that changes a prediction, M13 gives what transfers beyond this sentence) | C01, R13 |
 | Derivation | "Comparing (16) and (17), we obtain"; "Substituting (11) and (18) to (10), we obtain the learning law"; "The last equality is due to ..." | L03, C01 |
 | Method already proposed in the Introduction | "the gradient-following scheme is employed and the following learning law is proposed:" (method or law as subject); "we present the following neural energy function to ...:" | L03, R13 |
 | Property | "Note that ..."; "This is formalized in the following theorem."; "Given Proposition 1, we can state that ..." | K16, R13 |

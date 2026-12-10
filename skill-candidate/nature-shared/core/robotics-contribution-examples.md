@@ -29,7 +29,8 @@ How to use the cards:
 3. Each sentence of the draft follows one main card sentence. Compare the draft
    with that sentence at the same level of detail: length, where the
    comparison sits, which verb carries the effect, and whether the feature
-   that defines the card (for K04, the parallel principle clauses) is kept.
+   that defines the card (for K04, the contrast clause that holds only the
+   closest work's principle) is kept.
 
 Main anchors: P05 (K01) and Fuzzy2023 (K02) for the numbered list and its
 lead-in; C01 (K04) for a contribution positioned against the closest work.
@@ -127,7 +128,7 @@ Systems*, RA-L 1(1), 2016 (C01), §I, PDF p.1.
 | Position | Function |
 |---|---|
 | s1 | The aim: two advantages joined |
-| s2 | "In contrast to [x] which are based on" their principle, "we propose" a structure "which is based on" the paper's principle; the two principles are parallel in form |
+| s2 | "In contrast to [x] which are based on" their principle, "we propose" a structure as the main clause; C01 names the paper's principle in a second which clause, and when the paper's design is defined by what it does, that function is the main verb phrase instead (see the realization) |
 | s3 | "this allows to" the effect "while ensuring" the guarantee |
 
 **What transfers.** The contrast clause holds only the closest work's
@@ -233,6 +234,7 @@ In the table, "..." marks the slot for the author's own content.
 **Length.** In P05 and Fuzzy2023 an item is one or two sentences of about 20
 to 40 words, and all items of a list have the same level of detail. An item
 that also carries the K04 contrast with the closest work runs to two sentences
-of about 45 to 60 words (C01 s2–s3 are 56 words). The effect
+of about 45 to 60 words (C01 s2–s3 are 56 words); it may be longer than
+the other items of the list, which are kept as they are (requirement 13). The effect
 verb matches the evidence: "proved" and "guaranteed" follow a proof, measured
 improvements follow experiments.
