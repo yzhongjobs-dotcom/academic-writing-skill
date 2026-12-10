@@ -54,9 +54,8 @@ iterations and time instants, or restates the equation in words.
   be the subject of the sentence.
 - Plain words over fancy ones: "successive" rather than "adjacent"; avoid
   jargon such as "anchor" or "retrieve" when a plain verb exists.
-- In the first sentence of a section or subsection, and whenever a method
-  class is the subject, spell the class out in full. An abbreviation inside a
-  compound modifier ("X-based", "X-enhanced") counts as an abbreviation.
+- Write full method-class names rather than abbreviations in topic sentences
+  when the abbreviation would read as informal.
 - Make a modification look natural: keep the original sentence patterns when
   they are good, and change only what is wrong.
 
@@ -95,6 +94,4 @@ words: a rejected structure rewritten with new words is still rejected.
 | P12. Words that are not plain | "adjacent" ("successive" accepted); "anchor"; "retrieve" | not plain |
 | P13. A such that or so that clause carrying the main claim | "X is designed for impedance learning such that the impedance information propagated by the ILC recursion can be preserved"; "is based on a memory such that the impedance can be shared" | long, unprofessional; state the claim in the main clause |
 | P14. A "Since + general property of the borrowed tool" preamble followed by "X is constructed as / realized through Y" | "Since the fast-AGP prediction is a posterior mean conditioned on the stored samples, the ILC recursion is embedded through the construction of the conditioning set." | reads as a derivation; not high-level; state the idea directly |
-| P15. Listing a construct's parts one sentence each, or assigning them roles or dimensions with "respectively" | "The window and the block form the time and iteration dimensions, respectively";  "Because …, a sample block … is introduced as the iteration dimension. The sliding window … retains … as the time dimension …" | narration; the essence is buried |
-| P16. Abbreviated method class as the subject of an opening sentence | "A GP shares the impedance learned …"; "GP-based impedance learning methods [5], [6] improve …" | informal; spell the class out |
-| P17. A relation the reader cannot interpret without the Method | "a memory that is phase-consistent with the ILC recursion" (the recursion has no phase) | invented relation |
+| P15. Listing a construct's parts one sentence each | "Because …, a sample block … is introduced as the iteration dimension. The sliding window … retains … as the time dimension …" | narration; the essence is buried |

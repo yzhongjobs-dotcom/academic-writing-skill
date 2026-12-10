@@ -13,9 +13,7 @@ the robotics-introduction files.
 2. **Read what is already settled.** Read the logic chains, requirements and
    revisions the author has confirmed. For key sentences such as motivation and
    novelty sentences, the author's Chinese wording governs. Do not rebuild
-   them from a conversation summary or from memory. Changes already decided
-   for other parts in the same batch (renamed terms, rejected sentences) are
-   settled content too.
+   them from a conversation summary or from memory.
 3. **Find exemplars.** In the exemplar library, find original text at the same
    position and with the same function. Read in the order section, paragraph,
    consecutive sentences. Quote complete sentences, without ellipses. Choose one
@@ -36,8 +34,7 @@ the robotics-introduction files.
    For each item, quote the sentence and the rule it is checked against; a
    bare "no semicolons" is not a check. Any failed item is fixed before the
    report; do not hand a known defect, such as excess length, to the author as
-   an option. The self-check record goes to the independent review, not into
-   the author's report; the report says at most that the self-check passed.
+   an option.
 7. **Independent review.** A subagent reviews the draft against the checklist
    in Section 3, the pattern column of the expression rules, the length limits,
    the exemplars and the settled content. Any failed item sends the draft back.
@@ -78,14 +75,7 @@ the robotics-introduction files.
 - **Expression**: plain, professional and high-level, with no patch-like
   additions. See the expression rules file for details.
 - **Consistency**: terms, symbols and equation numbers agree with the whole
-  paper; the algorithm box and the appendix are updated together; terms kept or
-  dropped here agree with the other parts revised in the same batch.
-- **Coverage**: every step of the confirmed logic chain appears in the draft.
-  Avoid a rejected pattern by rephrasing, never by deleting a confirmed step or
-  its reason.
-- **Equations**: any change to an existing equation, including notation, is
-  listed as a separate item for the author's decision, not placed silently in
-  the revision.
+  paper; the algorithm box and the appendix are updated together.
 - **Length**: within the target for the position (for example, 50–80 words for
   a subsection opening, about 25–50 words for a contribution, two sentences
   per Abstract component). Exceeding it is a failure. Compress by removing
