@@ -109,14 +109,11 @@ revisions, and they work through the examples, not as a checklist.
     and readable at first sight by an expert; the exemplars decide the concrete
     form. For example, an equation is cited as "(15)", one where clause gives a
     symbol's identity, value and reason, and a method class used as a subject
-    is spelled out ("Gaussian process methods"). A sentence names what it
-    refers to instead of pointing back with "such", "this" or "thus" ("To
-    preserve this information", "Such recency weighting" and "thus form" were
-    rejected); "this" opens a sentence only when it takes up the whole fact
-    of the previous sentence, as in "This allows X to" (K04) and "This fact
-    can be exploited by" (M05). No clause is appended at the end of a
-    sentence to add a role or a term ("through which", "so that X acts as");
-    the content goes into the sentence where it belongs.
+    is spelled out ("Gaussian process methods"). A sentence names the object
+    it refers to; "this" opens a sentence when it takes up the whole fact of
+    the previous sentence, as in "This allows X to" (K04) and "This fact can
+    be exploited by" (M05). A role or a term goes into the sentence where it
+    belongs, not into a clause appended at the end.
 11. A Method subsection opens with the existing practice or method class, then a
     purpose clause and the proposed design, in three or four sentences of about
     50 to 80 words. It addresses a class of methods rather than one paper, and

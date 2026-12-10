@@ -397,12 +397,14 @@ equations:
 | New terms defined from the existing ones in one where block | The exemplar's result, assumptions and proof; the paper's own theory takes their place |
 | The step R13 does not need: a learner with a persistent model is followed by its maintenance (M14) | Repeating in words why the data were chosen once the opening has stated the purpose |
 | The new terms get symbols of their own (R13's k′ and K′), so the algorithm box and the appendix can point to them | Writing the new terms only inside one long posterior expression |
+| The added data enter the prediction only; the maintenance paragraph and the algorithm box show what the persistent model keeps | A sentence saying in which steps the added data are not used |
 
 Drafts the author rejected at this position (TCYB revision, §III-A, from the
 conditioning set to the learning law), with the reason in the author's words:
 
 | Rejected draft | Author's reason | What the approved version does instead |
 |---|---|---|
+| "To preserve this information" | names the object by "this" (2026-11-25, with "Such recency weighting" and "thus form" in the same draft) | "To preserve the impedance information propagated by the ILC recursion": the object is named |
 | Four sentences: the learner's prediction is a posterior mean conditioned on its samples; therefore the ILC recursion is embedded by constructing the conditioning set; the previous-iteration block forms the iteration dimension; the sliding window forms the time dimension | "not high-level" (2026-12-09 14:19): basics of the borrowed learner are repeated after the opening, each part gets a dimension label, and explanation replaces the mathematics | One construction sentence: a purpose clause, then the prediction conditioned on the concept, which is formed by its two parts; the equation carries the indices, and the opening has already given the reason |
 | "Unlike the SOGP in [6], which maintains its samples by novelty, fast-AGP conditions the prediction on a sliding window of the latest samples. This window is extended to a time–iteration memory by introducing the previous-iteration samples into the conditioning set:" | write directly how fast-AGP is used, not how it is used originally and then extended (2026-12-09) | The construction sentence states the paper's own use only |
 | "Therefore, the update in (15) starts from a locally informed impedance prediction rather than from a single previous-iteration value."; "The ILC then starts each impedance update from this prediction." | the wording and the logic read oddly (2026-11-25 05:36) | One derivation lead-in: "Using the posterior means in the ILC law in (12), we obtain the impedance learning law as follows:" |
@@ -513,9 +515,8 @@ In the table, "..." marks the slot for the author's own content.
 2. Restating an equation in words, and contrasts written as "not X but Y".
 3. Tuning advice, discussion and limitations, which go to remarks.
 4. Step-by-step procedure, which goes to an algorithm box.
-5. Implementation properties such as a fixed size or truncation of a set, or
-   the steps in which a temporary set is not used, unless a later result uses
-   them; the maintenance paragraph and the algorithm box already show them.
+5. Implementation properties such as a fixed size or truncation of a set,
+   unless a later result uses them.
 6. Engineering safeguards (clipping, projections, prior means), which go to
    the experimental setup.
 
