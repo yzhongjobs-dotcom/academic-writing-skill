@@ -19,7 +19,9 @@ pages count from the first page of the file.
 How to use the cards:
 1. Settle in Chinese the logic of the whole section (what each subsection
    solves, how the problem arises, what it leads to, how the design resolves
-   it), then of the paragraph at hand.
+   it), then of the paragraph at hand. Every step of the logic the author
+   confirmed appears in the draft, in the confirmed order, and nothing the
+   author has not confirmed is added.
 2. Pick the card whose paragraph function matches: opening a subsection,
    continuing from the previous section's result, motivating a design detail,
    introducing a new construct, closing a gap with a borrowed tool, presenting
@@ -120,6 +122,19 @@ for example) opens from that result instead, as in M12.
 It follows P03 for the class and its mechanism-level limit and P17 for the
 purpose clause; the author asked that the opening address the method class
 ("Gaussian process methods") rather than one paper.
+
+Drafts the author rejected for the same paper, with the reason in the
+author's words (2026-12-09):
+
+| Rejected draft | Author's reason | What the approved version does instead |
+|---|---|---|
+| "the previous-iteration impedance at the same time instant" | "extremely jarring" | the time and iteration qualifiers are replaced by one concept, "a time–iteration memory" |
+| "which predicts the impedance from the previous iteration at the same time instant while sharing it among adjacent time instants" | "not high-level"; "adjacent" not plain | "which embeds the ILC recursion into the GP prediction through a time–iteration memory": the verb says what the design does to the base method |
+| "learn the impedance along iterations and share it along time" | "not high-level" | the two directions are carried by the concept name, not listed as two verb phrases |
+| "Since the GP prediction is determined by its conditioning set, the ILC recursion can be embedded by organizing this set along both time and iterations." | the innovation is not understood; packaging, logic and expression all weak | the opening states the problem the design removes (accumulation along time) before the construction |
+
+The same holds inside a paragraph: a sample set or memory is named by the
+concept it realizes, and its time and iteration indices go to the equation.
 
 ### M04｜Motivation of a design detail in three sentences (P11, L01)
 
@@ -238,9 +253,10 @@ uᶠₚ(t) = g(νₚ₋₁(t)) (13).
 input ("To", "Given"); a design choice that needs a reason gets one because
 clause with a citation; after the equation, one where clause gives each
 symbol's identity, with its value or the reason for it when the text needs
-them. A sentence that relates the new quantities to the concept they build
-follows the where clause. Data from a previous trial or iteration are identified in
-the where clause only by where they come from.
+them. What several parts form together is named in the construction sentence
+before the equation, as C01 s7 says what the augmented state can do (M05); the
+where clause does not add it. Data from a previous trial or iteration are
+identified in the where clause only by where they come from.
 
 ### M10｜After a result: one sentence of meaning, remarks for discussion (K16, R13, L03)
 
@@ -302,6 +318,7 @@ In the table, "..." marks the slot for the author's own content.
 | Gap and tool | "... is not available. The betterment scheme in Lemma 1 is adopted to cope with this problem" | L03 |
 | New construct | "This fact can be exploited by augmenting ... with ..."; "This issue can be solved by introducing ... into ..., and we denote ... as ..." | C01, R13 |
 | Derivation | "Comparing (16) and (17), we obtain"; "Substituting (11) and (18) to (10), we obtain the learning law"; "The last equality is due to ..." | L03, C01 |
+| Method already proposed in the Introduction | "the gradient-following scheme is employed and the following learning law is proposed:" (method or law as subject); "we present the following neural energy function to ...:" | L03, R13 |
 | Property | "Note that ..."; "This is formalized in the following theorem."; "Given Proposition 1, we can state that ..." | K16, R13 |
 
 **What the exemplars leave out of the Method text.**

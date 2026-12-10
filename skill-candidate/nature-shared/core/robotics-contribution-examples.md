@@ -19,6 +19,8 @@ PDF pages count from the first page of the file.
 How to use the cards:
 1. Settle in Chinese what the contribution is: the design, the closest work
    and the principle in which they differ, and the evidence for the effect.
+   Every step of the logic the author confirmed appears in the draft, in the
+   confirmed order, and nothing the author has not confirmed is added.
 2. Pick the card whose type of advance matches (new design, improvement of an
    existing method, borrowed tool used in a new way, relaxed condition, new
    formulation) by what its sentences do, not by their sentence patterns, and
@@ -128,13 +130,16 @@ Systems*, RA-L 1(1), 2016 (C01), §I, PDF p.1.
 | s2 | "In contrast to [x] which are based on" their principle, "we propose" a structure "which is based on" the paper's principle; the two principles are parallel in form |
 | s3 | "this allows to" the effect "while ensuring" the guarantee |
 
-**What transfers.** The closest work is described only by its principle, in
-the same grammatical form as the paper's principle, so the reader sees the
-difference without any judgment. The effect follows in a separate short
-sentence. This is the pattern for a contribution that must name the closest
-work; when the closest works are of two kinds, the contrast clause names the
-principle they share. The source's "this allows to" is written as "this allows
-X to".
+**What transfers.** The contrast clause holds only the closest work's
+principle; a qualifier that places that work in the same setting ("used with
+ILC") stays on its side. The paper's design is the subject of the main clause,
+and its function (what it predicts or provides, and for which base method) is
+the main verb phrase, not a which clause set parallel to the other side. The
+reader sees the difference without any judgment. The effect follows in a
+separate short sentence. This is the pattern for a contribution that must name
+the closest work; when the closest works are of two kinds, the contrast clause
+names the principle they share. The source's "this allows to" is written as
+"this allows X to".
 
 **Author-approved realization (TCYB revision, contribution (i)).** Imitating
 s2 and s3, with the paper's own concept name (see requirement 6):
@@ -143,12 +148,16 @@ s2 and s3, with the paper's own concept name (see requirement 6):
 
 The first sentence holds the principle-level contrast, the design and its
 function (what it predicts and for which base method); the second gives the
-effect at the strength of the experiments. Earlier drafts that listed
-mechanisms ("using recency-weighted recent data together with a
-phase-consistent local sample block") or stated a property ("includes the
-classical ILC update as a limiting case") were rejected by the author as long
-and unprofessional. This realization illustrates the pattern; it is not a
-template for other papers.
+effect at the strength of the experiments. This realization illustrates the
+pattern; it is not a template for other papers.
+
+Drafts the author rejected on the way, with the reason in the author's words:
+
+| Rejected draft | Author's reason | What the approved version does instead |
+|---|---|---|
+| "an ILC-informed Fast Adaptive Sparse Gaussian Process (fast-AGP) is developed from the adaptive sparse GP in [26] by introducing a phase-consistent sample block from the previous iteration, such that the impedance information propagated by the ILC recursion in [18] can be preserved under recency-weighted updates" | too long, unprofessional, weak logic (2026-11-23) | names the function (predicts the impedance parameters) and the concept (time–iteration memory) instead of the construction steps |
+| "retains the previous-iteration impedance while adapting to the current updates of the ILC in [18]" | questioned whether it reaches the level of a contribution (2026-11-23) | states what the design provides to the base method, not a pair of behaviours |
+| "Starting each update from this memory, the ILC requires fewer learning iterations"; "such that fewer learning iterations are required" | wordy or unnatural (2026-11-23) | "This allows the ILC to reach the desired performance in fewer iterations." |
 
 ### K05｜Reframing the problem (T01)
 
