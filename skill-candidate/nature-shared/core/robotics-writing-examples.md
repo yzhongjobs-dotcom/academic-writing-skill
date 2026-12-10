@@ -198,6 +198,8 @@ the manuscript. Do not write descriptions of the supplied notes into prose.
 
 以 A06（*Robot Learning System Based on Adaptive Neural Control and Dynamic Movement Primitives*）作为默认摘要语言风格锚点：借鉴明确的主语—动作—对象、普通学术搭配和连续句的对象交接，不要求当前研究也有两个组件。A07（*Composite-Learning-Based Adaptive Neural Control for Dual-Arm Robots With Relative Motion*）新增为核心模仿对象，提供反复命名科学对象、设计—作用推进、分析及验证的实际英文。A02（*Fixed-Time Fuzzy Control of Uncertain Robots With Guaranteed Transient Performance*）、A04（*Extended State Observer-Based Integral Sliding Mode Control for an Underwater Robot With Unknown Disturbances and Uncertain Nonlinearities*）和 A05（*Human-Like Adaptation of Force and Impedance in Stable and Unstable Interactions*）仍是主要参考。根据当前科学内容选择、组合，并与 A06 的主要语言习惯协调；不需要每次读完五篇或复刻一个全段。A01、A03 按需补充合适的局部英文，不作为默认整体语言模型。
 
+When the abstract and the contribution list present the same design, read the author-approved realization at the end of A07 for the division between them and for the level at which the concept is expressed in each position.
+
 A08（*Residual Reinforcement Learning for Robot Control*）按需补充已有方法互补、任务分工到信号组合的摘要写法；其正文 B14 说明耦合优化和比较结果如何接作用解释。不改变 A06 默认锚点或上述主要参考分工。
 
 摘要的信息取舍、方法优势、长度及验证表达由当前 `section/abstract.md` 承担，通用句法和对象清晰度由两端共同加载的 `scientific-expression.md` 承担。本文件提供实际英文和取舍，供两层规则按需适配，不另维护一套摘要或通用规范。
@@ -331,6 +333,30 @@ Use the common instructions above during generation and before delivery; select 
 **可迁移实现。** 可直接借鉴方法／对象开篇、`is divided into …`、`is developed for …`、`is employed … to …`、`is based on … such that …` 及分析／验证的普通句法，把科学内容全部替换为作者自己的。写下一句前确定当前动作属于哪个系统、方法、学习过程或分析，必要时重复其名称；不能只用 learned 等状态修饰代替对象类别。摘要验证默认优选本段的 `Numerical simulation results demonstrate …` 和 A04 的 `Experimental studies are also carried out to …`，分别适配实际观察结论与研究目的；前者的结果不能由后者的目的推出。按证据命名结果对象和支持的性质，不统一套成 validity 结尾。
 
 **取舍与变体。** 模仿其信息推进和普通英文，不把双臂分解、NN、历史数据、激励条件或 Lyapunov 分析迁入其他研究。原文的分系统冒号、长目的从句及多项并列不是必学形式；按通用核心拆解过载信息，保留条件的作用域。多个设计无需照抄本段的逐项篇幅，本文贡献及摘要目的决定取舍。`novel`、`inevitable`、`improve the convergence` 和 `validity` 需对应本稿自己的对象及支持；估计收敛、运动跟踪和闭环稳定不能互换。理论分析与数值模拟不自动成为实机实验，主动／被动及更具体的验证陈述均可保留。
+
+**Author-approved realization (TCYB revision, abstract, 2026-11-23).** The
+sentences on the core design imitate A07's "is employed ... with ... to
+update" and "The composite learning is mainly based on ... such that":
+
+> First, an ILC-informed Fast Adaptive Sparse Gaussian Process (fast-AGP) is developed as a data-driven model to predict the impedance parameters for each ILC update. This model serves as a recency-weighted and phase-consistent memory of the learned impedance and is iteratively updated during learning.
+
+| Position | Function |
+|---|---|
+| s1 | Names the construct and gives its role for all readers: what it is (a data-driven model) and what it does for the base method (predicts the parameters for each ILC update) |
+| s2 | "This model serves as" a descriptive phrase whose modifiers carry the two properties of the memory; "and is iteratively updated during learning" says how it works |
+
+The abstract tells all readers what the method is, how it works and what it
+achieves; it compares only with "existing" methods and cites nothing. The
+contribution list tells peers what is new relative to which work (K04 in
+robotics-contribution-examples.md). The same construct therefore appears at a
+different level in each position, under one concept name:
+
+| Position | Level | Realization in the same paper |
+|---|---|---|
+| Abstract | Role and a descriptive phrase with modifiers | "serves as a recency-weighted and phase-consistent memory of the learned impedance" |
+| Contribution | Concept name and principle-level contrast with the closest work | "In contrast to the SOGP in [5], [6], which retains data by their novelty in the kernel space, an ILC-informed fast-AGP is developed to predict the impedance parameters for the ILC in [18] from a time–iteration memory." |
+| Method opening | Insight and construction | "To avoid this accumulation, an ILC-informed fast-AGP is developed based on [26], which embeds the ILC recursion into the GP prediction through a time–iteration memory." (M03 in robotics-method-examples.md) |
+| Conclusion | Capability | "fast-AGP serves as a time–iteration memory of the learned impedance and provides real-time impedance prediction" |
 
 ### A08｜互补方法：从已有能力与难点到任务分工和信号组合
 
