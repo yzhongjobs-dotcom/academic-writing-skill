@@ -56,6 +56,83 @@ hedging strength, voice ratios, or sentence lengths irrespective of evidence.
 Retain accurate choices within the author's established style. Grammatical
 validity alone does not justify a departure from the author's requirements.
 
+## Author requirements for abstracts, contributions, Method and revisions
+
+These requirements come from the author's own words during a journal revision;
+the Chinese source record with dates is `../../../正文写作补充要求.txt`. They
+apply to abstracts, contribution statements, Method sections and local
+revisions, and they work through the examples, not as a checklist.
+
+**Content**
+1. Settle the scientific content and logic of the current part first, in a few
+   Chinese sentences, and write English after the author confirms them. The
+   logic is complete when it says how the problem arises, what it leads to and
+   how the proposed design resolves it.
+2. Accuracy comes first, and packaging works within it. Every claim rests on
+   the implementation, a proof or an experiment. A claim the experiments do not
+   test is removed. Prior work is described by its principle and the mechanism
+   of its problem, without overstating its failure.
+3. Be concise without being defensive: as short as an expert reader allows,
+   with nothing added only for formal rigor.
+4. The Method presents the algorithm and its theory. Engineering measures such
+   as clipping, mirror descent or prior-mean settings go to the experimental
+   setup when they are needed at all.
+5. Propositions and lemmas carry core guarantees. A special-case relation, a
+   property of a design detail or a known property of a borrowed module takes
+   at most one sentence.
+6. Packaging gives the core construct one concept name that states the
+   essence of the method; what it shares with the closest work is separated by
+   a modifier.
+7. The same concept is expressed at a different level in each position: the
+   Abstract gives its role and a descriptive phrase with modifiers, a
+   contribution gives the concept name and a principle-level contrast with the
+   closest work, the Method gives the insight and the construction, and the
+   Conclusion gives the capability. The concept name stays the same throughout.
+8. The Abstract addresses all readers and tells what the method is, how it
+   works and what it achieves, comparing only with "existing" methods and
+   citing nothing. A contribution addresses peers and tells what is new
+   relative to which work and on what evidence, at the length of the exemplar
+   contributions.
+
+**Expression**
+9. Each part imitates a complete exemplar paragraph at the same position and
+   with the same function, in both logic and expression, with the content
+   replaced by the author's own.
+10. Sentences are plain and the words are the field's usual words, professional
+    and readable at first sight by an expert; the exemplars decide the concrete
+    form. For example, an equation is cited as "(15)", one where clause gives a
+    symbol's identity, value and reason, and a method class used as a subject
+    is spelled out ("Gaussian process methods").
+11. A Method subsection opens with the existing practice or method class, then a
+    purpose clause and the proposed design, in three or four sentences of about
+    50 to 80 words. It addresses a class of methods rather than one paper, and
+    "inspired by" is used only for a real source.
+12. A sentence reads as high-level when it states the insight behind the
+    mechanism: the subject is the method or concept, and the verb says what it
+    does.
+
+**Revision and process**
+13. Good original text is kept, with its sentence patterns, and only the missing
+    core sentence is added. Equations stay unchanged, and removing an existing
+    symbol definition needs a stated reason.
+14. The manuscript follows its own logic and does not answer reviewers in the
+    text.
+15. When revising an existing manuscript, revise the Method and appendix before
+    the Introduction and Abstract. In both writing and revising, settle the
+    logic of the whole section before writing it paragraph by paragraph, and
+    discuss one part at a time.
+16. Each reported change gives its position and role in the section, the
+    exemplar text, the original and its Chinese translation, the revision and
+    its Chinese translation (changes in bold, an entirely new paragraph not
+    bolded), one sentence of reason, and the other places that must change with
+    it. Context is neither too long nor too short, translations are complete,
+    formulas are rendered, and no ellipses are used.
+17. A draft is reviewed independently before it is reported. Each comment from
+    the author is answered by re-analyzing against these requirements, and text
+    enters the manuscript only after the author confirms it.
+18. Judge a draft in this order: logic and content first, then novelty and the
+    level of the packaging, then expression.
+
 ## Use during drafting, polishing, and feedback
 
 Support discussion of the overall argument, immediate drafting of a specified
