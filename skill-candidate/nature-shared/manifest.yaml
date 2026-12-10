@@ -17,6 +17,10 @@ core:
       path: core/scientific-expression.md
     - condition: nature-writing or nature-polishing handles a robotics-centred abstract or other body, overall reasoning, standalone paragraph, or feedback, including Chinese-to-English; read common instructions and task index then selected A cards for abstract or B cards for body; exclude Introduction-only, incidental robotics, title-only, submission administration, and layout
       path: core/robotics-writing-examples.md
+    - condition: selected by the robotics task index for contribution statements, as a numbered list or a contribution paragraph; read the card matching the type of advance
+      path: core/robotics-contribution-examples.md
+    - condition: selected by the robotics task index for a robotics Method section or Method paragraph; read the section-progression, paragraph or sentence card matching the current part
+      path: core/robotics-method-examples.md
     - condition: direct entry for robotics Introduction-only drafting, restructuring, translation, polishing or feedback, or selected for the Introduction part of wider work; read Selection and task-matched positive section, paragraph and expression learning, with P17 as the default anchor
       path: core/robotics-introduction-examples.md
     - condition: selected by the robotics Introduction index to determine field-value-to-problem progression, paragraph tasks, prior abilities and conditions, design reasons and roles, interfaces or contribution closure

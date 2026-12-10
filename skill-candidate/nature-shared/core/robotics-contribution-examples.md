@@ -1,0 +1,221 @@
+# Robotics contribution examples: contribution block, single items and wording
+
+Read this file when a robotics or control paper writes or revises its
+contribution statements, either as a numbered list at the end of the
+Introduction or as a contribution paragraph. It is selected from the task index
+of [robotics-writing-examples.md](robotics-writing-examples.md), whose common
+instructions and author requirements stay in force (requirements 6 to 8 for
+packaging, the division between Abstract and contributions, and the layered
+expression of a concept).
+
+The cards are organized in three layers, as for the Introduction: the whole
+contribution block (K01–K03), a single contribution (K04–K08) and sentence and
+word choices (K09). Each card quotes complete original sentences, gives the
+function of each sentence and states what transfers. The scientific content of
+an exemplar never transfers; the author's own design, comparison and evidence
+replace it. Quotations only join layout line breaks and repair hyphenation.
+PDF pages count from the first page of the file.
+
+How to use the cards:
+1. Settle in Chinese what the contribution is: the design, the closest work
+   and the principle in which they differ, and the evidence for the effect.
+2. Pick the one or two cards whose type of advance matches (new design,
+   improvement of an existing method, borrowed tool used in a new way, relaxed
+   condition, new formulation) and imitate their logic, sentence count and
+   wording together.
+3. Compare the draft with the card at the same level of detail: length, number
+   of sentences, where the comparison sits, which verb carries the effect.
+
+Main anchors: P05 (K01) and Fuzzy2023 (K02) for the numbered list and its
+lead-in; C01 (K04) for a contribution positioned against the closest work.
+
+## Layer 1. The contribution block
+
+### K01｜Positioning paragraph, then lead-in and numbered list (P05)
+
+**Source.** *Composite-Learning-Based Adaptive Neural Control for Dual-Arm
+Robots With Relative Motion*, TNNLS 33(3), 2022 (P05), §I, PDF p.2, last
+Introduction paragraph; the caption of Fig. 1, which interrupts the
+paragraph in the PDF, is left out.
+
+> Motivated by the abovementioned idea, in this article, we develop a composite learning controller for the dual-arm robot to perform bimanual relative motion tasks. To the best of our knowledge, few studies have investigated the learning control in the frame of the dual-arm robot systems subject to relative motion and unknown dynamics. Moreover, different from the work in [46], a PPE condition is also introduced in the estimation scheme to achieve a relaxation of the requirement of the PE condition. In comparison to the method in [45], the estimation error of the NN weights is properly expressed and employed to enhance the approximation of the neural network. The objective of this article is to develop a control framework for dual-arm robot tracking control under relative motion. The main contributions of this article can be summarized as follows.
+>
+> 1) A novel neural control framework is developed for dual-arm robot systems to perform asymmetric bimanual tasks with no prior knowledge of the dynamics.
+> 2) A novel composite learning algorithm is designed for NN weights adaptation such that information of the estimate errors could be appropriately integrated into the adaptation law to improve the estimation performance.
+> 3) A partial persistent condition is introduced for the adaptation of NN weights such that the requirement of conventional PE condition can be greatly relaxed.
+
+| Position | Function | Link to the next |
+|---|---|---|
+| Para. s1 | The design follows from the idea built in the preceding paragraphs ("Motivated by the abovementioned idea") | names the controller and its task |
+| Para. s2 | Scope of the gap in one sentence | prepares the comparisons |
+| Para. s3–s4 | Positioning against the two closest works, one sentence each ("different from the work in [46]", "In comparison to the method in [45]") | the comparisons are settled before the list |
+| Para. s5–s6 | Objective, then the lead-in | opens the list |
+| Item 1 | Framework: "is developed for" system "to perform" task "with no prior knowledge of" | the overall design |
+| Item 2 | Algorithm: "is designed for" object "such that" information "could be integrated into" law "to improve" performance | design, mechanism and effect in one sentence |
+| Item 3 | Borrowed condition: "is introduced for" object "such that" requirement "can be relaxed" | the effect is a relaxed requirement |
+
+**What transfers.** Comparisons with the closest works can sit in the
+paragraph before the list, so that each item states only the design and its
+effect. Each item is one sentence of 20 to 30 words with the design as subject,
+a passive "is developed / designed / introduced", and a such that clause
+carrying the effect. Borrowed parts are introduced, new parts are designed.
+
+**Boundaries.** "To the best of our knowledge, few studies" is optional and
+needs real support. "Novel" is the source's habit, not required.
+
+### K02｜Three items with guarantees, one naming prior work (Fuzzy2023)
+
+**Source.** *Fixed-Time Fuzzy Control of Uncertain Robots With Guaranteed
+Transient Performance*, TFS 31(3), 2023, §I, PDF p.2.
+
+> The major contributions of our work can be listed as follows. 1) A novel symmetric BLF is designed to avoid the violation of the output constraints; thus, the desired transient performance of the robot system can be guaranteed. 2) A novel adaptive law is proposed such that the boundedness of all the closed-loop signals can be proved. Then, the assumption that the weight estimation is bounded in recent fixed-time control research [23]–[25] can be relaxed. 3) The tracking performance of the robot system can achieve practical fixed-time convergence regardless of the initial conditions.
+
+| Position | Function | Link to the next |
+|---|---|---|
+| Lead-in | "The major contributions of our work can be listed as follows." | |
+| Item 1 | design "is designed to" avoid a violation, then the guarantee | design and guarantee |
+| Item 2 s1 | law "is proposed such that" a property "can be proved" | the proved property |
+| Item 2 s2 | "Then," the assumption "in recent ... research [23]–[25] can be relaxed" | names prior work as the object of the change |
+| Item 3 | the system "can achieve" a performance "regardless of" a condition | the overall guarantee |
+
+**What transfers.** When an item must name prior work, the cited work is the
+object of the change (an assumption that is relaxed, a requirement that is
+removed), described by what it assumes, not by a judgment. A second sentence
+opened by "Then," adds the consequence of the first.
+
+**Boundaries.** The source joins design and guarantee with a semicolon in item
+1; write the guarantee as its own sentence or a such that clause instead.
+
+### K03｜Contributions written into a paragraph (P17)
+
+**Source.** *Robot Learning System Based on Adaptive Neural Control and Dynamic
+Movement Primitives*, TNNLS 30(3), 2019 (P17), §I, PDF p.2.
+
+> Here, we present a novel and complete robot learning framework that considers the performance of both motion generation and trajectory tracking. The SEDS presented in [3] is similar to our DMP-based model. However, the constraints that guarantee the stability of SEDS are derived by the Lyapunov theory that increases the complexity of the learning. In contrast to [3] and [25] which considered only motion modeling, our system is enhanced by an NN-based controller and the effect caused by the dynamic environments can be compensated by neural learning. This design enables the robot to perform the learned motions steadily and more robustly in the real world.
+
+| Position | Function | Link to the next |
+|---|---|---|
+| s1 | The framework and the two capabilities it joins | |
+| s2 | Acknowledges the closest work as similar | sets up the difference |
+| s3 | The cost of the closest work, stated as a fact about its derivation | |
+| s4 | "In contrast to [3] and [25] which considered only ...", the paper's design and what it compensates | principle-level contrast |
+| s5 | "This design enables" the robot to | the effect |
+
+**What transfers.** Similarity first, then the difference in what each work
+covers, then the effect with "This design enables". Usable when the venue or
+the author prefers a paragraph to a numbered list.
+
+B03 in robotics-writing-examples.md (P11) is a second contribution paragraph:
+it turns from works that handle one interaction to the paper's joint setting,
+gives the reason a simple combination fails and the idea that resolves it.
+
+## Layer 2. A single contribution
+
+### K04｜Principle against principle (C01)
+
+**Source.** Kronander and Billard, *Passive Interaction Control With Dynamical
+Systems*, RA-L 1(1), 2016 (C01), §I, PDF p.1.
+
+> In this work, we aim to combine the advantages of impedance control and a passive control system without dependency on time. In contrast to [12] and [13] which are based on redistribution of kinetic energy along the desired direction of motion, we propose a control structure which is based on selective dissipation of energy in directions that are irrelevant to the task. As we shall see, this allows to easily tune the mechanical impedance while ensuring passivity.
+
+| Position | Function |
+|---|---|
+| s1 | The aim: two advantages joined |
+| s2 | "In contrast to [x] which are based on" their principle, "we propose" a structure "which is based on" the paper's principle; the two principles are parallel in form |
+| s3 | "this allows to" the effect "while ensuring" the guarantee |
+
+**What transfers.** The closest work is described only by its principle, in
+the same grammatical form as the paper's principle, so the reader sees the
+difference without any judgment. The effect follows in a separate short
+sentence. This is the pattern for a contribution that must name the closest
+work.
+
+**Author-approved realization (TCYB revision, contribution (i)).** Imitating
+s2 and s3, with the paper's own concept name (see requirement 6):
+
+> In contrast to the SOGP in [5], [6], which retains data by their novelty in the kernel space, an ILC-informed fast-AGP is developed to predict the impedance parameters for the ILC in [18] from a time–iteration memory. This allows the ILC to reach the desired performance in fewer iterations.
+
+The first sentence holds the principle-level contrast, the design and its
+function (what it predicts and for which base method); the second gives the
+effect at the strength of the experiments. Earlier drafts that listed
+mechanisms ("using recency-weighted recent data together with a
+phase-consistent local sample block") or stated a property ("includes the
+classical ILC update as a limiting case") were rejected by the author as long
+and unprofessional. This realization illustrates the pattern; it is not a
+template for other papers.
+
+### K05｜Reframing the problem (T01)
+
+**Source.** Geiger et al., Diffusion-Based Impedance Learning, T-RO 2026, arXiv
+version (T01), §I, PDF p.2.
+
+> This paper addresses this gap by formulating impedance adaptation as an equilibrium reconstruction problem rather than a trajectory learning problem. We present Diffusion-Based Impedance Learning, a framework that integrates generative modeling with energy-consistent impedance control.
+
+**Function.** s1 states the new view of the problem with "formulating A as B
+rather than C"; s2 names the framework and the two fields it joins.
+
+**What transfers.** When the advance is a change of viewpoint, say which
+problem the task is formulated as. "Rather than" is acceptable here because it
+contrasts two formulations, not two defensive readings.
+
+### K06｜Acknowledge the source, then state the upgrade (T03)
+
+**Source.** Xue et al., *Robust Contact-Rich Manipulation Through Implicit
+Motor Adaptation*, IJRR, preprint (T03), §1, PDF p.2.
+
+> Instead, we propose implicit motor adaptation (IMA) in this work. IMA can be seen as an elaborated version of DR, leveraging instance-aware distributions instead of being parameter-blind, while also retaining the advantage of DR in not relying heavily on good-quality system identification.
+
+**Function.** s1 names the method; s2 admits its source ("an elaborated
+version of DR"), states the upgrade with "leveraging ... instead of ..." and
+keeps the source's merit with "while also retaining".
+
+**What transfers.** For an improvement of an existing method, an honest
+lineage reads as stronger than a claim of complete novelty: source, upgrade,
+retained merit, in one sentence.
+
+### K07｜Capability with its guarantee (Dyck)
+
+**Source.** Dyck et al., *Impedance Control on Arbitrary Surfaces for
+Ultrasound Scanning Using Discrete Differential Geometry*, RA-L 7(3), 2022
+(Dyck), §I, PDF p.2.
+
+> In contrast to [7]–[10], [13]–[16], we present a novel method for interaction with arbitrary surfaces, relying solely on classical impedance control augmented by special task coordinates, inherently guaranteeing stability and passivity.
+
+**Function.** One sentence: contrast class, the method and its scope, the
+means ("relying solely on ... augmented by ..."), the guarantee as a participle
+("inherently guaranteeing").
+
+**What transfers.** A guarantee that follows from the construction itself can
+close the sentence as a participle phrase.
+
+### K08｜Inspired by a field, but decomposed differently (Wij)
+
+**Source.** Wijayarathne et al., *Real-Time Deformable-Contact-Aware Model
+Predictive Control for Force-Modulated Manipulation*, T-RO 39(5), 2023 (Wij),
+§I, PDF p.2.
+
+> Instead of solving a large-scale optimization in a holistic way, we propose a distributed optimization framework inspired by works from the legged locomotion community [39], [40], [41], [42], [43], but employ a different way for decomposing the original problem given the soft manipulation task.
+
+**What transfers.** A real source of inspiration is named, and the difference
+follows at once with "but employ a different way for". Use "inspired by" only
+when the design actually derives from the cited works.
+
+## Layer 3. Sentences and words
+
+### K09｜Verbs, connectives and effects used by the exemplars
+
+In the table, "..." marks the slot for the author's own content.
+
+| Purpose | Exemplar wording | Source |
+|---|---|---|
+| New design | "is developed for ... to perform ..."; "is designed for ... such that ..."; "we propose a control structure which is based on ..." | P05, C01 |
+| Improvement of an existing method | "can be seen as an elaborated version of ..., leveraging ... instead of ..., while also retaining the advantage of ..." | T03 |
+| Borrowed tool or condition | "is introduced for ... such that ..."; "inspired by works from ..., but employ a different way for ..." | P05, Wij |
+| Positioning against the closest work | "In contrast to [12] and [13] which are based on ..."; "different from the work in [46]"; "In comparison to the method in [45]" | C01, P05 |
+| Effect | "this allows to ... while ensuring ..."; "the requirement of ... can be greatly relaxed"; "can be guaranteed"; "This design enables the robot to ..." | C01, P05, Fuzzy2023, P17 |
+| Lead-in | "The main contributions of this article can be summarized as follows."; "The major contributions of our work can be listed as follows." | P05, Fuzzy2023 |
+
+**Length.** In P05 and Fuzzy2023 an item is one or two sentences of about 20
+to 40 words, and all items of a list have the same level of detail. The effect
+verb matches the evidence: "proved" and "guaranteed" follow a proof, measured
+improvements follow experiments.
