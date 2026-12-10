@@ -96,12 +96,12 @@
 | G10 | An Optimal Variable Impedance Control With Consideration of the Stability | RA-L 2022 | 理论条件 | 稳定性条件如何推出并用于设计 |
 | G11 | Modern Compliant Robot Control: Exploring Benefits From Singular Perturbation Synthesis | TIE 2025 | 理论条件 / 控制综合 | 理论框架先行、设计随后的组织 |
 
-**测试对象**（均不放进任何卡片；给测试 agent 方法内容，不给正文；提纲与论文实际逻辑对比）
+**测试对象**（SEDS、P02 在前几轮已用作测试并据此调过 skill，不再算未见论文，换成下列三篇；均不放进任何卡片；给测试 agent 方法内容，不给正文；提纲与论文实际逻辑对比）
 
 | 编号 | 论文 | 期刊 | 类型 |
 |---|---|---|---|
-| X1 | Khansari-Zadeh & Billard, Learning Stable Nonlinear Dynamical Systems With Gaussian Mixture Models (SEDS) | T-RO 2011 | 学习器 + 理论条件 |
-| X2 | Adaptive Parameter Estimation and Control Design for Robot Manipulators With Finite-Time Convergence (P02) | TIE 2018 | 估计器 + 控制 |
+| X1 | Learning Stable State-Dependent Variable Impedance Control for Compliant Manipulation | TMECH | 学习器 + 稳定性条件 |
+| X2 | Composite Disturbance Filtering for Interaction Force Estimation With Online Environmental Stiffness Exploration | TMECH 2025 | 估计器 |
 | X3 | Robust Admittance Control of Optimized Robot–Environment Interaction Using Reference Adaptation | TNNLS 2023 | 新控制器 |
 | Y1 | TCYB III-C 神经元输入构造 | 本论文 | 对照作者确认的逻辑 |
 | Y2 | TCYB III-B 概述段 | 本论文 | 对照作者确认的逻辑 |

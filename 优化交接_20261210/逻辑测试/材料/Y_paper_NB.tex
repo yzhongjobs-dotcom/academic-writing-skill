@@ -1,0 +1,1104 @@
+\documentclass[lettersize,journal]{IEEEtran}
+\usepackage{amsmath,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{array}
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{verbatim}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{enumitem}
+\usepackage{comment}
+\usepackage{amsmath}
+\usepackage{bm}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{adjustbox}
+\usepackage{amsthm}
+\usepackage{xcolor}
+
+\newtheorem{assumption}{Assumption}
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
+
+\begin{document}
+
+\title{Adaptive Impedance Control for Robot-Environment Interaction Using Sparse Gaussian Process}
+
+\maketitle
+
+\begin{abstract}
+Impedance control regulates force-position dynamics to achieve compliant and safe interaction with uncertain environments. However, conventional impedance control lacks flexibility in dynamic interaction tasks. In this article, a novel iterative learning control \textcolor{blue}{(ILC)} framework is proposed to enable robots to interact with unknown environments more efficiently. \textcolor{blue}{First, an ILC-informed Fast Adaptive Sparse Gaussian Process (fast-AGP) is developed as a data-driven model to predict the impedance parameters for each ILC update. This model serves as a recency-weighted and phase-consistent memory of the learned impedance and is iteratively updated during learning. Furthermore,} we develop an adaptive optimization strategy for iterative learning (IL) based impedance control, which scales the impedance updates and stabilizes gradient updates using moment estimates. Finally, to guarantee the trajectory tracking performance, an adaptive neural controller is designed. This controller utilizes  adaptive phase compensation to dynamically adjust the inputs of the hidden layer neurons of the radial basis function neural network (RBFNN), thereby effectively improving the approximation capability of the RBFNN. Compared with existing IL-based impedance control methods, our method can accelerate convergence, enhance generalization and reduce tracking error. Simulations and experimental results demonstrate the effectiveness of the proposed method.
+
+\end{abstract}
+
+\begin{IEEEkeywords}
+Impedance learning, iterative learning, Gaussian Process, neural network learning control.
+\end{IEEEkeywords}
+
+ \section{Introduction}
+
+\IEEEPARstart{P}{hysical} robot–environment interaction has become increasingly important in many robotic applications, such as manufacturing, rehabilitation, and assembly. These applications require compliant and stable interaction under changing conditions. However, traditional position control methods are often limited in meeting both stability and adaptability requirements. Impedance control, as one of the main methods of interaction control, regulates the interaction between the robot’s end effector and the environment by defining the relationship between force and position, ensuring safe and natural responses to external disturbances~\cite{r1}. However, in many applications, fixed impedance models may not satisfy control performance requirements. For example, in polishing tasks with varying feed speeds, fixed stiffness settings may compromise force-tracking accuracy or induce contact-force oscillations~\cite{r4}.
+
+To address the limitations of constant impedance control, variable impedance control strategies have been widely explored, enabling robots to adapt to environmental changes \cite{sharifi2021}.
+In \cite{ref12}, Gaussian mixture models (GMM) were employed to capture therapist-specific trajectory and stiffness features from dual-phase demonstrations in a rehabilitation context.
+In \cite{ref13}, a task-parameterized GMM was used to generalize demonstrations across multiple frames and adjust impedance through variability-aware minimal intervention control.
+In \cite{dmp_emg}, a human-robot variable impedance skills transfer learning method based on Dynamic Movement Primitives (DMPs) was developed, using electromyographic (EMG) signals to estimate stiffness and extend DMPs to jointly model motion and impedance.
+Despite their effectiveness, such \textcolor{blue}{demonstration-based} methods depend on demonstration quality and exhibit limited generalization to different tasks.
+
+Iterative learning control (ILC) provides an alternative approach that improves control performance over successive iterations using errors from previous executions, without requiring high-quality demonstrations \cite{ref19, Widanage2025NRPILC}. In \cite{human_guided}, adaptive impedance learning handled disturbances in nonrepetitive tasks, and its iterative form compensates for position-dependent disturbances in repetitive human-guided tasks. In \cite{Repetitive}, a fully saturated repetitive learning method was proposed to estimate time-varying human impedance uncertainties in the iterative domain. The feedforward ILC scheme in \cite{Pierallini2023} improves trajectory tracking of compliant underactuated arms while preserving their intrinsic compliance. Robust data-driven ILC for linear time-invariant and Hammerstein–Wiener systems and double-layered ILC for nonlinear systems were studied in \cite{Dong} and \cite{xinsmc}, respectively. However, problems such as slow convergence and limited generalization across task conditions remain.
+
+To address these problems, iterative learning has been combined with adaptive gain adjustment and Gaussian process (GP)-based modeling. In \cite{NN-RIL2025}, neural-network-based reinforcement learning was used to tune the gain parameters of an iterative learning estimator for nonlinear uncertain manipulator systems. \textcolor{black}{A sparse online Gaussian process was incorporated into iterative learning to model variable impedance with a reduced set of data points \cite{ILSOGP2024,CAA}. However, its data selection is based mainly on novelty in the kernel space. \textcolor{blue}{Since the robot states at the same time instant are similar across iterations while their impedance parameters are updated, samples useful for subsequent ILC updates may be discarded.} In this paper, we develop an ILC-informed Fast Adaptive Sparse Gaussian Process (fast-AGP) \textcolor{blue}{as a time--iteration memory} for impedance learning. It updates inducing points using a recency-weighted information criterion and preserves impedance information propagated by the ILC recursion. \textcolor{blue}{Thus,} fast-AGP improves \textcolor{blue}{the convergence efficiency of ILC and its generalization to similar tasks} while supporting real-time online updates. Furthermore, inspired by AdamW \cite{ref25}, we design an adaptive optimization strategy to scale the ILC updates using moment estimates and decoupled weight decay, improving update stability and \textcolor{blue}{learning efficiency}.}
+
+\textcolor{black}{
+ It should be noted that precise trajectory tracking is of great significance in  robot-environment interaction under impedance control. Compared to model-based control approaches, adaptive control strategies have been shown by many studies to be capable of achieving better  performance \cite{ref27,ref28}. Owing to the nonlinear and highly coupled dynamics of robotic systems, neural networks (NNs) are  widely incorporated into adaptive control frameworks to enhance trajectory tracking accuracy \cite{ref29,31,new_2,new3}.  In \cite{new4}, the developed adaptive NN controller was employed to approximate the unknown dynamics of the closed-loop system, thereby improving better performance. In \cite{fan}, the proposed adaptive neural controller was utilized to guarantee the uniform ultimate boundedness (UUB) of  the closed-loop system states. In adaptive NN control, the satisfaction of the persistent excitation (PE) condition is critical to  the accurate approximation of nonlinear system dynamics \cite{new6,event}.
+ However, these works have not considered the tradeoff between the levels of PE and the approximation capabilities of NNs during hyperparameter adjustment \cite{new7,ref31}. Therefore,  to improve the nonlinear approximation capability of RBFNN and achieve better tracking performance for robotic systems,  in this paper, we aim to develop an adaptive neural  controller within the impedance control framework.}
+
+Based on the above discussion, \textcolor{blue}{the} main contributions of this work are summarized as follows:
+\begin{enumerate}[label=(\roman*), leftmargin=2.5em]
+
+\item \textcolor{blue}{In contrast to the SOGP in \cite{ILSOGP2024,CAA}, which retains data by their novelty in the kernel space, an ILC-informed fast-AGP is developed to predict the impedance parameters for the ILC in \cite{ref19} from a time--iteration memory. This allows the ILC to reach the desired performance in fewer iterations.}
+
+\item Different from gain-selection-based and double-layered ILC methods \cite{Pierallini2023,xinsmc}, the proposed optimization strategy for ILC leverages adaptive moment estimation and decoupled weight decay, enabling more efficient impedance adaptation with improved update stability and convergence behavior.
+
+\item Unlike the traditional lattice-neuron-based adaptive RBFNN control method\cite{ref32,ref33}, the  developed  controller integrates K-means neuron optimization and an adaptive phase compensation mechanism, effectively reducing the computational burden and improving nonlinear approximation performance.
+
+\end{enumerate}
+
+The remainder of the paper is  structured as follows. Section II \textcolor{blue}{states the problems}. Section III details the novel iterative learning control framework. Section IV verifies the effectiveness of the proposed framework by  simulations and experiments. \textcolor{blue}{Finally}, Section V concludes the article.
+
+\section{\textcolor{blue}{PROBLEM FORMULATION}}
+
+\begin{figure*}
+	\centering
+	\includegraphics[width=0.9\textwidth]{pengz1}
+	\caption{Control structure of the novel ILC framework.}
+	\label{fig_1}
+\end{figure*}
+
+\textcolor{black}{Following the impedance learning framework in~\cite{ref19}, we describe the joint-space dynamics of an $n$-DOF robotic manipulator as:}
+\begin{equation}
+	\label{eq:system dynamics}
+	\mathbf{M}(q) \ddot{q} + \mathbf{C}(q, \dot{q}) \dot{q} + \mathbf{G}(q) = \tau+\tau_d - \tau_e
+\end{equation}
+where  $q\in \mathbb{R}^n$ represents the joint-space position, $\mathbf{M}(q) \in \mathbb{R}^{n \times n}$ represents the inertia matrix, $\mathbf{C}(q, \dot{q}) \dot{q} \in \mathbb{R}^{n}$ is Coriolis and centrifugal forces, and $\mathbf{G}(q) \in \mathbb{R}^{n}$ represents the gravitational force vector. The term $\tau \in \mathbb{R}^{n}$ denotes the control torque applied to the joints.
+	The term $\tau_d \in \mathbb{R}^{n}$ denotes a bounded unknown disturbance.
+	The external interaction torque at the end effector $\tau_e \in \mathbb{R}^{n}$ is given by $\tau_e = J^T(q)f_e$, where $J(q) \in \mathbb{R}^{n \times n}$ represents the Jacobian matrix, and $f_e \in \mathbb{R}^n$ represents the measured interaction force arising from environmental contact.
+
+To model the interaction with an unknown environment, we describe it as a mass-spring-damper system:
+\begin{equation}
+	M_e \ddot{x} + B_e \dot{x} + S_e x = f_e
+	\label{eq:environment}
+\end{equation}
+where $x(t) = \Phi(q) \in \mathbb{R}^n$ denotes the end-effector position  derived from forward kinematics, and $M_e, B_e, S_e \in \mathbb{R}^{n \times n}$ represent the environmental inertia, damping, and stiffness matrices, respectively \cite{ref19}.
+
+	\begin{assumption}
+		\label{ass:environment}
+On the contact intervals considered in the analysis, $M_e$ is nonsingular. The environment parameters $M_e$, $B_e$, and $S_e$ are unknown but bounded. The interaction force $f_e(t)$ is available from the force/torque sensor.
+	\end{assumption}
+
+The following extended state variable is introduced to incorporate interaction forces:
+\begin{equation}
+	\eta(t) = \begin{bmatrix} x(t) \\ \dot{x}(t) \\ \displaystyle \int_{0}^{t} f_e(\tau) d\tau \end{bmatrix}
+\end{equation}
+The force-integral state is reset to zero at the start of each trial.
+
+Rewriting (\ref{eq:environment}) in a state-space formulation:
+\begin{equation}
+	\dot{\eta}(t) = \mathbf{P}(t) \eta(t) + \mathbf{Q}(t) f_e(t), \nu(t) = \mathbf{S}\eta(t)
+\end{equation}
+with
+\begin{equation}
+	\mathbf{P}(t) = \begin{bmatrix} 0 & I & 0 \\ -M_e^{-1} S_e & -M_e^{-1} B_e & 0 \\ 0 & 0 & 0 \end{bmatrix},
+	\quad
+	\mathbf{Q}(t) = \begin{bmatrix} 0 \\ M_e^{-1} \\ I \end{bmatrix}
+\end{equation}
+where \textcolor{blue}{$\mathbf{S}=[W_x\;\;0\;\;W_f]$ is the output weighting matrix that balances trajectory tracking and force-integral tracking through the weights $W_x$ and $W_f$}.
+
+To establish stable force-position interaction, \textcolor{blue}{the following desired impedance model with time-varying impedance parameters is defined}:
+\begin{equation}
+	\mathcal{M}_d(t) (\ddot{x}_d - \ddot{x}_r) + \mathcal{B}_d(t) (\dot{x}_d - \dot{x}_r) + \mathcal{S}_d(t) (x_d - x_r) = f_e(t)
+	\label{eq:impedance_model}
+\end{equation}
+where \(x_r(t)\) is the reference trajectory generated by the impedance model for the controller to track, and $x_d$ denotes the desired trajectory given by the task. The term $\mathcal{M}_d(t)$ is selected to ensure a stable response, and $\mathcal{B}_d(t), \mathcal{S}_d(t)$ are the damping and stiffness matrices that must be iteratively adjusted to improve interaction performance.
+
+To quantify the control objective, the cost function is defined as:
+\begin{equation}
+	\mathcal{L}(t) = \| \nu(t) - \nu_d(t) \|_2
+		\label{eq:cost}
+\end{equation}
+where \(\nu(t)\) is the actual output defined by \(S\eta(t)\),
+	\textcolor{blue}{$\nu_d(t)=\mathbf{S}\eta_d(t)$ is the desired output given by $x_d(t)$ and the desired contact force $f_d(t)$}, and \(\|\cdot\|_2\) denotes the Euclidean norm. To minimize \(\mathcal{L}(t)\),
+	the impedance parameters \(\mathcal{B}_d(t)\) and
+	\(\mathcal{S}_d(t)\) are updated using gradient descent:
+
+\begin{equation}
+	\left\{
+	\begin{aligned}
+		\mathcal{B}_d^{j}(t) &= \mathcal{B}_d^{j-1}(t) - \gamma_{\mathcal{B}} \left( \frac{\partial \mathcal{L}^{j}(t)}{\partial \mathcal{B}^{j}_d(t)} \right)^T \\[1mm]
+		\mathcal{S}_d^{j}(t) &= \mathcal{S}_d^{j-1}(t) - \gamma_{\mathcal{S}} \left( \frac{\partial \mathcal{L}^{j}(t)}{\partial \mathcal{S}^{j}_d(t)} \right)^T
+	\end{aligned}
+	\label{eq:tidu}
+	\right.
+\end{equation}
+where \( \gamma_{\mathcal{B}} \), \( \gamma_{\mathcal{S}} \) are the learning rates, and \( \partial \mathcal{L}^{j}(t)/\partial \mathcal{B}_d^{j}(t) \), \( \partial \mathcal{L}^{j}(t)/\partial \mathcal{S}_d^{j}(t) \) denote the gradients of the cost with respect to the damping and stiffness parameters in the \( j \)th iteration, respectively.
+
+The gradient \( \partial \mathcal{L}^{j}(t)/\partial \mathcal{B}_d^{j}(t) \) and \( \partial \mathcal{L}^{j}(t)/\partial \mathcal{S}_d^{j}(t) \) are given by the chain rule:
+\begin{equation}
+	\left\{
+	\begin{aligned}
+		\frac{\partial \mathcal{L}^{j}(t)}{\partial \mathcal{B}^{j}_d(t)} &= \frac{\partial \mathcal{L}^{j}(t)}{\partial f_e^j(t)} \left( \frac{\partial f_e^j(t)}{\partial \mathcal{B}^{j}_d(t)} \right)^T \\
+		\frac{\partial \mathcal{L}^{j}(t)}{\partial \mathcal{S}^{j}_d(t)} &= \frac{\partial \mathcal{L}^{j}(t)}{\partial f_e^j(t)} \left( \frac{\partial f_e^j(t)}{\partial \mathcal{S}^{j}_d(t)} \right)^T
+	\end{aligned}
+	\right.
+\end{equation}
+
+Due to the unknown environment dynamics, the gradient $\partial \mathcal{L}^{j}(t)/\partial f_e^j(t)$ is not available. An input update strategy derived from the betterment scheme is employed\cite{ref19} to approximate $\partial \mathcal{L}^{j}(t)/\partial f_e^j(t)$, which iteratively adjusts the interaction force using the derivative of the output tracking error:
+\begin{equation}
+	f_e^j(t) = f_e^{j-1}(t) + \beta' \left( \dot{\nu}_d(t) - \dot{\nu}^j(t) \right)
+		\label{eq:betterment}
+\end{equation}
+
+	\begin{assumption}
+		\label{ass:betterment}
+		\textcolor{blue}{The} repeated interaction task is defined over a finite interval $[0,T_f]$, and the initial output is consistent across iterations, i.e., $\nu^j(0)=\nu_d(0)$. There exists a learning gain $\beta'$ such that $\|I-\beta'SQ\|_\infty<1$ and $SQ$ is nonsingular. Under these conditions, the betterment update in \eqref{eq:betterment} yields an iteration-domain contraction of the output error over the finite trial interval \cite{ref19}.
+	\end{assumption}
+
+According to (\ref{eq:impedance_model}), with \(x^j(t)\) tracking \(x_r(t)\), we have:
+\begin{equation}
+	\frac{\partial f_e^j(t)}{\partial \mathcal{B}_d^j(t)} = \dot{e}^{j^T}(t), \quad \frac{\partial f_e^j(t)}{\partial \mathcal{S}_d^j(t)} = {e}^{j^T}(t)
+		\label{eq:e_edot}
+\end{equation}
+where $e^j(t) = x_d(t) - x^j(t)$ and $\dot{e}^j(t)$  is its derivative.
+
+\textcolor{blue}{Based on (\ref{eq:betterment}) and (\ref{eq:e_edot}), the update law in (\ref{eq:tidu}) becomes}
+\begin{equation}
+	\left\{
+	\begin{aligned}
+		\mathcal{B}_d^{j}(t) &= \mathcal{B}_d^{j-1}(t) - \gamma_{\mathcal{B}} \dot{e}^j(t) \big(\dot{\nu}^j(t) - \dot{\nu}_d(t) \big)^T \\[1mm]
+		\mathcal{S}_d^{j}(t) &= \mathcal{S}_d^{j-1}(t) - \gamma_{\mathcal{S}} e^j(t) \big(\dot{\nu}^j(t) - \dot{\nu}_d(t) \big)^T
+	\end{aligned}
+	\right.
+	\label{eq:tradion_ilc}
+\end{equation}
+where \textcolor{blue}{$\beta'$ has been absorbed into $\gamma_{\mathcal{B}}$ and $\gamma_{\mathcal{S}}$}. This model-free update law with error feedback allows impedance adaptation without environment identification.
+
+\section{Methodology}
+
+In this section, a novel ILC framework is developed, integrating  Gaussian process-based impedance prediction, adaptive gradient optimization, and  neural network-based  adaptive controller. The structure of the proposed ILC framework is illustrated in Fig. 1.
+
+\subsection{Impedance Learning with Gaussian Process}
+
+\textcolor{blue}{Gaussian process methods share the impedance learned at similar robot states to improve the learning efficiency of the ILC \cite{ILSOGP2024,CAA}. However, since successive time instants have similar states, each update is inherited by the next instant and accumulates along time, which may cause excessive impedance updates. To avoid this accumulation, an ILC-informed fast-AGP is developed based on \cite{ref26}, which embeds the ILC recursion into the GP prediction through a time--iteration memory.}
+
+\textcolor{blue}{Following \cite{CAA}, fast-AGP models the mapping from the robot state
+\( \mathcal Z(t)=[x(t),\dot x(t),x_d(t),\dot x_d(t),f_e(t)] \) to the impedance parameters
+as follows:}
+\begingroup\color{blue}
+\begin{equation}
+	\mathcal F_y^j\sim\mathcal{GP}(0,\kappa(\mathcal Z,\mathcal Z')),\quad y\in\{\mathcal B_d,\mathcal S_d\}.
+\end{equation}
+\endgroup
+where \( \kappa(\cdot, \cdot) \) \textcolor{blue}{is a continuous positive-definite kernel with $\kappa(\mathcal{Z},\mathcal{Z})=\sigma_s^2$, and $\sigma_n^2$ is the noise variance of the impedance labels.}
+
+\begingroup\color{blue}
+To preserve the impedance information propagated by the ILC recursion, we condition the GP prediction on a time--iteration memory formed by the sliding window and a forward sample block from the previous iteration:
+\begin{equation}
+	\widetilde X_t=X_{t-1}\cup\big\{(\mathcal Z^{j-1}(t+i),y^{j-1}(t+i)):0\le i\le\ell\big\}
+	\label{eq:cond_set}
+\end{equation}
+where $X_{t-1}$ is the sliding window of length $T$ before the current impedance update and $\ell$ denotes the forward horizon of the sample block.
+
+Given $\widetilde X_t$ and an inducing set $r$, the posterior mean of fast-AGP can be computed as
+\begin{equation}
+	\widehat y_t=\sigma_n^{-2}k_{r*}^{T}
+	\left(K_{rr}+\sigma_n^{-2}\widetilde A_t\right)^{-1}\widetilde b_t,
+	\label{eq:fast_agp_posterior}
+\end{equation}
+where
+\begin{equation}
+	\left\{
+	\begin{aligned}
+		\widetilde A_t&=K_{r\widetilde X_t}\widetilde\Lambda_t K_{\widetilde X_t r}\\
+		\widetilde b_t&=K_{r\widetilde X_t}\widetilde\Lambda_t\widetilde{\boldsymbol y}_t\\
+		\widetilde\Lambda_t&=\operatorname{diag}(\Lambda_{t-1},W_t).
+	\end{aligned}
+	\right.
+	\label{eq:fast_agp_statistics}
+\end{equation}
+Here, $K_{ab}$ denotes the kernel matrix between the inputs in $a$ and $b$, $k_{r*}=K_{r\mathcal Z(t)}$, and $\widetilde{\boldsymbol y}_t$ is the vector of impedance labels in $\widetilde X_t$. For a window $X_s$ with $n_s=|X_s|$ samples ordered from oldest to newest, $\Lambda_s=\operatorname{diag}(\lambda^{n_s-1},\ldots,1)$, where $0<\lambda\leq1$ is the forgetting factor. The diagonal matrix $W_t$ contains the positive weights of the forward sample block.
+
+Using the posterior means $\hat{\mathcal B}_d(t)$ and $\hat{\mathcal S}_d(t)$ in the ILC law in \eqref{eq:tradion_ilc}, we obtain the impedance learning law with fast-AGP as follows:
+\endgroup
+
+\begin{equation}
+	\left\{
+	\begin{aligned}
+		\mathcal{B}_d^{j}(t) &= \hat{\mathcal{B}}_d(t)- \gamma_{\mathcal{B}} \dot{e}^j(t) \big(\dot{\nu}^j(t) - \dot{\nu}_d(t) \big)^T \\[1mm]
+		\mathcal{S}_d^{j}(t) &= \hat{\mathcal{S}}_d(t) - \gamma_{\mathcal{S}} e^j(t) \big(\dot{\nu}^j(t) - \dot{\nu}_d(t) \big)^T
+	\end{aligned}
+	\right.
+	\label{eq:gp}
+\end{equation}
+
+\begingroup\color{blue}
+After each impedance update, the GP model is incrementally updated by incorporating the new sample $(\mathcal Z(t),y^j(t))$ into the sliding window $X_t$. To adapt the inducing set to the updated window, we define
+\begin{equation}
+	S_{\mathrm{tot}}=\operatorname{tr}\left[
+	\Lambda_t\left(K_{X_tX_t}-K_{X_tr}K_{rr}^{-1}K_{rX_t}\right)
+	\right].
+	\label{eq:fast_agp_score}
+\end{equation}
+The input $\mathcal Z(t)$ is added to $r$ if $S_{\mathrm{tot}}>S_{\mathrm{th,tot}}$, and the least relevant inducing point is removed if $|r|>L$. The overall procedure is summarized in Algorithm 1, with its computational complexity analyzed in the Appendix. Compared with IL-SOGP \cite{CAA}, the improved learning efficiency is achieved at the expense of higher per-step computational cost.
+\endgroup
+The stability of the update law in (\ref{eq:gp}) is analyzed in \textcolor{blue}{the Appendix}.
+
+\begingroup\color{blue}
+\begin{algorithm}
+	\caption{Update process of fast-AGP in ILC}\label{alg:fast-agp}
+	\begin{algorithmic}
+		\STATE \textbf{Inputs:} $(\mathcal Z(t),y^j(t))$, $(\text{fast-AGP})_{t-1}$, $T$, $L$, $S_{\mathrm{th,tot}}$.
+		\STATE Incorporate the new sample into the sliding window $X_t$.
+		\STATE Incrementally update the windowed statistics.
+		\STATE Compute $S_{\mathrm{tot}}$ in (\ref{eq:fast_agp_score}).
+		\IF{$S_{\mathrm{tot}}>S_{\mathrm{th,tot}}$ and $\mathcal Z(t)\notin r$}
+		\STATE Add $\mathcal Z(t)$ to $r$.
+		\IF{$|r|>L$}
+		\STATE Remove the least relevant inducing point.
+		\ENDIF
+		\STATE Update the model with the refined inducing set.
+		\ENDIF
+		\STATE \textbf{Return} updated fast-AGP model at $t$.
+	\end{algorithmic}
+\end{algorithm}
+\endgroup
+
+\subsection{Adaptive Gradient Optimization}
+
+\textcolor{blue}{In existing ILC methods such as \cite{ref19} and \cite{CAA}, the impedance parameters are updated with fixed learning rates. However, a fixed learning rate can hardly balance learning efficiency and update stability. In our proposed method, the update in (\ref{eq:gp}) is scaled by an adaptive moment-based optimization strategy inspired by AdamW \cite{ref25}.} % [TEST POSITION NB2: the paragraph after the opening of Section III-B, before the gradient terms, to be written]
+
+Following the impedance learning law in (\ref{eq:gp}), the two
+gradient terms for damping and stiffness are defined as
+\begin{equation}
+	\label{eq:gradient_following_terms}
+	g_B^j(t)=\dot e^j(t)\big(\dot\nu^j(t)-\dot\nu_d(t)\big)^T,\quad
+	g_S^j(t)=e^j(t)\big(\dot\nu^j(t)-\dot\nu_d(t)\big)^T.
+\end{equation}
+
+The first moment estimates \( m^{j}_B(t) \) and \( m^{j}_S(t) \) for damping and stiffness are updated as
+\begin{equation}
+	\label{eq:first_moment}
+	\begin{aligned}
+		m_B^j(t)
+		&=\beta_1 m_B^{j-1}(t)+(1-\beta_1)g_B^j(t),\\
+		m_S^j(t)
+		&=\beta_1 m_S^{j-1}(t)+(1-\beta_1)g_S^j(t),
+	\end{aligned}
+\end{equation}
+where \( \beta_1 \) \textcolor{blue}{is the decay rate of the first moment}.
+
+The second moment estimates \( v^{j}_B(t) \) and \( v^{j}_S(t) \) for damping and stiffness are updated as
+\begin{equation}
+	\label{eq:second_moment}
+	\begin{aligned}
+		v_B^j(t)
+		&=\beta_2 v_B^{j-1}(t)
+		+(1-\beta_2)\big(g_B^j(t)\odot g_B^j(t)\big),\\
+		v_S^j(t)
+		&=\beta_2 v_S^{j-1}(t)
+		+(1-\beta_2)\big(g_S^j(t)\odot g_S^j(t)\big),
+	\end{aligned}
+\end{equation}
+where \( \beta_2 \) \textcolor{blue}{is the decay rate of the second moment},
+and \(\odot\) denotes element-wise multiplication.
+
+The moment estimates \(m_B^j(t)\), \(m_S^j(t)\), \(v_B^j(t)\), and \(v_S^j(t)\)
+are initialized at zero, which introduces bias in the early iterations. The
+bias-corrected estimates are given by
+\begin{equation}
+	\label{eq:bias_correction}
+	\begin{aligned}
+		\hat m_B^j(t)&=\frac{m_B^j(t)}{1-(\beta_1)^j},&
+		\hat m_S^j(t)&=\frac{m_S^j(t)}{1-(\beta_1)^j},\\
+		\hat v_B^j(t)&=\frac{v_B^j(t)}{1-(\beta_2)^j},&
+		\hat v_S^j(t)&=\frac{v_S^j(t)}{1-(\beta_2)^j}.
+	\end{aligned}
+\end{equation}
+
+After bias correction, the moment-normalized terms are given by
+\begin{equation}
+	\label{eq:moment_normalized_terms}
+	\begin{aligned}
+	\bar g_B^j(t)
+	=
+	\frac{\hat m_B^j(t)}{\sqrt{\hat v_B^j(t)}+\varepsilon},
+	\qquad
+	\bar g_S^j(t)
+	=
+	\frac{\hat m_S^j(t)}{\sqrt{\hat v_S^j(t)}+\varepsilon}.
+	\end{aligned}
+\end{equation}
+
+Substituting \textcolor{blue}{the moment-normalized terms in (\ref{eq:moment_normalized_terms})} into the impedance learning law in (\ref{eq:gp}) and adding the decoupled weight-decay terms, \textcolor{blue}{we obtain the impedance update law}
+\begin{equation}
+	\label{eq:adamw}
+	\left\{
+	\begin{aligned}
+		\mathcal{B}_d^j(t)
+		&=\hat{\mathcal{B}}_d(t)
+		-\gamma_{\mathcal{B}}
+		\left(
+		\bar g_B^j(t)+\delta\hat{\mathcal{B}}_d(t)
+		\right),\\
+		\mathcal{S}_d^j(t)
+		&=\hat{\mathcal{S}}_d(t)
+		-\gamma_{\mathcal{S}}
+		\left(
+		\bar g_S^j(t)+\delta\hat{\mathcal{S}}_d(t)
+		\right),
+	\end{aligned}
+	\right.
+\end{equation}
+where \(\varepsilon>0\) is a small constant used in the moment normalization, and
+\(\delta\ge0\) is the decoupled weight-decay factor introduced to suppress
+impedance-parameter drift.
+
+\subsection{CRBFNN Controller}
+
+	In this section, a compensated RBFNN (CRBFNN) controller  is developed  to track the reference trajectory $x_r(t)$ generated by the impedance model (\ref{eq:impedance_model}), and the reference trajectory $q_r(t)$ in joint space is derived from the robot's inverse kinematics. \textcolor{blue}{Unlike model-based adaptive control, which requires the regressor of the robot dynamics, the CRBFNN approximates the unknown dynamics online without such a regressor \cite{sanner1992,lewis1996}.}
+
+The error signals are defined as:
+\begin{equation}
+	\begin{split}
+		\label{deqn_ex1a}
+		z_1=q_r(t)- q(t), \qquad
+		z_2 = K_p z_1+\dot{z}_1
+	\end{split}
+\end{equation}
+where $K_p>0$ is a design parameter.
+
+The auxiliary reference velocity  $\dot{q}_v(t)$ and acceleration $\ddot{q}_v(t)$  in the joint space are designed as:
+\begin{equation}
+	\begin{split}
+		\dot{q}_v=\dot{q}+z_2, \qquad \ddot{q}_v=\ddot{q}+\dot{z}_2
+	\end{split}
+\end{equation}
+
+The control input is designed as:
+\begin{equation}
+	\label{eq:control}
+	\tau=K_1 z_2+\hat{W}^T S(\hat{\bar{\varphi}}_d)+\tau_e+\tau_\nu
+\end{equation}
+where $K_1>0$ is the derivative gain, and $\hat{W}^T S(\hat{\bar{\varphi}}_d)$ approximates the unknown dynamics $f(\varphi_d)=\mathbf{M}(q_r) \ddot{q}_r + \mathbf{C}(q_r, \dot{q}_r) \dot{q}_r + \mathbf{G}(q_r)$ by  a compensated RBFNN (CRBFNN)\cite{ref31}. $\hat{W}$ is the estimated weight matrix, and $\hat{\bar{\varphi}}_d$ denotes the  input used by the CRBFNN. $\tau_\nu=(d_M+\epsilon^*)\operatorname{sgn}(z_2)$ is the robust term, where $d_M$ satisfies $\|\tau_d(t)\| \le d_M$, and $\epsilon^*$ is defined later.
+
+The CRBFNN approximates $f(\varphi_d)$ along the reference trajectory\cite{ref34}, which
+is expressed as:
+\begin{equation}
+	\label{eq:2}
+	f(\varphi_d) = W^{*T}S(\bar{\varphi}^*_d)+\epsilon(\varphi_d)
+\end{equation}
+where  $\varphi_d=\left[ q_r, \dot{q}_r, \ddot{q}_r \right]^T$,  and  $\left|\epsilon(\varphi_d) \right| \leq \epsilon^*$ is a bounded approximation error.
+$ W^* $ is the ideal weight matrix, and \( \bar{\varphi}_d^* \) denotes the ideal input vector with pure time delay.
+
+% [TEST POSITION NB1: from the construction of the CRBFNN neuron inputs to the basis vector S, to be written]
+
+\textit{Theorem 1:} Given the system (\ref{eq:system dynamics}), the control input (\ref{eq:control}), with the updating laws (\ref{eq:adaptive1})  and (\ref{eq:adaptive2}) under properly designed parameters, both the composite tracking error vector $Z=[z_1,z_2]^T$  and the estimate errors $ \tilde{W}$ in the closed-loop system remain  uniformly ultimately bounded (UUB).
+
+	\textit{Proof:} See \textcolor{blue}{the Appendix}.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.94\linewidth]{pengz2}
+	\caption{Left: A 2D trajectory of the desired path. The green region represents the object, where darker colors indicate higher stiffness. Right: A robotic system performing a polishing task.}
+	\label{simulation}
+\end{figure}
+\section{SIMULATION AND EXPERIMENT}
+
+\subsection{Simulation Study}
+
+ To verify the effectiveness of the proposed method, a series of simulation studies are conducted and presented in this section. All methods were implemented and evaluated in MATLAB on a computer equipped with an Intel Core i7-10870H CPU at 2.20~GHz and 16~GB RAM.
+
+In the first part of the simulation study, two simulation settings are considered on a 2-DOF robotic manipulator. The task illustration is shown in Fig.~\ref{simulation}. The first simulation setting is used to  evaluate the convergence speed of the proposed method and the ILC method in \cite{ref19} on the same task.
+The robot arm is initialized at position $ [0, 0]^T $ and the desired trajectory for each joint is given by
+$ 12\left(\frac{t}{t_f}\right)^5 - 30\left(\frac{t}{t_f}\right)^4 + 20\left(\frac{t}{t_f}\right)^3$, where $t_f = 5$ s.  The environment dynamics follow \eqref{eq:environment}, where \( M_e (t) = 0.01(\sin \pi t)^2 I \), \( B_e (t) = 0.1(\sin \pi t)^2 I \), and \( S_e (t) = 20(\sin \pi t)^2 I \). At \( t = 1 \) s, all environmental parameters are set to zero for \( t > 1 \) s to evaluate robustness. The apparent inertia \( \mathcal{M}_d(t)  \) remains fixed as in \eqref{eq:impedance_model}, with the damping and stiffness parameters initialized as \( \mathcal{B}_d^0 (t) = 10 I \) and \( \mathcal{S}_d^0 (t) = 10 I \). The learning rate scaling factors in \eqref{eq:adamw} are chosen as \( \gamma_{\mathcal{B}} = 4500 \) and \( \gamma_{\mathcal{S}} = 220 \). These parameters are selected empirically within a stable operating range to ensure stable iterative behavior. The optimization follows an adaptive moment-based update strategy with \(\beta_1 = 0.9\), \(\beta_2 = 0.999\), \(\delta = 0\), and \(\epsilon = 0.05\).
+The kernel of fast-AGP is squared exponential \(\kappa(\mathcal{Z}, \mathcal{Z}') = \sigma_s^2 \exp\left( -\frac{(\mathcal{Z}-\mathcal{Z}')^T \Lambda' (\mathcal{Z}-\mathcal{Z}')}{2} \right)\). The hyperparameters are set as \(\sigma_s^2 = 1\), \(\sigma_n^2 = 0.25\), and \(\Lambda' = \mathrm{diag}(0.694, 0.694, 0.694, 0.694, 2.78)\), where the last entry corresponds to the interaction force. The prior mean of fast-AGP is set to the initial impedance parameters. The window length is \( T = 3 \), the forgetting factor is \( \lambda = 0.999 \), and the data selection threshold is \textcolor{blue}{\( S_{\mathrm{th,tot}} =10^{-4} \)}.
+The maximum size of the inducing set is limited to \( L=15 \).
+Each method runs for ten iterations, with \(f_d=0\) and the cost function defined in  (\ref{eq:cost}) as \( \mathcal{L}(t) = \left\| 100 e(t) - \int_0^t f_e(s) ds \right\|_2 \). The total cost in the $j$-th iteration is defined as $\mathcal{J}_j=\int_0^{t_f} \mathcal{L}^{j}(t)\,\mathrm{d}t$, and the overall cost is defined as $\mathcal{J}_{\mathrm{overall}}=\sum_{j=1}^{10} \mathcal{J}_j$.
+The second simulation setting is used to evaluate the generalization performance of the proposed method and the ILC method in \cite{ref19} on a new task. The environment stiffness is increased to
+\( \boldsymbol{S}_e(t) = 40(\sin \pi t)^2 \boldsymbol{I} \). The proposed method initializes impedance parameters using the fast-AGP model trained in the first setting, and the ILC method in \cite{ref19} starts from default values
+\( \mathcal{B}_d^0 = \mathcal{S}_d^0 = 10 {I} \).
+All other settings remain unchanged.
+
+\begin{figure*}[t]
+\centering
+\subfloat[]{\includegraphics[width=0.245\textwidth]{fig_sim_v14/fig3_same_task/fig3_same_task_damping_profile.pdf}}\hfill
+\subfloat[]{\includegraphics[width=0.245\textwidth]{fig_sim_v14/fig3_same_task/fig3_same_task_stiffness_profile.pdf}}\hfill
+\subfloat[]{\includegraphics[width=0.245\textwidth]{fig_sim_v14/fig3_same_task/fig3_same_task_task_cost.pdf}}\hfill
+\subfloat[]{\includegraphics[width=0.245\textwidth]{fig_sim_v14/fig3_same_task/fig3_same_task_online_time.pdf}}
+\caption{Comparison results for the classical ILC method in \cite{ref19}, IL-SOGP in \cite{CAA}, and the proposed method under the first simulation setting. (a) Damping parameter \(\mathcal{B}_d(t)\) at \(j=10\). (b) Stiffness parameter \(\mathcal{S}_d(t)\) at \(j=10\). (c) Task cost \(\mathcal{J}_j\). (d) Maximum online computation time per control step.}
+\label{adamw}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\subfloat[]{\includegraphics[width=0.245\textwidth]{fig_sim_v14/fig4_new_task/fig4_new_task_damping_profile.pdf}}\hfill
+\subfloat[]{\includegraphics[width=0.245\textwidth]{fig_sim_v14/fig4_new_task/fig4_new_task_stiffness_profile.pdf}}\hfill
+\subfloat[]{\includegraphics[width=0.245\textwidth]{fig_sim_v14/fig4_new_task/fig4_new_task_task_cost.pdf}}\hfill
+\subfloat[]{\includegraphics[width=0.245\textwidth]{fig_sim_v14/fig4_new_task/fig4_new_task_online_time.pdf}}
+\caption{Comparison results for the classical ILC method in \cite{ref19}, IL-SOGP in \cite{CAA}, and the proposed method under the second simulation setting. (a) Damping parameter \(\mathcal{B}_d(t)\) at \(j=10\). (b) Stiffness parameter \(\mathcal{S}_d(t)\) at \(j=10\). (c) Task cost \(\mathcal{J}_j\). (d) Maximum online computation time per control step.}
+\label{gp_simular_task}
+\end{figure*}
+
+\begin{figure*}[htbp]
+	\centering
+	\includegraphics[width=0.33\textwidth]{pengz21}\hfill
+	\includegraphics[width=0.33\textwidth]{pengz22}\hfill
+	\includegraphics[width=0.33\textwidth]{pengz23}
+	\caption{Left: Distribution of neurons and the reference trajectory for joint 1. Center: Function approximation performance. Right: CRBFNN  weight convergence.}
+	\label{fig_4}
+\end{figure*}
+
+\begin{figure*}[htbp]
+	\centering
+	\includegraphics[width=0.33\textwidth]{1}\hfill
+	\includegraphics[width=0.33\textwidth]{2}\hfill
+	\includegraphics[width=0.33\textwidth]{3}
+	\caption{
+			Left: Tracking performance of each joint with different controllers.
+			Center: Tracking error of each joint with different controllers.
+			Right: Control inputs of each joint with different controllers.
+		\label{fig:444}}
+\end{figure*}
+
+Fig.~\ref{adamw} shows the evolution of the damping \(\mathcal{B}_d\), stiffness \(\mathcal{S}_d\), interaction force \(f_e\) and the cost
+\(\mathcal{L}\) during the last three iterations under the first simulation setting.
+Compared to the ILC method in \cite{ref19}, the proposed method shows faster and larger changes in both \(\mathcal{B}_d\) and \(\mathcal{S}_d\), and results in a consistently lower cost \(\mathcal{L}\) throughout the task duration.
+Specifically, by the last iteration, the peak values of \(\mathcal{B}_d\) and \(\mathcal{S}_d\)  increase to 7.03 and 1.38 times those under the ILC method in \cite{ref19}, respectively, and \(\mathcal{J}_{10}\) is reduced by 63.2\% in the last iteration.
+This indicates that our method provides more efficient impedance adaptation and significantly improves interaction performance.
+
+Fig.~\ref{gp_simular_task} shows the evolution of the damping $\mathcal{B}_d$, stiffness $\mathcal{S}_d$,  interaction force \(f_e\) and the cost $\mathcal{L}$ during the first three iterations under the second simulation setting.
+During early iterations, the proposed method achieves faster impedance adaptation compared to the ILC method in \cite{ref19}.
+	This is because the proposed method  initializes $\mathcal{B}_d$ and $\mathcal{S}_d$ with prior estimates from fast-AGP trained on a similar task, whereas the ILC method in \cite{ref19} starts from default values.
+	As a result, the cost $\mathcal{L}$ is consistently lower starting from the first iteration.
+	By the third iteration, the peak values of \(\mathcal{B}_d\) and \(\mathcal{S}_d\) increase to 4.92 and 2.20 times those under the ILC method in \cite{ref19}, respectively, and \(\mathcal{J}_{3}\) is reduced by 51.3\% in the third iteration.
+	These results show that the proposed method improves generalization by transferring knowledge from previous tasks.
+
+\begin{table}[tb]
+\color{black}
+	\centering
+	\small
+	\setlength{\tabcolsep}{3pt}
+	\caption{Performance comparison of sparse GP methods.}
+	\begin{tabular}{c c c c}
+		\toprule
+		Method & \(t_{\mathrm{comp}}^{\max}\) (ms) & Iterations to threshold &  $\mathcal{J}_{\mathrm{overall}}$ \\
+		\midrule
+		fast-AGP & 6.79 & 7 & 17.46 \\
+		SSGP  \cite{Ref3} & 5.95 & 9 & 20.72 \\
+		SVGP \cite{SVGP} & 12.74 & 9 & 20.76 \\
+		SOGP \cite{ILSOGP2024} & 2.28 & 10 & 21.07 \\
+		FITC \cite{FITC} & 29.23 & -- & 21.92 \\
+		VFE \cite{VFE} & 28.88 & -- & 24.60 \\
+		\bottomrule
+	\end{tabular}
+	\label{tab:method_compare}
+\end{table}
+\textcolor{black}{To verify the advantage of fast-AGP over existing sparse Gaussian process methods, we compare it with five representative methods under the first simulation setting~\cite{Ref3,SVGP,ILSOGP2024,VFE,FITC}. For fair comparison, only the sparse Gaussian process module is replaced, while all other settings are kept unchanged. The comparison results of different sparse Gaussian Process methods are shown in Table~\ref{tab:method_compare}, which presents the maximum online computation time per control step \(t_{\mathrm{comp}}^{\max}\), the first iteration reaching the task cost threshold of 1.5, and the overall cost over ten iterations. Table~\ref{tab:method_compare} shows that fast-AGP reaches the threshold in 7 iterations and obtains the lowest overall cost of 17.46. In comparison, SSGP, SVGP, and SOGP reach the threshold in 9, 9, and 10 iterations, respectively, while VFE and FITC do not reach the threshold within ten iterations. Although SOGP and SSGP have lower maximum online computation times per control step, their overall costs are higher than that of fast-AGP. These results show that fast-AGP achieves faster convergence among the compared sparse Gaussian Process methods.}
+
+To further verify the trajectory tracking performance of the developed CRBFNN controller under disturbance conditions, comparative studies have also been conducted using the lattice-distributed adaptive RBFNN controller (RBFNN-L) \cite{ref29}. In order to ensure a fair comparison, both controllers adopt identical control parameter settings, i.e., $K_p = \mathrm{diag}\{5, 5\}$ and $K_1 = \mathrm{diag}\{20, 20\}$, while all other parameters are kept consistent.
+	For the CRBFNN, the design parameters are selected as $\beta=8$, $\sigma_1=\num{1e-4}$, $\sigma_2=\num{1e-4}$, and $\rho_0=0.05$. The neuron centers are determined based on input data generated from the reference trajectory using the K-means algorithm, resulting in a total of 20 neurons.  Fig.~\ref{fig_4} illustrates the neuron distribution of the CRBFNN for one  link of a robotic arm. In contrast, the RBFNN-L employs 729 neurons uniformly distributed over the input space $[-1,1] \times [-1,1] \times [-1,1] \times [-1,1]\times [-1,1]\times [-1,1]$.
+	Under the above unified parameter settings, an external disturbance is introduced as
+	$	\tau_d =
+	\begin{bmatrix}
+		0.8\sin(20t) + 1.2\cos(40t) + 1.5\sin(60t) \\
+		0.8\cos(20t) + 1.2\sin(40t) + 1.5\cos(60t)
+	\end{bmatrix},
+	$
+	to evaluate the disturbance rejection capability of the  CRBFNN controller.
+
+	Fig.~\ref{fig_4} illustrates the function approximation performance and the convergence of the CRBFNN weight vector $\hat{W}$. It can be observed that the  CRBFNN controller exhibits superior approximation capability compared to the baseline RBFNN-L controller, even in the presence of disturbances.
+	Fig.~\ref{fig:444} presents the tracking performance, tracking error, and control inputs under different controllers. The simulation results indicate that, under the given disturbance conditions, the tracking error of each joint under the developed CRBFNN controller eventually converges to a small neighborhood around zero. Specifically, the tracking errors of the  CRBFNN controller are significantly smaller than those obtained with the RBFNN-L controller, with the tracking error of joint 1 being within 0.02 rad and that of joint 2 being within 0.088 rad.
+	These results demonstrate the effectiveness and advantages of the CRBFNN controller in high-precision tracking control under disturbances.
+
+\textcolor{black}{To further evaluate the proposed method on a different task, comparative studies have also been conducted using the classical ILC method in \cite{ref19} and the IL-SOGP method in \cite{CAA}.
+ A simulated 7-DOF Franka Emika Panda robot is considered, where variable impedance is applied along the \(z\)-axis. The environment is modeled as an uneven surface with \(	h=0.5+0.003\sin(80x_z(t)+1.2)+\epsilon_n,\) where \(\epsilon_n\sim\mathcal{N}(0,0.0015^2)\). The environment parameters are given by \(M_e=0.01\Phi(t)I\), \(B_e=0.1\Phi(t)I\), and \(S_e=300\Phi(t)I\), with \(\Phi(t)=(0.5\sin(2\pi t)+0.5)^2\). The initial position of the end effector is \([0.555,0,0.515]^T\) m, and the desired interaction force is \(f_d=0\) N. The end effector first moves toward the surface and then slides along it after contact. The damping and stiffness parameters are initialized as \({\mathcal{B}}_d=100\) Ns/m and \({\mathcal{S}}_d=20\) N/m, respectively. The output weighting matrix is set as \(\mathbf{S}=[25,0,1]\). Ten iterations are performed for each method.}
+
+\begin{figure*}[!t]
+\centering
+\subfloat[]{\includegraphics[width=0.32\textwidth,trim=0 8 0 0,clip]{fig_jas_case1/jas_case1_damping_profile.pdf}}\hfill
+\subfloat[]{\includegraphics[width=0.32\textwidth,trim=0 8 0 0,clip]{fig_jas_case1/jas_case1_stiffness_profile.pdf}}\hfill
+\subfloat[]{\includegraphics[width=0.32\textwidth,trim=0 8 0 0,clip]{fig_jas_case1/jas_case1_task_cost.pdf}}
+\caption{\textcolor{black}{Comparison results for the classical ILC method in \cite{ref19}, IL-SOGP in \cite{CAA}, and the proposed method under a different task. (a) Damping parameter \(\mathcal{B}_d(t)\) at \(j=10\). (b) Stiffness parameter \(\mathcal{S}_d(t)\) at \(j=10\). (c) Task cost \(\mathcal{J}_j\).}}
+\label{fig:jas_case1_comparison}
+\end{figure*}
+
+\textcolor{black}{Fig.~\ref{fig:jas_case1_comparison} shows the comparison results of the three methods under this task. Figs.~\ref{fig:jas_case1_comparison}(a) and~\ref{fig:jas_case1_comparison}(b) show the damping and stiffness parameters at the tenth iteration, respectively. As shown in Fig.~\ref{fig:jas_case1_comparison}(c), the task cost \(\mathcal{J}_j\) decreases with the iteration number for all three methods, while the proposed method exhibits faster convergence. At the tenth iteration, the proposed method achieves \(\mathcal{J}_{10}=80.40\), compared with \(86.01\) for IL-SOGP and \(88.61\) for the classical ILC method. These results further demonstrate the effectiveness of the proposed method under a different interaction task.}
+
+\subsection{Experimental Study}
+
+\begin{figure*}[t]
+	\centering
+
+	\begin{minipage}[t]{0.31\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{pengz27}
+		\vspace{1mm}
+
+		\textbf{(a)}~Experimental scenario.
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.31\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{pengz29}
+		\vspace{1mm}
+
+		\textbf{(b)}~Tracking performance of joint 1.
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.31\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{pengz30}
+		\vspace{1mm}
+
+		\textbf{(c)}~Tracking error of joint 1.
+	\end{minipage}
+
+	\vspace{4mm}
+
+	\begin{minipage}[t]{0.31\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{pengz31}
+		\vspace{1mm}
+
+		\textbf{(d)}~Stiffness parameter $\mathcal{S}_d(t)$.
+	\end{minipage}
+		\hfill
+	\begin{minipage}[t]{0.31\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{exp_force}
+		\vspace{1mm}
+
+		\textbf{(e)}~Measured external force $f_e(t)$.
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.31\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{pengz32}
+		\vspace{1mm}
+
+		\textbf{(f)}~Cost $\mathcal{L}(t)$.
+	\end{minipage}
+
+	\caption{
+			Experimental results under the proposed method and the method in \cite{ref19} during the last iteration:
+			(a) experimental scenario;
+			(b) tracking performance of joint 1;
+			(c) tracking error of joint 1;
+			(d) stiffness parameter $\mathcal{S}_d(t)$;
+			(e) external force $f_e(t)$;
+			(f) cost $\mathcal{L}(t)$.}
+	\label{exp_results}
+\end{figure*}
+
+\begin{figure*}[!t]
+	\centering
+	\subfloat[]{\includegraphics[width=0.3\linewidth]{fast_agp_prediction_time.eps}}
+	\hfill
+	\subfloat[]{\includegraphics[width=0.3\linewidth]{fast_agp_update_time.eps}}
+	\hfill
+	\subfloat[]{\includegraphics[width=0.3\linewidth]{fast_agp_total_time.eps}}
+	\caption{Prediction, update, and total online computation time per step using fast-AGP. (a) Prediction time per step. (b) Update time per step. (c) Total online computation time per step.}
+	\label{fig:runtime_fastagp}
+\end{figure*}
+
+\begin{figure*}[!t]
+	\centering
+	\subfloat[]{\includegraphics[width=0.3\linewidth]{gp_prediction_time.eps}}
+	\hfill
+	\subfloat[]{\includegraphics[width=0.3\linewidth]{gp_update_time.eps}}
+	\hfill
+	\subfloat[]{\includegraphics[width=0.3\linewidth]{gp_total_time.eps}}
+	\caption{Prediction, update, and total online computation time per step using the traditional GP. (a) Prediction time per step. (b) Update time per step. (c) Total online computation time per step.}
+	\label{fig:runtime_gp}
+\end{figure*}
+
+To investigate the proposed impedance learning framework under real-world uncertainties, we conduct experiments on a real 6-DOF robotic platform, with the setup illustrated in Fig.~\ref{exp_results}(a). In each trial, the end effector tracks \( x_d(t) = 0.02t \) and makes contact with a static human hand emulating an unknown environment. The desired trajectory in joint space can be obtained from robot inverse kinematics. Each iteration lasts 16 seconds, and physical contact occurs from \( t = 9~\mathrm{s} \) and \( t = 12~\mathrm{s} \). At the end of this phase, the external force abruptly drops to zero, introducing a force discontinuity that challenges the control response. In the impedance model, the desired inertia \(\mathcal{M}_d(t) \) follows the nominal dynamics of the system. The initial impedance parameters are set as \( \mathcal{B}_d^0(t) = 0.5 {I}\) and \( \mathcal{S}_d^0(t) = 100 {I}\), and the step-size scaling factors in the update law are fixed as \( \gamma_{\mathcal{B}} = 40 \) and \( \gamma_{\mathcal{S}} = 40 \) for all methods. These parameters are selected based on empirical tuning within a stable range.
+ The fast-AGP model is implemented with a fixed inducing-set size $L = 10$, and the control loop operates at a sampling frequency of $f_s = 50\,\text{Hz}$, corresponding to a control period of $\Delta t = 0.02\,\text{s}$. The cost is given by \( \mathcal{L}\left( t\right)  = \left\| 20 e(t) - \int_0^t f_e(s) ds \right\|_2 \).
+The control parameters in (\ref{deqn_ex1a}) and (\ref{eq:control}) are
+$K_p=\mathrm{diag}\{4.5,3.5,3,4,4,3\}$ and $K_1=\mathrm{diag}\{4,3,4,5,4,3\}$. In the CRBFNN controller, the receptive field width is   $\xi=1.1$, and the other parameters are set as $\sigma_1=\num{1e-4}$, $\sigma_2=\num{1e-4}$, and $\rho_0=0.05$. Additionally, the K-means algorithm is used to select 20 neurons. All other parameters are kept consistent with the simulation settings. Two methods are compared in Fig.~\ref{exp_results}: (i) the ILC method in \cite{ref19}, and (ii) the proposed method. The ILC method in \cite{ref19} updates the impedance parameters using constant step sizes identical to the default values. The results for both methods are taken from the last iteration to reflect the effect of iterative learning.
+
+Fig.~\ref{exp_results}(b) shows that the proposed method enables the robot to track the reference trajectory with higher precision.  Fig.~\ref{exp_results}(c) illustrates that the error of the proposed control method converges to about  0.00065 rad, which is less than 0.00185 rad under the control method in \cite{ref19}. Furthermore, the maximum error of the developed CRBFNN controller is within 0.032 rad, which is less than 0.0931 rad under the   method  in \cite{ref19}.
+ These results indicate that the developed NN-based controller achieves better tracking performance within the impedance control framework by optimizing neuron distribution and phase compensation. As shown in Fig.~\ref{exp_results}(d), the proposed method adjusts the stiffness parameter $\mathcal{S}_d(t)$ more rapidly during the contact phase, with its peak increment from the initial value approximately 15.3\% larger than that obtained with the method in \cite{ref19}. The faster adjustment is attributed to the more appropriate impedance estimates provided by fast-AGP and the moment-based optimization of the update direction and step size. Compared to the results in Fig.~\ref{gp_simular_task}, the absolute stiffness adjustment remains modest because the low position-error weight, slow movement, and high initial stiffness yield a small gradient driving the stiffness update. Fig.~\ref{exp_results}(e) further shows that the external force \(f_e(t)\) under the proposed method exhibits a slightly lower peak during contact and a rapid return to zero after contact release. These advantages result in a lower cost $\mathcal{L}(t)$ in the same iteration, as illustrated in Fig.~\ref{exp_results}(f). In the last iteration, $\mathcal{J}_{10}$ is approximately 12.5\% lower than that obtained with the method in \cite{ref19}.
+
+The runtime comparison is conducted under the same settings as those in the above experiment study. The results using fast-AGP and a traditional GP are shown in Figs. \ref{fig:runtime_fastagp} and \ref{fig:runtime_gp}, respectively. Over the last three iterations, the average prediction, update, and total online computation times per step of fast-AGP are 0.31 ms, 0.83 ms, and 1.27 ms, respectively. For the traditional GP, the average prediction, update, and total online computation times per step are 2.20 ms, 376.42 ms, and 378.86 ms, respectively. The computational cost of the traditional GP is dominated by model updates and increases as samples accumulate, causing the total online computation time per step to exceed the control period. In contrast, fast-AGP maintains a low computational cost through its sparse representation. The maximum total online computation time per step of the proposed method is 3.88 ms, below the control period $\Delta t=20$ ms, whereas the maximum using the traditional GP reaches 679.53 ms. These results indicate that the proposed method satisfies real-time requirements. Overall, the results demonstrate that the proposed method improves tracking performance and accelerates convergence under uncertain physical interaction conditions, while maintaining real-time computational feasibility.
+
+\section{CONCLUSION}
+In this article, a novel ILC framework is proposed to enhance robot-environment interaction. The framework integrates \textcolor{blue}{fast-AGP, adaptive gradient optimization,} and CRBFNN controller. \textcolor{blue}{Specifically, fast-AGP serves as a time--iteration memory of the learned impedance and provides real-time impedance prediction, not only leading to faster convergence but also enabling knowledge transfer across tasks. Moreover, the adaptive gradient optimization strategy improves gradient stability and accelerates convergence.} Additionally, the CRBFNN controller, incorporating phase compensation and neuron optimization, enhances trajectory tracking accuracy and reduces computational costs. Simulations and experiments validate the effectiveness and adaptability of the proposed framework.
+
+The proposed framework also has limitations that motivate further study. The proposed ILC framework relies on sufficient trial-to-trial repeatability of interaction dynamics; large variations between trials may require additional iterations to adapt the impedance parameters. \textcolor{blue}{Moreover, the per-step computation of fast-AGP may limit its use at higher control rates.} In addition, the current interaction model is based on the end-effector contact force and does not explicitly describe contact-mode transitions or simultaneous contacts at multiple sites. Future work will extend the framework to unstructured and contact-rich manipulation tasks and evaluate its performance in long-term deployments with varying environmental dynamics.
+
+\begin{center}
+	APPENDIX
+\end{center}
+
+\textit{Complexity of fast-AGP:} Consider a scalar damping or stiffness prediction by fast-AGP. The input and output dimensions, kernel parameters, and noise variance $\sigma_n^2>0$ are fixed. Let $X_t$ be the retained window, with $|X_t|\leq T$, $|r|=m\leq L$, and nonsingular $K_{rr}$. \textcolor{blue}{The forward sample block contains at most $\ell+1$ samples, hence $|\widetilde X_t|\leq T+\ell+1$.}
+
+\textcolor{blue}{For fixed $r$, let $A_t=K_{rX_t}\Lambda_tK_{X_tr}$ and $b_t=K_{rX_t}\Lambda_t\boldsymbol y_t$, where $\boldsymbol y_t$ stacks the impedance labels in $X_t$. Their sliding-window updates cost $O(L^2)$.}
+
+\textcolor{blue}{Forming the statistics in \eqref{eq:fast_agp_statistics} on $\widetilde X_t$ and computing the posterior mean in \eqref{eq:fast_agp_posterior} by dense factorization give $C_{\mathrm{pred}}=O((T+\ell+1)L^2+L^3)$.}
+
+With cached $K_{rr}^{-1}$, the score \textcolor{blue}{$S_{\mathrm{tot}}$} in (\ref{eq:fast_agp_score}) costs $O(TL^2)$. \textcolor{blue}{The relevance scores $R_a=\sum_{i=1}^{n_t}\lambda^{n_t-i}[K_{rX_t}]_{ai}^2/[K_{rr}]_{aa}$, $a=1,\ldots,m$, and their minimum cost $O(TL+L)$} \cite{ref26}. Algorithm~\ref{alg:fast-agp} adds at most one point and removes at most one, so $|r|\leq L+1$ temporarily. Cross terms and block inversion for an addition cost $O(TL+L^2)$, and rebuilding after a removal costs $O(TL^2+L^3)$. For fixed $\ell$, the worst-case fast-AGP cost per control step is
+\begin{equation}
+	C_{\mathrm{step}}=O(TL^2+L^3).
+	\label{eq:fast_agp_complexity}
+\end{equation}
+This is $O(L^3)$ for fixed $T$, and independent of accumulated observations when $L$ is also fixed.
+
+\begingroup\color{blue}
+\textit{Stability analysis of (\ref{eq:gp}):} We analyze (\ref{eq:gp}) by expressing the impedance update as a local contraction and derive an ultimate output-error bound proportional to the fast-AGP prediction residual.
+
+Let $\vartheta$ and $\vartheta'$ denote the stacked damping and stiffness parameters on the fixed sampling grid for iterations $j$ and $j-1$, respectively. Let $\widehat{\vartheta}_j(\vartheta,\vartheta')$ denote the fast-AGP posterior mean generated from the current-iteration states and the impedance labels in the sliding window and the phase-consistent sample block. Let $\Gamma\succ0$ collect the corresponding learning gains, and set $u=\Gamma^{-1/2}\vartheta$, $v=\Gamma^{-1/2}\vartheta'$, and $u_*=\Gamma^{-1/2}\vartheta_*$, where $\vartheta_*$ is a feasible parameter vector. Let $g$ denote the vector obtained by vectorizing and stacking $g_B$ and $g_S$ in (\ref{eq:gradient_following_terms}) in the same order as $\vartheta$. For the fast-AGP posterior in (\ref{eq:fast_agp_posterior}), define
+\begin{equation}
+	\begin{aligned}
+		\Upsilon_j(u,v)
+		&=\Gamma^{-1/2}
+		\widehat{\vartheta}_j(\Gamma^{1/2}u,\Gamma^{1/2}v),\\
+		\Psi_j(u,v)
+		&=u+\Gamma^{1/2}g(\Gamma^{1/2}u)-\Upsilon_j(u,v).
+	\end{aligned}
+\end{equation}
+Then (\ref{eq:gp}) is equivalently expressed as $\Psi_j(u_j,u_{j-1})=0$.
+
+Assume $\nu(\vartheta_*)=\nu_d$, ideal inner-loop tracking, repeated initial conditions, and that the closed-loop and fast-AGP maps are uniformly $C^2$ on a neighborhood containing $\mathcal E_c\times\mathcal E_c$, in which the fast-AGP sample-selection decisions remain unchanged. Let $\Xi_j=D_u\Psi_j(u_*,u_*)$, where $D_u$ and $D_v$ denote the Jacobians with respect to the first and second arguments. Assume that each $\Xi_j$ is nonsingular and that a single $\Pi\succ0$, independent of $j$, defines the weighted norm $\|z\|_\Pi^2=z^T\Pi z$ and the induced matrix norm $\|M\|_\Pi=\sup_{\|z\|_\Pi=1}\|Mz\|_\Pi$. For $\mathcal E_c=\{z:\|z-u_*\|_\Pi\le c\}$, define
+\begin{equation}
+	\begin{aligned}
+		a&=\sup_{j,\,u,v\in\mathcal E_c}
+		\left\|I-\Xi_j^{-1}D_u\Psi_j(u,v)\right\|_\Pi,\\
+		b&=\sup_{j,\,u,v\in\mathcal E_c}
+		\left\|\Xi_j^{-1}D_v\Upsilon_j(u,v)\right\|_\Pi,\\
+		d&=\sup_j
+		\left\|\Xi_j^{-1}\Psi_j(u_*,u_*)\right\|_\Pi,
+	\end{aligned}
+\end{equation}
+and assume $\omega=1-a-b>0$, $d<\omega c$, and $\|u_0-u_*\|_\Pi\le c$. Since the gradient terms vanish at $\vartheta_*$, $\Psi_j(u_*,u_*)=\Gamma^{-1/2}\big(\vartheta_*-\widehat\vartheta_j(\vartheta_*,\vartheta_*)\big)$, and $d$ is the uniform $\Pi$-norm of the feasible-parameter prediction residual after scaling by $\Xi_j^{-1}$.
+
+For each $j$ and fixed $v\in\mathcal E_c$, define $F(u)=u-\Xi_j^{-1}\Psi_j(u,v)$. Then
+\begin{equation}
+	\|F(u)-u_*\|_\Pi
+	\le
+	a\|u-u_*\|_\Pi
+	+b\|v-u_*\|_\Pi+d
+	<c .
+\end{equation}
+Therefore, $F$ maps $\mathcal E_c$ into itself and is an $a$-contraction. Banach's theorem gives a unique solution $u_j\in\mathcal E_c$ of $\Psi_j(u_j,u_{j-1})=0$ whenever $u_{j-1}\in\mathcal E_c$. With $c_j=\|u_j-u_*\|_\Pi$ and $\varrho=b/(1-a)<1$,
+\begin{equation}
+	c_j\le \varrho c_{j-1}+\frac{d}{1-a},\qquad
+	c_j\le \varrho^j c_0+\frac{d}{\omega}\left(1-\varrho^j\right).
+\end{equation}
+Let $C_{\nu,\Pi}$ be a Lipschitz constant of the scaled output map $u\mapsto\nu(\Gamma^{1/2}u)$ on $\mathcal E_c$. Then
+\begin{equation}
+	\limsup_{j\rightarrow\infty}
+	\|\nu^j-\nu_d\|_{\infty,[0,T_f]}
+	\le \frac{C_{\nu,\Pi}d}{\omega}.
+\end{equation}
+\endgroup
+
+\textit{\textcolor{blue}{Proof of Theorem 1:}} Consider a Lyapunov function as:
+\begin{equation}
+	\label{eq:5}
+	V = \frac{1}{2}z_1^Tz_1 + \frac{1}{2}z_2^T \mathbf{M} z_2 + \frac{1}{2\rho_0} tr \left( \tilde{\theta}^T \tilde{\theta} \right)+
+	\frac{1}{2}tr(\tilde{W}^T \beta^{-1}\tilde{W}) .
+\end{equation}
+
+Computing the derivative of $V$ is:
+\begin{equation}
+	\label{eq:6}
+	\begin{split}
+		\dot{V}&=-z_1^T K_p z_1+z_2^T z_1+z_2^T (\mathbf{M}(q)\dot{z_2}+\mathbf{C}(q,\dot{q})z_2)
+		\\
+		&\quad + \frac{1}{\rho_0} tr \left(\dot{\tilde{\theta}}^T \tilde{\theta} \right)
+		+ tr(\tilde{W}^T \beta^{-1}\dot{\tilde{W}}).
+	\end{split}
+\end{equation}
+
+The term $\hat{W}^T S(\hat{\bar{\varphi}}_d)$ in
+(\ref{eq:control}) can be formulated as:
+\begin{equation}
+	\label{eq:7}
+	\begin{split}
+		\hat{W}^T S(\hat{\bar{\varphi}}_d)
+		&= \mathbf{M}(q) \ddot{q}_v
+		+ \mathbf{C}(q, \dot{q}) \dot{q}_v
+		+ \mathbf{G}(q) \\
+		&\quad
+		-\tilde{H}
+		-\tilde{W}^T S(\hat{\bar{\varphi}}_d)
+		-\bar{\epsilon}(\varphi_d,\hat{\bar{\varphi}}_d).
+	\end{split}
+\end{equation}
+where $\bar{\epsilon}(\varphi_d,\hat{\bar{\varphi}}_d)
+=
+\epsilon(\varphi_d)
++
+W^{*T}
+\left[
+S(\bar{\varphi}_d^*)
+-
+S(\hat{\bar{\varphi}}_d)
+\right]\leq \epsilon^*,$ and $\tilde{H}=\mathbf{M}(q) \ddot{q}_v
++\mathbf{C}(q,\dot{q})\dot{q}_v+\mathbf{G}(q)
+-(\mathbf{M}(q_r)\ddot{q}_r
++\mathbf{C}(q_r,\dot{q}_r)\dot{q}_r
++\mathbf{G}(q_r))$ is the residual referenced for replacing
+composite dynamics with feedforward dynamics \cite{ref42}.
+The bound
+$\left\|\tilde{H}\right\|
+\leq \rho_1(\|Z\|)\|Z\|$
+can be obtained by the mean value theorem, where $\rho_1$ is
+a class of globally invertible and increasing functions
+\cite{ref43}.
+
+Substituting \eqref{eq:7} into the controller \eqref{eq:control} and the robot dynamics \eqref{eq:system dynamics} gives:
+\begin{equation}
+	\label{eq:9}
+	\begin{split}
+		\mathbf{M}(q)\dot{z}_2
+		+\mathbf{C}(q,\dot{q})z_2
+		={}&-K_1z_2+\tilde{H}
+		+\tilde{W}^T S(\hat{\bar{\varphi}}_d)\\
+		&+\bar{\epsilon}(\varphi_d,\hat{\bar{\varphi}}_d)
+		-\tau_d-\tau_\nu .
+	\end{split}
+\end{equation}
+
+Then, substituting equation (\ref{eq:9}) into
+(\ref{eq:6}) yields:
+\begin{equation}
+	\begin{split}
+		\dot{V}
+		={}&-z_1^TK_pz_1+z_2^Tz_1
+		+\frac{1}{\rho_0}
+		tr\left(\dot{\tilde{\theta}}^T\tilde{\theta}\right)
+		+tr\left(\tilde{W}^T\beta^{-1}\dot{\tilde{W}}\right)\\
+		&\quad+z_2^T\left(
+		-K_1z_2+\tilde{H}
+		+\tilde{W}^TS(\hat{\bar{\varphi}}_d)
+		+\bar{\epsilon}(\varphi_d,\hat{\bar{\varphi}}_d)
+		-\tau_d-\tau_\nu
+		\right).
+	\end{split}
+	\label{eq:100}
+\end{equation}
+
+Substituting the robust term $\tau_\nu$ into
+(\ref{eq:100}) yields:
+\begin{equation}
+	\begin{split}
+		&z_2^T\left(
+		\bar{\epsilon}(\varphi_d,\hat{\bar{\varphi}}_d)
+		-\tau_d-\tau_\nu
+		\right)=z_2^T\left(
+		\bar{\epsilon}(\varphi_d,\hat{\bar{\varphi}}_d)
+		-\tau_d
+		\right)-z_2^T\tau_\nu\\
+		&\leq
+		\sum_{i=1}^{n}|z_{2i}|
+		\left(
+		|\bar{\epsilon}_i(\varphi_d,\hat{\bar{\varphi}}_d)|
+		+|\tau_{di}|
+		\right)
+		-(\epsilon^*+d_M)
+		\sum_{i=1}^{n}|z_{2i}|\\
+		&\leq
+		(\epsilon^*+d_M)\sum_{i=1}^{n}|z_{2i}|
+		-(\epsilon^*+d_M)\sum_{i=1}^{n}|z_{2i}|=0.
+	\end{split}
+	\label{eq:1000}
+\end{equation}
+
+The weight update law is designed as:
+\begin{equation}
+	\label{eq:adaptive1}
+	\dot{\hat{W}}
+	=
+	-\dot{\tilde{W}}
+	=
+	\beta\left(
+	S(\hat{\overline{\varphi}}_d)z_2^{T}
+	-\sigma_1\hat{W}
+	\right).
+\end{equation}
+where $\tilde{W}=W^*-\hat{W}$,
+$\beta=\beta^T>0$ denotes a symmetric positive-definite gain
+matrix, and $\sigma_1>0$ is of small value.
+
+The updating law of $\hat{\theta}_{lp}$ is:
+\begin{equation}
+		\label{eq:adaptive2}
+	\dot{\hat{\theta}}_{lp}
+	=	\operatorname{Proj}_{[-\theta_{\max},0]}
+	\left(\hat{\theta}_{lp},\psi_{lp}\right)
+\end{equation}
+where
+$\psi_{lp}
+=\rho_0 \hat{w}_l s_l(\hat{\bar{\varphi}}_d^l) z_2
+\left(
+\varphi_{d_p}(t+\hat{\theta}_{lp})-\mu_{lp}
+\right)
+\dot{\varphi}_{d_p}(t+\hat{\theta}_{lp})
+-\sigma_2\hat{\theta}_{lp}$,
+$\rho_0$ is a design parameter,
+and $\tilde{\theta}_{lp}=\theta_{lp}^{*}-\hat{\theta}_{lp}$.
+Moreover, $\operatorname{Proj}_{[-\theta_{\max},0]}
+(\hat{\theta}_{lp},\psi_{lp})=0$ when
+$\hat{\theta}_{lp}=0$ and $\psi_{lp}>0$,
+$0$ when $\hat{\theta}_{lp}=-\theta_{\max}$ and $\psi_{lp}<0$,
+and $\psi_{lp}$ for all other cases, with
+$\theta_{lp}^{*}\in[-\theta_{\max},0]$. Hence \begin{equation}
+	\begin{split}
+		\dot{V}	&\leq -\lambda_{\text{min}}\left(K_p - \frac{1}{2}\right) \|z_1\|^2 - \lambda_{\text{min}}\left(K_1 - 1\right) \|z_2\|^2 \\
+		&\quad + z_2^T \tilde{H} + tr(\tilde{W}^T \left( S(\hat{\bar{\varphi}}_d) z_{2}^{T} - \beta^{-1} \dot{\hat{W}}) \right)
+		+ \frac{1}{\rho_0} tr \left(\dot{ \tilde{\theta}}^T \tilde{\theta} \right)\\
+		&\leq -\lambda_{\text{min}}\left(K_p - \frac{1}{2}\right) \|z_1\|^2 - \lambda_{\text{min}}\left(K_1 - 1\right) \|z_2\|^2 \\
+		&\quad + z_2^T \tilde{H}  + \sigma_1 tr(\tilde{W}^T \hat{W} )+ \sigma_2 /(\rho_0) tr(\tilde{\theta}^T \hat{\theta} ) + \alpha(\hat{\theta}) \hat{W} \tilde{\theta} z_2
+	\end{split}
+	\label{eq:10}
+\end{equation}
+where  $ \alpha(\hat{\theta}) = \frac{\partial S(\hat{\bar{\varphi}}_d)}{\partial \hat{\theta}}\leq  \bar{\alpha}(\hat{\theta})$.
+
+By Young's inequality, we have:
+\begin{equation}
+	\begin{aligned}
+		\alpha(\hat{\theta}) \hat{W} \tilde{\theta} z_2 \leq \dfrac{1}{2} \alpha^{2}(\hat{\theta}) \hat{W}^{2} |z_2| + \dfrac{1}{2} \tilde{\theta}^2 |z_2|\\
+		\tilde{W}\hat{W} \leq \frac{1}{2}W^{*T}W^{*}-\frac{1}{2}\tilde{W}^T\tilde{W} \\
+		\tilde{\theta}\hat{\theta}		\leq \frac{1}{2}\theta^{*T}\theta^{*}-\frac{1}{2}\tilde{\theta}^T\tilde{\theta}.
+	\end{aligned}
+	\label{eq:11}
+\end{equation}
+
+Then, equation (\ref{eq:10}) can be derived as:
+\begin{equation}
+	\begin{split}
+		\dot{V}
+		&\leq -\lambda_{\text{min}}\left(K_p - \frac{1}{2}\right) \|z_1\|^2 - \lambda_{\text{min}}\left(K_1 - 1\right) \|z_2\|^2 \\
+		&\quad + \|Z\|^2 \rho_1( \|Z\|)  + \frac{1}{2}\sigma_1 tr(W^{*T}W^{*}-\tilde{W}^T\tilde{W})\\
+		&\quad +  \dfrac{1}{2}\sigma_2 /(\rho_0)tr(\theta^{*T}\theta^{*}-\tilde{\theta}^T\tilde{\theta}) + \dfrac{1}{2} \tilde{\theta}^2 |z_2|\\
+		&\quad + \bar{\alpha}^{2}(\hat{\theta}) ({W^*}^{2}+\tilde{W}^{2}) |z_2|
+	\end{split}
+	\label{eq:12}
+\end{equation}
+
+The condition 	$\dot{V} \leq0$ is satisfied, if the following inequality holds:
+\begin{equation}
+	\begin{split}
+		&\|Z\|^2 \rho_1( \|Z\|)  + \frac{1}{2}\sigma_1 tr(W^{*T}W^{*})+  \frac{1}{2 \rho_0}\sigma_2 tr(\theta^{*T}\theta^{*})\\
+		& + \dfrac{1}{2} \tilde{\theta}^2 |z_2|
+		+ \bar\alpha^{2}(\hat{\theta}) {W^*}^{2} |z_2|+  \bar\alpha^{2}(\hat{\theta})\|\tilde{W}\|^{2}|z_{2}|\leq\\ &\lambda_{\text{min}}\left(K_p - \frac{1}{2}\right) \|z_1\|^2
+		+ \lambda_{\text{min}}\left(K_1 - 1\right) \|z_2\|^2 + \frac{1}{2}\sigma_1 tr(\tilde{W}^T\tilde{W})
+	\end{split}
+	\label{eq:112}
+\end{equation}
+where $K_p>\dfrac{1}{2}$ and $K_1>1$.
+
+The above inequality (\ref{eq:112}) indicates that $\lVert z_1 \rVert, \lVert z_2 \rVert$, and $\lVert \tilde{W} \rVert$ are bounded by selecting appropriate parameters.
+
+{\color{black}
+\begin{thebibliography}{99}
+\bibliographystyle{IEEEtran}
+
+\bibitem{r1}
+M. Sharifi, A. Zakerimanesh, J. K. Mehr, A. Torabi, V. K. Mushahwar, and M. Tavakoli,
+``Impedance variation and learning strategies in human--robot interaction,''
+\textit{IEEE Trans. Cybern.},
+vol. 52, no. 7, pp. 6462--6475, Jul. 2022.
+
+\bibitem{r4}
+R. Zhang, J. Xia, J. Ma, D. Huang, X. Zhang, and Y. Li,
+``Human--robot interactive skill learning and correction for polishing based on dynamic time warping iterative learning control,''
+\textit{IEEE Trans. Control Syst. Technol.},
+vol. 32, no. 6, pp. 2310--2320, Nov. 2024.
+
+\bibitem{ref32}
+C. Sun, H. Gao, W. He, and Y. Yu, “Fuzzy neural network control of a flexible robotic manipulator using assumed mode method,”\textit{IEEE Trans. Neural Netw. Learn. Syst.}, vol. 29, no. 11, pp. 5214–5227, Nov. 2018.
+
+\bibitem{ref33}
+Z. Chen, Y. Liu, W. He, H. Qiao, and H. Ji, “Adaptive-neural-network-
+based trajectory tracking control for a nonholonomic wheeled mobile
+robot with velocity constraints,” \textit{IEEE Trans. Ind. Electron.}, vol. 68,
+no. 6, pp. 5057–5067, Jun. 2021.
+
+\bibitem{ILSOGP2024}
+Y. Pan, W. Li, and T. Shi, “Gaussian process-enhanced impedance iterative learning for robot interaction control,” in \textit{Proc. IEEE Conf. Artif. Intell. (CAI)}, pp. 616–619, 2024.
+
+{\color{black}
+\bibitem{CAA}
+Y. Pan, T. Shi, W. Li, B. Xu, and C. K. Ahn, ``Robot impedance iterative learning with sparse online Gaussian process,'' \textit{IEEE/CAA J. Autom. Sinica}, vol. 12, no. 11, pp. 2218--2227, Nov. 2025.}
+
+\bibitem{sharifi2021}
+X. Yu, B. Li, W. He, Y. Feng, L. Cheng, and C. Silvestre, ''Adaptive-constrained impedance control for human--robot co-transportation,'' \textit{IEEE Trans. Cybern.}, vol. 52, no. 12, pp. 13237--13249, Dec. 2022.
+
+\bibitem{event}
+J. Xu, Y. Fei, J. Li, and Y. Li, “Optimization of Persistent Excitation Level of Training Trajectories in Deterministic Learning,” \textit{IEEE Trans. Syst., Man, Cybern. Syst.}, vol. 55, no. 4, pp. 2924–2936, Apr. 2025.
+
+\bibitem{ref12}
+J. Fong and M. Tavakoli, "Kinesthetic teaching of a therapist’s behavior to a rehabilitation robot", \textit{Proc. Int. Symp. Med. Robot. (ISMR)}, pp. 1-6, 2018.
+
+\bibitem{ref13}
+S. Calinon, D. Bruno and D. G. Caldwell, "A task-parameterized probabilistic model with minimal intervention control", \textit{Proc. IEEE Int. Conf. Robot. Autom. (ICRA)}, pp. 3339-3344, 2014.
+
+\bibitem{dmp_emg}
+C. Yang, C. Zeng, C. Fang, W. He, and Z. Li, “A DMPs-based framework for robot learning and generalization of humanlike variable impedance skills,” \textit{IEEE/ASME Trans. Mechatron.}, vol. 23, no. 3, pp. 1193–1203, Jun. 2018.
+
+\bibitem{ref34}
+J. Park and I. W. Sandberg, “Universal approximation using radial-basis-
+function networks,”\textit{ Neural Comput.}, vol. 3, pp. 246–257, 1991.
+
+\bibitem{new_3}
+J. A. Hartigan and M. A. Wong, “Algorithm AS 136: A K-Means Clustering Algorithm,” \textit{J. Roy.
+	Statist. Soc.: Ser. C (Appl. Statist.)}, vol. 28, no. 1, pp. 100–108, 1979.
+
+\bibitem{ref35}
+Q. Liu, D. Li, S. S. Ge, and Z. Ouyang, “Adaptive feedforward neural
+network control with an optimized hidden node distribution,”\textit{IEEE Trans.
+	Artif. Intell.}, vol. 2, no. 1, pp. 71–82, Feb. 2021.
+
+\bibitem{ref43}
+M. S. De Queiroz, J. Hu, D. M. Dawson, T. Burg, and S. R. Donepudi,
+“Adaptive position/force control of robot manipulators without velocity measurements: Theory and experimentation,”
+\textit{IEEE Trans. Syst., Man, Cybern., Part B, Cybern.}, vol. 27, no. 5, pp. 796–809, Oct. 1997.
+
+\bibitem{ref42}
+B. Xian, D. M. Dawson, M. S. de Queiroz, and J. J. Chen, “A continuous
+asymptotic tracking control strategy for uncertain nonlinear systems,”
+\textit{IEEE Trans. Autom. Control,} vol. 49, no. 7, pp. 1206–1211, Jul. 2004.
+
+\bibitem{new6}
+C. Yuan and C. Wang, “Persistency of excitation and performance of
+deterministic learning,” \textit{Syst. Control Lett.}, vol. 60, no. 12, pp. 952–959,
+Dec. 2011.
+
+\bibitem{ref19}
+Y. Li and S. S. Ge, "Impedance learning for robots interacting with unknown environments", \textit{IEEE Trans. Control Syst. Technol.}, vol. 22, no. 4, pp. 1422-1432, Jul. 2014.
+
+	\bibitem{Widanage2025NRPILC}
+	K. N. D. Widanage, J. Xia, R. Parween, H. Godaba, N. Herzig,
+	R. Glovnea, D. Huang, and Y. Li,
+	``Nonrepetitive-path iterative learning and control for human-guided robotic operations on unknown surfaces,''
+	\emph{IEEE Trans. Robot.},
+	vol. 41, pp. 4922--4940, 2025.
+
+\bibitem{NN-RIL2025}
+Z. Chen, Z. Zhang, J. Yan, M. Zhong, L. Lv, and Y. Hou, ``Neural network–based reinforcement iterative learning fault estimation scheme for nonlinear uncertain manipulator systems with time-delay,'' \textit{IEEE Trans. Ind. Informat.}, vol. 21, no. 9, pp. 7287--7298, Sep. 2025.
+
+\bibitem{human_guided}
+X. Xing, E. Burdet, W. Si, C. Yang, and Y. Li, “Impedance learning for human-guided robots in contact with unknown environments,” \textit{IEEE Trans. Robot.}, vol. 39, no. 5, pp. 3705–3721, Oct. 2023.
+
+\bibitem{Repetitive}
+T. Sun, J. Yang, Y. Pan, and H. Yu, “Repetitive impedance learning-based physically human–robot interactive control,” \textit{IEEE Trans. Neural Netw. Learn. Syst.}, vol. 35, no. 8, pp. 10629–10638, Aug. 2024.
+
+\bibitem{Pierallini2023}
+M. Pierallini, F. Angelini, R. Mengacci, A. Palleschi, A. Bicchi, and M. Garabini,
+``Iterative learning control for compliant underactuated arms,''
+\textit{IEEE Trans. Syst., Man, Cybern. Syst.},
+vol. 53, no. 6, pp. 3810--3822, Jun. 2023.
+
+	\bibitem{Dong}
+	J. Dong, ``Robust data-driven iterative learning control for linear-time-invariant and Hammerstein--Wiener systems,'' \textit{IEEE Trans. Cybern.}, vol. 53, no. 2, pp. 1144--1157, Feb. 2023.
+
+\bibitem{xinsmc}
+N. Lin, R. Chi, and B. Huang, "Double-layered iterative learning control for nonlinear systems," \textit{IEEE Trans. Syst., Man, Cybern., Syst.}, vol. 54, no. 10, pp. 6033--6042, Oct. 2024.
+
+\bibitem{ref26}
+V. Gómez-Verdejo, E. Parrado-Hernández and M. Martínez-Ramón, "Adaptive sparse Gaussian process", \textit{IEEE Trans. Neural Netw. Learn. Syst.}, vol. 35, no. 11, pp. 16383-16395, Nov. 2024.
+
+\bibitem{ref25}
+I. Loshchilov and F. Hutter, "Decoupled weight decay regularization", \textit{Proc. Int. Conf. Learn. Representations (ICLR)}, 2019.
+
+\bibitem{ref27}
+D. Zeng, Z. Liu, C. L. P. Chen, Y. Wang, Y. Zhang, and Z. Wu, “Adaptive
+neural prescribed-time control of switched nonlinear systems with mode-
+dependent average dwell time,” \textit{IEEE Trans. Syst., Man, Cybern., Syst.},
+vol. 53, no. 12, pp. 7427–7440, Dec. 2023.
+
+\bibitem{ref28}
+S. Xu and B. He, “Adaptive approximation tracking control of a
+continuum robot with uncertainty disturbances,” \textit{IEEE Trans. Cybern.},
+vol. 54, no. 1, pp. 230–240, Jan. 2024.
+
+\bibitem{ref29}
+C. Liu, K. Zhao, W. Si, J. Li, and C. Yang, “Neuroadaptive admittance
+control for human–robot interaction with human motion intention esti-
+mation and output error constraint,” \textit{IEEE Trans. Cybern.}, vol. 55, no. 6,
+pp. 3005–3016, Jun. 2025.
+
+\bibitem{31}
+D. Zeng, Y. Wang, Y. Jiang, H. Tan, Z. Miao and Y. Feng, "Distributed Neural Adaptive Impedance Control for Cooperative Manipulation With Unknown Objects," \textit{IEEE Trans. Neural Netw. Learn. Syst.}, vol. 36, no. 7, pp. 12363-12376, Jul. 2025.
+
+\bibitem{new_2}
+C. Yang, D. Huang, W. He, and L. Cheng, “Neural control of robot
+manipulators with trajectory tracking constraints and input saturation,”
+\textit{IEEE Trans. Neural Netw. Learn. Syst.}, vol. 32, no. 9, pp. 4231–4242,
+Sep. 2021.
+
+\bibitem{new3}
+T. Ma, F. Hu, X. Su, C. Shen, and X. Ma, “Adaptive neural cooperative
+control of multirobot systems with input quantization,”\textit{ IEEE Trans.
+	Cybern.}, vol. 54, no. 9, pp. 5518–5528, Sep. 2024.
+
+\bibitem{new4}
+
+	Y. Hu, H. Yan, H. Zhang, M. Wang, and L. Zeng, ``Robust adaptive fixed-time sliding-mode control for uncertain robotic systems with input saturation,'' \textit{IEEE Trans. Cybern.}, vol. 53, no. 4, pp. 2636--2646, Apr. 2023.
+
+\bibitem{fan}
+Y. Fan, C. Yang, B. Li, and Y. Li, ``Neuro-adaptive-based fixed-time composite learning control for manipulators with given transient performance,'' \textit{IEEE Trans. Cybern.}, vol. 54, no. 12, pp. 7668--7680, Dec. 2024.
+
+\bibitem{new7}
+T. Zheng and C. Wang, “Relationship between persistent excitation
+levels and RBF network structures, with application to performance
+analysis of deterministic learning,” \textit{IEEE Trans. Cybern.}, vol. 47, no. 10,
+pp. 3380–3392, Oct. 2017.
+
+\bibitem{ref31}
+Y. Fei, D. Li, Y. Li, and J. Li, “Deterministic learning-based neural net-
+work control with adaptive phase compensation,”  \textit{Neural Netw.}, vol. 160,
+pp. 175–191, 2023.
+
+\bibitem{Ref3}
+T. D. Bui, C. V. Nguyen, and R. E. Turner, “Streaming sparse Gaussian
+process approximations,” in \textit{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
+vol. 30, 2017.
+
+\bibitem{SVGP}
+J. Hensman, N. Fusi, and N. D. Lawrence, “Gaussian processes for big data,”
+in \textit{Proc. Conf. Uncertainty Artif. Intell. (UAI)}, pp. 282--290, 2013.
+
+\bibitem{FITC}
+J. Schreiter, P. Englert, D. Nguyen-Tuong, and M. Toussaint, “Sparse Gaussian
+process regression for compliant, real-time robot control,” in \textit{Proc. IEEE
+	Int. Conf. Robot. Autom. (ICRA)}, pp. 2586--2591, 2015.
+
+\bibitem{VFE}
+F. Schiel, A. Hagengruber, J. Vogel, and R. Triebel, “Incremental learning
+of EMG-based control commands using Gaussian processes,” in \textit{Proc. Conf.
+	Robot Learning (CoRL)}, vol. 155, pp. 1137--1146, 2021.
+
+\bibitem{sanner1992}
+\textcolor{blue}{R. M. Sanner and J.-J. E. Slotine, ``Gaussian networks for direct adaptive control,'' \textit{IEEE Trans. Neural Netw.}, vol. 3, no. 6, pp. 837--863, Nov. 1992.}
+
+\bibitem{lewis1996}
+\textcolor{blue}{F. L. Lewis, A. Yesildirek, and K. Liu, ``Multilayer neural-net robot controller with guaranteed tracking performance,'' \textit{IEEE Trans. Neural Netw.}, vol. 7, no. 2, pp. 388--399, Mar. 1996.}
+
+\end{thebibliography}
+
+\newpage
+
+\vfill
+
+\end{document}
+
