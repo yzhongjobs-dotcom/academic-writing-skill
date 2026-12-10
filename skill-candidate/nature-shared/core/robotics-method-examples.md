@@ -9,7 +9,7 @@ instructions and author requirements stay in force (requirements 4, 5 and 9 to
 estimation chains, method choice and modelling assumptions around an equation.
 
 The cards are organized in three layers: how a Method section progresses
-(M01, M02, M14), the paragraphs that carry a Method (M03–M10, M12, M13) and
+(M01, M02, M14), the paragraphs that carry a Method (M03–M10, M12, M13, M15) and
 sentence patterns with what to leave out (M11). Each card quotes complete original sentences,
 states the function of each sentence and what transfers. The science of an
 exemplar never transfers. Quotations only join layout line breaks and repair
@@ -22,6 +22,10 @@ How to use the cards:
    it), then of the paragraph at hand. Every step of the logic the author
    confirmed appears in the draft, in the confirmed order, and nothing the
    author has not confirmed is added.
+   Each step is carried by what it says, not by a sentence of its own: a step
+   that explains why a construct works is usually carried by the verb of the
+   construction sentence and by its equation, as C01 s7 and the approved
+   realizations in M13 and K04 do.
 2. Pick the card whose paragraph function matches: opening a subsection,
    continuing from the previous section's result, motivating a design detail,
    introducing a new construct, closing a gap with a borrowed tool, presenting
@@ -38,7 +42,8 @@ Main anchors: L03 (M01, M08, M09) for a learning law built step by step; C01
 (M05, M07) for constructs introduced from an insight; P11 (M02, M04) and P03
 (M03) for subsection openings; T02 and P05 (M14) for the order of a learning
 subsection; R13 (M13) for a learner whose prediction is rewritten with a
-designed data set.
+designed data set; P05 (M15) for auxiliary terms that make an unmeasurable
+error usable.
 
 ## Layer 1. Section progression
 
@@ -283,7 +288,10 @@ clause with a citation; after the equation, one where clause gives each
 symbol's identity, with its value or the reason for it when the text needs
 them. What several parts form together is named in the construction sentence
 before the equation, as C01 s7 says what the augmented state can do (M05); the
-where clause does not add it. Data from a previous trial or iteration are
+where clause does not add it. A new construct is named by its role in that
+sentence ("the following auxiliary term", "a time–iteration memory") and its
+symbol appears first in the equation; a relation that uses the symbol comes
+after the equation, as in M15. Data from a previous trial or iteration are
 identified in the where clause only by where they come from.
 
 ### M10｜After a result: one sentence of meaning, remarks for discussion (K16, R13, L03)
@@ -388,6 +396,16 @@ equations:
 | The prediction is written in the computational form of the learner the paper actually uses (sparse, weighted or online), with its statistics | The standard GPR joint distribution and posterior, when the paper's learner is a different one |
 | New terms defined from the existing ones in one where block | The exemplar's result, assumptions and proof; the paper's own theory takes their place |
 | The step R13 does not need: a learner with a persistent model is followed by its maintenance (M14) | Repeating in words why the data were chosen once the opening has stated the purpose |
+| The new terms get symbols of their own (R13's k′ and K′), so the algorithm box and the appendix can point to them | Writing the new terms only inside one long posterior expression |
+
+Drafts the author rejected at this position (TCYB revision, §III-A, from the
+conditioning set to the learning law), with the reason in the author's words:
+
+| Rejected draft | Author's reason | What the approved version does instead |
+|---|---|---|
+| Four sentences: the learner's prediction is a posterior mean conditioned on its samples; therefore the ILC recursion is embedded by constructing the conditioning set; the previous-iteration block forms the iteration dimension; the sliding window forms the time dimension | "not high-level" (2026-12-09 14:19): basics of the borrowed learner are repeated after the opening, each part gets a dimension label, and explanation replaces the mathematics | One construction sentence: a purpose clause, then the prediction conditioned on the concept, which is formed by its two parts; the equation carries the indices, and the opening has already given the reason |
+| "Unlike the SOGP in [6], which maintains its samples by novelty, fast-AGP conditions the prediction on a sliding window of the latest samples. This window is extended to a time–iteration memory by introducing the previous-iteration samples into the conditioning set:" | write directly how fast-AGP is used, not how it is used originally and then extended (2026-12-09) | The construction sentence states the paper's own use only |
+| "Therefore, the update in (15) starts from a locally informed impedance prediction rather than from a single previous-iteration value."; "The ILC then starts each impedance update from this prediction." | the wording and the logic read oddly (2026-11-25 05:36) | One derivation lead-in: "Using the posterior means in the ILC law in (12), we obtain the impedance learning law as follows:" |
 
 **Author-approved realization (TCYB revision, §III-A, commits 730899b,
 4186b29 and 0869dd5, 2026-12-10).** After the opening (M03) and the GP model
@@ -429,6 +447,49 @@ law follow in that order; the maintenance paragraph comes after the law.
 | o(x) from the new posterior | (17), the ILC law that starts from the posterior means |
 | none | (18) and Algorithm 1: maintenance of the persistent window and inducing set, with only the score the text uses; the deletion criterion stays in the Appendix |
 
+### M15｜Auxiliary terms that make an unmeasurable error usable (P05)
+
+**Source.** Jiang et al., TNNLS 33(3), 2022 (P05), §III-B "Composite
+Learning", PDF p.6, from the start of the subsection to (46); Remark 4 sits
+between (44) and (45).
+
+> It should be emphasized that the robot dynamics f(xc) is strongly nonlinear and often not available in practice. Therefore, an RBFNN is introduced to address the nonlinearity. The RBFNN is constructed to approximate f(xc) as f(xc) = ŴᵀS (43) where S is a vector of the radial basis function, and Ŵ is the estimation of W∗. To improve the learning performance of the neural weights, the following auxiliary term is introduced to design the learning law:
+>
+> $$P=\int_0^t e^{-\gamma(t-	au)}S(x_c(	au))S(x_c(	au))^T d	au,\quad Q=\int_0^t e^{-\gamma(t-	au)}S(x_c(	au))ig(S(x_c(	au))^TW^*+arepsilonig)d	au \quad (44)$$
+>
+> where γ is a forgetting constant. [Remark 4] Then, let us define a novel predication error as
+>
+> $$\epsilon=Q(t)-P(t)\hat W \quad (45)$$
+>
+> Note that Q can be calculated from (32) and (43) as Q = ∫₀ᵗ e^{−γ(t−τ)} S(SᵀW∗ + ε)dτ = ∫₀ᵗ e^{−γ(t−τ)} Sτ′dτ, where τ′ = Nᵀτd. The combination of (44) and (45) yields ϵ = P(t)W̃ + εa (46) where εa = ∫₀ᵗ e^{−γ(t−τ)} S(xc(τ))ε(τ)dτ and W̃ = W∗ − Ŵ.
+
+Remark 4: "e−γ(t−τ) in (44) is introduced to remain the boundedness of the
+auxiliary terms: P and Q. This is because noises and external disturbances may
+be accumulated over time in the integration, which leads to the oversize of P,
+Q. The forgetting factor γ can help to maintain the amplitude of P and Q by
+reducing the influence of the past time variables and, thus, help to improve
+the convergence speed."
+
+| Position | Function |
+|---|---|
+| s1–s2 | What is unknown, and the approximator introduced for it |
+| (43) and where | The approximator and its estimated weights |
+| "To improve ..., the following auxiliary term is introduced to design the learning law:" | Purpose, then the construct named by its role; P and Q appear first in (44) |
+| "where γ is a forgetting constant" | The identity of the new parameter only |
+| Remark 4 | Why the forgetting factor is there |
+| "Then, let us define a novel predication error as" (45) | The quantity the learning law will use, built from the auxiliary terms |
+| "Note that Q can be calculated from" | That the construct uses measurable signals only |
+| "The combination of (44) and (45) yields" (46) | That the new quantity carries the weight error W̃ |
+
+**What transfers.** When an update needs an error that cannot be measured,
+the paragraph gives the purpose and introduces the auxiliary terms by their
+role, writes them in one equation, and names the new parameter in the where
+clause. That the terms are computable from measured signals takes one "Note
+that" sentence, and their relation to the unknown error is derived from the
+equations ("The combination of (44) and (45) yields"), not asserted before
+them. A reason that needs more than a clause, such as why the forgetting
+factor keeps the terms bounded, goes to a remark.
+
 ## Layer 3. Sentences and omissions
 
 ### M11｜Sentence patterns and what the exemplars leave out
@@ -452,8 +513,9 @@ In the table, "..." marks the slot for the author's own content.
 2. Restating an equation in words, and contrasts written as "not X but Y".
 3. Tuning advice, discussion and limitations, which go to remarks.
 4. Step-by-step procedure, which goes to an algorithm box.
-5. Implementation properties such as a fixed size or truncation of a set,
-   unless a later result uses them.
+5. Implementation properties such as a fixed size or truncation of a set, or
+   the steps in which a temporary set is not used, unless a later result uses
+   them; the maintenance paragraph and the algorithm box already show them.
 6. Engineering safeguards (clipping, projections, prior means), which go to
    the experimental setup.
 

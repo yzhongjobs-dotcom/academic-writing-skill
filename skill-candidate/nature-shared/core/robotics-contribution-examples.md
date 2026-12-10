@@ -21,6 +21,10 @@ How to use the cards:
    and the principle in which they differ, and the evidence for the effect.
    Every step of the logic the author confirmed appears in the draft, in the
    confirmed order, and nothing the author has not confirmed is added.
+   Each step is carried by what it says, not by a sentence of its own: a step
+   that explains why a construct works is usually carried by the verb of the
+   construction sentence and by its equation, as C01 s7 and the approved
+   realizations in M13 and K04 do.
 2. Pick the card whose type of advance matches (new design, improvement of an
    existing method, borrowed tool used in a new way, relaxed condition, new
    formulation) by what its sentences do, not by their sentence patterns, and
@@ -128,18 +132,23 @@ Systems*, RA-L 1(1), 2016 (C01), §I, PDF p.1.
 | Position | Function |
 |---|---|
 | s1 | The aim: two advantages joined |
-| s2 | "In contrast to [x] which are based on" their principle, "we propose" a structure as the main clause; C01 names the paper's principle in a second which clause, and when the paper's design is defined by what it does, that function is the main verb phrase instead (see the realization) |
+| s2 | "In contrast to [x] which are based on" their principle, "we propose" a structure as the main clause; C01 names the paper's principle in a second which clause, and when the paper's design is defined by what it does, that function follows "is developed to" instead (see the realization) |
 | s3 | "this allows to" the effect "while ensuring" the guarantee |
 
 **What transfers.** The contrast clause holds only the closest work's
 principle; a qualifier that places that work in the same setting ("used with
 ILC") stays on its side. The paper's design is the subject of the main clause,
 and its function (what it predicts or provides, and for which base method) is
-the main verb phrase, not a which clause set parallel to the other side. The
+the infinitive after "is developed to" or "is proposed to" (C01: "we propose a
+control structure"), not a which clause set parallel to the other side and
+not a present-tense verb of the design itself. The
 reader sees the difference without any judgment. The effect follows in a
 separate short sentence. This is the pattern for a contribution that must name
 the closest work; when the closest works are of two kinds, the contrast clause
-names the principle they share. The source's "this allows to" is written as
+names the principle they share. When they share only an outcome (local
+stability, say), the clause states the method step that produces it
+(stability determined numerically after learning), without "only" or another
+judgment. The source's "this allows to" is written as
 "this allows X to".
 
 **Author-approved realization (TCYB revision, contribution (i)).** Imitating
@@ -158,6 +167,7 @@ Drafts the author rejected on the way, with the reason in the author's words:
 |---|---|---|
 | "an ILC-informed Fast Adaptive Sparse Gaussian Process (fast-AGP) is developed from the adaptive sparse GP in [26] by introducing a phase-consistent sample block from the previous iteration, such that the impedance information propagated by the ILC recursion in [18] can be preserved under recency-weighted updates" | too long, unprofessional, weak logic (2026-11-23) | names the function (predicts the impedance parameters) and the concept (time–iteration memory) instead of the construction steps |
 | "retains the previous-iteration impedance while adapting to the current updates of the ILC in [18]" | questioned whether it reaches the level of a contribution (2026-11-23) | states what the design provides to the base method, not a pair of behaviours |
+| "an ILC-informed fast-AGP predicts" with the design as subject of a present-tense verb | does not reach the usual expression of top journals (2026-11-23 15:50) | "is developed to predict" |
 | "Starting each update from this memory, the ILC requires fewer learning iterations"; "such that fewer learning iterations are required" | wordy or unnatural (2026-11-23) | "This allows the ILC to reach the desired performance in fewer iterations." |
 
 ### K05｜Reframing the problem (T01)

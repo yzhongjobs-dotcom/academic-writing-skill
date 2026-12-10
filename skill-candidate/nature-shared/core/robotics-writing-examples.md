@@ -109,7 +109,14 @@ revisions, and they work through the examples, not as a checklist.
     and readable at first sight by an expert; the exemplars decide the concrete
     form. For example, an equation is cited as "(15)", one where clause gives a
     symbol's identity, value and reason, and a method class used as a subject
-    is spelled out ("Gaussian process methods").
+    is spelled out ("Gaussian process methods"). A sentence names what it
+    refers to instead of pointing back with "such", "this" or "thus" ("To
+    preserve this information", "Such recency weighting" and "thus form" were
+    rejected); "this" opens a sentence only when it takes up the whole fact
+    of the previous sentence, as in "This allows X to" (K04) and "This fact
+    can be exploited by" (M05). No clause is appended at the end of a
+    sentence to add a role or a term ("through which", "so that X acts as");
+    the content goes into the sentence where it belongs.
 11. A Method subsection opens with the existing practice or method class, then a
     purpose clause and the proposed design, in three or four sentences of about
     50 to 80 words. It addresses a class of methods rather than one paper, and
@@ -242,7 +249,7 @@ A cards use the author's current abstract selections and retained local illustra
 | 摘要 | A06 默认语言锚点；A07 核心对象／验证实现；A02、A04、A05 主要参考；A01、A03、A08 按需补充 | Paragraph 至 Phrase／Word，并核对全文承诺；按本文贡献选择具体英文及信息取舍，不强制同一结构 |
 | 引言／文献段落组 | [B15 默认表达锚点；B16–B18 按需补充](robotics-introduction-examples.md#selection) | 整节任务、完整段落、连续句与具体表达：按作者任务、信息条件、性能目标或组件依赖选读正向实例，生成与复核使用同一材料 |
 | 贡献点（列表或贡献段） | [robotics-contribution-examples.md](robotics-contribution-examples.md)：K01、K02 列表，K04 对照最接近工作；B03 贡献段 | 整块／单条／句与词：按进展类型（新设计、改进已有方法、借用工具、放宽条件、新表述）选卡，模仿逻辑、句数与措辞 |
-| Method 整节与段落 | [robotics-method-examples.md](robotics-method-examples.md)：M01、M02、M14 整节推进（M14 按算法依赖排序）；M03–M10、M12、M13 段落（M13 用设计的数据集改写学习器的预测）；M11 句式与省略 | 整节／段落／句：小节开头、设计细节动机、新构造、缺口与借用工具、公式前后、结果之后 |
+| Method 整节与段落 | [robotics-method-examples.md](robotics-method-examples.md)：M01、M02、M14 整节推进（M14 按算法依赖排序）；M03–M10、M12、M13、M15 段落（M13 用设计的数据集改写学习器的预测；M15 用辅助项使不可测误差可用）；M11 句式与省略 | 整节／段落／句：小节开头、设计细节动机、新构造、缺口与借用工具、公式前后、结果之后 |
 | 方法段／公式前后 | B04、B06、B07；组合控制按需 B14；与 M09 合用 | Paragraph／连续句／Sentence：目的到输入输出、新条件到修正、目标到公式解释 |
 | 科学决策的理由 | B05 | Paragraph 至 Phrase／Word：已有可行路线、实际限制、方法选择 |
 | 条件保证／判据 | B08、B09 | Section／连续句／Sentence：前提与结论、上下界及修正判据的范围 |
