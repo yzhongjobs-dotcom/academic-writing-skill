@@ -52,13 +52,8 @@ not support.
   which work, and on what evidence.
 - **Form.** One or two sentences, about 25–50 words, at the same level of
   detail as the other items. The first sentence gives three things: the
-  principle-level contrast, the design, and its function. The function is the
-  output the construct delivers to the base method (what quantity it
-  produces, predicts or provides, with the base method cited), written as a
-  verb plus that quantity. "Maintains", "uses" or "is based on" plus an
-  internal structure is mechanism, not function. Check: with the second
-  sentence deleted, a peer must be able to infer the effect from the first
-  sentence; otherwise the function is missing. The second sentence gives the
+  principle-level contrast, the design, and its function (what it does for
+  which base method, with that method cited). The second sentence gives the
   effect. Do not mix the two levels in one sentence.
 - **Closest work.** Name the closest work as the object of the change, and
   describe it by its principle (as C01 does with "which are based on
@@ -67,15 +62,11 @@ not support.
 - **Distinctiveness test.** The principle attributed to the closest work must
   not also hold for the paper's method. Choose the aspect in which the two
   truly differ (for example, how data are kept or organized), and set the
-  paper's concept against it. Describe the other work's principle by the
-  criterion or space its own paper uses, not by an invented shorthand.
+  paper's concept against it.
 - **Effect.** Write one enabling result supported by the proofs or
   experiments, with the benefiting system or base method as subject and a verb
   such as allows, guarantees, relaxes, improves. Leave metric names,
-  thresholds and named comparisons to the experiments section. Match the verb
-  to the evidence: with only experimental comparisons, write what was measured
-  (for example, fewer iterations to reach the desired performance); use
-  "converge" or "guarantee" only with a proof. No property statements
+  thresholds and named comparisons to the experiments section. No property statements
   (such as limiting cases), no mechanism lists, no "effectively".
 - **Lead-in.** The sentence that introduces the list also follows an exemplar,
   in both logic and wording.
@@ -93,12 +84,7 @@ not support.
   gives its function and the broad class it belongs to (for example, a
   data-driven model or a controller) and what it does for the system. The
   second gives its essence as the concept with distinguishing modifiers, as
-  properties, without narrating the mechanism. Every property in the essence
-  sentence must fail to hold for the closest existing method; a property all
-  methods of the class share (such as sharing among similar states for any
-  GP) cannot serve as the essence. In the Abstract, express the essence by
-  modifiers that describe the concept's properties, not by the concept name
-  used in the contributions (see Section 4). A component without its
+  properties, without narrating the mechanism. A component without its
   function breaks the logic.
 - **No comparisons with named works and no citations.** Do not state a prior
   method's problem or what the new method avoids, since that implies a

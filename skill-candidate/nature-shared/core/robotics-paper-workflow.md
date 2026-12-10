@@ -66,9 +66,7 @@ the robotics-introduction files.
 
 - **Logic**: each sentence follows from the previous one, with no abrupt
   jumps, and carries one idea; consistent with the surrounding text and the
-  settled logic chain. Across paragraphs of a section, a later description of
-  a part must not reuse the words of the problem mechanism stated earlier
-  without saying how the whole removes the problem.
+  settled logic chain.
 - **Content**: accurate, within what the proofs and experiments support; no
   excessive criticism of prior work; no response to reviewers inside the
   manuscript; each motivation stated once.
