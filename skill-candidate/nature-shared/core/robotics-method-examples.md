@@ -33,10 +33,15 @@ How to use the cards:
    its paragraph, not by its sentence pattern. Set the exemplar's steps beside
    the steps of the paper's algorithm and decide, each with a reason, what is
    imitated and what is not (requirement 16).
-3. Imitate the logic and the expression of the whole paragraph together, with
-   the author's content. Each sentence of the draft follows one main card
-   sentence; compare it with that sentence at the same level of detail (length,
-   subject, verb) and check that a fact is stated once in the paragraph.
+3. When a card has a paragraph at the same position with the same function,
+   imitate its logic and expression together, with the author's content: each
+   sentence of the draft follows one main card sentence, compared at the same
+   level of detail (length, subject, verb), and a fact is stated once.
+   When no card has a paragraph at the same position with the same function,
+   settle the logic first and write it with the expression the cards teach
+   (the sentence table in M11, each card's What transfers); do not stitch
+   sentences from several cards together. A part without a whole exemplar is
+   not a weaker draft for that reason.
 
 Main anchors: L03 (M01, M08, M09) for a learning law built step by step; C01
 (M05, M07) for constructs introduced from an insight; P11 (M02, M04) and P03
@@ -242,7 +247,7 @@ verbs say what they do (provide, exploit, store, release).
 
 **What transfers.** A modification of a structure is written as limitation,
 then what is added or removed, then the result. When the modification is a
-data set that changes a learner's prediction, use M13: it carries the change
+data set that changes a learner's prediction, M13 shows how the change is carried
 through the equations of the prediction, which one sentence pattern cannot
 do.
 

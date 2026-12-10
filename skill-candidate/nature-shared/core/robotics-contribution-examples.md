@@ -30,7 +30,13 @@ How to use the cards:
    formulation) by what its sentences do, not by their sentence patterns, and
    imitate its logic, sentence count and wording together. An item that names
    the closest work follows K04.
-3. Each sentence of the draft follows one main card sentence. Compare the draft
+   When no card has a paragraph at the same position with the same function,
+   settle the logic first and write it with the expression the cards teach
+   (the sentence table in K09, each card's What transfers); do not stitch
+   sentences from several cards together. A part without a whole exemplar is
+   not a weaker draft for that reason.
+3. When a card matches, each sentence of the draft follows one main card
+   sentence. Compare the draft
    with that sentence at the same level of detail: length, where the
    comparison sits, which verb carries the effect, and whether the feature
    that defines the card (for K04, the contrast clause that holds only the
@@ -145,10 +151,9 @@ not a present-tense verb of the design itself. The
 reader sees the difference without any judgment. The effect follows in a
 separate short sentence. This is the pattern for a contribution that must name
 the closest work; when the closest works are of two kinds, the contrast clause
-names the principle they share. When they share only an outcome (local
-stability, say), the clause states the method step that produces it
-(stability determined numerically after learning), without "only" or another
-judgment. The source's "this allows to" is written as
+names the principle they share. When they share only an outcome, the
+clause may state it as a fact (for example, that they guarantee only local
+stability). The source's "this allows to" is written as
 "this allows X to".
 
 **Author-approved realization (TCYB revision, contribution (i)).** Imitating

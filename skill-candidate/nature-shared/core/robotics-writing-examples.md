@@ -104,7 +104,9 @@ revisions, and they work through the examples, not as a checklist.
 **Expression**
 9. Each part imitates a complete exemplar paragraph at the same position and
    with the same function, in both logic and expression, with the content
-   replaced by the author's own.
+   replaced by the author's own. When no such paragraph exists, the logic is
+   settled first and written with the expression learned from the exemplars,
+   not stitched from sentences of several cards.
 10. Sentences are plain and the words are the field's usual words, professional
     and readable at first sight by an expert; the exemplars decide the concrete
     form. For example, an equation is cited as "(15)", one where clause gives a
