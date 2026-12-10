@@ -116,11 +116,17 @@ revisions, and they work through the examples, not as a checklist.
     the previous sentence, as in "This allows X to" (K04) and "This fact can
     be exploited by" (M05). A role or a term goes into the sentence where it
     belongs, not into a clause appended at the end.
-11. A Method subsection opens with the existing practice or method class, then a
-    purpose clause and the proposed design, in three or four sentences of about
-    50 to 80 words. It addresses a class of methods rather than one paper, and
-    "inspired by" is used only for a real source. A section that builds on the
-    previous section's result opens from that result instead (M12).
+11. How a Method subsection opens depends on what it does. A subsection that
+    introduces a core new construct of the paper states the existing method
+    class and its limit (as a mechanism), then the purpose and the proposed
+    design, in three or four sentences of about 50 to 80 words; this chain may
+    open the subsection or stand right before the new construct (G05, G06), and
+    its "existing practice" may be a baseline the paper has just written (G05,
+    C01). A subsection that continues a derivation, presents a borrowed module
+    or model, or states and analyses a theorem opens directly from the previous
+    result or with a definition (M12). The chain addresses a class of methods
+    rather than one paper, and "inspired by" is used only for a real source
+    (LS10 in robotics-logic-skeletons.md gives the counts).
 12. A sentence reads as high-level when it states the insight behind the
     mechanism: the subject is the method or concept, and the verb says what it
     does.

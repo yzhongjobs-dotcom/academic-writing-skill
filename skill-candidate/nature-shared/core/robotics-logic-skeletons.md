@@ -29,8 +29,8 @@ from a confirmed paragraph outline.
    it answers, the quantity it produces and which earlier quantity it needs
    (LS04). Mark each construct as new or borrowed, and state where the theorem,
    the proofs and the remarks go (LS08).
-2. **Subsection outline.** For each subsection: how it opens (M03, M12,
-   requirement 11), the steps from what is given to the update law or result,
+2. **Subsection outline.** For each subsection: how it opens (LS10, M03,
+   M12, requirement 11), the steps from what is given to the update law or result,
    the equations in order, and for each equation what is said before it and
    after it (LS06, LS07).
 3. **Paragraph outline.** For each paragraph: its function, the steps it
@@ -262,6 +262,20 @@ it → an offline eigenvalue check; R13 Propositions 1–7 assembled by a theore
 whose proof is one line). A borrowed theorem is not re-proved: the system is
 brought into its form, and its premises become the sub-goals of the design
 (G11 Tikhonov theorem → fast and slow controllers).
+
+## LS10｜How a Method subsection opens
+
+Decided with the author on 2026-12-10 from the 20 papers (requirement 11):
+
+| Kind of subsection | Opening | Papers |
+|---|---|---|
+| Introduces a core construct that is new relative to existing methods | Existing method class → limit as a mechanism → purpose → design. At the subsection's start in 7 papers (P03 III, K16 III, L03 IV-B, G04 III-C, G08 III-B, G10 II, R13 II); right before the construct, after a baseline, in 4 (G05, G06, G01, P17). Shorter routes: an unknown left over → its remedy (P05 III-B, G07, T02); a task need or observation → purpose → design (P17 IV, G03 II-C, K16 III-A). | 11/20 use the full chain, always at this kind of subsection, once or twice per paper (G08 and L03 twice, one for each new design) |
+| Continues a derivation, adds the next construct, rewrites a model | From the previous result or its dependency (K16 III-B, G08 III-C, G02 III-B, C01 III-D); a shortfall of the previous construct leads to the next one (C01 III-B, M07) | all 20 |
+| Presents a borrowed module, model or preliminaries | A definition, with at most one sentence on why the module is chosen, never its limits (G04 II-A, Fuzzy2023, G09 IV-B) | all 20 |
+| States or analyses a theorem | The theorem directly, or from the result it builds on (M12); the principle-level comparison with the closest work may follow the proof (P05 Remark 6, Fuzzy2023 Remark 2) | all 20 |
+
+Three papers (Fuzzy2023, G02, G09) keep all motivation in the Introduction and
+open every Method subsection with a definition or roadmap.
 
 ## Sources of the logic study
 

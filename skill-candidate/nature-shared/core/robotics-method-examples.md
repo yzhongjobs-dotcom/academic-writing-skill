@@ -177,12 +177,32 @@ know which mechanism the new construct removes before meeting its equations.
 The limit is a mechanism, not a missing feature, so that the design that
 follows reads as its remedy.
 
-**What transfers.** A subsection opens with a class of methods or a practical
-condition, not with one named paper. The limit is stated through its cause,
-and the design follows in a purpose clause or an "In this paper" sentence. The
-whole opening takes two to four sentences. A section that continues from the
-result of the previous section (from a theorem to the algorithm that uses it,
-for example) opens from that result instead, as in M12.
+**What transfers.** This opening belongs to a subsection that introduces a
+core new construct (requirement 11). It addresses a class of methods or a
+practical condition, not one named paper. The limit is stated through its
+cause, and the design follows in a purpose clause or an "In this paper"
+sentence. The whole opening takes two to four sentences. A subsection that
+continues a derivation, presents a borrowed module or states a theorem opens
+from the previous result or a definition instead, as in M12.
+
+**Variant 1: the chain right before the construct.** When the subsection must
+first set up a baseline or a model, it opens with a definition and the chain
+stands in its middle, right before the new construct. G05 §III-B ("Event-
+Triggered Adaptive Neural Impedance Control of Robotic Systems", TNNLS 2024)
+opens "Define a filter error vector as" (p.4), writes the continuous baseline
+ANIC, and only then gives its cost, "the states have to be continuously
+updated, which need continuous sampling and communication" (p.4), before the
+event-triggered law. G06 §III-A (TNNLS 2018) writes the model-based law and
+its stability first, then "the model-based control (18) may be not be
+realizable. Therefore, fuzzy NN is used to approximate the uncertainties via
+the online learning." (p.4).
+
+**Variant 2: the paper's own baseline as the existing practice.** The
+"existing" side of the chain may be a construct the paper has just written:
+G05's ANIC, and C01 §III-A, which starts from the simplest structure ("Consider
+a feedback controller consisting solely of a damping term and a gravity
+cancellation term", p.2) and states what it cannot do before the next
+construct (M07).
 
 **Author-approved realization (TCYB revision, §III-A opening, approved
 2026-12-09, consequence revised 2026-12-10).**
