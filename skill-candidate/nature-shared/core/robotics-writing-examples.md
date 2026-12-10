@@ -356,12 +356,12 @@ Use the common instructions above during generation and before delivery; select 
 sentences on the core design imitate A07's "is employed ... with ... to
 update" and "The composite learning is mainly based on ... such that":
 
-> First, an ILC-informed Fast Adaptive Sparse Gaussian Process (fast-AGP) is developed as a data-driven model to predict the impedance parameters for each ILC update. This model serves as a recency-weighted and phase-consistent memory of the learned impedance and is iteratively updated during learning.
+> First, an ILC-informed Fast Adaptive Sparse Gaussian Process (fast-AGP) is developed as a data-driven model to predict the impedance parameters for each ILC update. This model serves as a recency-weighted time–iteration memory of the learned impedance and is iteratively updated during learning.
 
 | Position | Function |
 |---|---|
 | s1 | Names the construct and gives its role for all readers: what it is (a data-driven model) and what it does for the base method (predicts the parameters for each ILC update) |
-| s2 | "This model serves as" a descriptive phrase whose modifiers carry the two properties of the memory; "and is iteratively updated during learning" says how it works |
+| s2 | "This model serves as" a descriptive phrase whose modifiers carry the properties of the memory; "and is iteratively updated during learning" says how it works |
 
 The abstract tells all readers what the method is, how it works and what it
 achieves; it compares only with "existing" methods and cites nothing. The
@@ -371,7 +371,7 @@ different level in each position, under one concept name:
 
 | Position | Level | Realization in the same paper |
 |---|---|---|
-| Abstract | Role and a descriptive phrase with modifiers | "serves as a recency-weighted and phase-consistent memory of the learned impedance" |
+| Abstract | Role and a descriptive phrase with modifiers | "serves as a recency-weighted time–iteration memory of the learned impedance" |
 | Contribution | Concept name and principle-level contrast with the closest work | "In contrast to the SOGP in [5], [6], which retains data by their novelty in the kernel space, an ILC-informed fast-AGP is developed to predict the impedance parameters for the ILC in [18] from a time–iteration memory." |
 | Method opening | Insight and construction | "To avoid this accumulation, an ILC-informed fast-AGP is developed based on [26], which embeds the ILC recursion into the GP prediction through a time–iteration memory." (M03 in robotics-method-examples.md) |
 | Conclusion | Capability | "fast-AGP serves as a time–iteration memory of the learned impedance and provides real-time impedance prediction" |

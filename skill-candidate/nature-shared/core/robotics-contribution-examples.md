@@ -142,8 +142,7 @@ Systems*, RA-L 1(1), 2016 (C01), §I, PDF p.1.
 | s3 | "this allows to" the effect "while ensuring" the guarantee |
 
 **What transfers.** The contrast clause holds only the closest work's
-principle; a qualifier that places that work in the same setting ("used with
-ILC") stays on its side. The paper's design is the subject of the main clause,
+principle. The paper's design is the subject of the main clause,
 and its function (what it predicts or provides, and for which base method) is
 the infinitive after "is developed to" or "is proposed to" (C01: "we propose a
 control structure"), not a which clause set parallel to the other side and
@@ -169,14 +168,13 @@ function (what it predicts and for which base method); the second gives the
 effect at the strength of the experiments. This realization illustrates the
 pattern; it is not a template for other papers.
 
-Drafts the author rejected on the way, with the reason in the author's words:
-
-| Rejected draft | Author's reason | What the approved version does instead |
-|---|---|---|
-| "an ILC-informed Fast Adaptive Sparse Gaussian Process (fast-AGP) is developed from the adaptive sparse GP in [26] by introducing a phase-consistent sample block from the previous iteration, such that the impedance information propagated by the ILC recursion in [18] can be preserved under recency-weighted updates" | too long, unprofessional, weak logic (2026-11-23) | names the function (predicts the impedance parameters) and the concept (time–iteration memory) instead of the construction steps |
-| "retains the previous-iteration impedance while adapting to the current updates of the ILC in [18]" | questioned whether it reaches the level of a contribution (2026-11-23) | states what the design provides to the base method, not a pair of behaviours |
-| "an ILC-informed fast-AGP predicts" with the design as subject of a present-tense verb | does not reach the usual expression of top journals (2026-11-23 15:50) | "is developed to predict" |
-| "Starting each update from this memory, the ILC requires fewer learning iterations"; "such that fewer learning iterations are required" | wordy or unnatural (2026-11-23) | "This allows the ILC to reach the desired performance in fewer iterations." |
+What the approved version does, as the author settled it (2026-11-23): it
+names the function (predicts the impedance parameters) and the concept (a
+time–iteration memory) instead of listing construction steps; it states what
+the design provides to the base method rather than a pair of behaviours; the
+design takes "is developed to predict", not a present-tense verb of its own;
+and the effect is one short sentence, "This allows the ILC to reach the
+desired performance in fewer iterations."
 
 ### K05｜Reframing the problem (T01)
 

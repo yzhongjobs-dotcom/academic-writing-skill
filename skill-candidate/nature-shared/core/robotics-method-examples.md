@@ -170,15 +170,12 @@ is a stronger effect that depends on conditions and should not be attributed
 to the existing methods in general. "may" stays, because the excess can occur
 but does not always occur.
 
-Drafts the author rejected for the same paper, with the reason in the
-author's words (2026-12-09):
-
-| Rejected draft | Author's reason | What the approved version does instead |
-|---|---|---|
-| "the previous-iteration impedance at the same time instant" | "extremely jarring" | the time and iteration qualifiers are replaced by one concept, "a time–iteration memory" |
-| "which predicts the impedance from the previous iteration at the same time instant while sharing it among adjacent time instants" | "not high-level"; "adjacent" not plain | "which embeds the ILC recursion into the GP prediction through a time–iteration memory": the verb says what the design does to the base method |
-| "learn the impedance along iterations and share it along time" | "not high-level" | the two directions are carried by the concept name, not listed as two verb phrases |
-| "Since the GP prediction is determined by its conditioning set, the ILC recursion can be embedded by organizing this set along both time and iterations." | the innovation is not understood; packaging, logic and expression all weak | the opening states the problem the design removes (accumulation along time) before the construction |
+What the approved version does, as the author settled it (2026-12-09): the
+time and iteration qualifiers are replaced by one concept, "a time–iteration
+memory"; the verb says what the design does to the base method ("embeds the
+ILC recursion into the GP prediction") instead of listing what it does along
+each direction; and the opening states the problem the design removes
+(accumulation along time) before the construction.
 
 The same holds inside a paragraph: a sample set or memory is named by the
 concept it realizes, and its time and iteration indices go to the equation.
@@ -406,15 +403,16 @@ equations:
 | The new terms get symbols of their own (R13's k′ and K′), so the algorithm box and the appendix can point to them | Writing the new terms only inside one long posterior expression |
 | The added data enter the prediction only; the maintenance paragraph and the algorithm box show what the persistent model keeps | A sentence saying in which steps the added data are not used |
 
-Drafts the author rejected at this position (TCYB revision, §III-A, from the
-conditioning set to the learning law), with the reason in the author's words:
-
-| Rejected draft | Author's reason | What the approved version does instead |
-|---|---|---|
-| "To preserve this information" | names the object by "this" (2026-11-25, with "Such recency weighting" and "thus form" in the same draft) | "To preserve the impedance information propagated by the ILC recursion": the object is named |
-| Four sentences: the learner's prediction is a posterior mean conditioned on its samples; therefore the ILC recursion is embedded by constructing the conditioning set; the previous-iteration block forms the iteration dimension; the sliding window forms the time dimension | "not high-level" (2026-12-09 14:19): basics of the borrowed learner are repeated after the opening, each part gets a dimension label, and explanation replaces the mathematics | One construction sentence: a purpose clause stating what the set preserves (not a repeat of the opening's design sentence), then the prediction conditioned on the concept, formed by its two parts, each named by what it is rather than by its role; the equation carries the indices, and the opening has already given the reason |
-| "Unlike the SOGP in [6], which maintains its samples by novelty, fast-AGP conditions the prediction on a sliding window of the latest samples. This window is extended to a time–iteration memory by introducing the previous-iteration samples into the conditioning set:" | write directly how fast-AGP is used, not how it is used originally and then extended (2026-12-09) | The construction sentence states the paper's own use only |
-| "Therefore, the update in (15) starts from a locally informed impedance prediction rather than from a single previous-iteration value."; "The ILC then starts each impedance update from this prediction." | the wording and the logic read oddly (2026-11-25 05:36) | One derivation lead-in: "Using the posterior means in the ILC law in (12), we obtain the impedance learning law as follows:" |
+What the approved version below does at this position, as the author settled
+it (2026-11-25, 2026-12-09): one construction sentence carries the step. Its
+purpose clause names what the set preserves ("the impedance information
+propagated by the ILC recursion"), not the purpose the opening already gave;
+the prediction is conditioned on the concept, and the two parts are named by
+what they are, without a clause on what each does; the equation carries the
+indices. The construction states the paper's own use of the learner, not its
+original use and then an extension. The learning law follows from one
+derivation lead-in, "Using the posterior means in the ILC law in (12), we
+obtain the impedance learning law as follows:".
 
 **Author-approved realization (TCYB revision, §III-A, commits 730899b,
 4186b29 and 0869dd5, 2026-12-10).** After the opening (M03) and the GP model
