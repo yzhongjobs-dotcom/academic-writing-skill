@@ -11,17 +11,19 @@ estimation chains, method choice and modelling assumptions around an equation.
 The cards are organized in three layers: how a Method section progresses
 (M01, M02, M14), the paragraphs that carry a Method (M03–M10, M12, M13, M15) and
 sentence patterns with what to leave out (M11). Each card quotes complete original sentences,
-states the function of each sentence and what transfers. The science of an
+gives its logic skeleton (what each step does, why it sits there, which
+pattern of robotics-logic-skeletons.md it instances), states the function of
+each sentence and what transfers. The science of an
 exemplar never transfers. Quotations only join layout line breaks and repair
 hyphenation; an equation that interrupts a quotation is marked as such. PDF
 pages count from the first page of the file.
 
 How to use the cards:
-1. Settle in Chinese the logic of the whole section (what each subsection
-   solves, how the problem arises, what it leads to, how the design resolves
-   it), then of the paragraph at hand. Every step of the logic the author
-   confirmed appears in the draft, in the confirmed order, and nothing the
-   author has not confirmed is added.
+1. Write the Chinese outlines of the section, the subsection and the
+   paragraph, in that order, as [robotics-logic-skeletons.md](robotics-logic-skeletons.md)
+   (LS01) describes, and have each confirmed by the author before English is
+   written. Every step of the logic the author confirmed appears in the draft,
+   in the confirmed order, and nothing the author has not confirmed is added.
    Each step is carried by what it says, not by a sentence of its own: a step
    that explains why a construct works is usually carried by the verb of the
    construction sentence and by its equation, as C01 s7 and the approved
@@ -68,6 +70,13 @@ The section runs in this order:
    (16) and (17), and the resulting learning law (19).
 4. Remarks 1 to 4 hold discussion, practical notes and limitations (M10).
 
+**Logic skeleton.** Borrowed lemma as a preliminary with one sentence of
+purpose → purpose and design of the proposed law → the quantity the design
+needs but cannot obtain (the environment gradient) → the borrowed tool that
+produces it → the derivation that applies the tool → the law → remarks. The
+lemma comes first because the derivation applies it; the gap appears at the
+step that lacks the quantity, not in an opening paragraph (LS04, LS06 route c).
+
 **What transfers.** A borrowed result is placed as a preliminary with one
 sentence of purpose and is not proved again. The proposed part is built in the
 order purpose, design, gap, tool, derivation, final law, and the discussion
@@ -88,6 +97,13 @@ The section runs in this order:
    (20) and the learning laws are given (21) with one where clause.
 3. Three sentences that motivate the piecewise form of (21) (M04), then the
    role of the new factor Λ.
+
+**Logic skeleton.** Task property (repetition) → what it implies for the
+unknown (a spatial form) → the earlier design named as the one being modified
+→ redesigned control → learning law → motivation of a design detail right
+after the law. The property opens the section because it is what makes the
+extension possible; each equation needs the one before it (LS04, LS06
+route d).
 
 **What transfers.** A section that extends an earlier design opens with the
 property that makes the extension possible and names the earlier design it
@@ -111,6 +127,11 @@ for Dual-Arm Robots With Relative Motion*, TNNLS 33(3), 2022 (P05), §III-B
 | What is computed from them | the MLP output (15) and its evaluation, observations, reward and Q-function (16)–(19), and the cost (20)–(21) | "Then, let us define a novel predication error as" ε = Q(t) − P(t)Ŵ (45), with ε = P(t)W̃ + εa (46) |
 | The update law | "the gradient of the expected cost concerning the controller hyperparameters θp is computed as" Δθp = −η∂Jcost/∂θp (22) | "The neural weight adaptation law is designed as follows:" (48), with the projection (49) |
 | Discussion | Remark 1 after (14): why the regression vector holds the input and the state | Remark 4 after (44): why the forgetting factor is used; Remark 5 after (49) |
+
+**Logic skeleton.** This is LS04 inside one learning subsection: model →
+data the learner uses → prediction or error computed from them → update law →
+a remark for a reason longer than one sentence, placed after its equation
+(LS07).
 
 **What transfers.** The equations of a learning subsection follow the
 algorithm's dependency: the model, the data the prediction uses, the
@@ -148,6 +169,13 @@ Dynamic Movement Primitives*, TNNLS 30(3), 2019 (P17), §IV, PDF p.5.
 | P03 last | "In this paper," the proposed design and its role |
 | P17 s1 | The practical condition the subsection addresses |
 | P17 s2 | Purpose clause ("To account for"), then the design and its task |
+
+**Logic skeleton.** Class of methods → their limit, stated as a mechanism →
+purpose → the design. In P03 (§III) and P17 (§IV) this opening sits at the
+subsection of the paper's most distinctive module, where the reader needs to
+know which mechanism the new construct removes before meeting its equations.
+The limit is a mechanism, not a missing feature, so that the design that
+follows reads as its remedy.
 
 **What transfers.** A subsection opens with a class of methods or a practical
 condition, not with one named paper. The limit is stated through its cause,
@@ -198,6 +226,11 @@ Adaptation of Force, Impedance and Trajectory in Interaction Tasks*, ICRA 2010
 | s2 | "However," the fact of the task that conflicts with it |
 | s3 | "In our proposed method," the design detail, citing its equation |
 
+**Logic skeleton.** What the traditional practice of the class requires →
+the fact of the task or mechanism that conflicts with it → the design detail,
+by its equation number. It comes right after the law whose detail it
+motivates, so the reader can tie the reason to one term (LS07).
+
 **What transfers.** A design detail is motivated by contrast with the
 traditional practice of the class, in three sentences of about 50 to 80
 words. The conflict is a fact (of the task or of the mechanism), and the last
@@ -222,6 +255,13 @@ Systems*, RA-L 1(1), 2016 (C01), §III-C, PDF p.3.
 | s8 | What the construct makes possible |
 | s9 | The name of the concept and where it comes from |
 
+**Logic skeleton.** Why the earlier restriction existed (a term in the
+previous derivation) → when that term actually has to be handled → the insight
+(the dissipated energy is an unused margin) → the construct that exploits it →
+what it enables → the borrowed concept named with its sources. The need comes
+from a term the paper has already written, and the construct from a property
+of that term (LS06 routes a and e).
+
 **What transfers.** A core construct is introduced from an insight about the
 system, with the construct as the means that exploits it ("This fact can be
 exploited by"). The construct is described by its capability, the next
@@ -242,6 +282,11 @@ verbs say what they do (provide, exploit, store, release).
 | L09 s4 | "To solve this," the mechanism with concrete verbs (place, discard) |
 | L09 s5–s6 | The result and the guarantee it restores |
 
+**Logic skeleton.** What the existing theory provides → its limitation
+and the consequence for this method → what is added or removed → the result
+and the guarantee it restores. It sits where the structure is used, after the
+theory it relies on (LS06 route b).
+
 **What transfers.** A modification of a structure is written as limitation,
 then what is added or removed, then the result. When the modification is a
 data set that changes a learner's prediction, M13 shows how the change is carried
@@ -254,6 +299,11 @@ do.
 
 > While the selective damping in Section III-A allowed selective energy dissipation, it can not drive the robot forward along the integral curves of f. The system would hence only move if external energy is provided to it, in which case kinetic energy along the desired direction of motion would be accepted while kinetic energy in directions perpendicular to the desired motion would be dissipated. In order to make the robot move along the integral curves of f without external input, we have to add some driving control to Eq. (2).
 
+**Logic skeleton.** What the previous construct achieves → what it leaves
+undone → the consequence → the purpose → the next construct. The subsection
+opens from the shortfall of the paper's own previous construct, so the
+"existing method" of the chain is the paper's baseline (LS06 route b).
+
 **What transfers.** "While A achieved X, it cannot Y" links two subsections
 by what the first construct leaves undone; the purpose clause "In order to"
 then states the need and the next construct.
@@ -263,6 +313,10 @@ then states the need and the next construct.
 **Source.** L03, §III-B, PDF p.3.
 
 > Because the environment dynamics are unknown, the gradient of reinforcement ∂Γᵏ(t)/∂fᵏ(t) is not available. The betterment scheme in Lemma 1 is adopted to cope with this problem in the following.
+
+**Logic skeleton.** Why a quantity is unavailable → the borrowed tool
+adopted to obtain it. It stands at the step of the derivation that needs the
+quantity (LS06 route c).
 
 **What transfers.** One sentence for the gap with its cause, one for the
 borrowed tool. Borrowed parts are "adopted" or "employed", not "proposed".
@@ -283,6 +337,10 @@ After (10): "where positive scalars βC and βG represent the learning rates."
 uᶠₚ(t) = g(νₚ₋₁(t)) (13).
 
 > where νp−1(t) is the regression vector containing the signals recorded during the previous trial.
+
+**Logic skeleton.** Purpose or input → a design choice with its reason →
+the equation in the form the method computes → each symbol's identity. This is
+the unit that presents every key equation (LS07).
 
 **What transfers.** Before an equation, one sentence gives its purpose or its
 input ("To", "Given"); a design choice that needs a reason gets one because
@@ -313,6 +371,11 @@ Impedance Control*, T-RO 32(5), 2016 (K16), §III, PDF p.3.
 
 > It is found that the above learning law has a simple formulation, which is developed based on the sensory feedback from the environment instead of modeling the environment.
 
+**Logic skeleton.** A special case in one sentence → the property
+announced → the theorem or proposition → at most two sentences of meaning →
+remarks for discussion and limits. It comes right after the construct it
+concerns (LS08).
+
 **What transfers.** A special case of a construct takes one "Note that"
 sentence and is not made a proposition; a property that matters is announced
 ("This is formalized in the following theorem") and proved. After a
@@ -336,6 +399,11 @@ sentences.
 | K16 s2 | What that kind of object permits (it can be incorporated in an optimization) |
 | K16 s3 | What the use of the result guarantees |
 | R13 s1–s2 | What the section does first and then, with the previous section's construct named as an input |
+
+**Logic skeleton.** The previous result stated by its kind → what that
+kind of result permits → the design of this section. The section does not
+repeat the paper's motivation, because the previous section's result is its
+reason (LS04, LS05).
 
 **What transfers.** When a section builds on a theorem or construct of the
 previous section, the first sentence states the previous result by its kind
@@ -390,6 +458,14 @@ equations:
 | (40) "where" | Each new block written from the original blocks and the added samples |
 | s4 "We can then formulate" | The algorithm's output, built from the new posterior |
 | s5 and Proposition 6 | The property the new set gives, announced and then proved |
+
+**Logic skeleton.** Base model and its prediction on the original data →
+the limit of that prediction → the designed data set, named → the prediction
+rewritten on that set → each new term defined → the algorithm's output from
+the new prediction → the property announced and proved. The data set comes
+right before the prediction it changes and the property right after the
+construct (LS04, LS08); the core construct is disclosed down to the formula
+that computes the prediction (LS07).
 
 **What transfers and what does not.**
 
@@ -487,6 +563,14 @@ the convergence speed."
 | "Then, let us define a novel predication error as" (45) | The quantity the learning law will use, built from the auxiliary terms |
 | "Note that Q can be calculated from" | That the construct uses measurable signals only |
 | "The combination of (44) and (45) yields" (46) | That the new quantity carries the weight error W̃ |
+
+**Logic skeleton.** The unknown left over by the previous subsection's
+derivation → the approximator → the purpose of the auxiliary terms → the terms
+→ the new error built from them → that it is computable → its relation to the
+weight error, derived from the equations → a remark for the forgetting factor.
+P05 §III-B opens from the unknown of §III-A (LS06 route c); why the new error
+improves convergence is left to Remark 6 after the proof, where its evidence
+is (LS08).
 
 **What transfers.** When an update needs an error that cannot be measured,
 the paragraph gives the purpose and introduces the auxiliary terms by their

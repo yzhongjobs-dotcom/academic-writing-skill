@@ -245,6 +245,7 @@ A cards use the author's current abstract selections and retained local illustra
 
 | 当前任务 | 优先卡片 | 主要层级与选择条件 |
 |---|---|---|
+| 摘要、贡献、Method 的逻辑提纲（先于英文） | [robotics-logic-skeletons.md](robotics-logic-skeletons.md)：LS01 提纲流程；LS02 摘要；LS03 贡献；LS04–LS09 Method | 整节→小节→段落三级中文提纲，每步注明依据与参照范文；作者确认后再按下列各行写英文 |
 | 整体思路与证据分工 | B01、B13 | 全文／Section：双组件与构造依赖；与作者已有思路核对，不强制相同章序 |
 | 摘要 | A06 默认语言锚点；A07 核心对象／验证实现；A02、A04、A05 主要参考；A01、A03、A08 按需补充 | Paragraph 至 Phrase／Word，并核对全文承诺；按本文贡献选择具体英文及信息取舍，不强制同一结构 |
 | 引言／文献段落组 | [B15 默认表达锚点；B16–B18 按需补充](robotics-introduction-examples.md#selection) | 整节任务、完整段落、连续句与具体表达：按作者任务、信息条件、性能目标或组件依赖选读正向实例，生成与复核使用同一材料 |
@@ -277,6 +278,8 @@ Use the common instructions above during generation and before delivery; select 
 **功能／定位。** [Fuzzy2023] *Fixed-Time Fuzzy Control of Uncertain Robots With Guaranteed Transient Performance*，PDF p.1／印刷页1041，Abstract 全段，首词 “In this article”；下接 Index Terms。TFS 31(3)，2023，DOI `10.1109/TFUZZ.2022.3194373`。完整摘要按空白分词约102词，供信息量比较，不是篇幅或句数规格。
 
 > In this article, an adaptive fixed-time fuzzy control scheme is proposed for an uncertain robot manipulator with user-defined performance. A novel symmetrical barrier Lyapunov function is designed based on the error conversion mechanism and the performance function such that the tracking errors will not violate the prescribed output constraints. A novel adaptive law is constructed and incorporated into the fixed-time controller design such that all the closed-loop signals can be bounded and achieve practical fixed-time convergence regardless of the initial conditions. Finally, the feasibility and superiority of the proposed scheme are demonstrated based on simulation and experimental studies using a Baxter robot.
+
+**Logic skeleton.** Method class, object and performance requirement in one sentence → construct 1 with its basis and the property it secures → construct 2 with the guarantee it gives → simulation and experiment. No background or gap sentence; each guarantee is named by type, with conditions left to the theorem (LS02).
 
 **组织与句法。** 首句把控制方案、对象和性能要求放在一起，没有长背景铺垫。接着以 `A … barrier Lyapunov function` 和 `A … adaptive law` 为具体主语，`is designed based on … such that …`、`is constructed and incorporated into … such that …`分别连接设计依据、设计动作与作用。最后从方法转到模拟和实机验证，不展开实验设置清单。两项设计各自承担不同保证，不是同一句性能宣传反复出现。
 
@@ -328,6 +331,8 @@ Use the common instructions above during generation and before delivery; select 
 
 **贡献与内容选择。** §I（PDF p.2／778）、§III.A–B（pp.3–5／779–781）和 §VI（p.10／786）支持两条设计及其系统整合：用 GMM 编码多示教数据、GMR 估计同一个 DMP 的非线性函数，使本文所比较的原始单示教方法无法整合的特征进入一个运动模型；为生成轨迹配备 RBFNN 自适应跟踪控制，补偿不确定动力学（正文以未知负载为例），使学习运动能够实际执行。DMP、GMM／GMR 和 RBFNN 是已有工具；多示教学习增强及生成—跟踪整合才是这里的贡献，时空缩放是所用表示的能力，不另算新算法。
 
+**Logic skeleton.** The system and its two duties → the borrowed representation and why it is chosen → the improvement and what it enables → the capability of the learned model → the controller and the role of its learning part → experiments. The order is the order of the Method sections; borrowed tools get their role only, and no proof sentence appears because the stability analysis is reused from [24] (LS02, LS08).
+
 **组织与句法。** 首句的 `considering both motion generation and trajectory tracking`提出系统的两项职责。接着 `DMPs are used to model …`先建立表示对象，`Each DMP`说明趋向目标的稳定运动基础；这为使用 DMP 提供理由，并为 `are integrated to improve the learning performance of the DMP, such that …`交代改进对象。该句把 GMM／GMR 的组合设计接到多示教特征利用，保留足以解释优势的信息，不展开密度估计与回归步骤。`The motion generated from the learned model can be scaled …`承接学习输出的能力，随后 `is designed … to track the trajectories generated from the motion model`把同一输出交给控制器；`Besides`的科学联系在这次交接。`In this controller`再把 RBFNN 的 `is used to compensate for …`定位到刚命名的控制器，说明它为何能处理实际执行中的动力学影响。明确的对象重复和普通用途句法维持连续论述；`During`定位示教阶段，不用模糊代词替代不同方法对象。
 
 **支持与范围。** §V（PDF pp.7–10／783–786）的两组 Baxter 实验分别检验负载下的神经控制与 DMP 模型的泛化、多示教学习，所以末句收束两条设计，保留平台而省去关节、负载数值和倾倒／画图流程。正文 §IV.C 有有界输入下闭环信号半全局一致有界、误差趋于不变集的分析，摘要未单列证明句；生成运动的稳定性质、实际跟踪分析和实机观察各有对象，不能由 `dynamic environments`推成任意扰动完全消除，也不能把实验当作无条件零误差保证。
@@ -343,6 +348,8 @@ Use the common instructions above during generation and before delivery; select 
 > This article presents an adaptive control method for dual-arm robot systems to perform bimanual tasks under modeling uncertainties. Different from the traditional symmetric bimanual robot control, we study the dual-arm robot control with relative motions between robotic arms and a grasped object. The robot system is first divided into two subsystems: a settled manipulator system and a tool-used manipulator system. Then, a command filtered control technique is developed for trajectory tracking and contact force control. In addition, to deal with the inevitable dynamic uncertainties, a radial basis function neural network (RBFNN) is employed for the robot, with a novel composite learning law to update the NN weights. The composite learning is mainly based on an integration of the historic data of NN regression such that information of the estimate error can be utilized to improve the convergence. Moreover, a partial persistent excitation condition is employed to ensure estimation convergence. The stability analysis is performed by using the Lyapunov theorem. Numerical simulation results demonstrate the validity of the proposed control and learning algorithm.
 
 **贡献与内容选择。** §I（PDF p.2／1011）明列三项：未知动力学下执行非对称相对运动任务的双臂神经控制框架；把权值估计误差信息引入更新律的复合学习，以改善估计性能；在该估计框架中引入 PPE，放宽传统 PE 要求。命令滤波、RBFNN、PPE 概念和局部激活性质都有既有来源，不因各占一句就成为本文发明的基础工具。§II.A 同页的一臂抓持物体、另一臂沿物体表面用工具运动，解释了相对运动区别及轨迹／接触力控制为何必要。
+
+**Logic skeleton.** Method class, task and difficulty → the setting that differs from the usual one → the decomposition → the borrowed controller and its use → the new learner → one mechanism sentence on why it works → the condition borrowed for convergence → the stability tool → simulation, stated as validity because only simulation exists. It follows the order of the Method and gives the mechanism for the core construct only (LS02).
 
 **组织与句法。** 首句用 `to perform … under modeling uncertainties`连接方法、对象、任务与难点；紧接的 `relative motions between … and …`把泛称双臂任务限定到真实区别。该区别决定 `The robot system is first divided into …`中的两种职责，继而由 `is developed for trajectory tracking and contact force control`交代实现目标，不展开坐标系、约束方程或滤波步骤。`to deal with … dynamic uncertainties`回接首句难点，RBFNN 的 `with … to update the NN weights`引出作者的学习律。下一句重复命名 `The composite learning`，用 `is mainly based on an integration of the historic data … such that information of the estimate error can be utilized …`把历史回归数据、估计误差信息和收敛作用连起来，兑现学习优势；§III.B（pp.6–7／1015–1016）的辅助误差构造及更新律(48)支持这条关系，摘要省去积分辅助量、遗忘因子和投影细节。随后 PPE 接到 `estimation convergence`，同时呈现条件放宽的贡献和估计结论的限定。最后 `The stability analysis is performed by using …`与 `Numerical simulation results demonstrate …`分别提供理论与数值支持；具体名词的重复维持对象身份，连接词不能替代这些技术关系。
 

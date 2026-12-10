@@ -10,15 +10,18 @@ expression of a concept).
 
 The cards are organized in three layers, as for the Introduction: the whole
 contribution block (K01–K03), a single contribution (K04–K08) and sentence and
-word choices (K09). Each card quotes complete original sentences, gives the
-function of each sentence and states what transfers. The scientific content of
+word choices (K09). Each card quotes complete original sentences, gives its
+logic skeleton (see LS03 of robotics-logic-skeletons.md), the function of
+each sentence and states what transfers. The scientific content of
 an exemplar never transfers; the author's own design, comparison and evidence
 replace it. Quotations only join layout line breaks and repair hyphenation.
 PDF pages count from the first page of the file.
 
 How to use the cards:
 1. Settle in Chinese what the contribution is: the design, the closest work
-   and the principle in which they differ, and the evidence for the effect.
+   and the principle in which they differ, and the evidence for the effect,
+   as LS03 of [robotics-logic-skeletons.md](robotics-logic-skeletons.md)
+   describes; the author confirms this outline before English is written.
    Every step of the logic the author confirmed appears in the draft, in the
    confirmed order, and nothing the author has not confirmed is added.
    Each step is carried by what it says, not by a sentence of its own: a step
@@ -70,6 +73,15 @@ paragraph in the PDF, is left out.
 | Item 2 | Algorithm: "is designed for" object "such that" information "could be integrated into" law "to improve" performance | design, mechanism and effect in one sentence |
 | Item 3 | Borrowed condition: "is introduced for" object "such that" requirement "can be relaxed" | the effect is a relaxed requirement |
 
+**Logic skeleton.** The preceding introduction paragraphs give each class of
+prior work its limit at the level of mechanism or assumption; this paragraph
+then positions the design against the two closest works on principle
+(assumed rigid grasp, PE versus PPE, tracking-error versus weight
+convergence), and the three items answer those limits one to one: framework,
+learning law, borrowed condition. The evidence matches each item: item 2 has
+the weight-error convergence of Theorem 1 and Remark 6, item 3 the argument of
+Remark 2 (LS03).
+
 **What transfers.** Comparisons with the closest works can sit in the
 paragraph before the list, so that each item states only the design and its
 effect. Each item is one sentence of 20 to 30 words with the design as subject,
@@ -93,6 +105,13 @@ Transient Performance*, TFS 31(3), 2023, §I, PDF p.2.
 | Item 2 s1 | law "is proposed such that" a property "can be proved" | the proved property |
 | Item 2 s2 | "Then," the assumption "in recent ... research [23]–[25] can be relaxed" | names prior work as the object of the change |
 | Item 3 | the system "can achieve" a performance "regardless of" a condition | the overall guarantee |
+
+**Logic skeleton.** The introduction runs three technical lines (approximator
+control, BLF constraints, finite or fixed time), each ending with what this
+paper does on that line; the three items answer them in order. The comparison
+with prior work sits at the level of an assumption ("they assume it, we prove
+it"), and its evidence is the proof, discussed again in Remark 2 after it
+(LS03, LS08).
 
 **What transfers.** When an item must name prior work, the cited work is the
 object of the change (an assumption that is relaxed, a requirement that is
@@ -118,6 +137,12 @@ Movement Primitives*, TNNLS 30(3), 2019 (P17), §I, PDF p.2.
 | s4 | "In contrast to [3] and [25] which considered only ...", the paper's design and what it compensates | principle-level contrast |
 | s5 | "This design enables" the robot to | the effect |
 
+**Logic skeleton.** The framework and what it joins → the closest work
+acknowledged as similar → its cost, as a fact about how its stability is
+obtained → the difference in scope (motion modelling only versus generation
+plus tracking) → the effect, supported by experiments only and therefore
+stated qualitatively (LS03).
+
 **What transfers.** Similarity first, then the difference in what each work
 covers, then the effect with "This design enables". Usable when the venue or
 the author prefers a paragraph to a numbered list.
@@ -140,6 +165,14 @@ Systems*, RA-L 1(1), 2016 (C01), §I, PDF p.1.
 | s1 | The aim: two advantages joined |
 | s2 | "In contrast to [x] which are based on" their principle, "we propose" a structure as the main clause; C01 names the paper's principle in a second which clause, and when the paper's design is defined by what it does, that function follows "is developed to" instead (see the realization) |
 | s3 | "this allows to" the effect "while ensuring" the guarantee |
+
+**Logic skeleton.** The aim → the closest works by their principle, the
+design by its principle → the effect with the guarantee. Before this
+paragraph C01 has stated what the closest works cannot do (their closed loop
+is complicated and the impedance hard to specify); the contribution therefore
+only needs to set principle against principle. The guarantee ("ensuring
+passivity") is backed by Proposition 1 and Theorem 1, and the experiment
+compares against classical impedance control (LS03).
 
 **What transfers.** The contrast clause holds only the closest work's
 principle. The paper's design is the subject of the main clause,
@@ -186,6 +219,10 @@ version (T01), §I, PDF p.2.
 **Function.** s1 states the new view of the problem with "formulating A as B
 rather than C"; s2 names the framework and the two fields it joins.
 
+**Logic skeleton.** The gap from the preceding paragraph → the problem
+formulated anew → the framework that solves the new formulation. The new
+formulation is the contribution, so it comes before the method's name.
+
 **What transfers.** When the advance is a change of viewpoint, say which
 problem the task is formulated as. "Rather than" is acceptable here because it
 contrasts two formulations, not two defensive readings.
@@ -200,6 +237,10 @@ Motor Adaptation*, IJRR, preprint (T03), §1, PDF p.2.
 **Function.** s1 names the method; s2 admits its source ("an elaborated
 version of DR"), states the upgrade with "leveraging ... instead of ..." and
 keeps the source's merit with "while also retaining".
+
+**Logic skeleton.** The method named → its lineage (an elaborated version
+of an existing method) → what it changes → what it keeps. The comparison is
+on the information the method uses (instance-aware versus parameter-blind).
 
 **What transfers.** For an improvement of an existing method, an honest
 lineage reads as stronger than a claim of complete novelty: source, upgrade,
@@ -217,6 +258,11 @@ Ultrasound Scanning Using Discrete Differential Geometry*, RA-L 7(3), 2022
 means ("relying solely on ... augmented by ..."), the guarantee as a participle
 ("inherently guaranteeing").
 
+**Logic skeleton.** The contrast class → the method and its scope → the
+means → the guarantee that follows from the construction. The guarantee needs
+no separate evidence sentence because it is a property of the construction
+proved in the Method.
+
 **What transfers.** A guarantee that follows from the construction itself can
 close the sentence as a participle phrase.
 
@@ -227,6 +273,11 @@ Predictive Control for Force-Modulated Manipulation*, T-RO 39(5), 2023 (Wij),
 §I, PDF p.2.
 
 > Instead of solving a large-scale optimization in a holistic way, we propose a distributed optimization framework inspired by works from the legged locomotion community [39], [40], [41], [42], [43], but employ a different way for decomposing the original problem given the soft manipulation task.
+
+**Logic skeleton.** The alternative way of solving the problem → the
+proposed framework with its real source → the point where it departs from
+that source, given the task. The novelty is placed on the departure, not on
+the borrowed idea.
 
 **What transfers.** A real source of inspiration is named, and the difference
 follows at once with "but employ a different way for". Use "inspired by" only
