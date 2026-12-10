@@ -153,7 +153,10 @@ separate short sentence. This is the pattern for a contribution that must name
 the closest work; when the closest works are of two kinds, the contrast clause
 names the principle they share. When they share only an outcome, the
 clause may state it as a fact (for example, that they guarantee only local
-stability). The source's "this allows to" is written as
+stability). When the design's function is itself the guarantee, the effect
+sentence states what the guarantee allows, as C01 s3 states what passivity
+allows ("this allows to easily tune the mechanical impedance while ensuring
+passivity"), not the guarantee again. The source's "this allows to" is written as
 "this allows X to".
 
 **Author-approved realization (TCYB revision, contribution (i)).** Imitating

@@ -119,7 +119,8 @@ revisions, and they work through the examples, not as a checklist.
 11. A Method subsection opens with the existing practice or method class, then a
     purpose clause and the proposed design, in three or four sentences of about
     50 to 80 words. It addresses a class of methods rather than one paper, and
-    "inspired by" is used only for a real source.
+    "inspired by" is used only for a real source. A section that builds on the
+    previous section's result opens from that result instead (M12).
 12. A sentence reads as high-level when it states the insight behind the
     mechanism: the subject is the method or concept, and the verb says what it
     does.

@@ -126,7 +126,7 @@ references:
       path: references/introduction.md
     - condition: rebuilding related work as topic synthesis
       path: references/related-work.md
-    - condition: writing method sections, pipeline modules, module motivation, technical advantages
+    - condition: writing method sections, pipeline modules, module motivation, technical advantages; a robotics-centred Method uses the robotics Method cards reached from the robotics task index instead
       path: references/method.md
     - condition: planning/writing experiments around baselines, ablations, metrics
       path: references/experiments.md

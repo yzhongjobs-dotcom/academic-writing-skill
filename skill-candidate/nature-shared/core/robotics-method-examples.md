@@ -206,9 +206,9 @@ traditional practice of the class, in three sentences of about 50 to 80
 words. The conflict is a fact (of the task or of the mechanism), and the last
 sentence names the design by its equation number.
 
-**Author-approved realization (TCYB revision, §III-B opening, 2026-11-25).**
+**Author-approved realization (TCYB revision, §III-B opening, 2026-11-25; the learning law is (17) in the final numbering of 0869dd5).**
 
-> In existing ILC methods such as [18] and [6], the impedance parameters are updated with fixed learning rates. However, a fixed learning rate can hardly balance learning efficiency and update stability. In our proposed method, the update in (15) is scaled by an adaptive moment-based optimization strategy inspired by AdamW [25].
+> In existing ILC methods such as [18] and [6], the impedance parameters are updated with fixed learning rates. However, a fixed learning rate can hardly balance learning efficiency and update stability. In our proposed method, the update in (17) is scaled by an adaptive moment-based optimization strategy inspired by AdamW [25].
 
 ### M05｜A new construct introduced from an insight (C01)
 
@@ -293,10 +293,12 @@ clause with a citation; after the equation, one where clause gives each
 symbol's identity, with its value or the reason for it when the text needs
 them. What several parts form together is named in the construction sentence
 before the equation, as C01 s7 says what the augmented state can do (M05); the
-where clause does not add it. A new construct is named by its role in that
-sentence ("the following auxiliary term", "a time–iteration memory") and its
-symbol appears first in the equation; a relation that uses the symbol comes
-after the equation, as in M15. Data from a previous trial or iteration are
+where clause does not add it. A new construct is introduced once. The
+sentence before its equation names it by its role and may give its symbol, as
+L03 does ("We denote this cost function as Γ(t)") and R13 does ("we denote
+the novel demonstration set as D̄"); P05 leaves the symbols to the equation
+(M15). A relation the reader needs before the equation goes into that
+sentence; a relation derived from the equation comes after it. Data from a previous trial or iteration are
 identified in the where clause only by where they come from.
 
 ### M10｜After a result: one sentence of meaning, remarks for discussion (K16, R13, L03)
@@ -410,7 +412,7 @@ conditioning set to the learning law), with the reason in the author's words:
 | Rejected draft | Author's reason | What the approved version does instead |
 |---|---|---|
 | "To preserve this information" | names the object by "this" (2026-11-25, with "Such recency weighting" and "thus form" in the same draft) | "To preserve the impedance information propagated by the ILC recursion": the object is named |
-| Four sentences: the learner's prediction is a posterior mean conditioned on its samples; therefore the ILC recursion is embedded by constructing the conditioning set; the previous-iteration block forms the iteration dimension; the sliding window forms the time dimension | "not high-level" (2026-12-09 14:19): basics of the borrowed learner are repeated after the opening, each part gets a dimension label, and explanation replaces the mathematics | One construction sentence: a purpose clause, then the prediction conditioned on the concept, which is formed by its two parts; the equation carries the indices, and the opening has already given the reason |
+| Four sentences: the learner's prediction is a posterior mean conditioned on its samples; therefore the ILC recursion is embedded by constructing the conditioning set; the previous-iteration block forms the iteration dimension; the sliding window forms the time dimension | "not high-level" (2026-12-09 14:19): basics of the borrowed learner are repeated after the opening, each part gets a dimension label, and explanation replaces the mathematics | One construction sentence: a purpose clause stating what the set preserves (not a repeat of the opening's design sentence), then the prediction conditioned on the concept, formed by its two parts, each named by what it is rather than by its role; the equation carries the indices, and the opening has already given the reason |
 | "Unlike the SOGP in [6], which maintains its samples by novelty, fast-AGP conditions the prediction on a sliding window of the latest samples. This window is extended to a time–iteration memory by introducing the previous-iteration samples into the conditioning set:" | write directly how fast-AGP is used, not how it is used originally and then extended (2026-12-09) | The construction sentence states the paper's own use only |
 | "Therefore, the update in (15) starts from a locally informed impedance prediction rather than from a single previous-iteration value."; "The ILC then starts each impedance update from this prediction." | the wording and the logic read oddly (2026-11-25 05:36) | One derivation lead-in: "Using the posterior means in the ILC law in (12), we obtain the impedance learning law as follows:" |
 
