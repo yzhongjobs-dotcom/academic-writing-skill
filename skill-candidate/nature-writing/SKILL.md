@@ -122,21 +122,6 @@ shared integrity and terminology rules, and current venue requirements. If a
 generic or Nature-style suggestion conflicts with a necessary technical
 condition or a verified manuscript fact, preserve the condition or fact.
 
-For robotics or control papers written or revised part by part with the
-author (Method, Appendix, algorithm box, contributions, Abstract, Conclusion,
-or revisions of an existing Introduction), first load
-`../nature-shared/core/robotics-paper-workflow.md` and follow its steps for
-each part: locate, read settled content, find exemplars, confirm a Chinese
-logic skeleton, write, self-check, independent review, report, write in.
-Within it, load as needed:
-`../nature-shared/core/robotics-method-section.md` for Method, Appendix and
-algorithm box; `../nature-shared/core/robotics-contributions-abstract.md` for
-contributions, the Abstract, the Introduction's method paragraph and the
-Conclusion; `../nature-shared/core/robotics-expression-ledger.md` for every
-English sentence and the self-check. These files apply together with
-`robotics-main-text.md` and do not replace the robotics Introduction files for
-a new Introduction.
-
 For `task=submission-package`, follow `static/fragments/task/submission-package.md` and `references/submission-package.md` instead. Build the deliverable matrix and readiness audit; do not force manuscript paragraph architecture onto administrative submission materials.
 
 If essential evidence or boundary is missing, write a placeholder and list it under `Assumptions or missing inputs:` instead of inventing content.
