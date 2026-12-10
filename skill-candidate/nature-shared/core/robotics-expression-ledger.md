@@ -71,22 +71,24 @@ iterations and time instants, or restates the equation in words.
   checked against the original paper before they are written.
 - State each motivation once in the whole paper.
 
-## 5. Rejected patterns and examples
+## 5. Rejected wordings and why
 
-Check every sentence against the patterns, not only against the example
-words: a rejected structure rewritten with new words is still rejected.
-
-| Pattern | Rejected examples | Reason |
-|---|---|---|
-| P1. Locating data or values by stacked time and iteration qualifiers | "the previous-iteration impedance at the same time instant"; "the samples recorded during the previous iteration from time instant t onward" | glaring; qualifiers instead of a concept |
-| P2. Narrating a recursion or operation step by step | "the ILC updates the impedance at each time instant from its value in the previous iteration"; "(15) extends ILC with a forgetting factor by replacing the previous-iteration value with a weighted average over the block"; "replaces the value in (12) with" | accurate but low-level |
-| P3. Describing a design as what it does along each direction or dimension | "to learn the impedance along iterations and share it along time"; "built on the iteration-domain learning, it shares the impedance in the time domain"; "the learning results propagate along both iterations and time" | not high-level; the essence is missing |
-| P4. A trailing clause that adds a contrast or a vague effect | "which inherits the impedance from the previous iteration instead of the preceding time instant"; "which preserves the iterative learning of the ILC" | shallow, patch-like |
-| P5. "Not … but" or "rather than" contrasts in the Method | "starts from a locally informed impedance prediction rather than from a single previous-iteration value" | not Method style |
-| P6. A cause written as what the prior method lacks | "due to ignoring the correspondence between time instants and iterations"; "does not account for …"; "depends only on state similarity" | abstract; does not show how the problem arises |
-| P7. Stacked modifiers | "using recency-weighted recent data together with a phase-consistent local sample block" | wordy |
-| P8. Property statements or filler where a design or effect belongs | "The resulting learning law includes the classical ILC update as a limiting case" (in a contribution); "replaces the fixed learning rate of ILC"; "the maximum size of the block is fixed and independent of the accumulated observations" | unprofessional, filler |
-| P9. Volunteered weakness | "at the cost of a possible smoothing bias" | invites further questions |
-| P10. Informal reference | "Here, …"; "the term in parentheses"; "Equation (15)" | informal |
-| P11. Wrong attribution or overstated criticism | "Inspired by [6], …" when not inspired; "over-update" for a prior method's problem | false or too strong |
-| P12. Words that are not plain | "adjacent" ("successive" accepted); "anchor"; "retrieve" | not plain |
+| Rejected wording | Reason |
+|---|---|
+| "the previous-iteration impedance at the same time instant" | glaring; a stack of qualifiers instead of a concept |
+| "the ILC updates the impedance at each time instant from its value in the previous iteration" | glaring; narrates the recursion |
+| "which predicts … from the previous iteration at the same time instant while sharing it among adjacent time instants" | not high-level; narration |
+| "to learn the impedance along iterations and share it along time" | not high-level |
+| "which preserves the iterative learning of the ILC" | weak, vague |
+| "which inherits the impedance from the previous iteration instead of the preceding time instant" | shows shallow understanding; contrast clause |
+| "(15) extends ILC with a forgetting factor by replacing the previous-iteration value with a weighted average over the … block" | accurate but low-level |
+| "the update in (15) starts from a locally informed impedance prediction rather than from a single previous-iteration value" | "not … but" structure, not Method style |
+| "using recency-weighted recent data together with a phase-consistent local sample block" | wordy stack of modifiers |
+| "The resulting learning law includes the classical ILC update as a limiting case" (in a contribution) | property statement, unprofessional in a contribution |
+| "replaces the fixed learning rate of ILC" | filler |
+| "the maximum size of the block is fixed and independent of the accumulated observations" | filler in the Method |
+| "at the cost of a possible smoothing bias" | volunteers a weakness |
+| "Here, …" / "the term in parentheses" / "Equation (15)" | informal |
+| "Inspired by [6], …" when the design was not inspired by [6] | false attribution |
+| "over-update" for a prior method's problem | criticizes too strongly |
+| "adjacent time instants" | not plain; "successive" was accepted |

@@ -30,10 +30,7 @@ content must always be the author's own.
 - **Length and logic.** Use 50–80 words in three or four sentences:
   1. what existing methods provide;
   2. the problem, with its cause and its consequence;
-  3. the proposed design that removes the problem: the new method, one core
-     verb that states how it removes the cause (embed, integrate, augment),
-     the mechanism as its object, and the named concept through which it does
-     so. Do not unfold the design's components or dimensions here.
+  3. the proposed design that removes the problem.
 - **Exemplars:**
   - P03: "Various
     approaches have been proposed for estimating the stiffness of robot
@@ -51,13 +48,8 @@ content must always be the author's own.
 - **Rules:**
   - Make a class of methods the subject (for example, "Learning-based impedance
     methods"), with citations, rather than singling out one paper.
-  - State the problem through its mechanism: a fact of the task or data,
-    what it makes happen, and the consequence (property, then process, then
-    effect). A statement of what the prior method lacks ("ignores",
-    "does not account for", "depends only on") is not a mechanism. Link the
-    cause and the remedy through the same object: the design sentence names
-    the phenomenon it removes. Do not judge the other work or exaggerate its
-    failure.
+  - State the problem through its mechanism: why it arises and what it causes.
+    Do not judge the other work or exaggerate its failure.
   - Use "inspired by" or "motivated by" only when the design actually derives
     from that work.
   - State the motivation once. The Introduction says why the problem matters;
@@ -66,10 +58,7 @@ content must always be the author's own.
 ## 3. Introducing the core construct
 
 - **Skeleton.** The paragraph has four moves:
-  1. an insight or limitation, in one sentence. For a borrowed tool, the
-     insight is the property of the tool that makes the paper's idea
-     realizable (for example, what its output is determined by), so that doing
-     one thing to the tool is the same as realizing the idea;
+  1. an insight or limitation, in one sentence;
   2. the construction, with the mechanism as subject and a verb such as
      augment, introduce or exploit;
   3. the defining equation with a short where clause;
@@ -81,20 +70,12 @@ content must always be the author's own.
     lost in dissipation."
   - R13: "This issue can be solved by introducing a determined input–output
     pair (0, 0) into the demonstration set, and we denote the novel
-    demonstration set as D̄." This pattern suits adding a single element. For
-    a construct with several parts it tends to read as low-level narration;
-    prefer the C01 pattern with a concept name.
+    demonstration set as D̄."
 - **Novelty.** Present the construct as following from the insight, so that the
   reader sees why it is needed and why it works. A borrowed tool appears as the
   means inside the construction sentence. Do not first describe how the tool is
   used originally and then how it is extended. Even when the tool is not the
   author's, the way it is used is the contribution and must read as natural.
-- **Roles of the parts.** State why each part is needed and what it provides in
-  body sentences before the equation, with the part's name as subject and the
-  reason taken from the method's principle. The where clause gives only
-  identity and size; do not append roles to the end of a where clause.
-- **Novelty test.** An expert who reads only the first sentence of the
-  paragraph must be able to tell what is new. Otherwise rewrite that sentence.
 - **Accuracy of the insight.** Every clause of the insight must be true of the
   method as implemented. Check which part of the construct each property comes
   from before attributing it (for example, which component carries

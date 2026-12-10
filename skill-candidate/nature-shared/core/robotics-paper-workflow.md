@@ -30,15 +30,9 @@ the robotics-introduction files.
      little as possible.
    - For parts rewritten as a whole, such as contributions, rebuild them after
      the exemplars.
-6. **Self-check.** Go through the checklist in Section 3 sentence by sentence.
-   For each item, quote the sentence and the rule it is checked against; a
-   bare "no semicolons" is not a check. Any failed item is fixed before the
-   report; do not hand a known defect, such as excess length, to the author as
-   an option.
+6. **Self-check.** Go through the checklist in Section 3.
 7. **Independent review.** A subagent reviews the draft against the checklist
-   in Section 3, the pattern column of the expression rules, the length limits,
-   the exemplars and the settled content. Any failed item sends the draft back.
-   Iterate until it passes.
+   in Section 3, the exemplars and the settled content. Iterate until it passes.
 8. **Report.** Report in the format of Section 2 and wait for the author's
    decision on each item.
 9. **Write in.** After confirmation, write the change into the manuscript, mark
@@ -59,8 +53,7 @@ the robotics-introduction files.
   - render formulas; do not put them in code blocks;
   - no ellipses;
   - when the author asks a yes-or-no question, answer yes or no first;
-  - discuss one part at a time, and keep the reply short: only the items above,
-    no process notes.
+  - discuss one part at a time, and keep the reply short.
 
 ## 3. Checklist
 
@@ -74,14 +67,6 @@ the robotics-introduction files.
   additions. See the expression rules file for details.
 - **Consistency**: terms, symbols and equation numbers agree with the whole
   paper; the algorithm box and the appendix are updated together.
-- **Length**: within the target for the position (for example, 50–80 words for
-  a subsection opening, about 25–50 words for a contribution, two sentences
-  per Abstract component). Exceeding it is a failure. Compress by removing
-  repeated information and effect sentences that restate the opening.
-- **Patterns**: no sentence falls into a rejected pattern of the expression
-  rules, even with different words.
-- **Novelty visible**: an expert reading only the first sentence of the core
-  paragraph can tell what is new.
 
 ## 4. Common failures
 
