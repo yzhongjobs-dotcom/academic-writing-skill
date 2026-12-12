@@ -7,7 +7,7 @@ claim. Sentence patterns and word choice come later, from
 [robotics-method-examples.md](robotics-method-examples.md),
 [robotics-contribution-examples.md](robotics-contribution-examples.md) and the
 A cards of [robotics-writing-examples.md](robotics-writing-examples.md), once
-the author has confirmed the outline.
+the outline has passed LS01.
 
 Each pattern below was found at the same position in several papers. A count
 ("7 papers", "10/20") is of the papers in the logic study that show it; a variant is listed with
@@ -21,9 +21,11 @@ first page of the file.
 
 ## LS01｜The outline workflow
 
-Write three outlines in Chinese, one level at a time, and get the author's
-confirmation of each before writing the next level; English is written only
-from a confirmed paragraph outline.
+Write three outlines in Chinese, from the section down to the paragraph. The
+author confirms two things: the core contribution (what is new, against the
+closest work, on which principle) and the section outline. The subsection and
+paragraph outlines are self-reviewed and carried through to English without
+waiting; a scientific question the material cannot settle is still raised.
 
 1. **Section outline.** The subsections in order; for each, the one question
    it answers, the quantity it produces and which earlier quantity it needs
@@ -33,15 +35,24 @@ from a confirmed paragraph outline.
    M12, requirement 11), the steps from what is given to the update law or result,
    the equations in order, and for each equation what is said before it and
    after it (LS06, LS07).
-3. **Paragraph outline.** For each paragraph: its function, the steps it
-   carries, the level it goes down to, and the equations it contains.
+3. **Paragraph outline.** For each paragraph: the core point the reader should
+   accept after reading it, then its sentences in order, each with what it adds
+   toward that point and what it takes up from the sentence before; the level it
+   goes down to, and the equations it contains.
+
+**Self-review of an outline.** Read it as a critical expert who sees it for the
+first time. At each step, ask what this reader would ask next and whether the
+next step answers it; whether the paragraph still makes its point without the
+step; and whether the design has become the natural answer by the time it
+appears. Rework the steps until the argument persuades, then write.
 
 Every step of every outline carries two tags:
 - **Evidence:** where the claim comes from — 代码 (file or function), 证明
   (lemma, theorem or appendix step), 实验 (figure, table or number), or 文献
   (a cited source for a borrowed module). A step with no evidence is either
   removed or raised with the author as an open question; it is not written as
-  a claim.
+  a claim. A reason or consequence that follows from the material is derived and
+  written into the outline; what the material cannot settle becomes a question.
 - **Reference:** the pattern of this file and the exemplar paper and position
   it follows (for example "LS05(b), G05 III-B"). When the outline departs from
   the common pattern, it names the variant and the paper that uses it.
@@ -75,7 +86,8 @@ through the algorithm, not a list of advantages.
    principle — an assumption or a requirement removed — not with a named paper
    and not with numbers (G02 "does not require repeating the interaction with
    the environment in time", p.1; G01 IE versus PE; T02 versus learning that
-   relies on sample completeness; G08 versus fixed speed per iteration).
+   relies on sample completeness; G08 versus fixed speed per iteration). When
+   one sentence covers several classes, the stated difference holds for each.
 5. One guarantee sentence naming the type of result and the tool, not its
    conditions (G07, G08, G05, Fuzzy2023); papers whose theory is borrowed or
    absent leave it out (G04, P03, P17).
@@ -94,7 +106,9 @@ with its distinguishing property (K16: five problem sentences, one
 prior work at the level of its mechanism or assumption, and the
 contributions answer those limitations one to one (P03, P05, T02, G10, G07,
 Fuzzy2023, R13: 7 papers with an explicit list; G01, G02, G03, G09, K16, L03,
-P17 give the same mapping in the last introduction paragraphs).
+P17 give the same mapping in the last introduction paragraphs). Each class the
+introduction criticizes is therefore answered by a contribution, and a class
+that no contribution answers is presented as background.
 
 Each contribution carries:
 - **What is new**, named by what the construct is and does (the level of the
@@ -106,7 +120,9 @@ Each contribution carries:
   versus weight convergence; Fuzzy2023 "the assumption that the weight
   estimation is bounded … can be relaxed", p.2). A borrowed tool is
   "introduced" or "employed"; the novelty is placed on how it is used (P05
-  contribution 3, P03 BLF, C01 energy tank, G10 Remark 2).
+  contribution 3, P03 BLF, C01 energy tank, G10 Remark 2). The difference is
+  stated against the closest work, so a property that the borrowed tool already
+  has is credited to the tool.
 - **Evidence of the matching type**: a "guarantee" or "ensures" claim has a
   theorem; an "improves" or "faster" claim has a comparison against the
   criticized class (G02 against time-based ILC, G08 against [22], [23], K16
@@ -234,7 +250,9 @@ either one theorem after the last update law (P05, G01, G02, G03, G08, T02) or
 one per design subsection (G06, P03, C01). A long proof goes to the appendix
 (K16, L03, G03, G07, G08, P03); a short one stays (P05, G01, G02, R13).
 Analysis tools and borrowed lemmas are stated before the design, in the
-preliminaries.
+preliminaries, in general notation, so that they use no quantity the design
+defines later (L03 III-A); a lemma about the design's own quantities follows
+their definition.
 
 **After a theorem:** one sentence or a short subsection on what the result
 means, special cases, and what it does not guarantee (K16 scalar examples,

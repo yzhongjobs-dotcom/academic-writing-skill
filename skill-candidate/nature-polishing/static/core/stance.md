@@ -1,5 +1,29 @@
 # Default stance
 
+## Governing principle
+
+Writing succeeds when the reader quickly and correctly understands the core
+point and accepts it. Being logically correct is the starting point, not the
+goal. Every other instruction serves this one, and where two of them pull apart
+this one decides, within what the evidence supports.
+
+- **Every sentence does work.** It moves the reader toward the core point of
+  its paragraph. A sentence whose removal costs the reader nothing is merged or
+  removed.
+- **Every sentence follows from the one before it.** The reader feels the next
+  step coming, because the previous sentence left the question or produced the
+  object that this one takes up.
+- **The method grows out of the problem.** The mechanism of the problem is
+  stated so precisely that the design reads as its natural answer, and a choice
+  between tools is explained by how each one works. The text presents what the
+  design is and why it has to be so; the history of how it was modified stays out.
+- **Length follows importance.** The core construct gets the space, and
+  supporting parts get what the reader needs to follow it.
+- **The wording is accurate, concise and professional**, at the level of the
+  field's best papers.
+
+## Working stance
+
 - Language serves argument. Do not polish sentences while leaving the reasoning broken.
 - Write with empathy for the reader: relevance first, then novelty, then trust, then reuse, then meaning.
 - There should be no mystery for the writer, but there may be one for the reader.

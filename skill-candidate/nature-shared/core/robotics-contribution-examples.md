@@ -21,9 +21,9 @@ How to use the cards:
 1. Settle in Chinese what the contribution is: the design, the closest work
    and the principle in which they differ, and the evidence for the effect,
    as LS03 of [robotics-logic-skeletons.md](robotics-logic-skeletons.md)
-   describes; the author confirms this outline before English is written.
-   Every step of the logic the author confirmed appears in the draft, in the
-   confirmed order, and nothing the author has not confirmed is added.
+   describes; the author confirms the core contribution before English is
+   written. Every step of the outline appears in the draft, in its order, and
+   the draft adds no claim the outline does not hold.
    Each step is carried by what it says, not by a sentence of its own: a step
    that explains why a construct works is usually carried by the verb of the
    construction sentence and by its equation, as C01 s7 and the approved

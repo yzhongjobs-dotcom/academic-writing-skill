@@ -61,11 +61,15 @@ validity alone does not justify a departure from the author's requirements.
 These requirements come from the author's own words during a journal revision;
 the Chinese source record with dates is `../../../正文写作补充要求.txt`. They
 apply to abstracts, contribution statements, Method sections and local
-revisions, and they work through the examples, not as a checklist.
+revisions, and they work through the examples, not as a checklist. They carry
+out the governing principle in the loaded `static/core/stance.md`: each sentence
+helps the reader understand and accept the core point.
 
 **Content**
 1. Settle the scientific content and logic of the current part first, in a few
-   Chinese sentences, and write English after the author confirms them. The
+   Chinese sentences, and then write English. The author confirms the core
+   contribution and the section outline; the levels below are self-reviewed
+   (LS01 in robotics-logic-skeletons.md). The
    logic is complete when it says how the problem arises, what it leads to and
    how the proposed design resolves it.
 2. Accuracy comes first, and packaging works within it. Every claim rests on

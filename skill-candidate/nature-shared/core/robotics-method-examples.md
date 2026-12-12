@@ -21,9 +21,9 @@ pages count from the first page of the file.
 How to use the cards:
 1. Write the Chinese outlines of the section, the subsection and the
    paragraph, in that order, as [robotics-logic-skeletons.md](robotics-logic-skeletons.md)
-   (LS01) describes, and have each confirmed by the author before English is
-   written. Every step of the logic the author confirmed appears in the draft,
-   in the confirmed order, and nothing the author has not confirmed is added.
+   (LS01) describes; the author confirms the section outline, and the levels
+   below are self-reviewed. Every step of the outline appears in the draft, in
+   its order, and the draft adds no claim the outline does not hold.
    Each step is carried by what it says, not by a sentence of its own: a step
    that explains why a construct works is usually carried by the verb of the
    construction sentence and by its equation, as C01 s7 and the approved
