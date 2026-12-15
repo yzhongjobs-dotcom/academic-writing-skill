@@ -1,0 +1,225 @@
+
+IV. SIMULATION EXPERIMENTS
+A. Real-Sim simulation setup
+A real-sim setup is established for the simulation experi-
+ments (see Fig. 2). During each task, the human demonstrator
+adjusts the hand pose to guide the simulated robot hand to
+complete the task under the visual feedback. A camera (Intel
+RealSense F300) is used to capture the depth images of the
+human hand, based on which the desired robot hand pose can
+be estimated via the TeachNet model3. The virtual Shadow
+Motor Hand in the Gazebo simulator with the ODE engine
+2Let the derivative of the cost equal to zero to obtain the updating laws
+˙θk, ˙θd, and ˙θv. For simplicity, we omit the detail in this paper.
+3https://github.com/TAMS-Group/TeachNet_
+Teleoperation
+720
+ 
+
+=== PDF PAGE 5 ===
+Fig. 5: The initial and ﬁnal conﬁgurations during the opening-door
+task from the (a) side and (b) top view, respectively.
+Fig. 6: (a) The upper row shows the normalized angle changes of
+the door with respect to the word frame, the lower row represents
+the general trend of the changes of the demonstrated joint angles
+from TeachNet. For the sake of better visualization, the door angles
+are normalized to [0, 1], and joint angles of the robot are reduced
+to one dimension using PCA. (b) shows the positions of the contact
+points under the position (upper row) and force (lower row) control
+modes.
+is utilized for our experiments, based on the ROS package4
+provided by the Shadow Robot Company. This robot hand
+is equipped with ﬁve ﬁngers, i.e, the thumb (TH), the ﬁrst
+ﬁnger (FF), the middle ﬁnger (MF), the ring ﬁnger (RF), and
+the little ﬁnger (LF). TH and LF have ﬁve DOFs each, and
+the other three ﬁngers have four DOFs each. Moreover, the
+wrist joint has another two DOFs. In our usage, the Shadow
+robot hand is torque-controlled under the TEACH mode. The
+simulation environment is run on the Ubuntu 18.04 system
+with a CPU Intel Core i5-8500 and a NVIDIA 1050 Ti GPU.
+The average updating time at each time step is 0.036s.
+B. Experimental results
+To validate whether the proposed adaptive force control
+could yield better performances, we compare the proposed
+force control with position control on four tasks i.e., grasp-
+ing, opening-a-door, turning-a-cap, and touching-a-mouse.
+The experimental video is available at https://www.
+youtube.com/watch?v=xL9BvPGIKxE.
+Under the position control mode, the position commands
+from TeachNet model are directly used to control the robot
+4https://github.com/shadow-robot/sr_core
+Fig. 7: The screenshots of the turning-a-cap task. (a), (b) and (c)
+denote the initial, middle and ﬁnal conﬁgurations.
+Fig. 8: The online learned compliant proﬁles including stiffness
+(stiff.) and feedforward (FF) force along the execution of the joint
+angles in the turning-a-cap task. All the proﬁles are reduced to the
+2D space using PCA, the ﬁrst and second components shown in (a)
+and (b), respectively. The reference and real curves mean the joint
+angles estimated from the TeachNet and collected from the robot
+hand, respectively.
+hand. Notely, while virtual environments are dominated by
+physics (e.g. object weights and surface frictions) the absence
+of the force feedback makes the tasks rather challenging [31],
+as even slight inaccuracies on joint angles from TeachNet
+may result in failure interactions.
+Grasping task: In this task, the robot hand is controlled
+to grasp four objects through teleoperation by a human
+demonstrator, i.e., a cube wood, a cylinder wood, a can,
+and a ball. Three ﬁngers (i.e., TH, FF and LF) are used
+during the grasping process. The grasping strategy is as
+follows: ﬁrst, the demonstrator guides the thumb to contact
+the target object; Then, the thumb slightly adjusts the pose
+of the object in the hand space; ﬁnally, the other two ﬁngers
+contact the object and thus grasp the object stably. The ﬁnal
+grasping conﬁgurations for grasping these four objects with
+the adaptive force control are shown in Fig. 3. Conversely,
+the position control mode easily causes unstable behaviours
+after the initial contact, hence resulting in grasping failures.
+The unstable behaviours are mostly oscillations between the
+hand and the object in the simulation due to the contact
+force’s rigidity, see Fig. 4 as an example.
+Opening-a-door: The second task is that the human
+demonstrator guides the robot hand to open a door by pulling
+the handle in the x direction. All these ﬁve ﬁngers are used
+in this task. Since the base and the wrist of the Shadow
+721
+ 
+
+=== PDF PAGE 6 ===
+Fig. 9: The positions of the contact points in the x−z plane during
+the turning process, under the (a) position control and (b) adaptive
+force control modes, respectively.
+hand are ﬁxed, we can only rely on the ﬁngers’ interaction
+with the handle to open the door. We ﬁnd that the robot
+can open the door smoothly, with the proposed adaptive
+force control strategy, as depicted in Figs. 5 and 6. On the
+other hand, under the position mode, the teleoperator only
+can occasionally open the door and fails to make the door
+open as wide as under the force control mode. Fig. 6(b)
+shows the positions of the contacts between the robot hand
+and the door handle in the x −y plane. Under the adaptive
+force control mode, we can see the contact points are almost
+evenly distributed along the x axis, which suggests the stable
+interaction between the robot hand and the handle during
+the execution of the task. This maybe because our control
+strategy can well deal with the interaction dynamics of the
+Gazebo simulator.
+Turning-a-cap: In this task, the robot hand is teleoperated
+by the human demonstrator to turn a cap using ﬁve ﬁngers.
+The frame of the cap is ﬁxed in the Gazebo world, and
+the cap can be rotated in the x −z plane. In a real-world
+task like turning a cap, humans need to adapt the motion
+of both arm and hand coordinately to complete this task.
+More importantly, the rotation of the wrist joint plays a
+key role during the turning process. In our teleoperation
+system, however, the ﬁxed base and wrist of the Shadow
+hand make this task more challenging than usual. The robot
+hand is guided to make contact with the cap using a proper
+conﬁguration and then to adapt the movements of all the
+ﬁngers to turn the cap. We observe that the ﬁngers can
+move coordinately and cooperate well with each other to
+complete the task using the proposed force control strategy
+(see Fig. 7 as an example). Then we analyse the compliant
+proﬁles including the stiffness and feedforward force learned
+online with the execution of the task. For better illustration,
+we reduce the stiffness and the feedforward force of all
+joints to the 2D space using the PCA algorithm. The results
+visualized in Fig. 8 indicate that the robot hand (the reference
+curves) can track the human hand (the real curves) with
+the online adaptation of the stiffness and feedforward force
+proﬁles based on the pose difference between the human
+and the robot hands. Under the direct position control mode,
+however, the robot hand fails to turn the cap due to the lack
+of coordination and dexterity. Furthermore, the distribution
+of the contact points obtained under the adaptive force mode
+Fig. 10: The screenshots of the touching-a-mouse task. (a), (b) and
+(c) denote the initial, middle and ﬁnal conﬁgurations.
+is more caplike (see Fig. 9).
+Touching-a-mouse: To further explore the compliance with
+the adaptive force control, we investigate the performances
+when the robot hand contacts with a curved surface by
+touching a mouse, as shown in Fig. 10. We mainly focus
+on achieving stable contacts between the hand and the
+mouse surface with small contact forces. Namely, we expect
+that the robot hand is able to touch the surface of the
+target object in a more human-like manner. To evaluate the
+impact of the adaptive control strategy, the task is conducted
+under three different control strategies: (a) with the proposed
+adaptive control; (b) with force control but with a ﬁxed-gain-
+based impedance controller which has been often applied
+in robotics; and (c) the position control mode. Under each
+condition, the task is repeated ten times. During each test,
+the contact points and forces are recorded for evaluation of
+the performances.
+Fig. 11 manifests that under the control condition (a) the
+contact points of each local region are distributed in a more
+clustered way than that under the other two control condition-
+s, with comparatively low contact forces. Under condition
+(c), there are obvious slippery points with larger contact
+forces, due to the rigid interaction with the mouse of the
+robot hand. Condition (b) obtains a moderate performance
+with several slippery contact points, although the contact
+forces are smaller than the case under the direct position
+control mode. We collect the contact forces from these tests
+under each control condition, and calculate the maximum
+and average forces. The results (Fig. 12) demonstrate signif-
+icantly lower average as well as maximum forces with our
+proposed control strategy.
+V. CONCLUSION AND FUTURE WORK
+This work proposes a novel approach for robotic compliant
+grasping and manipulation based on an adaptive force control
+strategy through teleoperation. Our approach takes a depth
+image of the human hand as the input and predicts the desired
+force control commands, instead of outputting the motion
+control policies directly. To enable grasping and manipula-
+tion in a dexterous manner, the robot hand is controlled under
+the force/torque control mode. The proposed strategy adapts
+the compliant proﬁles (impedance and feedforward) in the
+force controller online, based on the pose difference between
+the human hand and the robot hand step-by-step. Four types
+of tasks in the simulation environment Gazebo (i.e., gasping,
+opening-a-door, turning-a-cap, and touching-a-mouse) have
+722
+ 
+
+=== PDF PAGE 7 ===
+(a)
+(b)
+(c)
+Fig. 11: The distribution of the contact points and the contact force during the touching process under the (a) adaptive force control, (b)
+ﬁxed-gain based force control, and (c) position control conditions, respectively. The upper row show the results in the 3D space, and the
+lower row shows the corresponding results which are projected to the x −z and y −z planes.
+Fig. 12: The max and average contact forces during the touching
+phase under the three control conditions.
+been conducted to verify the effectiveness of our approach.
+The results show that it achieves better performances than
+the position control and the ﬁxed-gain-based force control
+modes.
+In future work, we will implement our approach on a real
+Shadow motor hand that has been equipped with the interface
+for force/torque control in the joint space. Since the joints of
+the real Shadow hand are driven by tendons, the predicted
+torques from the controller need to be mapped properly to
+the strain values of the tendons. This might be achieved by
+learning a regression model to ﬁnd the mapping between
+them. It is also worth noting that our model-free approach
+can be applied to other torque-controlled robot hands. One
+limitation of our approach is the lack of tactile feedback. The
+interaction force between the robot hand and its environment
+can be estimated from tactile signals collected from the
+tactile sensors mounted on the tips of the Shadow motor
+hand. The estimated force information can then be included
+in the control loop as a feedback variable to improve the
+interaction dexterity.
+REFERENCES
+[1] F. Ficuciello, A. Migliozzi, G. Laudante, P. Falco, and B. Siciliano,
+“Vision-based grasp learning of an anthropomorphic hand-arm sys-
+tem in a synergy-based control framework,” Sci. Robot., vol. 4, p.
+eaao4900, 2019.
+[2] K. Z. Zhuang, N. Sommer, V. Mendez, S. Aryan, E. Formento,
+E. DAnna, F. Artoni, F. Petrini, G. Granata, G. Cannaviello et al.,
+“Shared human–robot proportional control of a dexterous myoelectric
+prosthesis,” Nature Machine Intelligence, vol. 1, no. 9, pp. 400–411,
+2019.
+[3] P. Ruppel and J. Zhang, “Learning object manipulation with dexterous
+han

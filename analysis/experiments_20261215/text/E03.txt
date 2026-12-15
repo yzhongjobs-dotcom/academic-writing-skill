@@ -1,0 +1,1592 @@
+
+V. CONTROL VALIDATION WITH H-MAN ROBOT
+To test the ability of the proposed impedance controller to
+identify the environmental disturbances and stably compensate
+for it, an experiment was implemented on a planar H-MAN robot
+with a virtual, software designed disturbance. The experiment
+was approved by the Sciences and Technology Cross-Schools
+Research Ethics Committee of Sussex University, U.K. (refer-
+ence number ER/YL557/1). Six human subjects without known
+sensorimotor impairment were recruited, who all gave their
+informed consent prior to participating. International units are
+used in the following, unless speciﬁed.
+The experimental setup with the planar H-MAN robot is
+shown in Fig. 3. A graphical user interface (GUI) is designed to
+displaythetargettrajectoryandthecursorindicatingthehandle’s
+position. In the experiment, the human operator holds the handle
+and guides the robot to track the target trajectory with the cursor
+on the GUI. The H-MAN robot is equipped with an ATI Mini 40
+force/torque sensor at the handle. Since the virtual disturbance
+is introduced in software as a part of the control input of the
+robot (instead of stemming from interaction with a physical
+environment), the force measured by the load cell is only from
+the human.
+To evaluate our proposed adaptive impedance control, the
+following three control conditions were compared.
+1) Control off: The robot control was 0.
+2) Velocity-based: The velocity-based impedance adaptation
+proposed in [4]
+uj = −min
+
+aj e−bj| ˙xj|, cj
+
+˙xj , aj, bj, cj > 0
+(24)
+where j = 1, 2 stands for x or y axis.
+3) Impedance learning: The proposed control method with
+impedance learning was used.
+Each subject was instructed on how to use the H-MAN robot,
+and then practiced the task. Recording began when the subject
+felt conﬁdent in performing the task. Each subject carried out
+ﬁve trials in each of the three control conditions, whose order
+was unknown to them.
+Sections V-A–C present the results of a representative subject,
+and the overall performance of the six subjects is described in
+Section V-D.
+A. Nonrepetitive Task
+In the nonrepetitive task, the target displayed on the GUI
+moved in a circular trajectory [10 cos( π
+4.5t)
+10 sin( π
+4.5t)]T cm.
+One trial consisted of tracking this trajectory once. The
+disturbance
+was
+set
+as
+d = [dx
+dy]T = [20 x1 + 4 ˙x1
+20 x2 + 4 ˙x2]T N.
+The velocity-based control in (24) was implemented with
+a1 = a2 = 500, b1 = b2 = 3, and c1 = c2 = 50. Impedance
+learning was implemented using the controller in (11),
+(12) with parameters Ke = 0.1 I2, Af = 0.5 I2, Ad = I2,
+Ac = 0.05 I2, where I2 =
+1 0
+0 1
+
+.
+The maneuverability deﬁned in this article was evaluated
+using the l2-norm of the instantaneous tracking error ∥e∥, while
+the contact stability was measured using the human effort, J, to
+drive the robot
+J =
+ T0
+0
+|f T
+h(t)v(t)| dt
+(25)
+where T0 is the task duration and v is the velocity of the
+interaction system. To evaluate the disturbance identiﬁcation,
+the learned two-dimension disturbance ˆd for nonrepetitive tasks
+ˆd =
+	
+ˆdx ˆdy
+
+T
+= ˆK x + ˆKv ˙x + ˆkp
+(26)
+can be analyzed, where ˆK, ˆKv, ˆkp are coefﬁcients of the
+disturbance learned according to (12).
+Fig. 4(a) shows the trajectories of a representative subject
+in one trial. In Fig. 4(a), the dashed black line, corresponding
+to the subject guiding the robot without control and without
+ 
+
+=== PDF PAGE 7 ===
+XING et al.: IMPEDANCE LEARNING FOR HUMAN-GUIDED ROBOTS IN CONTACT WITH UNKNOWN ENVIRONMENTS
+3711
+Fig. 4.
+Results of a representative subject for the nonrepetitive task with the H-MAN robot, in the conditions of control off (in red), velocity-based adaptation
+(blue) and with the proposed adaptive impedance learning method (green). (a) Actual trajectories over one trial in each condition. (b) Average learned and actual
+disturbance. (c) Average tracking error magnitude with ± standard deviation (std) error bars. (d) Average effort of the user with ± std error bars.
+disturbance, serves as a reference for best possible guidance.
+This reference trajectory slightly deviates from the 10 cm radius
+circle, due to the H-MAN sensing error from cable deformation
+and to the variability of exerted force. We see in Fig. 4(a) that
+in the control off condition the disturbance largely affects the
+tracking error performance so that an effective control strategy is
+necessary to mitigate this negative effect. Although the velocity-
+based impedance adaptation improves the tracking performance,
+there is still tracking error with this method which does not
+model the environment interaction. Fig. 4(c) and (d) suggests
+that the proposed impedance learning controller yields a better
+tracking performance while decreasing the effort to drive the
+robot for tracking the moving target. This arises as this controller
+accurately identiﬁes the virtual environment. Fig. 4(b) indeed
+shows that the disturbance d is well identiﬁed.
+B. Repetitive Task
+In
+the
+repetitive
+task,
+one
+trial
+consists
+of
+guiding
+the robot during four iterations to track a target mov-
+ing on a smaller circle. The target trajectory is deﬁned
+as [5 cos(0.25π t)
+5 sin(0.25π t)]T cm in the presence of
+disturbance d = [dx
+dy]T N where dx = 28(sin 160x)2x +
+4(sin 80x)2 ˙x and dy = 28(cos 240y)2y + 4(cos 40y)2 ˙y.
+In our experiment, when the human subject stopped at a
+position for the prescribed time, we consider that the human
+completed the task. Since Ti in our proposed method in (21) is
+the time required by the human movement in the ith iteration to
+complete the movement, it is computed as the time recorded by
+the timer of the robot achieving speed below the speciﬁed thresh-
+old minus this prescribed time. The abovementioned method of
+obtaining Ti is also adaptable for the experiment with Panda
+robot in Section VI-B.
+The iterative impedance learning in (20), (21) was imple-
+mented with the parameters Ke = 0.1 I2, A = I2, Av =
+Ap = 0.05 I2, η = 1, μ = 0.01, T = 24 s. The iterative learn-
+ing scheme was compared with the conditions of control off and
+velocity-based impedance adaptation in (24) with parameters
+a1 = a2 = 500, b1 = b2 = 2, c1 = c2 = 100. The maneuver-
+ability and the contact stability were evaluated from the last
+iteration of the ﬁve trials, where the effort metric J in (25) is
+restricted to the last iteration’s period
+J =
+ Tm
+0
+|f T
+h,m(t) v(t)| dt
+(27)
+where Tm is the last iteration’s duration and m equals 4 for
+this experiment. Similarly, the learned disturbance in (26) is
+ 
+
+=== PDF PAGE 8 ===
+3712
+IEEE TRANSACTIONS ON ROBOTICS, VOL. 39, NO. 5, OCTOBER 2023
+Fig. 5.
+Results for a repetitive task carried out by a representative subject (same subject as Fig. 4) with the H-MAN robot, in the three conditions of control off
+(red), with the velocity-based adaptation (blue) and with the proposed iterative impedance learning method in the last (4th) iteration (green). (a) Actual trajectories
+over one trial. (b) Average learned and actual disturbances. (c) Average tracking error magnitude with ± std error bars. (d) Average effort of the user with ± error
+std bars.
+redeﬁned as
+ˆd =
+ ˆdx
+ˆdy
+T = ˆKm xm + ˆKv,m ˙xm + ˆkp,m
+(28)
+where ˆKm, ˆKv,m, ˆkp,m are computed from (21).
+Fig. 5(a) shows the trajectory in the three control conditions
+over one trial of each subject. Here also the disturbance has a
+signiﬁcant effect on tracking performance relative to the refer-
+ence trajectory (without disturbance and without control), which
+is partly addressed by the velocity-based adaptation. In com-
+parison, the proposed impedance learning method reduces the
+tracking error [see Fig. 5(c)] to a minimum, and also minimizes
+the effort to drive the robot [see Fig. 5(d)]. The average learned
+and the actual disturbance of four iterations are illustrated in Fig.
+5(b). We see that the disturbance learned by iterative impedance
+learning laws in (21) converges to the actual values. In compar-
+ison with the nonrepetitive tracking task above, the controller
+can now identify a more complex disturbance which contributes
+to the good performance of our proposed method.
+C. Performance With Disturbance at Different Levels
+An additional experiment with the H-MAN was carried out
+by the same subject as before in order to explore how our
+proposed impedance learning method deals with different levels
+of disturbance in both nonrepetitive and repetitive tasks.
+Performance and effort were investigated at increasing lev-
+els L = 1, 2, 3, 4, 5 of disturbance. For the nonrepetitive task
+the disturbance was (with x1, x2 in m and ˙x1, ˙x2 in m/s)
+d = [dx
+dy]T N where dx = 8(1 + 5 L)x1 + 0.4(1 + 2 L) ˙x1
+and dy = 8(1 + 5 L)x2 + 0.4(1 + 2 L) ˙x2. The disturbance for
+the repetitive task was with dx = 20(1 + 3 L)(sin 10x1)2x1 +
+8(1 + L)(sin 10x1)2 ˙x1 and dy = 20(1 + 3 L)(cos 10x2)2x2 +
+8(1 + 1 L)(cos 10x2)2 ˙x2. Five trials were carried out with each
+control condition, which were presented in the same pseudoran-
+dom order as before.
+Tracking performance representing the contact stability was
+analyzed using the total error
+E ≡
+ T
+0
+∥e(t)∥dt
+(29)
+where T is the nonrepetitive task duration or the duration of the
+last iteration for the repetitive task.
+To evaluate the improvement of contact stability and maneu-
+verability, we calculate the decrease of total error and effort with
+velocity-based adaptation and impedance learning relative to the
+ 
+
+=== PDF PAGE 9 ===
+XING et al.: IMPEDANCE LEARNING FOR HUMAN-GUIDED ROBOTS IN CONTACT WITH UNKNOWN ENVIRONMENTS
+3713
+Fig. 6.
+Relative reduction of total tracking error and effort with disturbances of increasing magnitude (deﬁned in the text) (a) in the nonrepetitive task and (b) in
+the repetitive task.
+Fig. 7.
+Results of experiment carried out by six human subjects with the H-MAN robot and different control conditions, to validate the proposed impedance
+learning on a virtual disturbance. Average and ± std of total tracking error and effort are over the ﬁve trials (a) in the nonrepetitive task and (b) in the repetitive
+task where only the last iteration (of the ﬁve trials) is considered.
+control off condition, respectively, using
+PE =
+
+EN−Eex
+EN
+× 100 for velocity-based adaptation
+EN−Ede
+EN
+× 100 for impedance learning
+(30)
+PF =
+
+JN−Jex
+JN
+× 100 for velocity-based adaptation
+JN−Jde
+JN
+× 100 for impedance learning
+(31)
+where EN, Eex, and Ede are values of E deﬁned in (29) in
+the conditions of control off, with the velocity-based adaptation
+and with the proposed impedance learning method, respectively;
+similarly, JN, Jex, and Jde are, respectively, the values of J
+[deﬁned in (25) for nonrepetitive tasks and (27) for repeti-
+tive tasks]. According to (30), (31), PE and PF indicate the
+improvement of trajectory tracking accuracy and effort-saving
+using velocity-based and proposed controls, respectively. The
+higher value the index is, the greater improvement brought by the
+controller. The parameters of the velocity-based and proposed
+controllers were maintained as in Sections V-A–B.
+Fig. 6 shows the average percentage index PE and PF of
+ﬁve trials in different tasks. As we see in Fig. 6(a) and (b),
+impedance learning does not offer an obvious advantage over
+the velocity-based method to reduce the tracking error for an
+environmental disturbance of small amplitude. However, in both
+the nonrepetitive and repetitive tasks, the tracking performance
+beneﬁts increase with the disturbance level, exhibiting less
+tracking error at higher levels. Due to the limited capability of
+controllers in improving trajectory tracking performance and the
+limitation of the robot platform, no further improvement over
+L = 3 is observed in Fig. 6(b).
+Fig. 6 shows that the effort reduction with both the velocity-
+based and impedance learning control increases with the distur-
+bance level in the nonrepetitive and repetitive tasks. However the
+beneﬁts of the impedance learning approach are larger compared
+to the velocity-based approach.
+D. Overall Results of Multiple Subjects With H-MAN Robot
+We can see in Fig. 7 that the proposed control with impedance
+learningoutperformsthevelocity-basedcontrolinimprovingthe
+tracking performance and minimizing effort for both nonrepet-
+itive and repetitive tasks, which demonstrates its advantages
+ 
+
+=== PDF PAGE 10 ===
+3714
+IEEE TRANSACTIONS ON ROBOTICS, VOL. 39, NO. 5, OCTOBER 2023
+Fig. 8.
+Experimental setups for 3-D tasks in contact with the environment. (a) Franka Emika Panda robot with 7-DoFs used in the experiments. (b) Mechanism
+with handle to separate measurement of the user applied interaction force from the interaction with the environment. (c) Nonrepetitive carving task. (d) Repetitive
+grinding task and the CAD schematic drawing of the 3-D surface.
+in ensuring the contact stability and maneuverability of the
+interaction system.
+VI. APPLICATION TO 3-D TASKS WITH UNKNOWN
+ENVIRONMENT
+A second experiment was carried out to test the efﬁciency
+of impedance learning control in 3-D tasks involving unknown
+environment’s interactions, as well as its robustness to the
+variability of duration when humans repeat a movement. As
+shown in Fig. 8(a), subjects guided a 7-DoF Franka Emika
+Panda robot along a reference shape previously traced by the
+robot while interacting with a cordless rotary carving tool and
+a grinding tool as shown in Fig. 8(c) and (d), respectively.
+Compared with the software designed disturbance in Section V,
+the disturbance in this section arises from the contact with the
+environment due to the hard texture of the environment and
+the vibration caused by the high-frequency rotation of the tool.
+This experiment tests whether the interaction model of (6) is
+valid in this case and if the controller yields stable and efﬁcient
+movement assistance to the human operator.
+To decouple the human force from the environmental inter-
+action, a mechanism was ﬁxed between the robot extremity and
+the tool, as shown in Fig. 8(b). This mechanism was designed
+to measure the force exerted by the operator and separate it
+from tool interaction with the environment. The Franka control
+interface provides the current status of the robot and an external
+workstation PC was connected with the Panda robot via Eth-
+ernet to realize real-time control at 1 kHz. Joint position and
+velocity as well as the force exerted on the robot were recorded
+at 1 kHz.
+The experiment protocol was approved by the UWE Research
+Ethics Committee (UWE REC REF No: FET-2122-59). A total
+of 12 human subjects without known sensorimotor impairment
+were recruited to carry out one of the two tasks with the Panda
+robot (with six subjects for each of them), who gave their in-
+formed consent prior to participation. Each subject was allowed
+to practice until becoming familiar with the robot guidance and
+the carving or grinding task. They then carried out ﬁve trials in
+each of the conditions control off, velocity-based control in (24)
+and impedance learning as described in Section V, and were
+naive to the conditions tested.
+ 
+
+=== PDF PAGE 11 ===
+XING et al.: IMPEDANCE LEARNING FOR HUMAN-GUIDED ROBOTS IN CONTACT WITH UNKNOWN ENVIRONMENTS
+3715
+Fig. 9.
+Results of a representative subject in the nonrepetitive carving task with the Panda robot, in control off (grey), with velocity-based control (green), and
+with the proposed adaptive impedance learning method (blue). (a) “8” carved by the human user. (b) Average norm of path error with ± std error bars. (c) Average
+effort of the human user with ± std error bars.
+Sections VI-A–B show detailed results of a representative,
+while the overall results of the six subjects are provided in
+Section VI-C.
+A. Nonrepetitive Carving Task
+In the nonrepetitive carving task, an “8” shape in red color was
+ﬁrst traced by the robot on a hard wooden board with a cordless
+rotary carving tool, as shown in Fig. 8(c). Then, each subject
+guided the robot along this shape once for a trial in the three con-
+trol conditions. Velocity-based adaption was implemented with
+a1 = a2 = 200, b1 = b2 = 10, c1 = c2 = 20, and impedance
+learning with Ke = 150I2, Af = Ad = Ac = 1000 I2.
+The time to carry out the tasks between different trials varies.
+To be able to compare different trials of a subject and between
+subjects, the errors in all trials of all subjects were normalized
+to the average duration of a representative subject.
+Fig. 9(a) shows the character carved by a representative sub-
+ject in the ﬁrst trial of the three control conditions. The average
+norm of the path error ∥e∥and the average effort J of the human
+user deﬁned in (25) of ﬁve trials is shown in Fig. 9(b) and (c),
+respectively. Both the path error and driving effort in the last
+trial are lowered slightly using the velocity-based control, and
+reduced more using impedance learning.
+B. Repetitive Grinding Task
+In the repetitive grinding task, a cordless rotary tool was
+mountedonthedesignedmechanismtogrindarough3D-printed
+surface, as shown in Fig. 8(d). An arc was ﬁrst traced by the
+robot on the 3-D surface as the reference for the subjects before
+recording. Then, each subject held the force sensor and carried
+out trials to grind the 3-D surface along the reference. Five trials
+were completed in each condition, where one trial consists of
+four iterations [m = 4 for (27), (28)], i.e., four times back and
+forth. The parameters were set as a1 = a2 = 200, b1 = b2 = 5,
+c1 = c1 = 10
+for
+the
+velocity-based
+adaptation
+and
+Ke = 200I2,
+A = Av = 100 I2, Ap = 350 I2, η = 0.001,
+μ = 0.005, T = 8 s, a1 = a2 = 200, b1 = b2 = 5, c1 = c1 =
+10 for impedance learning.
+TheresultsofarepresentativesubjectareshowninFig.10.We
+see in the photos of grinding performance of Fig. 10(a) that all
+iterations of the ﬁrst trial deviate from the reference with control
+off and velocity-based adaptation, without any apparent learning
+taking place. This bias is caused by the non-negligible robot
+mechanical impedance experienced when guiding the robot
+along the 3-D surface. To analyze how the tracking performance
+changes with iterations, the 3-D recorded data is reproduced in
+Fig. 10(b), which shows the path from the average of back and
+forth movements in all iterations. We see that the velocity-based
+method yields a slight improvement, but performance does not
+improve over the iterations. With iterative impedance learning,
+the ﬁrst iteration similarly deviates from the desired path, but
+the movement approaches it more with each iteration.
+Fig. 10(c) shows the resulting error and standard deviation er-
+ror bars as a function of normalized time, in the last iteration over
+the ﬁve trials. The average driving effort in (27) is shown in Fig.
+10(d). Overall, Fig. 10 exhibits that the velocity-based approach
+enables limited performance improvement, while impedance
+learning results in a clear decrease in both path error and the
+driving effort.
+C. Experiment Results of Multiple Subjects for Carving and
+Grinding Tasks
+Fig. 11(a) and (b) shows average values of total path error
+E deﬁned in (29) and average effort J, respectively, over the
+ 
+
+=== PDF PAGE 12 ===
+3716
+IEEE TRANSACTIONS ON ROBOTICS, VOL. 39, NO. 5, OCTOBER 2023
+Fig. 10.
+Results of a representative subject (same subject as Fig. 9) in the repetitive grinding task with the Panda robot. (a) Three C-shaped trajectories grinded
+by the human user. (b) Actual trajectories of the human user in the 3-D space in four iterations. (c) Norm of path errors with ± std error bars. (d) Average effort of
+the human user with ± std error bars.
+Fig. 11.
+Total error and effort of six subjects in the carving and grinding tasks carried out on the Panda robot with control off, velocity-based adaptation and
+impedance learning. Each column shows the average and ± std error bars.
+ 
+
+=== PDF PAGE 13 ===
+XING et al.: IMPEDANCE LEARNING FOR HUMAN-GUIDED ROBOTS IN CONTACT WITH UNKNOWN ENVIRONMENTS
+3717
+six subjects that carried out each experiment. We see in Fig.
+11 that the velocity-based adaptation algorithm reduces the
+tracking error and effort relative to control off in two tasks with
+a limitation as the disturbance cannot be fully compensated for.
+By comparison, the proposed impedance method reduces them
+more, exhibiting less error and effort than with velocity-based
+control. These results suggest that impedance learning can han-
+dle temporal variability in human movements, and ensure both
+contact stability and maneuverability in the presence of a real
+environment.
+VII. DISCUSSION
+For a human-guided robot, environmental disturbances can
+result in contact instabilities, requiring the human to increase
+their control effort at the expense of loss of maneuverability. In
+this article, to concurrently ensure contact stability and maneu-
+verability, a novel impedance control scheme was developed.
+This was ﬁrst done for nonrepetitive tasks, where the robot
+updates its impedance to adapt to the disturbance with con-
+stant coefﬁcients. An iterative impedance control strategy was
+then designed to handle disturbances with varying space-related
+coefﬁcients. With the proposed control, the human effort can
+be reduced with stable interaction and the robot can follow the
+desired trajectory in the presence of environmental disturbances.
+The larger the disturbance, the more obvious the advantage of the
+proposed strategy. The effectiveness of the proposed impedance
+control scheme for both nonrepetitive and repetitive tasks was
+validated in experiments to identify a known virtual interaction
+and to test performance in interaction with real environments.
+The experiments also showed that our impedance learn-
+ing controller outperforms the commonly used velocity-based
+impedance adaption of [4]. Similar to our method, the velocity-
+based adaptation method considers both interactions with the
+human operator and the environment. It infers the human’s
+active intention according to human’s velocity, while the robot
+controller cancels the effect of the environmental disturbance.
+However, this method does not involve any learning techniques,
+and the selection of its parameters requires prior knowledge
+about the task. Namely, the degree of the relationship between
+the control input and the velocity of the system should be
+properly reﬂected when setting the parameters A′ = diag{aj},
+B′ = diag{bj}, C′ = diag{cj}. For instance, parameters A′
+and C′ should be selected according to the possible range of
+velocities of the task so that a variation of the damping within
+[C′, A′] can be obtained.
+In contrast, the impedance learning controller introduced in
+this article uses an explicit model of the environment interaction.
+As a consequence, it does not require prior knowledge of the
+environment to guarantee the stability of the system, as was
+proved in the appendices and veriﬁed in the experiments carried
+out in real environments.
+The proposed controller may be extended to teleoperation,
+where impedance learning can ensure the contact stability be-
+tween the remote robot and its environment, while no additional
+control effort is required from the human operator. The learning
+capability of the proposed controller may play a more signiﬁcant
+role where time delay exists in the teleoperation system. In this
+case, even if the human operator makes more control effort,
+they may still fail to handle the contact between the robot and
+the environment. One of our future works will be investigation
+of this hypothesis.
+APPENDIX A
+PROOF OF THEOREM 1
+This Appendix describes the proof of Theorem 1 in Sec-
+tion III. To attenuate the undesired effect of the unknown en-
+vironment during trajectory tracking, both tracking error and
+estimation errors are minimized. We, therefore, introduce the
+Lyapunov function candidate
+V = V1 + V2 + V3 + V4
+V1 = 1
+2 ˙eTM ˙e ,
+V2 = 1
+2
+n
+
+j=1
+1
+Aj
+f
+
+˜k
+jT˜k
+j
+V3 = 1
+2
+n
+
+j=1
+1
+Aj
+d
+
+˜k
+j
+v
+T˜k
+j
+v ,
+V4 = 1
+2
+n
+
+j=1
+1
+Aj
+c
+
+˜kj
+p
+2
+(32)
+where V1 is a quadratic function of the robot tracking error, and
+V2, V3, V4 denote the squared estimation errors of disturbance
+coefﬁcients; ˜k
+j, ˜k
+j
+v ∈Rn are, respectively, the jth column
+vectors of Rn×n matrices ˜K and ˜Kv, where j = 1, 2, . . . , n;
+˜kj
+p ∈R is the jth element of Rn vector ˜kp in (18); positive
+constants Aj
+f, Aj
+d, Aj
+c ∈R are the jth diagonal elements of
+Rn×n matrices Af, Ad, Ac, respectively.
+Using (17) and the skew-symmetry property, i.e., ζT( 1
+2 ˙M −
+B)ζ = 0 for ∀ζ ∈Rn, the derivative of V1 is
+˙V1 = ˙eT 
+−Ke ˙e + ˜Kx + ˜Kv ˙x + ˜kp
+
+.
+(33)
+Taking the derivatives of V2, V3, V4 and using (12) yields
+˙V2 = −
+n
+
+j=1
+1
+Aj
+f
+
+˜k
+jT ˙ˆkj = −
+n
+
+j=1
+
+˜k
+jT
+˙e xj
+(34)
+˙V3 = −
+n
+
+j=1
+1
+Aj
+d
+
+˜k
+j
+v
+T ˙ˆkj
+v = −
+n
+
+j=1
+
+˜k
+j
+v
+T
+˙e ˙xj
+(35)
+˙V4 = −
+n
+
+j=1
+1
+Aj
+c
+˜kj
+p ˙ˆkj
+p = −
+n
+
+j=1
+˜kj
+p ˙ej
+(36)
+where ˆk
+j, ˆk
+j
+v ∈Rn arethejthcolumnvectorsofRn×n matrices
+ˆK and ˆKv, and ˆkj
+p, xj, ej ∈R are the jth elements of Rn
+vectors ˆkp, x, and e.
+Then, ˙V can be computed by summing up (33)–(36) as
+˙V = ˙V1 + ˙V2 + ˙V3 + ˙V4
+= ˙eT 
+−Ke ˙e + ˜Kx + ˜Kv ˙x + ˜kp
+
+−
+n
+
+j=1
+˜kj
+p ˙ej
+−
+n
+
+j=1
+
+˜k
+jT
+˙exj −
+n
+
+j=1
+
+˜k
+j
+v
+T
+˙e ˙xj
+ 
+
+=== PDF PAGE 14 ===
+3718
+IEEE TRANSACTIONS ON ROBOTICS, VOL. 39, NO. 5, OCTOBER 2023
+= −˙eTKe ˙e ≤0
+(37)
+where the term ˙eT ˜Kx is canceled by −n
+j=1 (˜k
+j)
+T
+˙exj,
+˙eT ˜Kv ˙x by −n
+j=1 (˜k
+j
+v)
+T
+˙e ˙xj, and ˙eT˜kp by −n
+j=1 ˜kj
+p ˙ej.
+Applying [29, Lemma A.6], it then follows
+lim
+t→∞˙e = lim
+t→∞¨e = 0
+(38)
+and with (17)
+lim
+t→∞
+
+˜Kx + ˜Kv ˙x + ˜kp
+
+= 0
+(39)
+so that the environmental disturbance can be estimated and the
+human can easily guide the robot even with the disturbance of
+an unknown environment.
+■
+APPENDIX B
+PROOF OF THEOREM 2
+In the space domain, the robot controller in (20) can be
+rewritten as follows:
+ui = −ˆKs,i xi −ˆKvs,i ˙xi −ˆkps,i −Ke ˙ei + g
+(40)
+where space-related impedance matrices
+ˆKs,i ∈Rn×n and
+ˆKvs,i ∈Rn×n and vector ˆkps,i ∈Rn should be updated with
+the position change of the robot.
+The undesired effect of the unknown environment is expected
+to be canceled by the robot during trajectory tracking, which is
+both to minimize the tracking error and improve the environment
+identiﬁcation. Consequently, a Lyapunov function candidate is
+designed as follows to prove the stability of the controlled
+human-guided robot in Section IV
+Vi = Ve,i + Vk,i + Vv,i + Vp,i
+Ve,i = 1
+2 ˙εT
+i M ˙εi ,
+Vk,i = 1
+2
+
+Ω
+Ψks,i (ξ) dξ
+Vv,i = 1
+2
+
+Ω
+Ψvs,i (ξ) dξ ,
+Vp,i = 1
+2
+
+Ω
+Ψps,i (ξ) dξ
+εi =
+
+ei , if t ∈[0, Ti]
+ei (Ti) , if t ∈
+
+Ti , T
+
+ξ =
+
+ξ1
+· · ·
+ξn
+,
+dξ =
+
+dξ1
+· · ·
+dξn
+Ψks,i (ξ) =
+	
+1
+α1
+
+˜k
+1
+s,i (ξ)
+T
+sgn
+
+v1 ˜k
+1
+s,i (ξ)
+· · ·
+1
+αn
+
+˜k
+n
+s,i (ξ)
+T
+sgn (vn) ˜k
+n
+s,i (ξ)
+
+Ψvs,i (ξ) =
+	
+1
+α1v
+
+˜k
+1
+vs,i (ξ)
+T
+sgn
+
+v1 ˜k
+1
+vs,i (ξ)
+· · ·
+1
+αnv
+
+˜k
+n
+vs,i (ξ)
+T
+sgn (vn) ˜k
+n
+vs,i (ξ)
+
+Ψps,i (ξ) =
+	
+1
+α1p sgn
+
+v1 
+˜k1
+ps,i (ξ)
+2
+· · ·
+1
+αnp
+sgn (vn)
+
+˜kn
+ps,i (ξ)
+2
+(41)
+where Ve,i denotes the robot tracking error; Vk,i, Vv,i, and Vp,i
+are estimation errors of the coefﬁcients of the disturbance rep-
+resented by the introduced Ψ functions; Ω = {x, 0 ≤t ≤T};
+˜k
+j
+s,i ∈Rn and ˜k
+j
+vs,i ∈Rn are the jth column vectors of Rn×n
+matrices ˜Ks,i = Ks −ˆKs,i and ˜Kvs,i = Kvs −ˆKvs,i, re-
+spectively; ˜kj
+ps,i ∈R is the jth element of Rn vector ˜kps,i =
+kps −ˆkps,i; sgn(·) is the sign function; positive constants
+αj, αj
+v, αj
+p ∈R are the jth diagonal elements of Rn×n matrices
+A, Av, Ap, respectively. Since the stability of the iterative
+learning control is veriﬁed from the perspective of iterations
+instead of time, Vk,i, Vv,i, and Vp,i are, respectively, designed
+to be in an integral form of functions Ψks,i, Ψvs,i, and Ψps,i
+in one iteration.
+Since
+Vk,i = 1
+2
+n
+
+j=1
+ sj
+0
+1
+αj
+
+˜k
+j
+s,i
+T
+sgn
+
+vj ˜k
+j
+s,i dξj
+= 1
+2
+n
+
+j=1
+ t
+0
+1
+αj
+
+˜k
+j
+s,i
+T
+sgn
+
+vj ˜k
+j
+s,i ˙ξj dσ
+= 1
+2
+n
+
+j=1
+ t
+0
+1
+αj
+
+˜k
+j
+s,i
+T vj ˜k
+j
+s,i dσ > 0
+(42)
+and similarly
+Vv,i = 1
+2
+n
+
+j=1
+ t
+0
+1
+αj
+v
+
+˜k
+j
+vs,i
+T vj ˜k
+j
+vs,i dσ > 0
+(43)
+Vp,i = 1
+2
+n
+
+j=1
+ t
+0
+1
+αj
+p
+vj
+
+˜kj
+ps,i
+2
+dσ > 0
+(44)
+where σ is an integration variable of time, the system Lyapunov
+function in (41) is positive and satisﬁes Vi > 0.
+The following cases are considered for stability analysis.
+Case 1: t ∈[0, Ti]. In such a case, εi = ei holds and taking
+the derivative of Ve,i yields
+˙Ve,i = ˙eT
+i M¨ei + 1
+2 ˙eT
+i ˙M ˙ei.
+(45)
+Based on the skew-symmetry property [25], substituting (22)
+into (45) yields
+˙Ve,i = ˙eT
+i
+
+−Ke ˙ei + ˜Ki xi + ˜Kv,i ˙xi + ˜kp,i
+
+.
+(46)
+The integral of (46) can be calculated as
+Ve,i =
+ t
+0
+˙Ve,i dσ + Ve,i(0)
+=
+ t
+0
+˙eT
+i
+
+−Ke ˙ei + ˜Ki xi + ˜Kv,i ˙xi + ˜kp,i
+
+dσ .
+(47)
+Deﬁne
+ΔVe,i = Ve,i −Ve,i−1
+(48)
+ 
+
+=== PDF PAGE 15 ===
+XING et al.: IMPEDANCE LEARNING FOR HUMAN-GUIDED ROBOTS IN CONTACT WITH UNKNOWN ENVIRONMENTS
+3719
+and then we have
+ΔVe,i ≤
+ t
+0
+˙eT
+i
+
+−Ke ˙ei + ˜Ki xi + ˜Kv,i ˙xi + ˜kp,i
+
+dσ .
+(49)
+Similarly, we deﬁne
+ΔVk,i = Vk,i −Vk,i−1
+(50)
+ΔVv,i = Vv,i −Vv,i−1
+(51)
+ΔVp,i = Vp,i −Vp,i−1.
+(52)
+Then, according to (42), we get
+ΔVk,i = 1
+2
+n
+
+j=1
+1
+αj
+ sj
+0
+
+˜k
+j
+s,i
+T
+sgn
+
+vj ˜k
+j
+s,i
+−
+
+˜k
+j
+s,i
+T
+sgn
+
+vj ˜k
+j
+s,i−1+
+
+˜k
+j
+s,i
+T
+sgn
+
+vj ˜k
+j
+s,i−1
+−
+
+˜k
+j
+s,i−1
+T
+sgn
+
+vj ˜k
+j
+s,i−1
+
+dξj.
+(53)
+Deﬁne
+Δ ˆKs,i (ξ) = ˆKs,i (ξ) −ˆKs,i−1 (ξ)
+(54)
+Δ ˆKvs,i (ξ) = ˆKvs,i (ξ) −ˆKvs,i−1 (ξ)
+(55)
+Δˆkps,i (ξ) = ˆkps,i (ξ) −ˆkps,i−1 (ξ)
+(56)
+and thus, we have
+˜Ks,i (ξ) −˜Ks,i−1 (ξ) = −Δ ˆKs,i (ξ)
+(57)
+˜Kvs,i (ξ) −˜Kvs,i−1 (ξ) = −Δ ˆKvs,i (ξ)
+(58)
+˜kps,i (ξ) −˜kps,i−1 (ξ) = −Δˆkps,i (ξ).
+(59)
+Using (57), (53) can be rewritten as
+ΔVk,i = −1
+2
+n
+
+j=1
+1
+αj
+ sj
+0
+
+˜k
+j
+s,i
+T
+sgn
+
+vj
+Δˆk
+j
+s,i
++
+
+˜k
+j
+s,i−1
+T
+sgn
+
+vj
+Δˆk
+j
+s,i
+
+dξj
+= −
+n
+
+j=1
+1
+αj
+ sj
+0
+
+˜k
+j
+s,i + 1
+2Δˆk
+j
+s,i
+T
+× sgn
+
+vj
+Δˆk
+j
+s,i dξj
+(60)
+and thus, one gets
+ΔVk,i ≤−
+n
+
+j=1
+1
+αj
+ t
+0
+
+˜k
+j
+i
+T vj Δˆk
+j
+i dσ .
+(61)
+Similarly, using (43), (58) and (44), (59) yields
+ΔVv,i ≤−
+n
+
+j=1
+1
+αj
+v
+ t
+0
+
+˜k
+j
+v,i
+T vj Δˆk
+j
+v,i dσ
+(62)
+ΔVp,i ≤−
+n
+
+j=1
+1
+αj
+p
+ t
+0
+˜kj
+p,i
+vj Δˆkj
+p,i dσ .
+(63)
+Summing up inequalities (49), (61), (62), (63) yields
+ΔVi ≤
+ t
+0
+˙eT
+i
+
+−Ke ˙ei + ˜Ki xi + ˜Kv,i ˙xi + ˜kp,i
+
+dσ
+−
+n
+
+j=1
+1
+αj
+ t
+0
+
+˜k
+j
+i
+T vj Δˆk
+j
+i dσ
+−
+n
+
+j=1
+1
+αj
+v
+ t
+0
+
+˜k
+j
+v,i
+T vj Δˆk
+j
+v,i dσ
+−
+n
+
+j=1
+1
+αj
+p
+ t
+0
+˜kj
+p,i
+vj Δˆkj
+p,i dσ.
+(64)
+Substituting (21) into inequality (64), we have
+ΔVi ≤
+ t
+0
+˙eT
+i
+
+−Ke ˙ei + ˜Ki xi + ˜Kv,i ˙xi + ˜kp,i
+
+dσ
+−
+n
+
+j=1
+ t
+0
+˜kj
+p,i ˙ej
+i dσ −
+n
+
+j=1
+ t
+0
+
+˜k
+j
+i
+T
+˙ei xj
+i dσ
+−
+n
+
+j=1
+ t
+0
+
+˜k
+j
+v,i
+T
+˙ei ˙xj
+i dσ
+= −
+ t
+0
+˙eT
+i Ke ˙ei dσ ≤0
+(65)
+where ej
+i ∈R and xj
+i ∈R are the jth elements of ei ∈Rn and
+xi ∈Rn, respectively.
+Case 2: t ∈(Ti, T ]. According to the deﬁnition of εi and
+(47), (48), one gets
+ΔVe,i ≤Ve,i(t)
+=
+ Ti
+0
+˙eT
+i
+
+−Ke ˙ei + ˜Ki xi + ˜Kv,i ˙xi + ˜kp,i
+
+dσ.
+(66)
+Observing (21), it is known that ˆKi, ˆKv,i, and ˆkp,i stop
+updating during t ∈(Ti, T ] so that Δ ˆKi = Δ ˆKv,i = Δˆkp,i =
+0. Then, according to (61)–(63), the following inequality holds:
+ΔVk,i + ΔVv,i + ΔVp,i
+≤−
+n
+
+j=1
+1
+αj
+ Ti
+0
+
+˜k
+j
+i
+T vj Δˆk
+j
+i dσ
+−
+n
+
+j=1
+1
+αj
+v
+ Ti
+0
+
+˜k
+j
+v,i
+T vj Δˆk
+j
+v,i dσ
+−
+n
+
+j=1
+1
+αj
+p
+ Ti
+0
+˜kj
+p,i
+vj Δˆkj
+p,i dσ.
+(67)
+Combing inequalities (66), (67), we have
+ΔVi = ΔVe,i + ΔVk,i + ΔVv,i + ΔVp,i
+≤
+ Ti
+0
+˙eT
+i
+
+−Ke ˙ei + ˜Ki xi + ˜Kv,i ˙xi + ˜kp,i
+
+dσ
+ 
+
+=== PDF PAGE 16 ===
+3720
+IEEE TRANSACTIONS ON ROBOTICS, VOL. 39, NO. 5, OCTOBER 2023
+−
+n
+
+j=1
+1
+αj
+ Ti
+0
+
+˜k
+j
+i
+T vj Δˆk
+j
+i dσ
+−
+n
+
+j=1
+1
+αj
+v
+ Ti
+0
+
+˜k
+j
+v,i
+T vj Δˆk
+j
+v,i dσ
+−
+n
+
+j=1
+1
+αj
+p
+ Ti
+0
+˜kj
+p,i
+vj Δˆkj
+p,i dσ.
+(68)
+As a result, similar to inequalities (64), (65) in case 1 with
+t = Ti, we obtain
+ΔVi ≤−
+ Ti
+0
+˙eT
+i Ke ˙ei dσ ≤0.
+(69)
+Combining inequalities (65), (69), we see that ΔVi ≤0 holds
+in both cases 1 and 2. Consequently, as the initial energy of
+the human–robot system is bounded, Vi is monotonically de-
+creasing with iterations when ΔVi < 0. Since Vi is deﬁned to
+be positive, according to the deﬁnition of Vi in (41), it indicates
+that
+lim
+i→∞
+˜Ks,i = lim
+t→∞
+˜Kvs,i = lim
+t→∞
+˜kps,i = 0 .
+(70)
+When ΔVi = 0, it gives rise to
+˙ei = ¨ei = 0
+(71)
+thus
+˜Ki xi + ˜Kv,i ˙xi + ˜kp,i = 0
+(72)
+according to (22). As a result, the disturbance can be estimated
+by the proposed impedance learning method and the robot can
+follow the desired trajectory of the human in the presence of
+disturbances. Theorem 2 is thus veriﬁed.
+ACKNOWLEDGMENT
+The authors would like to thank A. Sena and H. Godaba for
+their careful reading and comments on the manuscript.
+REFERENCES
+[1] A. Ajoudani, N. Tsagarakis, and A. Bicchi, “Tele-impedance: Teleopera-
+tion with impedance regulation using a body–machine interface,” Int. J.
+Robot. Res., vol. 31, no. 13, pp. 1642–1656, 2012.
+[2] L. Peternel, N. Tsagarakis, and A. Ajoudani, “A human–robot co-
+manipulation approach based on human sensorimotor information,” IEEE
+Trans. Neural Syst. Rehabil. Eng., vol. 25, no. 7, pp. 811–822, Jul. 2017.
+[3] R. Ikeura and H. Inooka, “Variable impedance control of a robot for
+cooperation with a human,” in Proc. IEEE Int. Conf. Robot. Autom., 1995,
+vol. 3, pp. 3097–3102.
+[4] R. Ikeura, T. Moriguchi, and K. Mizutani, “Optimal variable impedance
+control for a robot and its application to lifting an object with a human,”
+in Proc. IEEE Int. Workshop Robot Hum. Interactive Commun., 2002,
+pp. 500–505.
+[5] Y. Li and S. S. Ge, “Human–robot collaboration based on motion in-
+tention estimation,” IEEE/ASME Trans. Mechatronics, vol. 19, no. 3,
+pp. 1007–1014, Jun. 2014.
+[6] T. Tsumugiwa, R. Yokogawa, and K. Hara, “Variable impedance control
+based on estimation of human arm stiffness for human-robot cooperative
+calligraphic task,” in Proc. IEEE Int. Conf. Robot. Autom., 2002, vol. 1,
+pp. 644–650.
+[7] C. Mitsantisuk, K. Ohishi, and S. Katsura, “Variable mechanical stiffness
+control based on human stiffness estimation,” in Proc. IEEE Int. Conf.
+Mechatronics, 2011, pp. 731–736.
+[8] V. Duchaine and C. M. Gosselin, “General model of human-robot co-
+operation using a novel velocity based variable impedance control,” in
+Proc. Joint EuroHaptics Conf. Symp. Haptic Interfaces Virtual Environ.
+Teleoperator Syst., 2007, pp. 446–451.
+[9] J. R. Medina, H. Börner, S. Endo, and S. Hirche, “Impedance-based
+Gaussian processes for modeling human motor behavior in physical and
+non-physical interaction,” IEEE Trans. Biomed. Eng., vol. 66, no. 9,
+pp. 2499–2511, Sep. 2019.
+[10] K. Li, H. Zhao, T. Nuchkrua, Y. Yuan, and H. Ding, “Sparse bayesian
+learning-based adaptive impedance control in physical human-robot
+interaction,” in Proc. IEEE Int. Conf. Robot. Biomimetics, 2018,
+pp. 2379–2385.
+[11] X. Xing, K. Maqsood, D. Huang, C. Yang, and Y. Li, “Iterative
+learning-based robotic controller with prescribed human-robot interaction
+force,” IEEE Trans. Autom. Sci. Eng., vol. 19, no. 4, pp. 3395–3408,
+Oct. 2022.
+[12] Y. Li et al., “A review on interaction control for contact robots through
+intent detection,” Prog. Biomed. Eng., vol. 4, no. 3, pp. 1–21, 2022.
+[13] W. He, S. S. Ge, Y. Li, E. Chew, and Y. S. Ng, “Neural network control of
+a rehabilitation robot by state and output feedback,” J. Intell. Robot. Syst.,
+vol. 80, no. 1, pp. 15–31, 2015.
+[14] W. He, C. Xue, X. Yu, Z. Li, and C. Yang, “Admittance-based con-
+troller design for physical human-robot interaction in the constrained task
+space,” IEEE Trans. Autom. Sci. Eng., vol. 17, no. 4, pp. 1937–1949,
+Oct. 2020.
+[15] Y. Li, X. Zhou, J. Zhong, and X. Li, “Robotic impedance learning for
+robot-assisted physical training,” Front. Robot. AI, vol. 6, 2019, Art. no. 78.
+[16] Y. Li, G. Ganesh, N. Jarrassé, S. Haddadin, A. Albu-Schaeffer, and E.
+Burdet, “Force, impedance, and trajectory learning for contact tooling and
+haptic identiﬁcation,” IEEE Trans. Robot., vol. 34, no. 5, pp. 1170–1182,
+Oct. 2018.
+[17] A. Fayazi, N. Pariz, A. Karimpour, and S. H. Hosseinnia, “Robust position-
+based impedance control of lightweight single-link ﬂexible robots inter-
+acting with the unknown environment via a fractional-order sliding mode
+controller,” Robotica, vol. 36, pp. 1920–1942, 2018.
+[18] F. Stulp, J. Büchli, A. Ellmer, M. Mistry, E. A. Theodorou, and S. Schaal,
+“Model-free reinforcement learning of impedance control in stochas-
+tic environments,” IEEE Trans. Auton. Ment. Develop., vol. 4, no. 4,
+pp. 330–341, Dec. 2012.
+[19] J. Luo et al., “Reinforcement learning on variable impedance controller
+for high-precision robotic assembly,” in Proc. Int. Conf. Robot. Autom.,
+2019, pp. 3080–3087.
+[20] R. Martan-Martan, M. A. Lee, R. Gardner, S. Savarese, J. Bohg, and A.
+Garg, “Variable impedance control in end-effector space: An action space
+for reinforcement learning in contact-rich tasks,” in Proc. IEEE/RSJ Int.
+Conf. Intell. Robots Syst., 2019, pp. 1010–1017.
+[21] M.Bogdanovic,M.Khadiv,andL.Righetti,“Learningvariableimpedance
+control for contact sensitive tasks,” IEEE Robot. Autom. Lett., vol. 5, no. 4,
+pp. 6129–6136, Oct. 2020.
+[22] H. Huang and C. Yang, and C. L. P. Chen, “Optimal robot–environment in-
+teraction under broad fuzzy neural adaptive control,” IEEE Trans. Cybern.,
+vol. 51, no. 7, pp. 3824–3835, Jul. 2021.
+[23] E. Burdet, D. W. Franklin, and T. E. Milner, Human Robotics: Neurome-
+chanics and Motor Control. Cambridge, MA, USA: MIT Press, 2013.
+[24] M. Bin Suleiman, Z. B. Binti Ibrahim, and A. F. N. Bin Rasedee, “Solution
+of higher-order odes using backward difference method,” Math. Problems
+Eng., vol. 2011, pp. 1–18, 2011.
+[25] J.-J. E. Slotine and W. Li, Applied Nonlinear Control. Englewood Cliffs,
+NJ, USA: Prentice-Hall, 1991.
+[26] C.-L. Chen and Y.-H. Yang, “Position-dependent disturbance rejec-
+tion using spatial-based adaptive feedback linearization repetitive con-
+trol,” Int. J. Robust Nonlinear Control, vol. 19, no. 12, pp. 1337–1363,
+2009.
+[27] E. Burdet, R. Osu, D. W. Franklin, T. Yoshioka, T. E. Milner, and M.
+Kawato, “A method for measuring endpoint stiffness during multi-joint
+arm movements,” J. Biomech., vol. 33, no. 12, pp. 1705–1709, 2000.
+[28] D. Shen and J. Xu, “Adaptive learning control for nonlinear systems with
+randomly varying iteration lengths,” IEEE Trans. Neural Netw. Learn.
+Syst., vol. 30, no. 4, pp. 1119–1132, Apr. 2019.
+[29] M. S. D. Queiroz, D. M. Dawson, S. P. Nagarkatti, and F. Zhang, Lyapunov-
+Based Control of Mechanical Systems. Berlin, Germany: Springer, 2012.
+ 
+
+=== PDF PAGE 17 ===
+XING et al.: IMPEDANCE LEARNING FOR HUMAN-GUIDED ROBOTS IN CONTACT WITH UNKNOWN ENVIRONMENTS
+3721
+Xueyan Xing received the B.S. degree in automation
+from Northeastern University, Shenyang, China, in
+2015, the M.S. degree in control engineering from
+the Harbin Institute of Technology, Harbin, China, in
+2017, and the Ph.D. degree in control theory and con-
+trol engineering from Beihang University, Beijing,
+China, in 2020.
+She was a Research Fellow with the Department
+of Engineering and Design, University of Sussex,
+Brighton, U.K., from 2020 to 2022. She is currently
+a Research Fellow with the Continental-NTU Corpo-
+rate Lab, Nanyang Technological University, Singapore. Her current research
+interests include physical human–robot interaction, distributed control and op-
+timization, and vibration control.
+Etienne Burdet (Member, IEEE) received the M.S.
+degree in mathematics, the M.S. degree in physics,
+and the Ph.D. degree in robotics from ETH-Zurich,
+Zurich, Switzerland, in 1990, 1991, and 1996, respec-
+tively.
+He is currently a Professor and a Chair of Human
+Robotics with Imperial College London. He uses an
+integrative approach of neuroscience and robotics
+to investigate human sensorimotor control, and to
+design efﬁcient assistive devices and training systems
+for neuro-rehabilitation, which are tested in clinical
+trials and commercialized. His main research interest is in human–machine
+interaction.
+Weiyong Si received the M.S. degree in aerospace
+engineering from the Beijing Institute of Technology,
+Beijing, China, in 2018. He is currently working
+toward the Ph.D. degree in robotics with Bristol
+Robotics Laboratory, University of the West of Eng-
+land, Bristol, U.K.
+His research interests include robot skill learning,
+teleoperation, and robot control.
+Chenguang Yang (Senior Member, IEEE) received
+the Ph.D. degree in control engineering from the
+National University of Singapore, Singapore, in 2010.
+He received a postdoctoral training in human
+robotics from the Imperial College London, London,
+U.K. His research interest lies in human–robot inter-
+action and intelligent system design.
+Dr. Yang was the recipient of U.K. EPSRC UKRI
+InnovationFellowshipandindividualEUMarieCurie
+International Incoming Fellowship. As the lead au-
+thor, he was also the recipient of the IEEE Transac-
+tions on Robotics Best Paper Award (2012) and IEEE Transactions on Neural
+Networks and Learning Systems Outstanding Paper Award (2022). He is the
+Corresponding Co-Chair of IEEE Technical Committee on Collaborative Au-
+tomation for Flexible Manufacturing, a Fellow of Institute of Engineering and
+Technology (IET), a Fellow of Institution of Mechanical Engineers (IMechE),
+and a Fellow of British Computer Society (BCS).
+Yanan Li (Senior Member, IEEE) received the
+B.Eng. and M.Eng. degrees in automatic control from
+the Harbin Institute of Technology, Harbin, China, in
+2006 and 2008, respectively, and the Ph.D. degree in
+robotics from the National University of Singapore,
+Singapore, in 2013.
+From 2015 to 2017, he was a Research Associate
+withtheDepartmentofBioengineering,ImperialCol-
+lege London, London, U.K. From 2013 to 2015, he
+was a Research Scientist with the Institute for In-
+focomm Research, Agency for Science, Technology
+and Research, Singapore. He is currently a Senior Lecturer in Control Engi-
+neering with the Department of Engineering and Design, University of Sussex,
+Brighton, U.K. His general research interests include human–robot interaction,
+robot control, and control theory and applications.
+ 

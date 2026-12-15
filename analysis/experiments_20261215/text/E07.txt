@@ -1,0 +1,429 @@
+
+V. VALIDATIONS ON THE LASA DATASET
+In this section, we validate the effectiveness of the PA on the
+LASA handwriting dataset [49], and the second NEUM learning
+approach is used. The dataset contains various demonstration
+cases, which raise different difﬁculties for the demonstration
+learning. For the most complex cases with names as “Bended-
+Line,” “DoubleBnededLine,” “JShape_2,” “Leaf_1,” “Leaf_2,”
+and “Snake,” the hyperparameters for the NEUM are set as
+dH = 10 and β = 1.0. For the remaining cases, we set dH = 2
+and β = 1.0. Functions ρ(x) in (47) is given by
+⎧
+⎨
+⎩
+ρ(x) =
+ ∂V (x)
+∂x
+
+2 v(x)
+v(x) = vM
+γ
+
+1 −exp
++
+−
+1
+2x2
+M xT x
+,
+(57)
+where xM and vM are the maximum position and velocity norms
+in the demonstration set D, respectively. γ ∈R++ is a tunable
+parameter to determine the convergence rate.
+Learning results for the NEUM and the corresponding ADS
+reproduction results are shown in Fig. 9, where the left and right
+blocks show the NEUM learning results and ADS reproduction
+results, respectively. The red points and blue crosses represent
+the demonstration points satisfying and violating the energy-
+function-related constraint, respectively. Large black points and
+crosses are used to, respectively, indicate the initial and goal
+positions. In this part, the position constraint is not used for
+the accurate reproduction consideration, that is, rthres in (47b)
+is set as 0. We use the “trust-constr” optimization algorithm for
+NEUM learning based on the “scipy.minimize” package with
+python. The QP problem described in (46) and (47) is solved
+using the “cvxopt” package.
+Let us ﬁrst observe the NEUM learning results. As expected,
+the learned NEUMs for all demonstration cases satisfy the
+unique-minimum property. More speciﬁcally, they satisfy the
+geometrical constraint mentioned in Section III-A, i.e., the
+energy function value monotonically increases along any rays
+emitted from the origin. Moreover, we can ﬁnd that the learned
+NEUMs can accurately capture the demonstration preferences
+for all demonstration cases, even though we set β = 1.0 to
+highlight the importance of the generalization ability. These
+results validate that the NEUM structure is very ﬂexible, which
+allows the NEUM to simultaneously consider the accuracy and
+generalization properties for most cases.
+To give more intuitive comparisons between the NEUM and
+other existing data-driven energy functions, we propose the
+following two metrics:
+E1 = 1 + 1
+T
+T
+t=0 jt(Θ)
+E2 = 1 + 1
+T
+T
+t=0 jt(Θ)
+(58)
+where T is the length for a demonstration trajectory, jt(Θ) and
+jt(Θ) are deﬁned as (30) and (31), respectively. We set β = 10.0
+ 
+
+=== PDF PAGE 12 ===
+JIN et al.: LEARNING NEURAL ENERGY FUNCTION WITH UNIQUE MINIMUM FOR STABLE AND ACCURATE DEMONSTRATION LEARNING
+4531
+Fig. 9.
+Learned NEUM and reproduction results for the LASA handwriting dataset [49]. The left block shows the NEUM learning results for the LASA dataset,
+where red point and blue crosses represent the demonstration points that satisfy and violate the NEUM, respectively. The right block shows the reproduction results,
+which are represented by the black lines.
+for jt(Θ), and thus, E1 is used to measure the accuracy of an en-
+ergy function, and E2 additionally measures the generalization
+ability, i.e., the alignment between the energy function gradient
+and the demonstration velocity. The comparison results on the
+six most complex cases are shown in Fig. 10, where the upper
+and bottom ﬁgures, respectively, show the comparison results
+with respect to the metrics E1 and E2. Hyperparameter settings
+for the compared data-driven energy functions are determined
+according to their article descriptions. As we can see, the
+proposed NEUM outperforms all of the existing data-driven
+energy functions, either with respect to the metric E1 or E2.
+Moreover, we want to highlight that compared with another two
+neural energy functions NILC and ICNN, the NEUM proposed
+in this work is much more lightweight. Speciﬁcally, as guided
+in [43] and [46], the NILC and ICNN are, respectively, designed
+as a three-layer neural network with 100 hidden-layer units, and
+a four-layer neural network with 100 units for each hidden layer.
+Comparatively, the neural network in NEUM is just three-layer
+with 10 hidden-layer units. Thus, we conclude that the NEUM
+is the most ﬂexible in these existing data-driven energy
+functions.
+Detailed learning results for these data-driven energy func-
+tions are shown in Fig. 11, where red points and blue crosses
+representdemonstrationpointsthatsatisfyandviolatetheenergy
+function, respectively. Obviously, we can ﬁnd that the NEUM is
+more consistent with these demonstration cases compared with
+other data-driven energy functions. Moreover, compared with
+WSAQF and ICNN, which simultaneously have the theoreti-
+cally unique-minimum guarantee and considerable consistence
+performance, the NEUM is more ﬂexible, which is reﬂected by
+the diversity of contour shapes and the size of the area affected
+by demonstrations.
+Remark 3: Note that for conducting fair comparisons, we use
+same objective functions for the NEUM, WSAQF, NILC, and
+ICNN to generate Figs. 10 and 11. The energy function labeled
+as FDM is obtained by the FDM as mentioned in [40].
+ 
+
+=== PDF PAGE 13 ===
+4532
+IEEE TRANSACTIONS ON ROBOTICS, VOL. 39, NO. 6, DECEMBER 2023
+Fig. 10.
+Quantitative comparison results between the proposed energy function NEUM, WSAQF [38], NILC [43], FDM [40], and ICNN [46] for the six most
+challenging cases in the LASA handwriting dataset using metrics E1 and E2. The upper and bottom ﬁgures show the comparison results with respect to the
+metrics E1 and E2 along with one standard deviation, respectively. Hyperparameter settings for the compared approaches are determined according to their article
+descriptions.
+Fig. 11.
+Learning results of the proposed energy function NEUM, WSAQF [38], NILC [43], FDM [40], and ICNN [46] for the six most challenging cases in the
+LASA handwriting dataset.
+We then compare the proposed demonstration learning ap-
+proach based on the NEUM with other existing approaches,
+using the metrics swept error area (SEA) [38] and dynamic
+time warping distance (DTWD). Note that the DTWD only
+measures the dissimilarity between the spatial shapes of the
+demonstration and reproduction trajectories while the SEA
+penalizes both spatial and temporal dissimilarities [30]. The
+comparison results are concluded in Table I, where approaches
+CLF-DM [38], τ-SEDS [39], and CDSP [31] are compared with
+the PA. To conduct fair comparisons, the optimization algo-
+rithms for the CLF-DM, τ-SEDS, and CDSP are both chosen
+as the “trust-constr” algorithm wrapped in the “scipy.minimize”
+package. Hyperparameters for these approaches are determined
+by trials and errors. Moreover, we chose β = 10 for the WSAQF
+learning in the CLF-DM approach to highlight the reproduction
+accuracy.
+As we can see in Table I, the PA achieves the best result in
+almost every case, whether with respect to the SEA or DTWD.
+For cases “BendedLine,” “DoubleBendedLine,” “JShape_2,”
+and “Leaf_2,” the performances of the PA are similar to these of
+the CLF-DM since in these cases, energy functions NEUM and
+WSAQF are both consistent with the demonstration trajectories.
+Especially, the metrics of the PA and CLF-DM are even the
+same for cases “JShape_2” and “Leaf_2” since the original ADS
+need not to be corrected under the energy functions NEUM
+and WSAQF. However, we should note that in the CLF-DM
+ 
+
+=== PDF PAGE 14 ===
+JIN et al.: LEARNING NEURAL ENERGY FUNCTION WITH UNIQUE MINIMUM FOR STABLE AND ACCURATE DEMONSTRATION LEARNING
+4533
+TABLE I
+QUANTITATIVE COMPARISONS BETWEEN THE PA, CLF-DM [38], τ-SEDS [39], AND CDSP [31] FOR THE SIX MOST CHALLENGING CASES IN THE LASA
+HANDWRITING DATASET USING METRICS SEA AND DTWD
+Fig. 12.
+Learning results of the PA, CLF-DM [38], τ-SEDS [39], and CDSP [31] for the six most challenging cases in the LASA handwriting dataset.
+Fig. 13.
+Learning results of the proposed demonstration learning approach
+with the position constraint.
+approach, the β is set as 10 to highlight the accuracy property.
+Comparatively, the β for NEUM is still set as 1.0 to simul-
+taneously consider the accuracy and generalization ability. We
+also provide the detailed learning results for these demonstration
+approaches in Fig. 12. It should be noted that the learning results
+for these compared approaches might be slightly different from
+theiroriginalarticlesduetothedifferentoptimizationalgorithms
+and initial (hyper)parameter settings.
+We then validate the position-constraint ability of the PA.
+The learning results of the PA with the position constraint
+are shown in Fig. 13, where the position constraint for each
+case is represented by the gray ellipse. The soften parameter η
+mentioned in Remark 2 is set as 0.05. As what we expect, once
+the reproduction trajectory enters the ellipse, it will never be
+able to leave the ellipse due to the position constraint (47b).
+WealsoinvestigatethegeneralizationabilityofthePA,andthe
+results are shown in Fig. 14, where the deeper background color
+indicates the larger velocity generated by the original ADS. In
+this investigation, the position constraint is not considered, and
+Fig. 14.
+Results of the generalization ability investigation of the proposed
+demonstration learning approach.
+function ρ(x) is given by
+
+ρ(x) =
+ ∂V (x)
+∂x
+
+2 v(x)
+v(x) = 5.
+(59)
+As we can see, in areas away from the demonstration set, the
+velocity generated by the original ADS will approach zero.
+According to the analysis in Section IV-C, the generated tra-
+jectory will evolve along with the negative gradient of the
+NEUMwithvelocityv(x).Sincetheparameterβ intheobjective
+function (31) is set as 1.0, the gradient of NEUM can capture
+the demonstration preferences in a broad area, which results in
+the strong generalization ability.
+We ﬁnally investigate the inﬂuence of the demonstration
+trajectory number. Fig. 15(a) and (b) shows the inﬂuence of
+the NEUM learning, where Fig. 15(a) shows the comparison
+results for one-shot learning (only using the sixth demonstration
+trajectory “T6”) and full learning (all demonstration trajecto-
+ries are used) with respect to the metric E2. As we can see,
+ 
+
+=== PDF PAGE 15 ===
+4534
+IEEE TRANSACTIONS ON ROBOTICS, VOL. 39, NO. 6, DECEMBER 2023
+Fig. 15.
+Results of the PA with different demonstration trajectory numbers.
+(a) Comparative results between the one-shot NEUM learning and full NEUM
+learning with respect to the metric E2. (b) Detailed one-shot NEUM learning
+result. (c) Comparative results between the one-shot ADS learning and full ADS
+learning with respect to the metric SEA. (d) Detailed reproduction results of the
+one-shot ADS learning and full ADS learning.
+the NEUMs from one-shot learning and full learning obtain
+similar scores with respect to the metric E2, which is caused
+by the strong generalization ability of the NEUM, and the
+fact that all demonstration trajectories follow similar patterns.
+Detailed one-shot NEUM learning result is shown in Fig. 15(b),
+where red circles and blue crosses represent the demonstration
+points satisfying and violating the NEUM, respectively. As
+we can see intuitively, the NEUM from one-shot learning can
+still capture the overall demonstration preferences in a broad
+area.
+Fig. 15(c) and (d) shows the inﬂuence of the demonstration
+trajectorynumberontheADSlearning.InFig.15(c),weconduct
+the ADS learning approach for each demonstration trajectory
+and compare these learning results with the full learning result.
+An interesting point is that, for each demonstration trajectory,
+the one-shot learning result is better than the full learning result.
+This phenomenon is caused by the fact that using multiple
+demonstration trajectories will raise disturbances when learning
+the original ADS. An example is shown in Fig. 15(d), where
+the ADS is learned via the sixth demonstration trajectory “T6”
+(represented by blue solid circles). As we can see, the one-shot
+learning is more accurate compared with the full learning when
+reproducing the trajectory “T6.” The reason is that a neighbor
+demonstration trajectory “T5” dominates the full-learning ADS
+when reproducing the trajectory “T6,” However, we should also
+note that when using one demonstration trajectory, the general-
+ization ability could be limited due to the less-knowledgeable
+original ADS, which is also reﬂected in Fig. 15(d) when we
+want to reproduce the innermost trajectory “T1.” In this case, the
+full-learning ADS obviously gets the better reproduction result.
+Thus, as a conclusion, using fewer demonstration trajectories
+may improve the reproduction accuracy due to the reduced
+disturbances. However, the lack of demonstration trajectories
+will limit the generalization ability of the ADS, although this
+could be relieved in areas where the NEUM can well capture
+the demonstration preferences, see Fig. 14.
+VI. VALIDATIONS VIA ROBOTIC EXPERIMENTS
+In this section, we validate the PA via robotic experiments.
+The ﬁrst experiment is a robotic assembly task shown in Fig. 16.
+A human tutor ﬁrst demonstrates the assembly process, and
+then, the robot will mimic the human tutor to complete the
+task.
+In this experiment, the parameter settings for NEUM learning
+are given as β = 1.0, dH = 10, and L2 = 10−6, function ρ(x)
+is the same as (57). It should be noted that although the PA needs
+to online solve the optimization problem described in (46) and
+(47), the real-time property could be ensured due to the succinct
+QP formulation. As a result, the sampling period is set as 5 ms
+in the experiment.
+Experiment results are shown in Fig. 17, where we validate
+the PA in various cases, including task reproduction, task gen-
+eralization with and without disturbances. Fig. 17(a) and (b)
+shows the demonstration set and some isosurfaces of the learned
+energy function NEUM, respectively. Since the β is set as 1.0
+here, the NEUM tries to align its gradient with the demonstration
+trajectories, which ﬁnally results in a smooth and generalizable
+energy function. It should be noted that the learning of NEUM
+always gets better results in the higher-dimensional cases since
+the constraints (18) could be less restrictive. As a result, the
+metrics E1 and E2 in this experiment are 4.185 × 10−8 and
+0.029, respectively, which are far smaller than these values in
+Fig. 10.
+Fig. 17(c) shows the task reproduction results. In these cases,
+the initial positions are the same as those in the demonstra-
+tion processes. As we can see, the reproduction trajectories
+represented by blue solid lines are almost coincident with the
+demonstration trajectories, which implies that the PA has high
+reproduction accuracy.
+Fig. 17(d)–(f) shows the different generalization cases of the
+PA. In Fig. 17(d), the reproduction trajectories’ initial posi-
+tions are different from those of the demonstration set. As we
+can see, all reproduction trajectories can converge to the goal
+position. Moreover, these reproduction trajectories also inherit
+the demonstration characteristic that the last motions should
+only occur in the x3 dimension. This characteristic is essential
+to ensure the successful completion of the assembly task. In
+Fig. 17(e), the goal positions of the reproduction trajectories are
+modiﬁed to be different from those of the demonstration set.
+Similar to the case in Fig. 17(d), the reproduction trajectories
+converge to their goal positions, and simultaneously inherit the
+vertical motion characteristic at their last motion stages. In
+Fig. 17(f), we further investigate the robustness of the PA for
+spatial disturbances. In this case, a human will apply disturbed
+forces on the robot during robot motions. The disturbed tra-
+jectories are represented by the black dashed lines. To allow
+human interference, the compliant low-level tracking controller
+presented in our previous work [50] is used. We can ﬁnd in
+Fig. 17(f) that although the robot will deviate from the desired
+path under the disturbed forces, it could recover as soon as
+possible due to its strong generalization ability. Finally, the
+reproduction trajectories converge to the goal position with the
+inherited motion characteristic.
+ 
+
+=== PDF PAGE 16 ===
+JIN et al.: LEARNING NEURAL ENERGY FUNCTION WITH UNIQUE MINIMUM FOR STABLE AND ACCURATE DEMONSTRATION LEARNING
+4535
+Fig. 16.
+Robotic assembly experiment.
+Fig. 17.
+Experiment results for the robotic assembly task. (a) Demonstration set. (b) Isosurfaces of the learned NEUM. (c) Task reproduction results with the
+same initial positions as these of the demonstrations. (d) Task generalization with different initial positions from these of the demonstrations. (e) Task generalization
+with different goal positions from these of the demonstrations. (f) Task generalization under disturbances. (g) Task reproduction with the position constraint.
+Fig. 18.
+Robotic ultrasound scanning experiment.
+We also investigate the position-constraint ability of the PA
+in the assembly task. The position constraint is represented by
+the cylinder in Fig. 17(g). Speciﬁcally, the position-constraint
+parameters are set as P = diag(1.0, 1.0, 0.0), rthres = 0.1 m and
+η = 0.1. As we can see, the demonstration trajectories pass
+through the cylinder, thus violating the position constraint (47b).
+Without the position constraint, the corresponding reproduction
+trajectory (represented by the blue dashed line) will also pass
+through the cylinder. However, when we add the position con-
+straint, the reproduction trajectory (represented by the blue solid
+line) will not leave the cylinder once it enters the cylinder, which
+validates the position-constraint ability of the PA.
+The second experiment is a robotic ultrasound scanning
+task shown in Fig. 18. Different from the robotic assembly
+task, here we conduct the proposed demonstration learning
+algorithm in the robot joint space, which has dimension 7.
+All of the parameter settings of the robotic ultrasound scan-
+ning task are the same as those of the robotic assembly
+experiment.
+Experiment results are shown in Fig. 19, where the ﬁrst to
+seventh ﬁgures show the demonstration and reproduction trajec-
+tories in each robot joint. As we can see, all of the reproduction
+trajectories can converge to their goal positions. Moreover, al-
+though the demonstration set is very sparse in the 7-D space, the
+reproduction trajectories can still inherit the demonstration pref-
+erences well. For example, for the second and sixth joints, where
+initial positions are near the demonstration set, the reproduction
+trajectories almost coincide with the demonstration trajectories.
+For the ﬁfth joint, although some initial positions are away
+from the demonstration set, the reproduction trajectories can
+still inherit the demonstration characteristic, i.e., ﬁrst holding
+and then evolving to the goal position.
+ 
+
+=== PDF PAGE 17 ===
+4536
+IEEE TRANSACTIONS ON ROBOTICS, VOL. 39, NO. 6, DECEMBER 2023
+Fig. 19.
+Experiment results for the robotic ultrasound scanning task.
+We also validate the effectiveness of the NEUM learning.
+Since we cannot plot the NEUM in the high-dimensional case,
+we instead show the metric E2 for each demonstration trajectory.
+The result is shown in the last ﬁgure of Fig. 19, where we can
+ﬁnd that E2 takes a very small value for each demonstration
+trajectory. Thus, we can imagine that the learned NEUM is well
+consistent with the demonstration set. As a result, this experi-
+ment validates the effectiveness of the PA for high-dimensional
+learning cases.
+VII. CONCLUSION
+In this article, we focused on learning an ADS for globally
+stable and accurate demonstration learning. Speciﬁcally, we
+designed a ﬂexible neural energy function, called NEUM, with
+the unique-minimum, positive-deﬁnite, and continuously differ-
+entiable properties. Then, the NEUM is used as the stability cer-
+tiﬁcate for the ADS learning. The kernel contribution is that we
+proposed a polarlike space analysis approach to derive neural-
+parameter constraints to ensure the NEUM’s unique-minimum,
+positive-deﬁnite, and continuously differentiable properties. We
+also provided a NEUM learning approach to conveniently con-
+sider the accuracy-generalization tradeoff. With the NEUM,
+the learned ADS can handle position constraints, which might
+be valuable for some robotic tasks. We further quantitatively
+analyzed the generalization ability of the ADS by utilizing the
+ﬂexibility of the NEUM. Finally, we validated the effectiveness
+of the PA on the LASA dataset and two representative robotic
+experiments.
+REFERENCES
+[1] H. Ochoa and R. Cortesao, “Impedance control architecture for robotic-
+assisted mold polishing based on human demonstration,” IEEE Trans. Ind.
+Electron., vol. 69, no. 4, pp. 3822–3830, Apr. 2022.
+[2] Y. Ma, D. Xu, and F. Qin, “Efﬁcient insertion control for precision
+assembly based on demonstration learning and reinforcement learning,”
+IEEE Trans. Ind. Informat., vol. 17, no. 7, pp. 4492–4502, Jul. 2021.
+[3] Y.Yang,Y.Pan,X.Zhu,M.Gao,J.Zhang,andD.Tao,“Ahuman-likedual-
+forklift collaborative mechanism for container handling,” IEEE Trans. Ind.
+Electron., vol. 68, no. 12, pp. 12871–12880, Dec. 2021.
+[4] D. V. Domitilla, M. M. Richard, and P. Pietro, “Decomposition of human
+motion into dynamics-based primitives with application to drawing tasks,”
+Automatica, vol. 39, no. 12, pp. 2085–2098, 2003.
+[5] C. Yang, G. Ganesh, S. Haddadin, S. Parusel, A. Albu-Schaeffer, and
+E. Burdet, “Human-like adaptation of force and impedance in stable and
+unstable interactions,” IEEE Trans. Robot., vol. 27, no. 5, pp. 918–930,
+Oct. 2011.
+[6] X. Yu, P. Liu, W. He, Y. Liu, Q. Chen, and L. Ding, “Human-robot variable
+impedance skills transfer learning based on dynamic movement primi-
+tives,” IEEE Robot. Autom. Lett., vol. 7, no. 3, pp. 6463–6470, Jul. 2022.
+[7] C. Yang, C. Zeng, C. Fang, W. He, and Z. Li, “A DMPs-based framework
+for robot learning and generalization of humanlike variable impedance
+skills,” IEEE/ASME Trans. Mechatron., vol. 23, no. 3, pp. 1193–1203,
+Jun. 2018.
+[8] H. K. Khalil, Nonlinear Control. London, U.K.: Pearson Press, 2015.
+[9] S. Calinon, F. Guenter, and A. Billard, “On learning, representing, and
+generalizing a task in a humanoid robot,” IEEE Trans. Syst., Man, Cybern.,
+Part B. (Cybern.), vol. 37, no. 2, pp. 286–298, Apr. 2007.
+[10] S. Calinon, F. Guenter, and A. Billard, “On learning the statistical repre-
+sentation of a task and generalizing it to various contexts,” in Proc. IEEE
+Int. Conf. Robot. Autom., 2006, pp. 2978–2983.
+[11

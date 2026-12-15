@@ -1,0 +1,274 @@
+
+IV. SIMULATION STUDY
+For the sake of simplicity, a 2-DOF robot will be employed
+to illustrate the effectiveness of the proposed controller.
+A. Simulation Setup
+When n = 2 in (1), the terms M(q), C(q, ˙q), and G(q) can
+be, respectively, deﬁned as follows:
+M(q) =
+
+M11
+M12
+M21
+M22
+
+C(q, ˙q) =
+
+C11
+C12
+C21
+C22
+
+G(q) =
+
+G1
+G2
+
+(53)
+ 
+
+=== PDF PAGE 7 ===
+ZHU et al.: FIXED-TIME NEURAL CONTROL OF ROBOT MANIPULATOR
+809
+Fig. 3.
+Schematic diagram of Baxter robot for experiment.
+where
+M11 = m1l2
+c1 + m2(l2
+1 + l2
+c2 + 2l1lc2cosq2) + I1 + I2
+M12 = M21 = m2(l2
+c2 + l1lc2cosq2) + I2
+M22 = m2l2
+c2 + I2
+C11 = −m2l1lc2 ˙q2sinq2
+C12 = −m2l1lc2( ˙q1 + ˙q2)sinq2
+C21 = m2l1lc2 ˙q1sinq2
+C22 = 0
+G1 = (m1lc2 + m2l1)gcosq1 + m2lc2gcos(q1 + q2)
+G2 = m2lc2gcos(q1 + q2)
+(54)
+with m1 = m2 = 2 kg and l1 = l2 = 0.5 m being the mass
+and the length of the ith (i = 1, 2) link, respectively. And lci
+(i = 1, 2) denotes the distance between the i −1th joint and
+the ith link’s mass center. Then I1 = I2 = 0.125 kgm2 can be
+calculated as the inertia of the ith link.
+The desired trajectory is set to qd = [π/2 + 0.7cos(2t) −
+0.7, π/4 + 0.8sin(2t)]T . In order to demonstrate the ﬁxed-time
+convergence of the proposed controller, we set the initial errors
+of the two links as [0.1, −0.1]T , [0.2, −0.2]T , [0.4, −0.4]T , and
+[0.8, −0.8]T , respectively. The output constraints ξ1i and ξ2i are
+set as
+ξ11 = ξ12 = −
+
+(1 −0.03)e−t + 0.03
+
+ξ21 = ξ22 = (1 −0.05)e−t + 0.05.
+(55)
+For the controller design, the parameters can be set as:
+k1i = k2i = k3i = 2, ka1 = ka2 = 0.5, k4i = k5i = k6i = 2,
+and ϖi = 0.01. The boundaries of the NN approximation term
+Fig. 4.
+Tracking errors of 2-DOF robot manipulator with the proposed
+controller.
+and the robust term are set as d1i = 0.1 and d2i = 1 and the
+parameter κi is set as κi = 1.2. The parameters for the adaptive
+law in (36) are set as Q1 = diag{0.18}, Q2 = diag{0.4} and
+m1 = 1.7, m2 = 0.5.
+In addition, to further verify the superiority of our work, an
+adaptive NN controller in [32] has been applied to the same
+2-DOF robot model in the article. To be fair, all the physical
+parameters, the predeﬁned output constraints, and the desired
+trajectory of the robot system are set the same as that in the
+above simulation study. And the initial errors are set the same
+as [0.1, −0.1]T with the two different controllers. By the re-
+peated simulation to achieve better control performance, for the
+following controlled terms in [32]
+α1i = ˙ydi −k1ie1i
+(56)
+ui = −k2ie2i −
+1
+2a2
+i
+e2iˆθiφT φ
+(57)
+˙ˆθi = λi
+2a2
+i
+e2
+2iφT φ −γiˆθi
+(58)
+the parameters are, respectively, designed as k1 = [30, 15]T ,
+k2 = [19.6, 9.6]T , ai = 1.5, and γi = 1 for i = 1, 2.
+B. Simulation Results
+The simulation results have been shown as Figs. 4–6. From
+Figs. 4 and 5, we can see that both ei and ˆWi can achieve
+ﬁxed-time convergence with different initial conditions, while
+ei can be convergent to [−0.02, 0.02] in less than 5 s without
+violating the output constraints. The comparison simulation
+results have been shown in Fig. 6. We can see that quite a good
+tracking performance can be obtained using the adaptive NN
+controller in [32]. In fact, better control performance can be
+obtained with more proper designed parameters in [32] during
+the process of our massive repeated simulation. However, the
+predeﬁned output constraints may be violated with the controller
+in [32] while the suboptimal parameters are being selected, such
+as the results in Fig. 6. But the same constraints can always
+be handled in our work. So the superiority of the proposed
+control scheme has been shown in the aspect of the transient
+performance.
+ 
+
+=== PDF PAGE 8 ===
+810
+IEEE TRANSACTIONS ON INDUSTRIAL ELECTRONICS, VOL. 70, NO. 1, JANUARY 2023
+Fig. 5.
+NN weight estimation of 2-DOF robot manipulator with
+proposed controller.
+Fig. 6.
+Tracking errors of 2-DOF robot manipulator with different
+controller.
+V. EXPERIMENT STUDY
+To verify the practicability of the proposed control scheme, a
+Baxter robot, as shown in Fig. 3, is employed in the experiment.
+It is a bimanual robot with advanced sensing technologies and
+control at every joint of its two 7-DOF arms. The detailed
+information of the kinematics and dynamics of the Baxter robot
+has been given in [33] and [34]. For simplicity and without loss
+of generality, we select two joints, i.e., left e1 and left w1 of the
+left arm to derive the motion for experiment.
+Remark 7: From (21), we can see when the value of the
+tracking errors are closer to the limits of the output constraints
+ξ1i and ξ2i, the values of the terms 1 −ϕai and 1 −ϕbi will
+be closer to zero, which will lead to very large αi because of
+their role of denominator. Then the large αi may lead to large
+torques in (35) that exceed the capacity of the machine. So we
+set the slightly larger values of φ∞,1i and φ∞,2i in (11) and (12).
+Similarly, we set the slightly smaller initial conditions in case
+the initial torques are too large to cause the safety problem.
+A. Experiment Setup
+The desired trajectory is set to qd = [π/2 + 0.7cos(2t) −
+0.7, π/4 + 0.8sin(2t)]T . In order to demonstrate the ﬁxed-time
+convergence of the proposed controller, we set the initial errors
+of left e1 and left w1 as [0.001, −0.001]T , [0.01, −0.01]T ,
+Fig. 7.
+Tracking errors of left e1 and w1 joints with the proposed
+controller.
+[0.1, −0.1]T , and [0.4, −0.4]T , respectively. The output con-
+straints ξ1i and ξ2i are set as
+ξ11 = ξ12 = −
+
+(0.8 −0.12)e−t + 0.12
+
+ξ21 = ξ22 = (0.8 −0.12)e−t + 0.12.
+(59)
+For the controller design, the parameters can be set as
+kj1 = 1.8, kj2 = 0.8 (j = 1, 2, . . ., 6), ka1 = 0.5, ka2 = 0.4,
+and ϖi = 0.01. The boundaries of the NN approximation term
+and the robust term are set as d1i = 0.2 and d2i = 0.5 and the
+parameter κi = 1.2. The parameters for the adaptive law in
+(36) are set as Q1 = diag{0.03}, Q2 = diag{0.02} and m1 = 2,
+m2 = 15.
+To further verify the superiority of the proposed NN control
+scheme, the NN controller in [32] and a PD controller have been
+applied to the same Baxter robot in the article. To be fair, the
+predeﬁned output constraints and the desired trajectory of the
+robot system are set the same as that in the above experiment
+study. And the initial errors are set the same as [0.1, −0.1]T with
+the three different controllers. By the repeated experiment study
+to achieve better control performance, we set the parameters in
+(56), (57), and (58) as k1 = [13, 4]T , k2 = [0.5, 0.5]T , ai = 1.5,
+and γi = 1 for i = 1, 2, respectively. And the PD controller is
+designed as τ = −Kpe −Kd ˙e where Kp = diag(50, 40) and
+Kd = diag(
+√
+0.5, 0.5).
+B. Experimental Results
+The experimental results have been shown in Figs. 7– 9. From
+Figs. 7 and 8, we can see that both ei and ˆWi can achieve ﬁxed-
+time convergence with different initial conditions, while ei can
+be, respectively, convergent to [−0.06, 0.06] and [−0.05, 0.05]
+in less than 3 s without violating the output constraints. The
+comparison experimental results have been shown in Fig. 9.
+We can see that quite a good tracking performance can be
+obtained using both the adaptive NN controller in [32] and
+the PD controller. In fact, better control performance can be
+obtained with more proper designed parameters in the two com-
+parative controllers during the process of our massive repeated
+experiment. However, the predeﬁned output constraints may be
+violated in the comparison experiment while the suboptimal
+ 
+
+=== PDF PAGE 9 ===
+ZHU et al.: FIXED-TIME NEURAL CONTROL OF ROBOT MANIPULATOR
+811
+Fig. 8.
+NN weight estimation of W1 and W2 with the proposed
+controller.
+Fig. 9.
+Tracking errors of left e1 and w1 joints with different controllers.
+parameters are being selected, such as the results in Fig. 9. But
+the same constraints can always be handled in our work. So the
+superiority of the proposed control scheme has been shown in
+the aspect of the transient performance.
+Remark 8: Although the above superior control performance
+with the proposed controller is exciting, the defect that exists for
+the convergence time in (52) cannot be accurately calculated be-
+cause of the unknown parameter θ1, which has been the common
+problem of the practical ﬁxed-time control schemes. But similar
+to the existing ﬁxed-time control schemes, the convergence time
+is very nearly the same with different initial conditions, which
+has been shown in the simulation and experiment study. So the
+superiority of the proposed control scheme has been shown in
+the aspect of the convergence time.
+VI. CONCLUSION
+In this article, a global ﬁxed-time NN controller was pro-
+posed for unknown robot manipulators with predeﬁned output
+constraints. A switching mechanism was integrated into the
+controller design such that SGUUB in the traditional NN control
+schemes can be extended to GUUB. The system Lyapunov
+function satisﬁes two different forms of inequalities like (45)
+and (50) simultaneously such that the assumption that the NN
+weight estimation is bounded can be relaxed compared with the
+existing ﬁxed-time NN control schemes [17]–[19]. A BLF was
+exploited such that the tracking errors can be constrained in the
+predeﬁned range, rather than the uncertain convergence domain
+in most practical ﬁxed-time algorithms [17], [18], [27]. On the
+whole, compared with the traditional NN control algorithms, the
+proposed NN controller in this article can guarantee the global
+stability and the ﬁxed-time convergence simultaneously without
+violating the predeﬁned output constraints, which showed the
+superiority of the control scheme.
+In the future work, the neural control problem of unknown
+bimanual robots with ﬁxed-time convergence will be discussed.
+REFERENCES
+[1] S. Rubino, O. Dordevic, R. Bojoi, and E. Levi, “Modular vector control of
+multi-three-phase permanent magnet synchronous motors,” IEEE Trans.
+Ind. Electron., vol. 68, no. 10, pp. 9136–9147, Oct. 2021.
+[2] P. Garcia-Entrambasaguas, I. Zoric, I. Gonzalez-Prieto, M. J. Duran, and E.
+Levi, “Direct torque and predictive control strategies in nine-phase electric
+drives using virtual voltage vectors,” IEEE Trans. Power Electron., vol. 34,
+no. 12, pp. 12106–12119, Dec. 2019.
+[3] C. T. Kiang, A. Spowage, and C. K. Yoong, “Review of control and sensor
+system of ﬂexible manipulator,” J. Intell. Robot. Syst., vol. 77, no. 1,
+pp. 187–213, 2015.
+[4] S.-L. Dai, K. Lu, and X. Jin, “Fixed-time formation control of unicycle-
+type mobile robots with visibility and performance constraints,” IEEE
+Trans. Ind. Electron., vol. 68, no. 12, pp. 12615–12625, Dec. 2021.
+[5] K. Lu, Z. Liu, G. Lai, C. P. Chen, and Y. Zhang, “Adaptive consensus
+tracking control of uncertain nonlinear multiagent systems with predeﬁned
+accuracy,” IEEE Trans. Cybern., vol. 51, no. 1, pp. 405–415, Jan. 2021.
+[6] W. Li, C. Song, and Z. Li, “An accelerated recurrent neural network
+for visual servo control of a robotic ﬂexible endoscope with joint limit
+constraint,” IEEE Trans. Ind. Electron., vol. 67, no. 12, pp. 10787–10797,
+Dec. 2020.
+[7] Y.-J. Liu, M. Gong, L. Liu, S. Tong, and C. P. Chen, “Fuzzy observer con-
+straint based on adaptive control for uncertain nonlinear MIMO systems
+with time-varying state constraints,” IEEE Trans. Cybern., vol. 51, no. 3,
+pp. 1380–1389, Mar. 2021.
+[8] J. Chen and C. Hua, “Adaptive full-state-constrained control of non-
+linear systems with deferred constraints based on nonbarrier Lya-
+punov function method,” IEEE Trans. Cybern.,
+to be published,
+doi: 10.1109/TCYB.2020.3036646..
+[9] Z. Cui, W. Li, X. Zhang, P. W. Y. Chi

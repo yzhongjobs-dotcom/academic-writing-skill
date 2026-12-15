@@ -1,0 +1,609 @@
+
+III. SIMULATIONS
+Before analyzing the dynamic properties of the new con-
+troller in Section IV, we ﬁrst examine its efﬁciency and its
+adaptive properties through simulations. Simulations are carried
+on planar arm movements using the two-joint model of human
+arm/robot that is detailed in [13] along various movement with
+reference velocity proﬁle
+v(t) = 30t2
+T 3
+
+1 −2
+ t
+T
+
++
+ t
+T
+2
+m
+s .
+(19)
+A. Comparison With Human Motor Control Experiments
+To verify that the proposed controller is able to learn to com-
+pensate for interaction dynamics and to model human motor
+adaptation, we ﬁrst simulate the adaptation of a point-to-point
+movement ahead of the body in an unstable interaction, as was
+tested in the experiments of [6] (see Fig. 1(a), where the right
+shoulder position is set as coordinate origin). We investigate the
+adaptation to the unstable divergent force ﬁeld (DF)
+FDF =
+	
+450
+0
+0
+0
+
+ 	
+x1
+x2
+
+N,
+if −0.03 m ≤x1 ≤0.03 m
+otherwise FDF = 0[2,2]
+which was used in the experiments of [6]. Note that the destabi-
+lizing force was set to zero outside of this workspace for safety
+reasons.
+The simulation uses the reference trajectory with velocity
+v∗(t) = (xf −xs)v(t) starting at xs = [0, 0.31]T m and ﬁn-
+ishing at xf = [0, 0.55]T m, with duration T = 0.7 s. The
+controller parameters are selected as Qτ = diag{5, 5}, QK =
+diag{80, 80}, QD = diag{10, 10}, a = 0.2, b = 5, κ = 5, and
+L =
+	
+5
+1.2
+1.2
+4
+
+.
+(20)
+Adaptation is simulated during 60 iterations. The robust term
+sign(ε)¯ν in (5), which is speciﬁc to robot control, is not included
+ 
+
+=== PDF PAGE 5 ===
+922
+IEEE TRANSACTIONS ON ROBOTICS, VOL. 27, NO. 5, OCTOBER 2011
+Fig. 2.
+Simulation of adaptation to unstable dynamics as in the experiment of [6]. (a) Hand paths before and after learning. (b) Change in the stiffness ellipse at
+midpoint of movement (ﬁrst iteration: in dashed blue, ﬁnal iteration: in solid black). (c) Feedforward force after learning in the ﬁnal iteration. The evolution of (d)
+stiffness and (e) damping (2 × 2 matrices) and (f) force during the trials is a prediction from the model that cannot be directly compared with experiment results,
+as they were not measured. However, the evolution patterns are consistent with the evolution of muscle activity that is shown in [29].
+in the simulation. At the end of each iteration, the position q is
+reset to the start point and the velocity ˙q, and acceleration ¨q are
+reset to zero to emulate the experimental conditions. The noise
+is Gaussian with standard deviation σ = 1N/m truncated at ±σ.
+Simulation results are presented in Fig. 2. We observe similar
+patterns of the evolution of hand trajectories, stiffness ellipse
+change, and feedforward hand force after learning as in the
+experiments of [6]. Initial divergent trajectories become straight
+and successful after learning [see Fig. 2(a)]. This is caused by a
+selective increase in stiffness (and damping) to compensate for
+the unstable interaction [see Fig. 2(b), (d), and (e)] without a
+large modiﬁcation of the feedforward force [see Fig. 2(f)].
+In Fig. 2 (d)– (f), we see that stiffness and damping selectively
+change to maintain stability in the DF, while the feedforward
+force in the unstable direction (along the x1-axis) does not vary
+much.
+B. Test on a Circular Tracking Task
+We further test the adaptive properties of the proposed con-
+troller on the tracking of a circle of radius r centered at xc (see
+the solid red line in Fig. 3) with velocity proﬁle (19), i.e.,
+v∗(t) = 2πr
+	
+−sin(2π v(t))
+cos(2π v(t))
+
+(21)
+with period T = 1.2 s. Three kinds of force ﬁelds are applied
+during motion:
+Fig. 3.
+Simulation of circular motion with constant force Fc , velocity-
+dependent divergent force Fv , and position-dependent divergent force Fd .
+1) a constant interaction force ﬁeld
+Fc =
+	
+0
+−20
+
+N;
+(22)
+ 
+
+=== PDF PAGE 6 ===
+YANG et al.: HUMAN-LIKE ADAPTATION OF FORCE AND IMPEDANCE IN STABLE AND UNSTABLE INTERACTIONS
+923
+Fig. 4.
+Adaptation to stable and unstable position- and velocity-dependent interactions. (a) Trajectories of three consecutive periods at the beginning (1: blue; 2:
+yellow; 3: green) and end (1: blue; 2: black; 3: cyan) of each phase (reference trajectory in red). (b) Stiffness ellipses along the circle at the end of phase II with κL
+as dashed and κL + K as solid lines. (c) Evolution of the (mean over a period of) components of transformed stiffness K ′ in the x′
+1o′x′
+2 system. (d) Evolution of
+the (mean over a period of) components of damping D in the x1 o x2 coordinate. (e) Average norm of errors for every periods for the three phases. (f) Evolution
+of feedforward force in the x1o x2 system.
+2) a position-dependent DF normal to the circle
+Fd = Kd(∥△x∥−r) △x
+∥△x∥,
+△x ≡x −xc
+Kd = 450 N/m;
+3) a velocity-dependent DF
+Fv = Kv ˙x,
+Kv = 30 Ns/m;
+with both Fd and Fv limited to a torus within 5 cm of the
+circle (see the dashed green line in Fig. 3).
+The task reference trajectory in joint space q∗(t) is obtained
+by inverse kinematics from (21). The same controller and noise
+parameters are used as in Section III-A.
+Starting with K, D, and τ, all equal to zero, 120 peri-
+ods of learning with the Cartesian space version of the learn-
+ing controller were performed under the following conditions:
+phase I: periods 1–30 with a constant bias force FI = Fc;
+phase II: periods 31–60 with an additional position-dependent
+divergent force, i.e., FI = Fc + Fd; phase III: periods 61–90
+with additional velocity-dependent divergent force, i.e, FI =
+Fc + Fd + Fv; and phase IV: periods 91–120 with no interac-
+tion force.
+The simulation results are presented in Fig. 4, where the
+stiffness ellipse, which is deﬁned as {Kx/∥x∥, x ∈R2}, was
+plotted by multiplying the Cartesian space stiffness matrix K ∈
+R2×2 with the unit circle trajectory x = [cos(α), sin(α)]T , 0 ≤
+α < 2π. From the deﬁnition of the controller in (3), we see
+that initially K = 02,2, i.e., the initial stiffness is the minimal
+feedback κL, while after learning the overall stiffness has been
+modiﬁed to κL + K. Initial stiffness and overall stiffness at the
+end of phase II are plotted in Fig. 4(b) (dashed blue and solid
+black ellipses).
+In addition, the learned stiffness K is also transformed
+into a moving coordinate x′
+1o′x′
+2 (which is shown in Fig. 3)
+with x′
+1-axis along the radial direction and x′
+2-axis normal
+to the radial direction. The transformed K′ is calculated as
+K′ = RT (α)KR(α) with R(α) the rotation matrix of angle
+α shown in Fig. 3, and each components of K′ is plotted in
+Fig. 4(c).
+At the beginning of the simulation, when the constant force
+ﬁeld Fc is introduced, the trajectories in consecutive periods
+ 
+
+=== PDF PAGE 7 ===
+924
+IEEE TRANSACTIONS ON ROBOTICS, VOL. 27, NO. 5, OCTOBER 2011
+deviate from the circle [see the ﬁrst row of Fig. 4(a)] systemati-
+cally in the direction of the force. Thereafter, they monotonically
+converge toward the circle in less than ten periods [see phase I
+in Fig. 4(e)].
+We see in the second row of Fig. 4(a) that the system becomes
+unstable when the position-dependent interaction force Fd is
+added, and the trajectory deviates in a nonsystematic way from
+the circle in the ﬁrst trials. However after the 40th period, the
+system becomes able to track the circular trajectory well (see
+phase II in Fig. 4(e)]. Fig. 4(b) shows that the stable behavior in
+phase II has been acquired by increasing stiffness mainly in the
+direction of instability, i.e., normal to the circle (along the x′
+1-
+axis). The adaptation of the stiffness ellipse from before learning
+(dashed blue) to after learning (solid black) matches well with
+the experimental results of the human stiffness adaptation in a
+DF [6], [9].
+When the velocity-dependent interaction force Fv is intro-
+duced, we see that the tracking performance worsens (observe
+the few periods starting from the 60th). However, while suitable
+damping D is learned [see Fig. 4(d)], the tracking improves
+again. The evolution of the average norm of errors [see phase
+III in Fig. 4(e)] conﬁrms this with a large reduction in about ten
+periods. When all the external force ﬁelds are released at period
+91, a large tracking error appears in the reverse direction due
+to the memory of learned feedforward force [see the last row
+of Fig. 4(a)]. This error, however, soon decreases to a low level
+[see the white part in Fig. 4(e)].
+Fig. 4(c) shows the transformed stiffness K′ in the x′
+1o′x′
+2
+coordinate. We see that when the stable interaction due to Fc
+is introduced at period 1, stiffness changes in the very few next
+periods but soon tends to return back to the previous level. When
+the position-dependent divergent force is brought in phase II,
+the controller increases stiffness mainly in the normal direction
+to the circle (along x′
+1) in 30–40 periods, which reduces motion
+error as was just explained. Note that mainly the normal com-
+ponent of stiffness compensates for the interaction force, while
+other components are smaller.
+We see in Fig. 4(f) that the feedforward force is learned at
+roughly the right level and during the right periods to compen-
+sate for external force Fc. Note that the level reached is slightly
+less than Fc=20 N, probably due to the assistance that is pro-
+vided by increased impedance during these periods.
+C. Comparison With Traditional Iterative Learning Control
+To illustrate the difference of the novel control with respect
+to traditional ILC, we performed the same simulation while
+adapting only the feedforward force, which corresponds to ILC
+(but without resetting position and velocity at the beginning of
+every period). The results in Fig. 5 demonstrate that without
+impedance learning, the ILC controller is not able to perform
+successfully with either the divergent force Fd or the divergent
+force Fv, i.e., the tracking performance does not improve at all
+with only adaptation of feedforward force.
+In contrast with the ILC method, where every iteration starts
+from time instant 0 to time instant T, and the values of position
+and velocity are reset to the ﬁxed initial conditions (q0 and ˙q0),
+Fig. 5.
+Simulation result without adaptation of stiffness K and damping D.
+e.g., q(0) = q0, and ˙q(0) = ˙q0 at each iteration, our proposed
+algorithm runs in a continuous manner and does not require
+resetting after each period.
+D. Summary
+The simulation results demonstrate that the developed con-
+troller is able to acquire stability when starting with an unstable
+interaction. It learns to efﬁciently perform the tracking task with
+little superﬂuous effort, i.e., force and impedance are adapted
+to compensate for the environment in which the hand/robot is
+moving, which is similar to what was observed in the human
+behavior [6], [7], [28], [29]. These simulations demonstrate that
+the developed controller is a good model of human motor learn-
+ing [9], which has promising properties as a robot controller.
+IV. STABILITY AND CONVERGENCE ANALYSIS
+This section describes the convergence analysis of the joint
+space version of the controller. Analysis of the Cartesian space
+version is omitted as it is similar.
+A. Convergence Proof
+The interaction force can be transformed into joint space
+using the forward kinematics x = φ(q), i.e.,
+τI (t) = JT (q) FI (φ(q), J(q) ˙q, t)
+(23)
+yielding the interaction dynamics
+M(q)¨q + C(q, ˙q) ˙q + G(q) ≡τu(t) + τν (t) + τI (t) .
+(24)
+For simplicity, the arguments q, ˙q in M(q), C(q, ˙q), and G(q)
+are dropped in the following, and time index t will also be
+dropped sometimes in order to avoid confusion. Using the skew
+symmetry of the matrix
+˙M −2C [33], the ﬁrst derivative of
+ 
+
+=== PDF PAGE 8 ===
+YANG et al.: HUMAN-LIKE ADAPTATION OF FORCE AND IMPEDANCE IN STABLE AND UNSTABLE INTERACTIONS
+925
+Vp(t) can be calculated as follows:
+˙Vp(t) = εT M ˙ε + εT Cε.
+Deﬁning
+˙qd ≡˙q∗−κe
+(25)
+yields [with (5)]
+ε = ˙q −˙qd ,
+˙ε = ¨q −¨qd.
+(26)
+Using (24) and (3), we obtain
+˙Vp(t) = εT (τν −sign(ε)¯ν −Lε −D ˙e −Ke −τ + τI )
+≤−εT Lε −εT Ke −εT D ˙e −εT τ + εT τI
+(27)
+from which one sees that the term −sign(ε)¯ν in (5) is used to
+compensate for the effect of noise τν .
+Given an interaction torque τI , KE (t), DE (t), and τE (t)
+represent the minimal required effort of stiffness, damping, and
+feedforward force (which are assumed in Section II-B) required
+to guarantee
+ t+T
+t
+{−εT (σ)KE (σ)e(σ) −εT (σ)DE (σ)˙e(σ)
+−εT (σ)τE (σ) + εT (σ)τI (σ)} dσ ≤0
+(28)
+so that from (27), we have
+ t+T
+t
+˙Vp(σ) dσ ≤0. In fact, any
+smooth interaction force can be approximated by the linear
+terms of its Taylor expansion along the reference trajectory as
+follows:
+τI (t) = τ0(t) + KI (t) e + DI (t) ˙e
+(29)
+where τ0(t) is the zero-order term, and KI (t) and DI (t) are
+the ﬁrst-order coefﬁcients, which are all periodic with T (as
+q∗(t) in (2) is periodic). Therefore, from (29) and (26), one can
+obtain the values for KE (t), DE (t), and τE (t) to guarantee
+(28), i.e., stability. Different τI will yield different values of
+KE (t), DE (t), and τE (t) and when τI (t) is zero or is assisting
+the tracking task ∥ε(t)∥→0, KE (t), DE (t), and τE (t) will be
+0.
+Considering the ﬁrst difference of overall cost function V (t)
+in (12)
+δV (t) = V (t) −V (t −T) = δVp(t) + δVc(t) .
+(30)
+It is shown in Appendix C that a sufﬁcient condition for δV (t) ≤
+0 is
+λLb∥ε∥4 + λL∥ε∥2 + a∥˜Φ∥2 −a∥˜Φ∥∥Φ∗∥≥0
+(31)
+with λL deﬁned in (4). By LaSalle’s theorem, it follows that
+∥ε∥2 and ∥˜Φ∥will converge to an invariant set Ωs ⊆Ω on
+which δV (t) = 0, where Ω is the bounding set that is deﬁned as
+Ω ≡
+
+(∥ε∥2, ∥˜Φ∥) , (λLb∥ε∥2 + 1
+2b )2 + a(∥˜Φ∥−∥Φ∗∥/2)2
+λL
+4b + a∥Φ∗∥2
+4λL b
+≤1
+
+.
+(32)
+Fig. 6.
+Bounding set Ω for the convergence set as deﬁned in (32).
+As illustrated in Fig. 6, the bounding set is the area in the
+ﬁrst quadrant of an ellipse that passes through the points
+(∥ε∥2 = 0, ∥˜Φ∥= 0) and (∥ε∥2 = 0, ∥˜Φ∥= ∥Φ∗∥). Note that
+if the parameter γ is constant, this bounding set is
+
+(∥ε∥2, ∥˜Φ∥) , 4λL∥ε∥2 + 4γ(∥˜Φ∥−∥Φ∗∥/2)2
+γ∥Φ∗∥
+≤1
+
+i.e., as long as it is positive, the exact value of γ does not affect
+convergence; however, it will affect the speed of convergence
+as well as the size of convergence set.
+B. Interpretation
+We see that whatever interaction disturbing the tracking task,
+e.g., the stable interaction force Fc and unstable interaction
+forces Fd and Fv in the simulation, the tracking error ε and
+compensation error ∥˜Φ∥will eventually fall into the (small)
+bounding set Ω, which implies that the system has become
+stable.
+In addition, since the controller aims to minimize the cost
+function V , which includes Vc, i.e., the measurement of the
+difference between learned impedance/torque and required
+impedance/torque to maintain stability, it will bring no extra
+effort in impedance/torque and thus tend to achieve optimal
+compensation for stable and unstable interactions.
+Let us illustrate this with an example. When there is no inter-
+action, i.e., τI (t) = 0, ∥Φ∗∥= 0, or when the interaction force
+is assisting the tracking task ∥ε∥→0, we again have ∥Φ∗∥= 0
+because zero values of KE , DE , and τe will be required. It is
+easy to see from Fig. 6 that Ω shrinks to a point at origin, i.e.,
+Ω = {∥ε∥2 = 0, ∥˜Φ∥= 0}. It follows ∥Φ∥→0, i.e., ∥K∥→0,
+∥D∥→0, and ∥τ∥→0, such that no effort is spent in compen-
+sation, and the control remains compliant.
+In summary, the proposed control saves extra effort in the
+compensation of unstable interaction such that the impact with
+a stiff environment is minimized. When applied to VIA, the
+learned impedance behavior minimizes the control effort that is
+spent.
+V. IMPLEMENTATION AND EXPERIMENTS
+The algorithm was tested on a 1-DOF DLR LWR testbed, on
+the DLR 7-DOF LWR arm, and on a new VIA joint. The posture
+control and trajectory control experiments resulted in a human-
+like adaptation of the feedforward torque and impedance. Videos
+of these experiments are attached to this paper.
+Fig. 7 shows the behavior of the 1-DOF VIA joint in a pos-
+ture control experiment. The 1-DOF system with a vertical link
+ 
+
+=== PDF PAGE 9 ===
+926
+IEEE TRANSACTIONS ON ROBOTICS, VOL. 27, NO. 5, OCTOBER 2011
+Fig. 7.
+Adaptation in posture control on the VIA. The robot automatically
+maintains its position [blue trace of (a)] in the presence of low-frequency dis-
+turbance (green region) by adapting (b) torque and reacts to high-frequency
+perturbations (orange) by increasing (c) stiffness.
+serves as a testbed for the DLR QA joint [34]. The proposed
+adaptation algorithm runs on top of a low-level controller with
+1-kHz rate [34]–[36] and directly commands the desired feed-
+forward torque and impedance to it. The setup is controlled by
+a QNX real-time PC for low-level control that is connected to a
+Windows XP PC controlling the non real-time task. Parameters
+used in this experiment were Qτ = 9, QK = 20, QD = 3.0, and
+a constant γ = 0.2, which were selected to result in a behav-
+ior roughly similar to that observed in humans doing a similar
+task [37].
+The robot attempts to maintain its initial position at 0 rad [see
+Fig. 7(a)], while a perturbation of low frequency [see the green
+area in Fig. 7(a)] or high frequency (orange area) is applied to the
+robot. The robot adapts to the vibration by changing the applied
+feedforward torque [see Fig. 7(b)] or impedance [see Fig. 7(c)]
+to minimize the deviation. When the force perturbation changes
+slowly, the robot applies a counter torque to reduce the deviation,
+with little change to impedance. However, when the perturbation
+frequency is higher, the robot no longer counters with torque but
+automatically increases its stiffness to reduce the deviation.
+In the posture control experiment, the period T becomes
+sampling period Δt of the digital controller in the implemen-
+tation. In the presence of a time-dependent disturbing force
+of low frequency (≪1/T), one sees that there is a periodic
+time-dependent function τ0(t) = τ0(t −T) such that τI = τ0
+and ∥KE ∥= ∥DE ∥= 0 in (29). According to the convergence
+analysis, ∥˜K∥and ∥˜D∥will be eventually conﬁned to a small
+region, thus K and D will remain small.
+However, when the time-dependent disturbance is of high
+frequency such that τI cannot be approximated only by a time-
+dependent periodic function τ0(t) (which implies that KE and
+DE cannot be zero values again), the proposed adaptation will
+compensate for the disturbance by increasing impedance as was
+seen in the experiment. Let us explain this as follows. By neglect-
+ing the small forgetting factor γ(t) in (14) and (16), we see that
+∥τ(t)∥, ∥K(t)∥, and ∥D(t)∥increase approximately linearly
+with the integration of ε = ˙e + κe, tr{εeT } = 1
+2
+d(eT e)
+dt
++ κeT e
+Fig. 8.
+Trajectory control adaptation with the 1-DOF LWR testbed. Starting
+with an unknown load, the periodic robot movement [(blue trace of (a)] adapts
+to follow the reference [red trace in (a)]. On addition (yellow) and removal
+(green) of a spring load, the error is compensated with trials by the change of
+(b) feedforward torque. (c) Impedance of the robot increases every time there
+are novel and, thus, unpredictable dynamics but falls once the appropriate torque
+proﬁle is adapted.
+and tr{ε˙eT } = ˙eT ˙e + κ
+2
+d(eT e)
+dt
+, respectively. As in the experi-
+ment, error e (as well as ˙e) oscillates around zero, then τ(t) will
+not change much, while ∥K(t)∥and ∥D(t)∥increase roughly
+linearly with
+
+κeT e and ˙eT ˙e.
+A trajectory control experiment tested the adaptation to loads
+by the robot, while it had to move repetitively between 0 and 0.7
+rad (see the red trace in Fig. 8). Fig. 8 plots data from implemen-
+tation on the testbed of the 1-DOF LWR [38] that is controlled
+by a D-Space system that runs at 1 kHz with Qτ = 9, QK = 95,
+QD = 9, and γ = 0.5. The proposed adaptation algorithm runs
+on top of a lower level controller, which compensates for gear
+friction and makes the robot backdrivable [35], [36].
+The experiment starts with the robot at 0◦and with an un-
+known load that is ﬁxed to the link, which causes a deviation
+from the reference trajectory that is reduced by adaptation in
+ﬁve trials. In the sixth trial, an extension spring is attached to
+the link, which reduces the movement amplitude [see the or-
+ange region in Fig. 8(a)]. However, the robot again learns the
+required torque [see Fig. 8(b)] to achieve the movement task in
+about nine movements. The spring is then removed in the 15th
+trial [see the green region in Fig. 8(a)], causing an overshoot,
+after which, the robot readapts to have torque levels that are
+similar to that of before the spring addition.
+Fig. 8(b) shows the underlying torque adaptation, and
+Fig. 8(c) the adaptation of the stiffness of the robot during
+the experiment. The stiffness is initially high, but the end effec-
+tor becomes more compliant as the robot adapts to the unknown
+load. When the spring is added, the robot increases its stiffness to
+quickly adapt to the induced error. However, as the robot adapts
+to the torque, the stiffness is reduced again. When the spring is
+suddenly removed, leading to an error in the task, stiffness again
+increases and then reduces as torque is readapted.
+The 1-DOF implementations exhibited the ability of the al-
+gorithm to tune feedforward torque and impedance in magni-
+tude. To test the ability of the adaptive control algorithm to tune
+ 
+
+=== PDF PAGE 10 ===
+YANG et al.: HUMAN-LIKE ADAPTATION OF FORCE AND IMPEDANCE IN STABLE AND UNSTABLE INTERACTIONS
+927
+Fig. 9.
+Task stiffness shaping with the DLR 7-DOF LWR. The joint space
+implementation on the 7-DOF arm exhibits the ability of the algorithm to shape
+the task stiffness in magnitude and direction while maintaining a posture (which
+is shown in the ﬁgure) against disturbances that are applied at the end effector
+by a human. The 2-D projection on the yz plane of the translational task space
+stiffness matrix is presented at different time instances.
+Fig. 10.
+Task feedforward shaping. On addition of a 0.7-kg load at the end
+effector (see the green region), the robot selectively increases feedforward force
+in the z-direction (red traces) to reduce the perturbation due to the load. There
+is no increase of the task space force in the y-direction.
+impedance in both magnitude and geometry, a joint space imple-
+mentation was performed on the 7-DOF DLR-LWR robot con-
+trolled via a VxWorks real-time system running at 1 kHz [38].
+The same parameters as in the 1-DOF LWR testbed were used
+in each joint of the 7-DOF arm.
+Fig. 9 shows the initial position of the robot, which it tries
+to maintain against disturbances that are generated by a human
+experimenter. Depending on the disturbance, the robot reacts by
+increasing the task space stiffness speciﬁcally in the direction
+of disturbance (as humans also do [6]). The disturbance may be
+applied on any joint or body of the robot to produce a similar
+result (see the attached video).
+On addition of an unknown load (see the green region in
+Fig. 10) at the end effector, the robot learns feedforward force
+speciﬁcally in the z-direction without changing the force in the
+y-direction (see the central panel in Fig. 10). Note that the task
+stiffness also remains the same before (left-most ellipse) and
+Fig. 11.
+Conceptual “human–machine learning cycle” showing the learning
+cycle between human and machine to advance understanding of human and
+development of better robots. On the one hand, we want to understand human
+motor control and provide assistive tools to humans and, on the other hand, to
+create better robots based on this knowledge. The control diagram in the right
+bottom corner is the biological version [9] of the controller that is presented in
+this paper.
+after (second ellipse from left) the load addition, indicating that
+the load was compensated purely by a feedforward. The mid-
+dle plot shows that impedance adaptation to a high-frequency
+perturbation is not modiﬁed by the new feedforward force
+condition.
+VI. CONCLUSION
+Using robotic tools and techniques to investigate human mo-
+tor control led to signiﬁcant advances in our understanding of
+how humans control motion, as described in Section II. This
+in turn led to a novel robotic controller, which could simulate
+human motor control and learning, as shown in Section III, and
+was theoretically analyzed in Section IV. This novel adaptive
+controller, which was implemented and demonstrated, as de-
+scribed in Section V, can be used to assist humans (e.g., by
+automatically ﬁltering tremor), or in rehabilitation robots, pro-
+viding guiding assistance adapted to the patient and her or his
+state. This embodies one of the very ﬁrst examples of the vir-
+tuous human–machine motor learning cycle (see Fig. 11) in
+which progresses in neuroscience and neurology lead to robotic
+advances, and conversely.
+Speciﬁcally, a novel adaptive motor behavior has been cre-
+ated, which is both a successful model of human motor adap-
+tation that is able to predict all published observations on
+impedance adaptation [9], as well as a robotic controller with
+the following properties.
+1) It is the ﬁrst controller that is able to simultaneously adapt
+force and impedance in the presence of unknown dynam-
+ics.
+2) It can deal with unstable situations that are typical of tool
+use and gradually acquire a desired stability margin.
+3) It does not require interaction force sensing.
+ 
+
+=== PDF PAGE 11 ===
+928
+IEEE TRANSACTIONS ON ROBOTICS, VOL. 27, NO. 5, OCTOBER 2011
+4) It is strictly derived from the minimization of motion error
+and effort.
+5) It is an intuitive adaptive solution for a human–robot inter-
+action, such as what is needed in rehabilitation, physical
+training, and teleoperation.
+The controller was validated in implementations with one and
+multi-DOF force controlled robots, can utilize the new possi-
+bilities offered by VIA, and can realize optimal assistance in a
+human–machine interaction.
+APPENDIX A
+STABILITY MEASURE
+This Appendix illustrates the stability deﬁnition of eq. (13)
+through an unstable interaction example. For simplicity, we as-
+sume that there is no adaptation of stiffness, damping, or feed-
+forward torque, i.e., K, D, and τ equal zero in controller (3), and
+there is an interaction torque τI = KI e + DI ˙e with positive-
+deﬁnite constant matrices KI and DI , from time t. For simplic-
+ity, we neglect the effect of noise and the robust term sign(ε)¯ν,
+and assume that at the starting time t, ˙e(t) = e(t) = 0[n,1]. Us-
+ing (27) yields
+ t1
+t
+˙Vp(σ) dσ =
+ t1
+t
+εT KI e + εT DI ˙e −εT Lε dσ
+=
+ t1
+t
+κeT (KI −κL)e + ˙eT (DI −L)˙e dσ
++ 1
+2eT (KI + κDI −2κL)e + κ
+2 eT DI e.
+(33)
+Noting
+that
+[using
+(11)
+and
+(4)]
+Vp ≤λM (˙e(t) +
+κe(t))T (˙e(t) + κe(t)) with λM denoting the largest eigenvalue
+of M(q), it can be shown from (33) that when KI > κL
+and DI > L, there exists a constant scalar g such that
+ t1
+t [ ˙Vp(σ) −gVp(σ)] dσ > 0, and then, it can be further
+shown that for any δ, there exists a time instant t1 to make
+ t1
+t

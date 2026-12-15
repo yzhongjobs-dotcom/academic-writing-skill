@@ -1,0 +1,478 @@
+
+IV. EXPERIMENTAL SETUP
+We evaluate our method on the task shown in Fig. 2,
+both in simulation and in the real world. This section
+introduces the details of the experimental setup and provides
+an overview of the experiments.
+A. Simulated Environment
+We use MuJoCo [5], a full-featured simulator for model-
+based optimization considering body contacts, to evaluate our
+method in simulation. This environment consists of a simu-
+lated Sawyer robot arm with seven degrees of freedom and
+a parallel gripper. We command the robot with a Cartesian-
+space position controller.
+B. Real-World Environment
+The real-world environment is largely the same as the
+simulated environment, except for the controller, rewards,
+and observations. We command the robot with a compliant
+joint-space impedance controller we have developed to be
+smooth and tolerant of contacts. The positioning of the block
+being inserted is similar to the simulation but the observation
+is estimated from a camera-based tracking system as we do
+not have access to ground truth position information.
+C. Overview of Experiments
+In our experiments we evaluate the following research
+questions:
+1) Does incorporating a hand-designed controller im-
+prove the performance and sample-efﬁciency of RL
+algorithms, while still being able to recover from an
+imperfect hand-designed controller?
+2) Can our method allow robots to be more tolerant of
+variation in the environment?
+3) Can our method successfully control noisy systems,
+compared to classical control methods?
+1In all simulation plots, we use 10 random seeds and report a 95%
+conﬁdence interval for the mean.
+6025
+ 
+
+=== PDF PAGE 4 ===
+0K
+100K
+200K
+300K
+400K
+500K
+Timesteps
+0.0
+0.2
+0.4
+0.6
+0.8
+Success Rate
+Simulation Learning Curve
+Residual RL
+Only RL
+1K
+2K
+2K
+3K
+Timesteps
+5
+4
+3
+2
+Average Return
+Real-World Learning Curves
+Residual RL
+Only RL
+Fig. 2: Block assembly task in simulation (left) and real-world (right). The task is to insert a block between the two blocks on
+the table without moving the blocks or tipping them over. In the learning curves, we compare our method with RL without
+any hand-engineered controller1. In both simulation and real-world experiments, we see that residual RL learns faster than
+RL alone, while achieving better performance than the hand-engineered controller.
+V. EXPERIMENTS
+A. Sample Efﬁciency of Residual RL
+In this section, we compare our residual RL method with
+the human controller alone and RL alone. The following
+methods are compared:
+1) Only RL: using the same underlying RL algorithm
+as our method but without adding a hand-engineered
+policy
+2) Residual RL: our method which trains a superposition
+of the hand-engineered controller and a neural network
+policy, with RL
+B. Effect of Environment Variation
+In automation, environments can be subject to noise and
+solving manufacturing tasks become more difﬁcult as vari-
+ability in the environment increases. It is difﬁcult to manually
+design feedback controllers that are robust to environment
+variation, as it might require signiﬁcant human expertise and
+tuning. In this experiment, we vary the initial orientation of
+the blocks during each episode and demonstrate that residual
+RL can still solve the task. We compare its performance to
+that of the hand-engineered controller.
+To introduce variability in simulation, on every re-
+set
+we
+sampled
+the
+rotation
+of
+each
+block
+inde-
+pendently
+from
+a
+uniform
+distribution
+U[−r, r], r
+∈
+{0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3}.
+Similarly, in the real world experiments, on every reset
+we randomly rotated each block to one of three orientations:
+straight, tilted clockwise, or tilted counterclockwise (tilt was
+± 20◦from original position).
+C. Recovering from Control Noise
+Due to a host of issues, such as defective hardware
+or poorly tuned controller parameters, feedback controllers
+might have induced noise. Conventional feedback control
+policies are determined a priori and do not adapt their
+behavior from data. However, RL methods are known for
+their ability to cope with shifting noise distributions and are
+capable of recovering from such issues.
+In this experiment, we introduce a control noise, including
+biased control noise, and demonstrate that residual RL can
+still successfully solve the task, while a hand-engineered con-
+troller cannot. The control noise follows a normal distribution
+and is added to the control output of the system at every step:
+u′
+t = ut + N(μ, σ2)
+(6)
+To test tolerance to control noise, we set μ = 0 and
+vary σ ∈[0.01, 0.1]. In theory, RL could adapt to a noisy
+controller by learning more robust solutions to the task which
+are less sensitive to perturbations.
+Furthermore, to test tolerance to a biased controller, we
+set σ = 0.05 and vary μ ∈[0, 0.2]. To optimize the task
+reward, RL can learn to simply counteract the bias.
+D. Sim-to-Real with Residual RL
+As an alternative to analytic solutions of real-world control
+problems, we can often instead model the forward dynamics
+of the problem (ie. a simulator). With access to such a model,
+we can ﬁrst ﬁnd a solution to the problem with our possibly
+inaccurate model, and then use residual RL to ﬁnd a realistic
+control solution in the real world.
+In this experiment, we attempt the block insertion task
+with the side blocks ﬁxed in place. The hand-engineered
+policy πH in this case comes from training a parametric
+policy in simulation of the same scenario (with deep RL).
+We then use this policy as initialization for residual RL in
+the real world.
+VI. RESULTS
+We trained our method to optimize the insertion process
+in simulation as well as on physical hardware. This section
+provides the results of our discussed experiments and shows
+the functionality of our method.
+A. Sample Efﬁciency of Residual RL
+First, we compare residual RL and pure RL without
+a hand-engineered controller on the insertion task. Fig. 2
+shows in simulation and real-world that residual RL achieves
+a better ﬁnal performance and requires less samples than
+RL alone, both in simulation and on physical hardware.
+Unlike residual RL, the pure RL approach needs to learn the
+structure of the position control problem from scratch, which
+explains the difference in sample efﬁciency. As samples are
+expensive to collect in the real world, residual RL is better
+suited for solving real-world tasks. Moreover, RL shows a
+broader spatial variance during training and needs to explore
+a wider set of states compared to residual RL, which can be
+potentially dangerous in hardware deployments.
+6026
+ 
+
+=== PDF PAGE 5 ===
+Misaligned?
+No
+Yes
+Residual RL
+20/20
+15/20
+Hand-engineered
+20/20
+2/20
+(a)
+0K
+2K
+4K
+6K
+8K
+Timesteps
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Success Rate
+Real World, Misaligned Blocks
+Residual RL
+Hand Engineered
+(b)
+0
+500
+1000
+1500
+2000
+2500
+3000
+Timesteps
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Success Rate
+Real World, Control Bias
+μ = 0.0
+μ = 0.1
+μ = 0.2
+(c)
+Fig. 3: Outcome of our residual RL method in different experiments during the block assembly task in the real-world. Success
+rate is recorded manually by human judgment of whether the blocks stayed upright and ended in the correct position. Plot (a)
+compares the insertion success of residual RL and hand-designed controller depending on the block orientation during run
+time. Plot (b) shows the success rate of the insertion process during training, where on every reset the blocks are randomly
+rotated: straight, tilted clockwise, or tilted counterclockwise (± 20◦) and plot (c) shows the increasing success rate of our
+method for biased controllers as well even as control bias increases.
+0.0
+0.1
+0.2
+0.3
+Block Rotation Noise
+6
+5
+4
+Final Average Return
+Simulation, Eﬀect of Variation
+(a)
+0.02
+0.04
+0.06
+0.08
+0.10
+Noise Standard Deviation
+8
+6
+4
+Simulation, Eﬀect of Control Noise
+(b)
+0.00
+0.05
+0.10
+0.15
+0.20
+Noise Mean
+20
+15
+10
+5
+Simulation, Eﬀect of Control Bias
+Residual RL
+Hand-Engineered
+(c)
+Fig. 4: Simulation results for different experiments. In each plot, the ﬁnal average return obtained by running the method for
+various settings of a parameter is shown. Plot (a) shows that residual RL can adjust to noise in the environment caused by
+rotation of the blocks in a range of 0 to 0.3 rad. In plot (b), residual RL ﬁnds robust strategies in order to reduce the effect
+of control noise, as the ﬁnal average return is not greatly affected by the magnitude of noise. Plot (c) shows that residual
+RL can compensate for biased controllers and maintains good performance as control bias increases, while the performance
+of the hand-designed controller dramatically deteriorates with higher control bias.
+B. Effect of Environment Variation
+In previous set of experiments, both standing blocks
+were placed in their initial position without any position or
+orientation error. In this case, the hand-engineered controller
+performs well, as both blocks are placed such that there is
+a sufﬁciently large deﬁned gap for insertion. However, once
+the initial orientation of the blocks is randomized, the gap
+between the blocks and the goal position does not afford
+directly inserting from above. Therefore, the hand-engineered
+controller struggles to solve the insertion task, succeeding in
+only 2/20 trials, while residual RL still succeeds in 15/20
+trials. These results are summarized in Fig. 3 (a). Rollouts
+from the learned policy are included in 1. In this experiment,
+the agent demonstrably learns consistent small corrective
+feedback behaviors in order to slightly nudge the blocks in
+the right direction without tipping them over, a behavior that
+is very difﬁcult to manually specify.
+The result of this experiment showcases the strength of
+residual RL. Since the human controller speciﬁes the general
+trajectory of the optimal policy, environment samples are
+required only to learn this corrective feedback behavior. The
+real-world learning curve for the experiment in Fig. 3 (b)
+shows that this behavior is gradually acquired over the course
+of eight thousand samples, which is only about three hours
+of real-world training time.
+We further studied the effect of the block orientation
+changing after every reset in simulation. The results are
+shown in Fig. 4 (a). The simulation results show that the per-
+formance of the hand-engineered controller decreases as the
+block rotation angle increases, whereas our control method
+maintains a constant average performance over different
+variations.
+C. Recovering from Control Noise
+In this experiment, we observe that residual RL is able
+to cope with actuator noise, including biased actuator noise.
+Quantitative results for simulation are shown in Fig. 4 (b)
+and (c). In Fig. 4 (c) our method keeps the average return
+constant and correct for biased controllers even as control
+bias increases, whereas the hand-engineered controller can-
+not compensate biased input and its performance deteriorates
+as control bias increases. The same applies for adding control
+noise to the control output as shown in Fig. 4 (b).
+6027
+ 
+
+=== PDF PAGE 6 ===
+For the hardware experiments, only biased actuator noise
+is investigated. These results are shown in Fig. 3 (c). These
+learning curves show that even as more control bias is intro-
+duced, training in the real world proceeds without signiﬁcant
+issues. This result suggests the potential for RL to address
+practical issues in automation such as sensor drift.
+D. Sim-to-Real with Residual RL
+The result of the sim-to-real experiment is shown in
+Fig. 5. In this experiment, each setting was run with three
+random seeds. Adding policy initialization from simulation
+signiﬁcantly speeds up both RL and residual RL. In particu-
+lar, residual RL with policy initialization from simulation
+successfully solves the task extremely quickly: in under
+one thousand timesteps of environment interaction. This
+method poses a highly sample efﬁcient, practical way to
+solve robotics problems with difﬁcult contact dynamics.
+VII. RELATED WORK
+Reinforcement learning for robotics holds the promise of
+greater autonomy and reliability, which could be vital to
+improving our manufacturing processes beyond its current
+limitations. RL methods have been difﬁcult to apply in
+robotics because of sample efﬁciency, safety, and stability
+issues. Still, RL has been used to allow robots to learn tasks
+such as playing table tennis [6], swinging up a cartpole
+and balancing a unicycle [7], grasping [8], [9], opening a
+door [10], and general manipulation tasks [11], [12]. RL,
+particularly deep RL, tends to be data-hungry; even learning
+simple tasks can require many hours of interaction. To bring
+these methods into factories and warehouses, they must be
+able to consistently solve complex tasks, multi-step tasks.
+One way to enable these methods to solve these complex
+tasks is to introduce prior human knowledge into the learning
+system, as our method does.
+Prior work in RL has incorporated human prior knowledge
+for solving tasks in various ways. One such way is reward
+shaping [13], where additional rewards auxiliary to the real
+objective are included in order to guide the agent towards
+the desired behavior. Reward shaping can effectively encode
+a policy. For example, to train an agent to perform block
+stacking, each step can be encoded into the reward [14].
+Fig. 5: Real-world block insertion results using residual RL
+for sim-to-real transfer. “Sim” indicates that the real-world
+policy was initialized by reinforcement learning in simula-
+tion. Residual RL with simulation initialization successfully
+solves the task with little environment experience required.
+Often, intensive reward shaping is key for RL to succeed at
+a task and prior work has even considered reward shaping as
+part of the learning system [15]. Reward shaping in order to
+tune agent behavior is a very manual process and recovering
+a good policy with reward shaping can be as difﬁcult as
+specifying the policy itself. Hence, in our method we allow
+for human speciﬁcation of both rewards and policies—
+whichever might be more practical for a particular task.
+Further work has incorporated more specialized human
+knowledge into RL systems. One approach is to use tra-
+jectory planners in RL in order to solve robotics tasks [16].
+However, since the method optimizes trajectory following in-
+stead of the task reward, generalization can be difﬁcult when
+aspects of the environment change. Other work has focused
+on human feedback [17], [18], [19], [20], [21] to inform
+the agent about rewards or to encourage safety. However, in
+many robotics tasks, providing enough information about the
+task through incremental human feedback is difﬁcult.
+Another way to include prior knowledge in RL is through
+demonstrations [22], [23], [24], [25], [26], [27]. Demonstra-
+tions can substantially simplify the exploration problem as
+the agent begins training having already received examples of
+high-reward transitions and therefore knows where to explore
+[28]. However, providing demonstrations requires humans
+to be able to teleoperate the robot to perform the task. In
+contrast, our method only requires a conventional controller
+for motion, which ships with most robots.
+Prior knowledge can also be induced through neural
+network architecture choices. Deep residual networks with
+additive residual blocks achieved state of the art results
+in many computer vision tasks by enabling training of
+extremely deep networks [29]. In RL, structured control nets
+showed improvement on several tasks by splitting the policy
+into a linear module and a non-linear module [30]. Prior work
+in adaptive ﬂight control has also considered compensating
+linearized controllers with neural networks [31]. Most closely
+related to our work, residual policy learning concurrently
+and independently explores training a residual policy in
+the context of simulated long-horizon, sparse-reward tasks
+with environment variation and sensor noise [32]. Our work
+instead focuses on achieving practical real-world training of
+contact-intensive tasks.
+VIII. CONCLUSION
+In this paper we study the combination of conventional
+feedback control methods with deep RL. We presented a
+control method that utilizes conventional feedback control
+along with RL to solve complicated manipulation tasks
+involving friction and contacts with unstable objects. We
+believe this approach can accelerate learning of many tasks,
+especially those where the control problem can be solved in
+large part by prior knowledge but requires some model-free
+reasoning to solve perfectly. Our results demonstrate that the
+combination of conventional feedback control and RL can
+circumvent the disadvantages of both and provide a sample
+efﬁcient controller that can cope with contact dynamics.
+6028
+ 
+
+=== PDF PAGE 7 ===
+REFERENCES
+[1] U. Kannengiesser, R. Heininger, L. Billy, P. Terpak, M. Neubauer,
+C. Stary, D. Majoe, A. Totter, and D. Bonaldi, Lot-Size One Produc-
+tion, 01 2017.
+[2] S. Fujimoto, H. van Hoof, and D. Meger, “Addressing Func-
+tion Approximation Error in Actor-Critic Methods,” arXiv preprint
+arXiv:1802.09477, 2018.
+[3] T.
+P.
+Lillicrap,
+J.
+J.
+Hunt,
+A.
+Pritzel,
+N.
+Heess,
+T.
+Erez,
+Y. Tassa, D. Silver, and D. Wierstra, “Continuous control with deep
+reinforcement learning,” in International Conference on Learning
+Representations (ICLR), 2016.
+[4] V. Pong, S. Gu, M. Dalal, and S. Levine, “Temporal Difference
+Models:
+Model-Free
+Deep
+RL
+For
+Model-Based
+Control,”
+in
+International Conference on Learning Representations (ICLR), 2018.
+[5] E. Todorov, T. Erez, and Y. Tassa, “MuJoCo: A physics engine
+for model-based control,” in IEEE/RSJ International Conference on
+Intelligent Robots and Systems (IROS), 2012, pp. 5026–5033.
+[6] J. Peters, K. M¨ulling, and Y. Alt¨un, “Relative Entropy Policy Search,”
+in AAAI Conference on Artiﬁcial Intelligence, 2010, pp. 1607–1612.
+[7] M. P. Deisenroth and C. E. Rasmussen, “PILCO: A model-based and
+data-efﬁcient approach to policy search,” in International Conference
+on Machine Learning (ICML), 2011, pp. 465–472.
+[8] L. Pinto, J. Davidson, R. Sukthankar, and A. Gupta, “Robust
+Adversarial Reinforcement Learning,” in International Conference on
+Machine Learning (ICML), 2017.
+[9] S. Levine, P. Pastor, A. Krizhevsky, and D. Quillen, “Learning
+Hand-Eye Coordination for Robotic Grasping with Deep Learning
+and Large-Scale Data Collection,” International Journal of Robotics
+Research, 2017.
+[10] S. Gu, E. Holly, T. Lillicrap, and S. Levine, “Deep Reinforcement
+Learning for Robotic Manipulation with Asynchronous Off-Policy
+Updates,” IEEE International Conference on Robotics and Automation
+(ICRA), 2017.
+[11] S. Levine, C. Finn, T. Darrell, and P. Abbeel, “End-to-End Training
+of Deep Visuomotor Policies,” Journal of Machine Learning Research
+(JMLR), vol. 17, no. 1, pp. 1334–1373, 2016.
+[12] T. Haarnoja, A. Zhou, P. Abbeel, and S. Levine, “Soft Actor-Critic:
+Off-Policy Maximum Entropy Deep Reinforcement Learning with a
+Stochastic Actor,” in International Conference on Machine Learning,
+2018.
+[13] A. Y. Ng, D. Harada

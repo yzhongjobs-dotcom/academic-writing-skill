@@ -1,0 +1,282 @@
+
+III. EXPERIMENTAL EVALUATION
+The humanoid dual-arm Baxter Research Robot (Baxter) de-
+veloped by Rethink Robotics is used in our experimental study.
+Each arm of the robot has 7 DoF, i.e., 2-DoF shoulder joint
+(S0, S1), 2-DoF elbow joint (E0, E1), and 3-DoF wrist joint
+(W0, W1, W2). The kinematics model of the robot arm has
+been developed in the previous work [32]. Joint stiffness and
+damping can be modiﬁed under torque control mode, which
+is implemented by the proportion-derivative impedance control
+law. The human tutor’s muscle activity is monitored using a
+MYO device to collect raw EMG signals. Two tasks, cutting
+and lift place, are illustrated to justify the effectiveness of the
+proposed method.
+A. Cutting Task
+The setup is shown in Fig. 5. During demonstration, one
+arm of the robot is used as the master arm, which is physically
+attached to the human tutor’s limb endpoint through a specially
+designed coupling device [13]. The other arm serves as a slave
+arm, and a knife is mounted onto its endpoint as a cutting tool.
+In the teaching phase, the human tutor drives the master arm to
+move, and the slave arm follows the movement and learns the
+patterns of the position trajectory and the stiffness proﬁle of the
+hand of the human tutor. While in the following reproduction
+phase, the slave arm is able to reproduce and generalize the
+learned skill without the assistance of the master arm.
+First, in the teaching phase, the human tutor who has been
+involved in the stiffness calibration demonstrates the cutting
+skill through teleoperation ten times. The trajectories of the
+seven joints as well as the tutor’s limb EMG signals are recorded
+during each demonstration. Note that the EMG signals can be
+evaluated in an almost real-time manner; thus, we can directly
+record the EMG data and calculate the stiffness indicator p.
+Then, a direct way of computing the mixture of movement
+primitives [see (17) and (18)] is used to generate one output of
+the DMPs model based on the multiple demonstrations. Note
+that learning from multiple demonstrations is not the main con-
+cern of this paper. Therefore, a qualitative criterion is employed
+to determine the weight of each single demonstration. To that
+end, each one of the three subjects gives a score ranging from
+1 to 10 for each signal demonstration according to the task exe-
+cution performance. If the system is unstable when the slave arm
+contacts with the object or the object is not cut well eventually
+during the demonstration, it will get a lower score, the weights
+are calculated by using (17). One may also employ objec-
+tive approaches for learning from multiple demonstrations (see,
+e.g., [33]).
+The spring coefﬁcient k and damping coefﬁcient d of the
+DMPs model are set to 150 and 25, respectively. The numbers
+of basis functions are chosen: 100 and 50 for the trajectories
+DMPs and the stiffness DMPs, respectively. Once we achieve
+the generated movement trajectories and stiffness proﬁles that
+account for multiple demonstrations, the following two subtasks
+are conducted.
+1) Movement Trajectory Planning Using the DMPs Model: In
+this subtask, we would like to extend the ability of DMPs model
+for skill spatial generalization from position control mode to
+impedance control mode. The goal is to generate the learned
+skill to cut an object in different spatial positions. In our case,
+it is designed to cut a cucumber in different positions along the
+y-axis. The robot here is controlled in the EMG-based variable
+impedance mode. Note that in position control mode, only paths
+need to be planned, whereas in impedance control mode, both
+the paths and velocities should be adjusted. The generalized
+trajectories and velocities are achieved just by changing the
+proﬁle of the DMPs model, and they are shown in the top row in
+Fig. 6. It demonstrates that the generalized trajectories are very
+similar to the reference ones but converging to different goals.
+The results of this subtask are shown in the bottom row
+in Fig. 6. Fig. 6(c) shows the measured endpoint position in
+y-axis of the robot slave arm. It demonstrates that the endpoint
+could generalize spatially to different positions. Fig. 6(d) shows
+the executed cuts. This subtask demonstrates that DMPs model
+for skill spatial generalization can be successfully realized in
+impedance control model.
+2) Stiffness Schedule: One of the most important contribu-
+tion of our proposed framework lies in the ability of generalizing
+the stiffness proﬁles to suit for new given situations. This sub-
+task aims to demonstrate this point. To that end, we generalize
+the reference stiffness indicator (the reference terminal value
+is 0.65) to two different goals, e.g., 0.8 and 0.9, based on the
+extended DMPs model, which is shown in Fig. 7(a). A different
+object is used for cutting in this subtask, which has a thicker
+skin and larger hardness than the object used in the teaching
+phase and the subtask above.
+The robot is required to perform the subtask ﬁve times under
+each one of the three conditions described above, resulting in a
+successful rate of 0/5, 1/5, and 5/5, respectively. Fig. 7(b)–(f)
+shows one typical result of this subtask. In this case, it shows
+that the object cannot be successfully cut using the impedance
+control mode with the reference variable stiffness. And when
+the ﬁnal stiffness value is generalized to 0.8, the subtask still
+cannot be successfully ﬁnished. Until it is generalized to a higher
+value, i.e., 0.9, the object can be successfully cut. Note that
+there is a gap between the ﬁnal positions of the reference and
+ 
+
+=== PDF PAGE 7 ===
+YANG et al.: DMPS-BASED FRAMEWORK FOR ROBOT LEARNING AND GENERALIZATION OF HUMANLIKE VARIABLE IMPEDANCE SKILLS
+1199
+Fig. 6.
+T op: (a) and (b) are the planned trajectories for skill spatial generalization. Bottom: (c) is the measured robot endpoint position in y-axis;
+(d) shows the executed cut locations on the cucumber, two sets of numbers (1–6) mean this subtask is successfully performed twice (six cuts once).
+Cut no. 1 refers to the demonstrated one, and the others refer to the generalized ones. The solid lines denote the reference trajectories obtained
+from imitation learning and the dash lines denote the generalized ones.
+Fig. 7.
+T op : (a) is the generalization of the stiffness indicator proﬁle to different goals. (b) and (c) are the measured positions and forces of the
+slave arm end-effector in z-axis, respectively. Bottom shows the different cuts by using the reference (d), the ﬁrst generalized (e), and the second
+generalized stiffness indicator proﬁles (f), respectively. The object can be cut successfully only by applying the second generalized stiffness proﬁle.
+Note that the object used to cut here is different from the object used in the ﬁrst subtask, as shown in Fig. 6.
+ 
+
+=== PDF PAGE 8 ===
+1200
+IEEE/ASME TRANSACTIONS ON MECHATRONICS, VOL. 23, NO. 3, JUNE 2018
+Fig. 8.
+Experimental setup for the lift-place task.
+the second generalized trajectories, which represents the height
+of the object [see Fig. 7(b)]. From the perspective of force [see
+Fig. 7(c)], it can be seen that the robot lacks adaptability even
+in variable impedance control mode if the desirable stiffness
+proﬁle is not properly generalized, which is consistent with our
+common experience when people perform tasks.
+B. Lift-Place Task
+The setup for the lift-place task is shown in Fig. 8. There
+are two different objects used in this task, objects 1 and 2 have
+the same size (10 cm ×10 cm × 10 cm), but different weights:
+0.83 and 1.40 kg, respectively. The experimental procedure of
+this task is similar to the cutting task. During demonstration, the
+same human tutor teaches the robot to lift the object 1, pass over
+the obstacle (with a height of 18 cm), and ﬁnally place it on the
+goal (the red cross mark). The human tutor is required to lift the
+object at as low height as possible to pass it over the obstacle for
+energy saving. After a given number of demonstrations, we can
+generate one integrated position trajectory and one integrated
+stiffness proﬁle, as shown in Fig. 9. The parameters of the DMP
+model are set as the same as in the cutting task.
+During the playback phase, the robot is required to perform
+the task under three different situations: subtask 1: to lift and
+place the object 1 to a new given goal (the black cross mark),
+which is 5 cm away from the old one, with the demonstrated
+stiffness proﬁle (i.e., trajectory spatial schedule); subtask 2:
+to lift and place the object 2 to the new given goal with the
+demonstrated stiffness proﬁle (i.e., without stiffness schedule);
+and subtask 3: to lift and place the object 2 to the new goal with
+a generalized stiffness proﬁle (i.e., both trajectory and stiffness
+generalization).
+Each subtask has been performed seven times. A success rate
+of 7/7 is obtained in the ﬁrst subtask, which shows the skill
+spatial generalization has been successfully realized. The robot
+has ﬁnished the second task and the third subtask with a success
+rate of 1/7 and 6/7, respectively. The two comparative subtasks
+demonstrate the effectiveness of the proposed framework for
+stiffness schedule. Fig. 10 I–IV shows one typical example of
+the demonstrations and the three subtasks, respectively.
+Fig. 9.
+Trajectories (a) and stiffness proﬁles (b) of the lift-place task.
+C. Discussion
+It should be emphasized that subtask 2 in Section III-A and
+subtask 3 in Section III-B are successfully performed just by
+adapting the parameters of the DMPs model instead of teaching
+the robot again or requiring additional time-consuming pro-
+cess (e.g., [22] and [34]) for achieving the proper stiffness
+proﬁles. Additionally, different combinations of the trajecto-
+ries and the stiffness proﬁles can meet different requirements of
+task situations based on the proposed framework. More specif-
+ically, by combining different movement trajectories with the
+same stiffness proﬁle, skill spatial generalization under vari-
+able impedance control mode can be realized (subtask 1 in
+Section III-A and subtask 1 in Section III-B), and by com-
+bining different stiffness proﬁles with the same movement tra-
+jectory, then stiffness schedule can be realized (subtask 2 in
+Section III-A), or both trajectories and stiffness proﬁles can be
+simultaneously achieved (subtask 3 in Section III-B). Further-
+more, the DMP-based framework is model free and available
+for different robotic platforms.
+The reference stiffness proﬁle for stiffness generalization is
+obtained based on the extraction of the EMG signals and the
+subsequent calculation for the endpoint stiffness estimates. The
+human endpoint stiffness estimation method used in this pa-
+ 
+
+=== PDF PAGE 9 ===
+YANG et al.: DMPS-BASED FRAMEWORK FOR ROBOT LEARNING AND GENERALIZATION OF HUMANLIKE VARIABLE IMPEDANCE SKILLS
+1201
+Fig. 10.
+Experimental results of the lift-place task: I-(a)–(e), II-(a)–(e), III-(a)–(e), and IV-(a)–(e) show one typical example of the demonstrations,
+subtask 1, subtask 2, and subtask 3, respectively. The robot fails to perform subtask 2.
+per has been proved useful for impedance regulation in [27].
+Therefore, on one hand, the stiffness transfer and generaliza-
+tion is achieved conveniently and efﬁciently; on the other hand,
+the reference stiffness proﬁle largely depends on the accura-
+cies of the extracted EMG signals and the stiffness estimation
+model. One may employ more complete stiffness estimation
+model to improve the accuracy of the estimated reference stiff-
+ness proﬁle since the calculation efﬁciency of the estimation
+during the demonstration phase is not a strict constraint in this
+context.
+Regarding the way, multiple demonstrations are used to gen-
+erate a reference trajectory and a stiffness proﬁle (see Fig. 9).
+The weight of each single demonstration is determined in a qual-
+itative way for simplicity. Other more objective methods such
+as probabilistic movement primitives (e.g., [35]) can be utilized
+to achieve the same purpose. Moreover, different human tutors
+have different demonstrations during the skill transfer process.
+Thus, it may help robots to achieve a better performance of
+executing tasks by considering the variance between different
+humans, namely learning from different human tutors.
+The signiﬁcance of stiffness adaptation for human-to-robot
+skill transfer has been veriﬁed in [13]. The stiffness adaptive
+process of the cutting task and the lift-place task can be seen
+in Figs. 7(a) and 9(b), respectively. This paper introduces the
+capability of stiffness generalization, and therefore enriches the
+diversity of the human-to-robot variable impedance transfer. In
+our tasks, the stiffness generalization refers to the regulation of
+the stiffness proﬁle according to the task requirement. Taking,
+for example, the lift-place task, during the reaching step the
+stiffness is expected to remain small, and it increases when
+larger stiffness is required to lift a heavier object. Surely, it can
+be decreased accordingly as shown in Fig. 9(b).
+IV. CONCLUSION
+We presented a novel framework for learning and generalizing
+humanlike variable impedance skills. The goal was to enable a
+robot to be capable of performing tasks in a humanlike way. The
+merits of the EMG-based variable impedance control and the
+DMP model were integrated into our method for human–robot
+skills transfer. To do so, the human tutor’s upper limb EMG
+signals were extracted to capture his muscle stiffness features.
+The estimated endpoint stiffness proﬁles then served as variable
+gains in the impedance controller. In this way, the human tutor is
+able to naturally and intuitively transfer his impedance features
+of a speciﬁc skill to the robot. The DMP framework was em-
+ployed and extended for both trajectory and stiffness schedule.
+It is worth noting that the stiffness planning and generalization
+for skill transfer can be achieved using our proposed framework,
+which is the ﬁrst time to be reported in the literature to the best
+of our knowledge.
+The proposed framework was evaluated on a real robot with
+multiple DoFs. The experimental results of the cutting and lift-
+place tasks have demonstrated the effectiveness of the proposed
+framework. It should be also mentioned that our method can
+be easily transplanted to other platforms, and this proposed
+framework can also be applied to a number of potential ap-
+plications, such as industrial robots, robotic exoskeletons, and
+medical robotic systems, which are required to acquire human-
+like manipulation skills.
+In the future work, we will apply our method to perform more
+complex tasks. For example, it can be applied to a human–robot
+collaboration scenario, for instance a wood sawing task is per-
+formed by a robot and a human collaborator (similar to [15]).
+In these situations, research on the coordinated mechanism for
+both movement generalization and stiffness scheduling would
+ 
+
+=== PDF PAGE 10 ===
+1202
+IEEE/ASME TRANSACTIONS ON MECHATRONICS, VOL. 23, NO. 3, JUNE 2018
+be essential. Furthermore, the stiffness scheduling mechanism
+we established here can be combined with many other trajec-
+tory expression tools, such as Gaussian mixture model, together
+to achieve variable impedance control for robots, which could
+enrich the diversity of the skills that robots are able to learn.
+ACKNOWLEDGMENT
+The authors would like to thank the editors and the anonymous
+reviewers for their insightful comments that helped them to
+improve the quality of this paper.
+REFERENCES
+[1] A. Billard, S. Calinon, R. Dillmann, and S. Schaal, “Robot programming
+by demonstration,” in Springer Handbook of Robotics. New York, NY,
+USA: Springer, 2008, pp. 1371–1394.
+[2] S.
+Calinon,
+Robot
+Programming
+by
+Demonstration.
+Lausanne,
+Switzerland: EPFL Press, 2009.
+[3] P. Kormushev, S. Calinon, and D. G. Caldwell, “Imitation learning of
+positional and force skills demonstrated via kinesthetic teaching and haptic
+input,” Adv. Robot., vol. 25, no. 5, pp. 581–603, 2011.
+[4] L. Rozo, S. Calinon, D. G. Caldwell, P. Jimenez, and 

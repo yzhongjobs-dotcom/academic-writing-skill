@@ -1,0 +1,313 @@
+
+4. Experimental studies 
+4.1. Experimental set-up 
+To further investigate the eﬀectiveness of the proposed impedance 
+learning and control algorithm, experimental studies are conducted on 
+a Sawyer robot as shown in Fig. 3 . The Sawyer robot is a collabora- 
+tive robot developed with built-in software development kits (SDK) and 
+sensitive torque/position sensors, which allow the robot to work safely 
+around people. 
+An overview of the experimental set-up is depicted in Fig. 3 . 
+The robot platform is a redundant robot which equips with 7 se- 
+ries elastic actuators (SEA) joints providing torques maximumly at 
+[80,80,40,40,9,9,9] Nm with respect to each joint. 3 joints are equipped 
+on the wrist, 2 joints are on the elbow and 2 joints are on the shoul- 
+der. The controller runs in a server computer (Z230, HP, US) with a 
+3.5Ghz × 8 XEON CPU, a 16 GB memory and a 500 GB hard disk. We de- 
+velop the controller by Robot Operating System (ROS) under the Ubuntu 
+system, with a Sawyer intera SDK provided by the manufacturer. In the 
+experiment, the controller sends control torque to the robot through 
+Ethernet connection at a frequency of 500Hz. 
+4.2. Veriﬁcation of the robot motion controller 
+In order to verify the tracking control performance of our proposed 
+controller in the presence of interactive contact forces, two experimental 
+cases are conducted on the Sawyer robot, i.e., a set-point regulation case 
+and a trajectory tracking case. 
+4.2.1. Set-point regulation case 
+In the ﬁrst experimental case, the robot end-eﬀector is controlled to 
+maintain at a given position in the Cartesian space, while an interactive 
+contact force is applied by human to push or to pull the elbow of the 
+robot during the control period. The proposed null space controller with 
+consistent generalized inverse is employed to ensure the compliant inter- 
+action in joint space without disturbing the end-eﬀector motion, while 
+the adaptive disturbance observer is employed to improve the control 
+accuracy. The end-eﬀector is controlled in x, y, z directions such that 
+4 DOFs remaining for the redundancy of the joints. In this experiment, 
+the control parameters are chosen to be 𝐾 𝑝 = [1000 , 1000 , 1000 , 50 , 50 , 50] 
+and 𝐵 𝑝 = [30 , 30 , 30 , 2 . 8 , 2 . 8 , 2 . 8] , 𝐾 𝑣 = 10 𝐼, 𝐵 𝑣 = 0 . 4 𝐼. In this experimen- 
+tal case, the robot end-eﬀector is controlled to be at a desired position 
+of 𝑥 𝑑 = [0 . 552 , 0 . 154 , 0 . 212] , and ̇𝑥 𝑑 = [0 , 0 , 0] . The initial joint position is 
+𝑞 𝑑 = [0 . 52 , −0 . 63 , −0 . 71 , 1 . 83 , 0 . 91 , 0 . 74 , 1 . 02] which is kinematically com- 
+patible with the end-eﬀector position. Screenshots of the experiment are 
+shown in Fig. 4 , from which we can see that interactive contact forces 
+are applied at a point close to the elbow of the robot by a human user. 
+The experimental results are depicted in Figs. 5–9 . The interactive 
+contact forces are applied at the time of 17s and last for about 20s to 
+drive the robot away from the initial position. From Fig. 5 we can see 
+that the end-eﬀector is holding at a ﬁxed position in all directions in 
+the free movement period. Also, the tracking errors almost converge to 
+zeros as observed in Fig. 6 . In the interaction period, the interactive 
+contact forces are applied. We can see that the robot is able to main- 
+tain the end-eﬀector position and only slight movements are observed. 
+The proﬁles of all robot joints are depicted in Fig. 7 as well as the con- 
+trol torques in Fig. 8 , from which we can see that the impacts of the 
+interactive contact force are prominent. Both the joint position and the 
+control torque remain almost steady during the free movement period, 
+but change obviously during the interaction period. Additionally, we 
+can see two peaks in Fig. 8 , which shows that the robot arm is pushed 
+by external forces during the interaction period. However, although the 
+joint positions have changed largely, the end-eﬀector can still maintain 
+at a ﬁxed position. The responses of the disturbance observer (DOB) are 
+presented in Fig. 9 . To further show the eﬀectiveness of the proposed 
+controller, comparative experimental studies are carried out based on 
+
+=== PDF PAGE 7 ===
+Y. Jiang, C. Yang and Y. Wang et al. 
+Mechatronics 67 (2020) 102348 
+Fig. 3. An overview of the experimental set-up. 
+Fig. 4. A screenshot of the experiment. 
+Fig. 5. The tracking trajectory of in x, y and z direction. 
+the proposed controller and a controller in literature [47] , where a con- 
+ventional null space controller is employed without using the DOB. A 
+root mean square error (RMSE) is introduced to evaluated the tracking 
+performance as 𝜙= 
+√ ∑3 
+𝑖 =1 ( 𝑥 ( 𝑖 ) − 𝑥 𝑑 ( 𝑖 )) 2 ∕3 . The comparative results are 
+depicted in Fig. 10 , where the RMSE proﬁle of the proposed controller 
+is demonstrated by the red line, and the comparative controller by the 
+blue line. We can see that RMSE of the proposed controller is much 
+smaller than the comparative controller in [47] . For the proposed con- 
+Fig. 6. The tracking errors in x, y and z direction. 
+troller, the maximum RMSE value is 0.0303, which is half small than 
+the comparative controller. 
+4.2.2. Trajectory tracking case 
+In the second experimental case, the robot is controlled to fol- 
+low a trajectory in the Cartesian space as 𝑥 𝑑 = [0 . 435 , 0 . 135 , 0 . 22 + 
+0 . 05 sin (0 . 3 𝑡 )] , ̇𝑥 𝑑 = [0 , 0 , 0 . 015 cos (0 . 3 𝑡 )] . Note that the robot end-eﬀector 
+is commanded to track a sinusoidal trajectory in z direction while the 
+commands in x and y directions are set to ﬁxed constants. The control 
+
+=== PDF PAGE 8 ===
+Y. Jiang, C. Yang and Y. Wang et al. 
+Mechatronics 67 (2020) 102348 
+Fig. 7. The proﬁles of joint positions. 
+Fig. 8. The proﬁles of control torque 𝜏. 
+Fig. 9. The response of the disturbance observer. 
+parameters are chosen the same as in the ﬁrst experimental case. The 
+interactive contact forces are applied to the robot during the tracking 
+procedure. In this case, the proposed robot controller should guarantee 
+that the tracking in the main task will not be disturbed by the interac- 
+tive contact force. The experimental results are depicted in Figs. 11–16 . 
+From Fig. 11 we can see that the end-eﬀector follows the reference tra- 
+jectory well. The tracking errors are very close to zero during the free 
+movement period, while remain in small value during the interaction 
+period as shown in Fig. 12 . Figs. 13 and 14 show the proﬁle of the joint 
+angles and control torques. We can see that during the interaction pe- 
+riod, the joint angles apparently changed under the interactive contact 
+Fig. 10. The RMSE of the tracking errors. 
+Fig. 11. The tracking performance of the robot. 
+Fig. 12. The tracking errors of the robot. 
+forces. At the same time, control torques also increase signiﬁcantly in 
+response to the interactive contact forces. The outputs of the DOB are 
+depicted in Fig. 15 , where we can see that the disturbance observer has 
+successfully predicted and compensated for the external disturbances. 
+Comparative studies are also carried out based the same controllers as 
+in the set-point regulation case. As shown in Fig. 16 , the RMSE of the 
+proposed controller is smaller than the comparative controller. 
+
+=== PDF PAGE 9 ===
+Y. Jiang, C. Yang and Y. Wang et al. 
+Mechatronics 67 (2020) 102348 
+Fig. 13. The proﬁle of the joint angles. 
+Fig. 14. The proﬁle of the control torque. 
+To further show its eﬀectiveness, we conduct the experiment with a 
+number of trials, to assess the performance of the disturbance observer. 
+The upper subﬁgures in Figs. 17–19 show the tracking performance in 
+the Cartesian space, while the lower subﬁgures show the tracking errors 
+with and without using the adaptive disturbance observer. We can see 
+that, the proposed control scheme ensures consistent and satisfactory 
+tracking performance, and tracking errors are much smaller than that 
+without using the adaptive disturbance observer. 
+4.3. Impedance learning results 
+In this section, we verify the validity of the proposed impedance 
+learning scheme based on both numerical simulations and experiments. 
+4.3.1. Simulations 
+In the simulation, a 3 DOF redundant robot is employed to track 
+a desired trajectory in a vertical plane using the proposed impedance 
+control framework. The robot contacts with the environment such that 
+there are reaction forces exerted on the robot end-eﬀector. The objec- 
+tive of the impedance learning is to achieve the desired performance on 
+interaction forces and tracking errors. To simplify the learning process, 
+we only employ the impedance control in x direction and the motion 
+in y direction is set to a ﬁxed value, such that only one dimensional 
+impedance parameter is considered. 
+The simulated environmental model is described in (9) with the pa- 
+rameters chosen to be 𝑀 𝑒 ( 𝑡 ) = 0 . 0 , 𝐶 𝑒 ( 𝑡 ) = 1 . 0 and 𝐺 𝑒 ( 𝑡 ) = 10 . 0 . Note that 
+Fig. 15. The output of the disturbance observer. 
+Fig. 16. The RMSE of the tracking errors. 
+Fig. 17. The tracking performance with and without using disturbance ob- 
+server. 
+
+=== PDF PAGE 10 ===
+Y. Jiang, C. Yang and Y. Wang et al. 
+Mechatronics 67 (2020) 102348 
+Fig. 18. The tracking performance with and without using disturbance ob- 
+server. 
+Fig. 19. The tracking performance with and without using disturbance ob- 
+server. 
+environmental parameters are unknown for users and they are only 
+used for the simulation purpose. The desired trajectories are chosen 
+to be 𝑥 𝑑 = 0 . 2 − 0 . 2 𝑒 − 𝑡 , ̇𝑥 𝑑 = 0 . 2 𝑒 − 𝑡 . To control the interaction motion, 
+impedance control is used to track the desired trajectory while to main- 
+tain the interaction forces. The initial impedance control parameters are 
+selected to be 𝐶 0 
+𝑑 = 15 , 𝐺 0 
+𝑑 = 10 . The gain parameters 𝛼C and 𝛼G are se- 
+lected to 𝛼𝐶 = 2 and 𝛼𝐺 = 2 . 
+To achieve a balance between the interaction force and tracking er- 
+rors, the cost function is designed to be 𝜽𝑘 ( 𝑡 ) = ||10 𝑒 𝑥 ( 𝑡 ) − 3 ∫𝑡 
+0 𝑒 𝑓 ( 𝑠 ) 𝑑𝑠 ||2 
+with  = [10 , 0 , 3] and 𝑓 𝑑 = 0 . Then, iterative learning is employed to 
+ﬁnd a minimum cost function to optimize the tracking performance. 
+Simulation results are performed as shown in Figs. 20–25 with 30 itera- 
+tions. For each ﬁgure, there is a colour bar on the right hand side, which 
+shows that the colour of the result curves shifts from light blue to dark 
+blue as the iteration number increases. 
+As seen from Fig. 20 , the interaction force decreases when the iter- 
+ation number increases and ﬁnally converges to a value near 2 N . Addi- 
+tionally, the tracking errors become smaller when the iteration number 
+increases, and converge to a small neighbourhood near zero, as shown 
+in Fig. 22 . The iterative learning proﬁles of the stiﬀness parameter G d 
+and damping parameter C d are depicted in Figs. 23 and 24 , respectively. 
+As shown in Fig. 23 , the stiﬀness is initialized as 𝐺 𝑑 ( 𝑘 = 1) = 10 and then 
+increases gradually as the iteration number increases. For most of the 
+iterations, the stiﬀness increases in the ﬁrst 3 seconds then converges 
+Fig. 20. The evolution of the interaction force f e . 
+Fig. 21. The evolution of the reference trajectory x r . 
+Fig. 22. The evolution of the tracking error e . 
+in the rest of the time. Also, the damping parameter achieves its peak 
+value in the period of the 1–2 seconds in most of the iterations, and ﬁ- 
+nally converges to the initial value in 5–10 seconds. This is reasonable 
+since the desired trajectory x d is a saturation function, which rises in the 
+ﬁrst 3 seconds then converges to a ﬁxed value in the rest of the time. 
+Therefore, the stiﬀness G d becomes larger to result in a smaller interac- 
+tion force in the beginning. On the other hand, the increase of damping 
+could result in a smaller value of ̇𝑥 𝑟 as the damping parameter is related 
+to the velocity. When the desired trajectory x d saturates and the robot 
+
+=== PDF PAGE 11 ===
+Y. Jiang, C. Yang and Y. Wang et al. 
+Mechatronics 67 (2020) 102348 
+Fig. 23. The evolution of the stiﬀness parameter G d . 
+Fig. 24. The evolution of the damping parameter C d . 
+Fig. 25. The evolution of the cost function 𝜽. 
+stops moving, the damping parameter has reduced to a small value to 
+obtain a smaller interaction force. From Fig. 25 we can further observe 
+that the cost function decreases signiﬁcantly when the iteration num- 
+ber increases, reaching about 5 times less than its ﬁrst iteration. Hence, 
+the above results have illustrated that the proposed impedance learning 
+framework is eﬀective to iteratively update the impedance parameters 
+to adapt to the environment interaction force. 
+Fig. 26. The experiment set up of the impedance learning. 
+Fig. 27. The evolution of the desired trajectory. 
+4.3.2. Experiments 
+The impedance learning experiment is performed on the Sawyer 
+robot with the proposed robot motion controller which has been ver- 
+iﬁed in Section 4.2. The experiment set-up is depicted in Fig. 26 . In this 
+experiment, the Sawyer robot is controlled to touch a ﬂexible cardboard 
+ﬁxed on the table as shown in Fig. 26 . The robot end-eﬀector is initial- 
+ized at about 30cm above the blue board, then follows a straight line 
+to touch the blue board. When the robot contacts to the blue board, the 
+end-eﬀector will continue to move for a short distance, which results 
+in counteracting forces on the end-eﬀector. The forces can be collected 
+by the built-in torque sensors of Sawyer robot. In this experiment, to- 
+tally 20 trials are conducted to learn the impedance parameters and the 
+multi-priority control scheme is adopted to control the robot. 
+The desired trajectory in the vertical direction ( z direction) is given 
+as 𝑥 𝑑 = 0 . 031 + 0 . 3 𝑒 − 𝑡 with 𝑡 = 10 , which is also depicted in Fig. 27 . In 
+this way, the robot can quickly move close to the board in the ﬁrst 5 
+seconds, then contacts with it in the next 5 seconds. The cost function 
+is chosen as 𝜽𝑘 ( 𝑡 ) = ||20 𝑒 𝑥 ( 𝑡 ) − 3 ∫𝑡 
+0 𝑒 𝑓 ( 𝑠 ) 𝑑𝑠 ||2 . The proposed impedance 
+learning algorithm is employed with 20 iterations. 
+The experimental results are depicted in Figs. 28–32 . Fig. 28 shows 
+the evolution of the integration of the interaction forces, which can be 
+observed increasing rapidly after contact with the surface, and reaching 
+about 37N at the end of the ﬁrst iteration. When the iteration number 
+increased, the proﬁle of the interaction force becomes lower than the 
+previous iteration and ﬁnally reduces to about 27N at the last interac- 
+tion. Figs. 29 and 30 show the evolution of the stiﬀness and damping 
+parameters and Fig. 31 shows the evolution of the reference trajectory. 
+Both the stiﬀness parameters and damping parameters are iteratively 
+
+=== PDF PAGE 12 ===
+Y. Jiang, C. Yang and Y. Wang et al. 
+Mechatronics 67 (2020) 102348 
+Fig. 28. The evolution of the interaction force. 
+Fig. 29. The evolution of the stiﬀness parameters. 
+Fig. 30. The evolution of the damping parameters. 
+increased when the iteration number increases. The evolution of the 
+reference trajectory is depicted in Fig. 31 , from which we can see that 
+the reference trajectory of the 20th iteration is about 1.5cm higher than 
+the 1st iteration, which implies the reference trajectory is successfully 
+updated to reduce the reaction forces. Besides, the evolution of the cost 
+function depicted in Fig. 32 shows that the cost function decreases iter- 
+atively. Figs. 28 and 32 have veriﬁed the eﬀectiveness of the proposed 
+learning algorithm, where the decrease of the cost function and interac- 
+tion force are presented. As we can also see in Figs. 29 and 30 , in the last 
+a few iterations, the added values of both stiﬀness and damping param- 
+Fig. 31. The evolution of the reference trajectory. 
+Fig. 32. The evolution of the cost function 𝜽. 
+eters are obviously decreased. Thus, convergence of these parameters 
+can be achieved. 
+5. Conclusion 
+This paper develops an interaction control framework for redundant 
+manipulators to provide compliance in the robot joint space, such that 
+compliant physical interaction is ensured without aﬀecting the main 
+task. To achieve this goal, we develop two sub-controllers, i.e., a task 
+space impedance controller, and a null space motion controller. The 
+impedance learning algorithm is employed to adjust the impedance pa- 
+rameters of the task space controller without using a priori environ- 
+ment information, and desired interaction performance is achieved with 
+a lower level of interactive contact force. Moreover, an adaptive distur- 
+bance observer is employed to compensate for the external disturbance 
+to improve the tracking accuracy. The experimental results on a 7 DOF 
+Sawyer robot show that the learning framework is able to adjust the 
+target impedance model according to the environmental force while the 
+task execution performance is enhanced when other interaction forces 
+are applied on the robot body. 
+Declaration of Competing Interest 
+The authors declare that they have no known competing ﬁnancial 
+interests or personal relationships that could have appeared to inﬂuence 
+the work reported in this paper. 
+
+=== PDF PAGE 13 ===
+Y. Jiang, C. Yang and Y. Wang et al. 
+Mechatronics 67 (2020) 102348 
+Acknowledgement 
+This work was supported in part by National Nature Science Founda- 
+tion (NSFC) under Grants 61733004, 61971071 and 51575412, Science 
+and Technology Project of Hunan Province under Grants 2017XK2102, 
+2018GK2022 and 2018JJ3079, National Key Research and Develop- 
+ment Program of China Under Grant 2018YFB1308200, Emergency 
+Project Against the Epidemic of Novel Coronavirus Pneumonia from Spe- 
+cial Fund of Hunan Province under Grant 2020SK3007, Engineering and 
+Physical Sciences Research Council (EPSRC) under Grant EP/S001913 , 
+and Independent Research Subject Funding from Hunan University State 
+Key Laboratory of Advanced Design and Manufacturing for Vehicle 
+Body. 
+References 
+[1] Yang C , Ganesh G , Haddadin S , Parusel S , Albu-Schaeﬀer A , Burdet E . Human-like 
+adaptation of force and impedance in stable and unstable interactions. IEEE Trans 
+Rob 2011;27(5):918–30 . 
+[2] Li Y , Ge SS , Yang C , Li X , Tee KP . Model-free impedance control for safe human-robot 
+interaction. In: Robotics and Automation (ICRA), 2011 IEEE International Confer- 
+ence on. IEEE; 2011. p. 6021–6 . 
+[3] Kong K , Bae J , Tomizuka M . Control of rotary series elastic actuator for ideal force–
+mode actuation in human–robot interaction applications. IEEE/ASME Trans Mecha- 
+tron 2009;14(1):105–18 . 
+[4] Li Y , Carboni G , Gonzalez F , Campolo D , Burdet E . Diﬀerential game theory for 
+versatile physical human–robot interaction. Nat Mach Intell 2019;1(1):36–43 . 
+[5] Huang J , Huo W , Xu W , Mohammed S , Amirat Y . Control of upper-limb power-assist 
+exoskeleton using a human-robot interface based on motion intention recognition. 
+IEEE Trans 

@@ -37,6 +37,10 @@ Use this package only as a dependency of another installed Nature skill.
   nature-polishing requests it for a robotics-centred manuscript body. It
   refines domain decisions without overriding source facts, shared integrity
   safeguards, or target-journal requirements.
+- Load `core/robotics-experiments.md` (experience layer) and, as needed,
+  `core/robotics-experiments-examples.md` (verified sentences by function)
+  when nature-writing or nature-polishing works on a robotics experiment or
+  simulation section.
 - Load `core/robotics-writing-examples.md` for robotics-centred abstracts or
   body work, including overall reasoning, standalone paragraphs, translation,
   and feedback. Read common use/check instructions, task index, and selected

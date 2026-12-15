@@ -122,6 +122,12 @@ shared integrity and terminology rules, and current venue requirements. If a
 generic or Nature-style suggestion conflicts with a necessary technical
 condition or a verified manuscript fact, preserve the condition or fact.
 
+For a robotics experiment or simulation section (setup, comparisons, results,
+ablation, timing), also read `../nature-shared/core/robotics-experiments.md`
+for paragraph logic, expression and figure placement, and consult
+`../nature-shared/core/robotics-experiments-examples.md` for verified original
+sentences by function. Use the examples for sentence patterns, not content.
+
 For `task=submission-package`, follow `static/fragments/task/submission-package.md` and `references/submission-package.md` instead. Build the deliverable matrix and readiness audit; do not force manuscript paragraph architecture onto administrative submission materials.
 
 If essential evidence or boundary is missing, write a placeholder and list it under `Assumptions or missing inputs:` instead of inventing content.

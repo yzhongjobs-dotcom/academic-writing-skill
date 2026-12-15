@@ -1,0 +1,367 @@
+## 引出图表的句子
+E01 p6 | The setup is shown in Fig. 5.
+E01 p6 | The generalized trajectories and velocities are achieved just by changing the proﬁle of the DMPs model, and they are shown in the top row in Fig. 6.
+E01 p6 | The results of this subtask are shown in the bottom row in Fig. 6.
+E01 p8 | Fig. 10 I–IV shows one typical example of the demonstrations and the three subtasks, respectively.
+E02 p5 | Simulation results are presented in Fig. 2.
+E02 p5 | In Fig. 2 (d)– (f), we see that stiffness and damping selectively change to maintain stability in the DF, while the feedforward force in the unstable direction (along the x1-axis) does not vary much.
+E02 p8 | Fig. 7 shows the behavior of the 1-DOF VIA joint in a posture control experiment.
+E02 p5 | Initial divergent trajectories become straight and successful after learning [see Fig. 2(a)].
+E04 p4 | A real-sim setup is established for the simulation experiments (see Fig. 2).
+E04 p5 | The ﬁnal grasping conﬁgurations for grasping these four objects with the adaptive force control are shown in Fig. 3.
+E04 p6 | Fig. 6(b) shows the positions of the contacts between the robot hand and the door handle in the x −y plane.
+E04 p6 | The results visualized in Fig. 8 indicate that the robot hand (the reference curves) can track the human hand (the real curves) with the online adaptation of the stiffness and feedforward force proﬁles based on the pose difference between the human and the robot hands.
+E05 p6 | An overview of the experimental set-up is depicted in Fig. 3 .
+E05 p6 | The experimental results are depicted in Figs. 5–9 .
+E05 p6 | From Fig. 5 we can see that the end-eﬀector is holding at a ﬁxed position in all directions in the free movement period.
+E05 p10 | Simulation results are performed as shown in Figs. 20–25 with 30 iterations.
+E06 p7 | The experiment setup is shown in Fig. 5.
+E06 p8 | The gravity term of the manipulator dynamics is the main part that the payload affects, and hence, we particularly show the norm of each column of ˆWG in Fig. 8(b).
+E06 p9 | As shown in Fig. 11, the movement trajectory of each joint angle converges to the new goal and the proﬁle of each reproduction is retained.
+E06 p10 | The demonstrations are modeled in the task space, and the robot performs the drawing task after learning (Fig. 14).
+E07 p11 | Learning results for the NEUM and the corresponding ADS reproduction results are shown in Fig. 9, where the left and right blocks show the NEUM learning results and ADS reproduction results, respectively.
+E07 p12 | The comparison results on the six most complex cases are shown in Fig. 10, where the upper and bottom ﬁgures, respectively, show the comparison results with respect to the metrics E1 and E2.
+E07 p13 | The comparison results are concluded in Table I, where approaches CLF-DM [38], τ-SEDS [39], and CDSP [31] are compared with the PA.
+E07 p15 | Experiment results are shown in Fig. 17, where we validate the PA in various cases, including task reproduction, task generalization with and without disturbances.
+E08 p7 | From Fig. 3, we can derive the position vectors of the object coordinate and the tool coordinate as po = [qs, b]T , pc = [l1 cos(q1) + l2 cos(q1+q2)+a, l1 sin(q1)+l2 sin(q1+q2)]T .
+E08 p8 | The parameters of the links are given in Table II.
+E08 p8 | Figs. 4–6 show the typical performance of qs, q1, and q2 under the proposed controller, a well-turned PID controller, and an NNLC controller.
+E08 p9 | The NN learning performance and weight convergence are depicted, as shown in Figs. 10–16, where the proposed composite learning algorithm and the NNLC are compared.
+E09 p6 | The Baxter bimanual robot, as shown in Fig. 5, is used in the experiment.
+E09 p7 | The experimental results are presented in Figs. 6–9.
+E09 p7 | The trajectories of control inputs, internal force errors, joint positions, and NN weight norm are depicted as shown in Figs. 8 and 9.
+E10 p6 | The results are shown in Figs. 4–8.
+E10 p6 | Figs. 4(a) and (b), 5(a) and (b), and 6(a) and (b) show the tracking situation of the shoulder joint (q1) and the elbow joint (q2) of the robot.
+E10 p6 | In order to analyze the qualities of the manipulability, the force ellipsoids of the exoskeleton are presented in Figs. 4(f), 5(f), and 6(f).
+E10 p7 | The results of the comparative experiment are shown in Fig. 7.
+E11 p3 | We evaluate our method on the task shown in Fig. 2, both in simulation and in the real world.
+E11 p4 | Fig. 2 shows in simulation and real-world that residual RL achieves a better ﬁnal performance and requires less samples than RL alone, both in simulation and on physical hardware.
+E11 p5 | These results are summarized in Fig. 3 (a).
+E11 p5 | Quantitative results for simulation are shown in Fig. 4 (b) and (c).
+E12 p7 | Experimental results by the two controllers are demonstrated in Figs. 7 and 8, in which the parameter estimate norm ∥ˆW∥ converges to a certain constant under the IE condition before performing the interaction tasks, and it remains unchanged even during the execution of the interaction tasks [see Fig. 7(a)].
+E12 p7 | Some key experimental data by the two methods in Tasks S1–S5 are explicitly provided in Table I, including the convergence time tc of the parameter estimate ˆW, the peak tracking error norm ∥e∥max in S1, and the peak contact torque norm ∥τ∥max in S2–S5.
+E12 p7 | To fairly evaluate the safety of the human-dominant mode by the proposed CL-VIC in Task S2, we provide test results of 10 subjects in Fig. 9, where the average of ∥τ∥max is 11.01 N.m.
+E13 p10 | The results can be seen in Fig. 9, which shows the linear impedance parameters of mass and damping over space in three validation experiments.
+E13 p10 | As seen in Fig. 10, the different cost function terms affected the rendered impedance along the polishing path.
+E13 p10 | This task involved multiple possible goals from the human, with the two goals indicated in Fig. 12(a).
+E14 p7 | The Cartesian position of the robot end-effector in the xy plane is illustrated in Fig. 4.
+E14 p10 | The summation of estimated stiffness-based, damping-based and feedforward forces based on (4) is shown in Fig. 12 together with the measured value of the interaction force fhum.
+E14 p11 | To investigate this point further, the control effort fcon generated by the proposed strategy (6) in this experiment (see Fig. 9) is shown in Fig. 14.
+E15 p9 | The generated reference trajectory from the rose curve and the variation of the cost function are depicted in Fig. 5.
+E15 p9 | For a more in-depth analysis of its performance, Fig. 8 presents the control results for the rose curve.
+E15 p9 | Furthermore, Table II provides a quantitative comparison of the average position error eavg, average force error favg, average cost function value costavg, and maximum cost function value costmax among the four methods.
+E15 p12 | Fig. 13 illustrates the momentum-based force observer’s evaluation during interaction, with the corresponding quantitative results shown in Table V.
+E16 p5 | Simulation results are shown in Fig. 2(a).
+E16 p5 | To illustrate the difference of the new controller relative to the adaptive controller of [13], Fig. 3 presents a simulation of polishing along (the x-axis of) a curved surface with both of these controllers.
+E16 p7 | As can be seen in Fig. 6(b), the stiffness and feedforward force were automatically adapted during the task to the speciﬁc material; stiffness increased due to the vibrations generated during the crossing of the carton and honeycomb sections and decreased during the crossing of the balsa wood section.
+E16 p8 | Fig. 8(b) shows the surface traced by the robot.
+E17 p5 | The control framework is depicted in Fig. 2, and more details on the robot kinematics can be seen in [23].
+E17 p6 | The interaction process in Fig. 6 also shows that the IL-SOGP has better position tracking and is close to the final convergence.
+E17 p8 | Simulation results are shown in Figs. 7 and 8.
+E18 p7 | The simulation results have been shown as Figs. 4–6.
+E18 p7 | From Figs. 4 and 5, we can see that both ei and ˆWi can achieve ﬁxed-time convergence with different initial conditions, while ei can be convergent to [−0.02, 0.02] in less than 5 s without violating the output constraints.
+E18 p7 | The comparison simulation results have been shown in Fig. 6.
+E18 p8 | To verify the practicability of the proposed control scheme, a Baxter robot, as shown in Fig. 3, is employed in the experiment.
+## 给出数值对比的句子（含百
+E01 p6 | The robot is required to perform the subtask ﬁve times under each one of the three conditions described above, resulting in a successful rate of 0/5, 1/5, and 5/5, respectively.
+E01 p8 | The robot has ﬁnished the second task and the third subtask with a success rate of 1/7 and 6/7, respectively.
+E01 p8 | There are two different objects used in this task, objects 1 and 2 have the same size (10 cm ×10 cm × 10 cm), but different weights: 0.83 and 1.40 kg, respectively.
+E01 p6 | To that end, we generalize the reference stiffness indicator (the reference terminal value is 0.65) to two different goals, e.g., 0.8 and 0.9, based on the extended DMPs model, which is shown in Fig. 7(a).
+E02 p7 | Thereafter, they monotonically converge toward the circle in less than ten periods [see phase I in Fig. 4(e)].
+E02 p7 | The evolution of the average norm of errors [see phase III in Fig. 4(e)] conﬁrms this with a large reduction in about ten periods.
+E02 p7 | Note that the level reached is slightly less than Fc=20 N, probably due to the assistance that is provided by increased impedance during these periods.
+E06 p8 | The tracking errors are relatively high when NN learning is disabled, which is caused by the payload that the gripper holds, while in the second experiment, each joint of the manipulator tracks the reference trajectory very well and all tracking errors reduce into the interval [−0.04, 0.04](rad) with the compensation torque increasing, which is shown in Fig. 8(a).
+E07 p12 | Speciﬁcally, as guided in [43] and [46], the NILC and ICNN are, respectively, designed as a three-layer neural network with 100 hidden-layer units, and a four-layer neural network with 100 units for each hidden layer.
+E07 p12 | Comparatively, the neural network in NEUM is just three-layer with 10 hidden-layer units.
+E07 p15 | As a result, the metrics E1 and E2 in this experiment are 4.185 × 10−8 and 0.029, respectively, which are far smaller than these values in Fig. 10.
+E08 p9 | We can see from the ﬁgures that the tracking errors of the proposed controller are less than 0.01 rad in a few seconds with fast convergence.
+E08 p9 | The peak of the tracking error of the proposed controller is nearly 70% lower than the case of the NNLC controller.
+E08 p9 | We can see that the ﬁlter error is less than 0.001, which implies an accurate approximation of the command derivative.
+E08 p9 | Figs. 11–15 show that the NN weight parameters converge to constant values in about 10 s, a time interval after which the overall tracking performance remains substantially unvaried.
+E11 p5 | Therefore, the hand-engineered controller struggles to solve the insertion task, succeeding in only 2/20 trials, while residual RL still succeeds in 15/20 trials.
+E16 p5 | As shown in Fig. 3(a), as the controller of [13] tries to track the original reference trajectory (which is set as a straight line along the x-axis), this leads to a large contact force of around 20 N, which is undesirable.
+E16 p5 | In contrast, Fig. 3(b) shows that with the new controller the robot’s trajectory comes close to the surface with learning (see “150th trial
+E16 p9 | We conducted an analysis of the force sensor inside the surface boundaries, which exhibit a force of 0.0338 N in average with a standard deviation of 0.0088 N.
+E16 p9 | The value from outside the surface (when there is no contact) is 0.0151 N in average with a standard deviation of 0.0109 N, which is statistically smaller than the one inside the surface boundaries (p < 0.001).
+E17 p6 | It is shown that the IL-SOGP provides smaller mean values and variances, and after 3 iterations, it performs better than the classical IL after 10 iterations.
+## 解释原因的句子
+E01 p6 | Note that the EMG signals can be evaluated in an almost real-time manner; thus, we can directly record the EMG data and calculate the stiffness indicator p.
+E01 p8 | From the perspective of force [see Fig. 7(c)], it can be seen that the robot lacks adaptability even in variable impedance control mode if the desirable stiffness proﬁle is not properly generalized, which is consistent with our common experience when people perform tasks.
+E01 p8 | The human tutor is required to lift the object at as low height as possible to pass it over the obstacle for energy saving.
+E01 p9 | One may employ more complete stiffness estimation model to improve the accuracy of the estimated reference stiffness proﬁle since the calculation efﬁciency of the estimation during the demonstration phase is not a strict constraint in this context.
+E02 p5 | This is caused by a selective increase in stiffness (and damping) to compensate for the unstable interaction [see Fig. 2(b), (d), and (e)] without a large modiﬁcation of the feedforward force [see Fig. 2(f)].
+E02 p7 | When all the external force ﬁelds are released at period 91, a large tracking error appears in the reverse direction due to the memory of learned feedforward force [see the last row of Fig. 4(a)].
+E02 p9 | However, when the time-dependent disturbance is of high frequency such that τI cannot be approximated only by a time-dependent periodic function τ0(t) (which implies that KE and DE cannot be zero values again), the proposed adaptation will compensate for the disturbance by increasing impedance as was seen in the experiment.
+E04 p5 | The unstable behaviours are mostly oscillations between the hand and the object in the simulation due to the contact force’s rigidity, see Fig. 4 as an example.
+E04 p6 | This maybe because our control strategy can well deal with the interaction dynamics of the Gazebo simulator.
+E04 p6 | Under the direct position control mode, however, the robot hand fails to turn the cap due to the lack of coordination and dexterity.
+E04 p6 | Under condition (c), there are obvious slippery points with larger contact forces, due to the rigid interaction with the mouse of the robot hand.
+E05 p10 | This is reasonable since the desired trajectory x d is a saturation function, which rises in the ﬁrst 3 seconds then converges to a ﬁxed value in the rest of the time.
+E05 p? | This is reasonable since
+E05 p10 | Therefore, the stiﬀness G d becomes larger to result in a smaller interaction force in the beginning.
+E05 p10 | On the other hand, the increase of damping could result in a smaller value of ̇𝑥 𝑟 as the damping parameter is related to the velocity.
+E06 p8 | The tracking errors are relatively high when NN learning is disabled, which is caused by the payload that the gripper holds, while in the second experiment, each joint of the manipulator tracks the reference trajectory very well and all tracking errors reduce into the interval [−0.04, 0.04](rad) with the compensation torque increasing, which is shown in Fig. 8(a).
+E06 p10 | One of the reasons is that the demonstrator is drawing on this paper indirectly by holding the robot’s wrist, which affects the exertion of the drawing skill.
+E06 p? | One of the reasons is that
+E06 p10 | We can also see that the recorded trajectories are distorted due to measurement errors of the sensors.
+E07 p13 | For cases “BendedLine,
+E07 p14 | Sincetheparameterβ intheobjective function (31) is set as 1.0, the gradient of NEUM can capture the demonstration preferences in a broad area, which results in the strong generalization ability.
+E07 p15 | This phenomenon is caused by the fact that using multiple demonstration trajectories will raise disturbances when learning the original ADS.
+E07 p15 | It should be noted that the learning of NEUM always gets better results in the higher-dimensional cases since the constraints (18) could be less restrictive.
+E09 p7 | For simplicity and without loss of generality, we use three parallel revolute joints (s0, e1, w1) of each arm to derive the motion in the experiment.
+E09 p7 | As shown in these ﬁgures, without using the NN control and transient control, the tracking errors violated the prescribed transient bounds, while relatively larger steady-stage errors are observed without using the NN control.
+E10 p6 | From these ﬁgures, we can see that the interaction forces and torques are decreasing such that the task can be performed easily and effectively.
+E10 p7 | Thus, the coefﬁcients calculated by the stiffness through (21) might not make the reference trajectory compliant to the interaction force.
+E10 p8 | The estimation accuracy of the interaction force can be explained according to (14) and (15).
+E10 p8 | Using the stiffness update law, the errors of the stiffness and the interaction force would converge with uniformly ultimately bounded errors, which are illustrated in (14) and (15).
+E11 p3 | The positioning of the block being inserted is similar to the simulation but the observation is estimated from a camera-based tracking system as we do not have access to ground truth position information.
+E11 p4 | Unlike residual RL, the pure RL approach needs to learn the structure of the position control problem from scratch, which explains the difference in sample efﬁciency.
+E11 p5 | However, once the initial orientation of the blocks is randomized, the gap between the blocks and the goal position does not afford directly inserting from above.
+E11 p5 | Since the human controller speciﬁes the general trajectory of the optimal policy, environment samples are required only to learn this corrective feedback behavior.
+E12 p7 | The usage of the weights ωs = 0 and ωd = 1 during the free motion (S1) [see Fig. 7(c), (d)] results in almost the same tracking errors e for the CL-VIC and CL-CIC [see Fig. 7(e)], which is consistent with the analysis of the robot-dominant mode in Section III-C.
+E12 p7 | As the CL-VIC has low stiffness and damping (due to a large ωs and a small ωd) during contact [see Fig. 7(c), (d) and 8(c), (d)], it shows a larger e in the contact tasks (S3-S5) [see Figs. 7(f) and 8(b)], which is advantageous to keep the contact torque τ e small in both the stiff and damping contact environments, avoiding damage to equipment [see Figs. 7(b) and 8(a)].
+E12 p7 | In addition, ∥τ∥max by the proposed CL-VIC in the human-dominant mode does not apparently increase with the peak joint velocitynorm∥˙q∥max,attributedtothedecreasingdampingwith the increasing joint velocity ˙q.
+E13 p9 | In the soft contact condition, the difference is small as the constraints were not violated.
+E13 p9 | This problem was empirically more pronounced when using a GP with a hinge function, thus the poor conditioning of stiff contact was identified as a contributing cause.
+E14 p8 | This convergence of the tracking error to a small bounded region is due to the controller’s design and the adaptation of robot impedance, dynamic parameters, and the robust SMC gain during the interaction task, as proven in Section IV.
+E14 p8 | This larger deviation using the previous method [44] is due to the lack of consideration of robot and environment uncertainties.
+E14 p11 | The oscillations seen in the closed-loop system’s response were due to the tracking of repetitive trajectories of the motion and ﬂuctuation of the error around zero, and not because of the chattering phenomenon.
+E14 p10 | Since this user applied forces mostly toward the +x- and −y-directions [shown in Figs. 11(c) and 12], the robot showed ﬂexibility and deviated toward the right and bottom relative to the target trajectory in 2-D space (see Fig. 9).
+E15 p10 | This demonstrates that the ABBFNN controller can mitigate deviations in robot parameters arising from measurement errors, mechanical wear and interactions, thereby achieving an accurate approximation of uncertain dynamic model and improving control performance.
+E15 p12 | It is evident that the performance of LQR declines signiﬁcantly due to the unknown model of EPE.
+E15 p13 | Due to the presence of interaction objects, the error between za and zd stabilizes at 0.022 m, thereby minimizing the cost function (6) composed of tracking error and force error.
+E15 p13 | It can be observed that despite the sudden changes in interaction forces due to material variations, the proposed framework effectively adapts to these changes by learning the impedance gain and adjusting the trajectory to achieve friendly interaction with different materials.
+E16 p5 | This is due to the redundancy between the feedforward force and impedance as explained in Section III-A.
+E16 p7 | On the other hand, the feedforward force increased during the crossing of the balsa wood section, because the wood is dense and generates a constant resistance to cutting.
+E16 p7 | Due to the material properties of styrofoam, it tends to stick to the blade and tear when the depth is too large for a given speed.
+E16 p7 | When the obstacle was suddenly removed in the ﬁfth adaptation trial, the robot movement was found to mirror the obstacle (red trace), as the robot initially tried to increase the torque to counter the obstacle.
+E17 p5 | However, the convergence rate of the IL-SOGP is higher than for both  and  because it exploits the new iteration values learned from the previous instants in the same iteration, which provides a trend for the subsequent prediction and thus accelerates convergence.
+E17 p5 | Also, the IL-SOGP exhibits more sharp changes of  and , which is caused by the low frequency of the admittance control part and results in a sharp acceleration when data points are added to the  set.
+E17 p6 | It is observed from Fig. 5 that the proposed IL-SOGP keeps small changes for the five iterations of the damping parameter  and the stiffness parameter , while the changes of  and  by the classical IL are large because of restarting iterations.
+E17 p8 | Compared to the disturbance-free scenario in Section IV-B, the changes of the damping parameter  and stiffness parameter  by the proposed IL-SOGP are larger owing to the parameter uncertainties and the external disturbance .
+E18 p8 | Similarly, we set the slightly smaller initial conditions in case the initial torques are too large to cause the safety problem.
+E18 p9 | Remark 8: Although the above superior control performance with the proposed controller is exciting, the defect that exists for the convergence time in (52) cannot be accurately calculated because of the unknown parameter θ1, which has been the common problem of the practical ﬁxed-time control schemes.
+## 承认不利结果、代价或局限
+E01 p6 | In this case, it shows that the object cannot be successfully cut using the impedance control mode with the reference variable stiffness.
+E01 p6 | And when the ﬁnal stiffness value is generalized to 0.8, the subtask still cannot be successfully ﬁnished.
+E01 p9 | Therefore, on one hand, the stiffness transfer and generalization is achieved conveniently and efﬁciently; on the other hand, the reference stiffness proﬁle largely depends on the accuracies of the extracted EMG signals and the stiffness estimation model.
+E01 p9 | The weight of each single demonstration is determined in a qualitative way for simplicity.
+E02 p7 | When the velocity-dependent interaction force Fv is introduced, we see that the tracking performance worsens (observe the few periods starting from the 60th).
+E02 p7 | When all the external force ﬁelds are released at period 91, a large tracking error appears in the reverse direction due to the memory of learned feedforward force [see the last row of Fig. 4(a)].
+E02 p9 | The spring is then removed in the 15th trial [see the green region in Fig. 8(a)], causing an overshoot, after which, the robot readapts to have torque levels that are similar to that of before the spring addition.
+E02 p5 | The evolution of (d) stiffness and (e) damping (2 × 2 matrices) and (f) force during the trials is a prediction from the model that cannot be directly compared with experiment results, as they were not measured.
+E04 p5 | Notely, while virtual environments are dominated by physics (e.g. object weights and surface frictions) the absence of the force feedback makes the tasks rather challenging [31], as even slight inaccuracies on joint angles from TeachNet may result in failure interactions.
+E04 p6 | In our teleoperation system, however, the ﬁxed base and wrist of the Shadow hand make this task more challenging than usual.
+E04 p7 | One limitation of our approach is the lack of tactile feedback.
+E04 p7 | V. CONCLUSION AND FUTURE WORK
+E06 p10 | As shown in Fig. 13(b), the demonstrations are defective and the curves are irregular.
+E06 p10 | We can also see that the recorded trajectories are distorted due to measurement errors of the sensors.
+E07 p14 | It should be noted that the learning results for these compared approaches might be slightly different from theiroriginalarticlesduetothedifferentoptimizationalgorithms and initial (hyper)parameter settings.
+E07 p15 | However, we should also note that when using one demonstration trajectory, the generalization ability could be limited due to the less-knowledgeable original ADS, which is also reﬂected in Fig. 15(d) when we want to reproduce the innermost trajectory “T1.
+E07 p15 | However, the lack of demonstration trajectories will limit the generalization ability of the ADS, although this could be relieved in areas where the NEUM can well capture the demonstration preferences, see Fig. 14.
+E07 p15 | We can ﬁnd in Fig. 17(f) that although the robot will deviate from the desired path under the disturbed forces, it could recover as soon as possible due to its strong generalization ability.
+E11 p3 | The positioning of the block being inserted is similar to the simulation but the observation is estimated from a camera-based tracking system as we do not have access to ground truth position information.
+E11 p5 | The real-world learning curve for the experiment in Fig. 3 (b) shows that this behavior is gradually acquired over the course of eight thousand samples, which is only about three hours of real-world training time.
+E11 p6 | For the hardware experiments, only biased actuator noise is investigated.
+E13 p9 | This was typically accompanied by infeasible optimization problems (i.e., no solution meeting constraints could be found).
+E13 p10 | However, the human joint cost did not improve the vibration suppression as significantly as the disturbance cost as seen in Table 3.
+E13 p9 | The chance constraint had more oscillation, but the well-damped constraint was smoother.
+E14 p12 | Due to these sudden variations of the motion and corresponding errors, the estimation of human feedforward force experienced sudden jumps, as shown in Fig. 17, compared to the previous circular motion in Fig. 11(c).
+E14 p12 | While some peaks occurred in the robust gains at the beginning of this interaction in following the triangular trajectory (depicted by black circles in Fig. 18) compared to the previous case (see Fig. 13), the proposed intelligent adaptation law was able to approximate the required level of these gains during the ﬁrst 20 s of the motion.
+E15 p9 | The average cost function value of our method is only 19.19% higher than that of LQR, whereas the other two methods show increases of 72.44% and 51.70%, respectively.
+E16 p5 | However, in Fig. 2(a), the updated feedforward force and impedance do not converge to the values of the environment.
+E16 p10 | As in any tooling task, our algorithm does require some basic parameter deﬁnition for each tooling operation such as cutting speed and depth of cut prescribed by tool manufacturer for a given tool-surface combination.
+E16 p10 | If the environment parameters keep changing and the periodicity condition is not satisﬁed, e.g., when interacting with a human arm, the controller can still successfully adapt as long as the environment parameter changes are slow, but may fail otherwise.
+E16 p10 | Larger controller learning rates (QF , QK , QD, Qr) may enable it to adapt to fast changing environments, although too large learning rates may reduce the system robustness.
+E17 p5 | Also, the IL-SOGP exhibits more sharp changes of  and , which is caused by the low frequency of the admittance control part and results in a sharp acceleration when data points are added to the  set.
+E17 p8 | Compared to the disturbance-free scenario in Section IV-B, the changes of the damping parameter  and stiffness parameter  by the proposed IL-SOGP are larger owing to the parameter uncertainties and the external disturbance .
+E18 p7 | In fact, better control performance can be obtained with more proper designed parameters in [32] during the process of our massive repeated simulation.
+E18 p8 | Similarly, we set the slightly smaller initial conditions in case the initial torques are too large to cause the safety problem.
+E18 p8 | In fact, better control performance can be obtained with more proper designed parameters in the two comparative controllers during the process of our massive repeated experiment.
+E18 p9 | Remark 8: Although the above superior control performance with the proposed controller is exciting, the defect that exists for the convergence time in (52) cannot be accurately calculated because of the unknown parameter θ1, which has been the common problem of the practical ﬁxed-time control schemes.
+## 交代参数、调参依据或比较
+E01 p6 | The spring coefﬁcient k and damping coefﬁcient d of the DMPs model are set to 150 and 25, respectively.
+E01 p6 | The numbers of basis functions are chosen: 100 and 50 for the trajectories DMPs and the stiffness DMPs, respectively.
+E01 p8 | The parameters of the DMP model are set as the same as in the cutting task.
+E01 p6 | To that end, each one of the three subjects gives a score ranging from 1 to 10 for each signal demonstration according to the task execution performance.
+E02 p4–5 | At the end of each iteration, the position q is reset to the start point and the velocity ˙q, and acceleration ¨q are reset to zero to emulate the experimental conditions.
+E02 p9 | Parameters used in this experiment were Qτ = 9, QK = 20, QD = 3.0, and a constant γ = 0.2, which were selected to result in a behavior roughly similar to that observed in humans doing a similar task [37].
+E02 p6 | The same controller and noise parameters are used as in Section III-A.
+E02 p10 | The same parameters as in the 1-DOF LWR testbed were used in each joint of the 7-DOF arm.
+E04 p5 | In our usage, the Shadow robot hand is torque-controlled under the TEACH mode.
+E04 p6 | To evaluate the impact of the adaptive control strategy, the task is conducted under three different control strategies: (a) with the proposed adaptive control; (b) with force control but with a ﬁxed-gain-based impedance controller which has been often applied in robotics; and (c) the position control mode.
+E04 p6 | Under each condition, the task is repeated ten times.
+E04 p6 | During each test, the contact points and forces are recorded for evaluation of the performances.
+E05 p6 | In this experiment, the control parameters are chosen to be 𝐾 𝑝 = [1000 , 1000 , 1000 , 50 , 50 , 50] and 𝐵 𝑝 = [30 , 30 , 30 , 2 . 8 , 2 . 8 , 2 . 8] , 𝐾 𝑣 = 10 𝐼, 𝐵 𝑣 = 0 . 4 𝐼.
+E05 p8 | Comparative studies are also carried out based the same controllers as in the set-point regulation case.
+E06 p7 | We select three nodes for each input dimension of NN, and the centers of the nodes are distributed evenly within the limits of the joint position and joint velocity.
+E06 p7 | There are N = 2187 NN nodes selected for ˆM(θ) and ˆG(θ), 2N nodes for ˆC(θ, ˙θ), and 4N nodes for ˆr(θ, ˙θ, vd, ˙vd).
+E06 p7 | The parameters of the error transformation function are set as δ0 = 0.2, δ∞= 0.04, a = 1, and σ = 1.
+E06 p9 | The parameters of the DMP model are set as τs = 1, l1 = 25, l2 = 10, and α1 = α2 = 8.
+E07 p12 | Hyperparameter settings for the compared data-driven energy functions are determined according to their article descriptions.
+E07 p12 | Remark 3: Note that for conducting fair comparisons, we use same objective functions for the NEUM, WSAQF, NILC, and ICNN to generate Figs. 10 and 11.
+E07 p13 | To conduct fair comparisons, the optimization algorithms for the CLF-DM, τ-SEDS, and CDSP are both chosen as the “trust-constr
+E07 p13 | Moreover, we chose β = 10 for the WSAQF learning in the CLF-DM approach to highlight the reproduction accuracy.
+E08 p8 | Assume that the robot dynamics Mt, Ms, Ct, and Gt are unknown to users, and an RBFNN with 28 = 256 nodes is employed to cancel the effect of dynamic uncertainties, with the centers placing on a regular lattice as [−1, 1] × [−1.5, 1.5] × [−0.5, 0.5] × [−0.5, 0.5] × [−1, 1]×[−1, 1]×[−1, 1]×[−1, 1].
+E08 p8 | To further verify the superiority of the proposed bimanual control algorithm, comparative studies have also been conducted using the traditional PID controller and the NN learning control (NNLC) in [41].
+E08 p8 | Figs. 4–6 show the typical performance of qs, q1, and q2 under the proposed controller, a well-turned PID controller, and an NNLC controller.
+E09 p7 | In order to well approximate the robot dynamics and considering both the accuracy and the computational efﬁciency, we divide the inputs of RBFNN into two groups, with one group containing [qT i , ˙αT i ]T ∈R6 and another [qT i , ˙qT i , αT i ]T ∈R9, and employ three centers for each input dimension of the NNs, and ended up with totally l1 = 20 412 NN nodes for each NN.
+E09 p7 | And the gains of NN adaptive law are chosen as Θ1 = diag{2}, Θ2 = diag{2}.
+E09 p7 | The designed parameters K1 and K2i of the controller are speciﬁed as K1 = diag{10, 9, 9}, K21 = K22 = diag{9, 4.5, 1.2}.
+E09 p7 | The parameters of the performance function (9) are designed with ρ01 = ρ02 = 0.2, ρ03 = 0.4, ρ∞1 = ρ∞2 = 0.012, ρ∞3 = 0.025, and ak = 2.5, β1k = β2k = 1, k = 1, 2, 3.
+E10 p5 | Two dc motors are equipped for the exoskeleton robot system as actuators and the selection of the actuators is on the basis of our actual needed torque in experiments and the external force in the tasks.
+E10 p6 | The gains of the controller are chosen as K1 = diag[24.5, 30.6], K2 = diag[3.3, 2.1], Kd = diag[2.2, 2.8].
+E10 p6 | The gains Γi and Γd,i are deﬁned as Γ1 = 0.01I, Γ2 = 0.01I, Γd,1 = 0.04I, and Γd,2 = 0.04I.
+E10 p6 | Small positive constants θi and θd,i are chosen as θ1 = 0.5, θ2 = 0.5, θd,1 = 0.1, and θd,2 = 0.1.
+E11 p3 | In all simulation plots, we use 10 random seeds and report a 95% conﬁdence interval for the mean.
+E11 p4 | To introduce variability in simulation, on every reset we sampled the rotation of each block independently from a uniform distribution U[−r, r], r ∈ {0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3}.
+E11 p4 | To test tolerance to control noise, we set μ = 0 and vary σ ∈[0.01, 0.1].
+E11 p6 | In this experiment, each setting was run with three random seeds.
+E12 p7 | The proposed controller (8) with (3), (9), and (17) is applied to conduct experiments, in which we set the control parameters Kc = diag (18, 18, 18, 18, 14.4, 14.4, 6), Λ = diag (10, 10, 10, 10, 10, 10, 5), Γ = 0.5I, and ka = 1, kb = 3, the weight parameters Q = diag (0.35I, 5.5I), δ1 = 1, δ2 = 5, δ3 = 2, δ4 = 3, α1 = 0.1, α2 = 1, and β = 1.5, and the ﬁlter parameters λ1 = 12 and λ2 = 25.
+E12 p7 | Note that the CL-CIC has the same closed-loop dynamics as the robot-dominant mode in Section III-C after the convergence of the estimation error ˜W.
+E12 p7 | Note that S2 is skipped for the CL-CIC, as it does not support the human-dominant mode.
+E13 p8 | The low impedance test condition kept the minimum mass 5 Kg and damping 500 Ns/m.
+E13 p9 | This task was taught in three demonstrations from various initial conditions, with varying goal locations along the rail.
+E13 p10 | To balance the rejection of polishing force disturbance against the need for the human to easily manipulate the robot, a force disturbance cost was added to the MPC problem.
+E14 p7 | These values were determined by trial-and-error and performing initial experiments to achieve optimal tracking and ﬂexibility performance of the pHRI system.
+E14 p7 | The parameter β was chosen to be 0.001 to have a large enough slope for the function tanh(ϵx/β) in (11) around ϵx = 0 with adequate similarity to sgn(ϵx) as discussed in Section III-A.
+E14 p8 | For further comparative analysis, a previous impedance-varying strategy proposed in [44] was implemented with the same resistive force ﬁeld (see Fig. 2) and circular trajectory.
+E14 p8 | The same approach was employed to adjust the gains of this controller as the one introduced at the beginning of this section and demonstrated in Fig. 3.
+E15 p8 | The tracking error weight N is set as 100, and the interaction force weight H is set as 1.
+E15 p9 | It is evident that our method more closely approximates LQR, which requires prior knowledge of the environment, compared to [28] and [20] for unknown environment models.
+E15 p12 | The other parameters use the previous deﬁnitions.
+E16 p7 | The same set of adaptation gains of β = 0.01, QF = 5, QS = 120, and Qr = 0.01 was used during all the experiments in order to test the versatility of the adaptive controller in dealing with different tasks and environments without any manual tuning of the learning parameters.
+E16 p7 | Cutting was then carried out with this “depth/velocity
+E16 p8 | The force/torque sensor was used for the purpose of recording but not used in the proposed controller.
+E16 p7 | A ﬁxed high stiffness (2000 N/m) was maintained at the robot end effector in the {y ≡0} plane, while the adaptive controller was used in the x- and z-directions.
+E17 p5 | This section validates the convergence and generalization of the proposed IL-SOGP method based on a simulated 7-DoF collaborative robot called Franka Emika Panda in the MATLAB software, where the dynamic parameters of the Panda robot are from the high-fidelity identification result in [37].
+E17 p5 | The inner loop implements a computed torque position controller with a sampling delay of 1 ms, and the outer-loop sampling delay for admittance control is 10 ms.
+E17 p5 | The convergence performance of the classical IL method in [6] and the proposed IL-SOGP method are explored under two cases: Case 1 for accurate tracking with  10 and  [25, 0, 1] and Case 2 for compliant interaction with  20 and  [100, 0, 0.1].
+E18 p7 | In order to demonstrate the ﬁxed-time convergence of the proposed controller, we set the initial errors of the two links as [0.1, −0.1]T , [0.2, −0.2]T , [0.4, −0.4]T , and [0.8, −0.8]T , respectively.
+E18 p7 | To be fair, all the physical parameters, the predeﬁned output constraints, and the desired trajectory of the robot system are set the same as that in the above simulation study.
+E18 p7 | And the initial errors are set the same as [0.1, −0.1]T with the two different controllers.
+E18 p8 | By the repeated experiment study to achieve better control performance, we set the parameters in (56), (57), and (58) as k1 = [13, 4]T , k2 = [0.5, 0.5]T , ai = 1.5, and γi = 1 for i = 1, 2, respectively.
+## 消融或部件对比的句子
+E01 p6 | Note that in position control mode, only paths need to be planned, whereas in impedance control mode, both the paths and velocities should be adjusted.
+E01 p8 | During the playback phase, the robot is required to perform the task under three different situations: subtask 1: to lift and place the object 1 to a new given goal (the black cross mark), which is 5 cm away from the old one, with the demonstrated stiffness proﬁle (i.e., trajectory spatial schedule); subtask 2: to lift and place the object 2 to the new given goal with the demonstrated stiffness proﬁle (i.e., without stiffness schedule); and subtask 3: to lift and place the object 2 to the new goal with a generalized stiffness proﬁle (i.e., both trajectory and stiffness generalization).
+E01 p8 | The two comparative subtasks demonstrate the effectiveness of the proposed framework for stiffness schedule.
+E02 p7 | To illustrate the difference of the novel control with respect to traditional ILC, we performed the same simulation while adapting only the feedforward force, which corresponds to ILC (but without resetting position and velocity at the beginning of every period).
+E02 p7 | The results in Fig. 5 demonstrate that without impedance learning, the ILC controller is not able to perform successfully with either the divergent force Fd or the divergent force Fv, i.e., the tracking performance does not improve at all with only adaptation of feedforward force.
+E04 p6 | Condition (b) obtains a moderate performance with several slippery contact points, although the contact forces are smaller than the case under the direct position control mode.
+E05 p9 | To further show its eﬀectiveness, we conduct the experiment with a number of trials, to assess the performance of the disturbance observer.
+E05 p9 | The upper subﬁgures in Figs. 17–19 show the tracking performance in the Cartesian space, while the lower subﬁgures show the tracking errors with and without using the adaptive disturbance observer.
+E05 p9 | We can see that, the proposed control scheme ensures consistent and satisfactory tracking performance, and tracking errors are much smaller than that without using the adaptive disturbance observer.
+E06 p7 | The manipulator is controlled by the controller without NN learning in the ﬁrst experiment, and the actual joint angles are recorded.
+E06 p7 | Then, the controller with the proposed NN learning is employed to control the manipulator in the second experiment.
+E07 p14 | We ﬁnally investigate the inﬂuence of the demonstration trajectory number.
+E07 p16 | Without the position constraint, the corresponding reproduction trajectory (represented by the blue dashed line) will also pass through the cylinder.
+E07 p16 | However, when we add the position constraint, the reproduction trajectory (represented by the blue solid line) will not leave the cylinder once it enters the cylinder, which validates the position-constraint ability of the PA.
+E08 p9 | Approximation performance of the NN with and without composite learning.
+E08 p9 | For the NNLC, the approximation of f (xc) is not achieved (dotted line “–
+E09 p7 | In addition, comparative experimental results based on two modiﬁed controllers are shown in Fig. 7(d)–(f) (u1(t) controller without NN adaptation; u2(t) controller without both transient and NN control).
+E09 p7 | As shown in these ﬁgures, without using the NN control and transient control, the tracking errors violated the prescribed transient bounds, while relatively larger steady-stage errors are observed without using the NN control.
+E10 p7 | In order to compare between the proposed method and the method that uses constant impedance, a group of comparative experiment has been conducted.
+E10 p7 | In the conventional method used in the comparative experiment, the adaption of the stiffness (12) is not used and the impedance parameters are chosen as constants.
+E10 p7 | In the proposed adaptive admittance control, to solve the cost function (5), the reference trajectory shaping (17) and the stiffness adaption (12) are both presented to make the robot motion compliant to the interaction force exerted by the human subjects.
+E11 p4 | In this section, we compare our residual RL method with the human controller alone and RL alone.
+E11 p4 | First, we compare residual RL and pure RL without a hand-engineered controller on the insertion task.
+E11 p6 | Adding policy initialization from simulation signiﬁcantly speeds up both RL and residual RL.
+E12 p7 | A composite learning constant impedance controller (CL-CIC) is obtained by simply setting ωd = 1 and ωs = 0 in (8) of the proposed CL-VIC for comparisons.
+E13 p9 | As the variance in the environment increased, the low impedance MPC had a higher contact force, but both constraints reduced this peak force.
+E13 p9 | The well-damped constraint had more stable contact with fewer oscillations, compared to the chance-constrained MPC.
+E13 p10 | An ergonomic cost is also added, based on the assumed human arm geometry, and tested.
+E13 p10 | When the frequency-domain disturbance was added, the directionality of the impedance was significantly affected, resulting in a higher impedance cross to the direction of motion, reducing oscillation cross from the direction of motion.
+E15 p10 | Next, to demonstrate the effectiveness of bias and adaptive gain adjustment, an ablation study is conducted, and the tracking errors for bias BFNN (BBFNN) and adaptive BFNN (ABFNN) are shown in Fig. 11.
+E15 p10 | Clearly, compared to the baseline, the bias effectively mitigates post-convergence oscillations, reducing the tracking error.
+E15 p10 | Meanwhile, adaptive gain adjustment reduces the overall tracking error throughout the process, effectively accelerates the rate of convergence, and minimizes the convergence time.
+E15 p12 | Furthermore, with the addition of impact compensator, forces during sudden interactions are reduced, and vibration during the operation is effectively suppressed.
+E16 p5 | It can be seen that the identiﬁed interaction force and position values are similar to those in Fig. 2(a), but in this case the updated feedforward force and impedance converge to the environment’s values.
+E16 p9 | It extends the functionality of the controller introduced in [13], by automatically adapting its reference trajectory to comply with rigid environments, and to maintain a desired interaction force.
+E16 p9 | Using a force sensor will however speed up the adaptation of feedforward force, stiffness, and trajectory, although this may depend on the quality of the force signal and on its noise.
+## 计算时间或实时性的句子
+E01 p6 | Note that the EMG signals can be evaluated in an almost real-time manner; thus, we can directly record the EMG data and calculate the stiffness indicator p.
+E01 p9 | One may employ more complete stiffness estimation model to improve the accuracy of the estimated reference stiffness proﬁle since the calculation efﬁciency of the estimation during the demonstration phase is not a strict constraint in this context.
+E02 p9 | The proposed adaptation algorithm runs on top of a low-level controller with 1-kHz rate [34]–[36] and directly commands the desired feedforward torque and impedance to it.
+E02 p9 | The setup is controlled by a QNX real-time PC for low-level control that is connected to a Windows XP PC controlling the non real-time task.
+E02 p9 | Fig. 8 plots data from implementation on the testbed of the 1-DOF LWR [38] that is controlled by a D-Space system that runs at 1 kHz with Qτ = 9, QK = 95, QD = 9, and γ = 0.5.
+E04 p5 | The average updating time at each time step is 0.036s.
+E05 p6 | In the experiment, the controller sends control torque to the robot through Ethernet connection at a frequency of 500Hz.
+E07 p15 | It should be noted that although the PA needs to online solve the optimization problem described in (46) and (47), the real-time property could be ensured due to the succinct QP formulation.
+E07 p15 | As a result, the sampling period is set as 5 ms in the experiment.
+E10 p5 | The maximum sampling rate of the force sensor is 1 kHz in the outer loop and the sampling rate of the control loop is 123 Hz in the inner loop.
+E11 p5 | The real-world learning curve for the experiment in Fig. 3 (b) shows that this behavior is gradually acquired over the course of eight thousand samples, which is only about three hours of real-world training time.
+E13 p9 | Also, the well-damped constraint was found empirically to have lower computational cost, with an average MPC rate of 22 compared with 13 for the chance constraint (Table 2).
+E13 p9 | Objectives and constraints of the MPC framework, with definition, validation, and average MPC loop rate as evaluated by playing back the data recorded from the rail assembly problem.
+E14 p7 | The Quanser Real-Time Control (QUARC) environment was utilized as the control software in these experiments with 1-kHz sampling rate.
+## 小结句（段末或节末的结论
+E01 p6 | It demonstrates that the generalized trajectories are very similar to the reference ones but converging to different goals.
+E01 p6 | This subtask demonstrates that DMPs model for skill spatial generalization can be successfully realized in impedance control model.
+E01 p8 | Furthermore, the DMP-based framework is model free and available for different robotic platforms.
+E01 p9 | This paper introduces the capability of stiffness generalization, and therefore enriches the diversity of the human-to-robot variable impedance transfer.
+E02 p5 | In Fig. 2 (d)– (f), we see that stiffness and damping selectively change to maintain stability in the DF, while the feedforward force in the unstable direction (along the x1-axis) does not vary much.
+E02 p7 | The simulation results demonstrate that the developed controller is able to acquire stability when starting with an unstable interaction.
+E02 p7 | These simulations demonstrate that the developed controller is a good model of human motor learning [9], which has promising properties as a robot controller.
+E02 p9 | The 1-DOF implementations exhibited the ability of the algorithm to tune feedforward torque and impedance in magnitude.
+E04 p6 | The results (Fig. 12) demonstrate signiﬁcantly lower average as well as maximum forces with our proposed control strategy.
+E04 p7 | The results show that it achieves better performances than the position control and the ﬁxed-gain-based force control modes.
+E04 p7 | V. CONCLUSION AND FUTURE WORK
+E06 p8 | However, the rising speeds of all norms decrease with the increment in torque compensation.
+E06 p9 | The motions of the four joints are reproduced from the demonstrations, which synthesize the features of these demonstrations and enable the robot to complete the pouring task successfully.
+E06 p9 | As shown in Fig. 12(a), the robot completes the pouring task successfully, and as shown in Fig. 12(b), the robot can pour water into the other cup.
+E06 p10 | As shown in Fig. 15(b), the curve that the robot draws is smoother than those of the demonstrations, thus validating the learning performance of the DMP-based motion model.
+E07 p11 | These results validate that the NEUM structure is very ﬂexible, which allows the NEUM to simultaneously consider the accuracy and generalization properties for most cases.
+E07 p12 | Thus, we conclude that the NEUM is the most ﬂexible in these existing data-driven energy functions.
+E07 p15 | Thus, as a conclusion, using fewer demonstration trajectories may improve the reproduction accuracy due to the reduced disturbances.
+E07 p17 | As a result, this experiment validates the effectiveness of the PA for high-dimensional learning cases.
+E08 p9 | Therefore, the proposed controller demonstrates better control performance than the other two controllers.
+E08 p10 | Thus, the effectiveness of the proposed composite learning algorithm is demonstrated.
+E10 p6 | From these ﬁgures, we can see that the interaction forces and torques are decreasing such that the task can be performed easily and effectively.
+E10 p? | From these ﬁgures, we can see
+E10 p7 | Thus, the interaction force would be minimized comparing to the conventional method using constants impedance parameters, which can be seen in Fig. 8.
+E10 p8 | Thus, the estimation accuracy of the interaction force can be guaranteed.
+E10 p8 | In summary, from these results we can see that our proposed control approach is effective in the physical interaction between human and robot.
+E11 p4 | As samples are expensive to collect in the real world, residual RL is better suited for solving real-world tasks.
+E11 p5 | The simulation results show that the performance of the hand-engineered controller decreases as the block rotation angle increases, whereas our control method maintains a constant average performance over different variations.
+E11 p6 | This result suggests the potential for RL to address practical issues in automation such as sensor drift.
+E11 p6 | This method poses a highly sample efﬁcient, practical way to solve robotics problems with difﬁcult contact dynamics.
+E14 p8 | Therefore, the proposed impedance adaptation (16) could approximate the environment’s physical characteristics and adjust the robot impedance accordingly.
+E14 p11 | Based on the stability analysis in Section IV, this robust gain’s adaptation together with the adaptation for the impedance and robot parameters as well as the control laws resulted in pHRI stability and boundedness of tracking and estimation errors.
+E16 p5 | These results, together with the results of [16], show that the model of Section II predicts the adaptation of force, impedance, and trajectory observed when humans interact with various stable, unstable, stiff, and compliant environments [8], [11], [14], [15], [28], [29].
+E16 p5 | It is able to successfully perform tasks requiring contact with rigid surfaces of unknown shape, and to identify the geometry and impedance properties of the surface it is interacting with.
+E16 p9 | The stiffness change thus indicates the texture properties of the surface.
+E16 p10 | Experimental results demonstrated superior performance of the novel adaptive controller relative to a ﬁxed impedance controller: smoother interaction, reduced control effort, and automatic adaptation (avoiding tedious trial-and-error and ﬁne tuning).
+E17 p6 | In summary, compared to the classical IL, the proposed IL-SOGP has better position tracking and faster iterations in Case 1 and has a smaller interaction force , resulting in more compliant interaction in Case 2.
+E17 p? | In summary, compared to ...
+E17 p6 | The above results validate that the IL-SOGP can exploit the learned knowledge reasonably well in the case of switching tasks, resulting in fast convergence to provide a new variable impedance strategy suitable for the new task.
+E17 p? | The above results validate that ...
+E17 p6 | In summary, the proposed IL-SOGP is able to predict proper impedance parameters for the new task based on the learned variable impedance strategy.
+E17 p8 | The averaged  by the IL-SOGP shows faster convergence, which implies that it is robust against parameter uncertainties and external disturbances.
+E18 p7 | So the superiority of the proposed control scheme has been shown in the aspect of the transient performance.
+E18 p9 | So the superiority of the proposed control scheme has been shown in the aspect of the transient performance.
+E18 p9 | So the superiority of the proposed control scheme has been shown in the aspect of the convergence time.
+## 给出数值对比的句子
+E05 p11 | From Fig. 25 we can further observe that the cost function decreases signiﬁcantly when the iteration number increases, reaching about 5 times less than its ﬁrst iteration.
+E05 p11 | When the iteration number increased, the proﬁle of the interaction force becomes lower than the previous iteration and ﬁnally reduces to about 27N at the last interaction.
+E05 p12 | The evolution of the reference trajectory is depicted in Fig. 31 , from which we can see that the reference trajectory of the 20th iteration is about 1.5cm higher than the 1st iteration, which implies the reference trajectory is successfully updated to reduce the reaction forces.
+E13 p9 | Also, the well-damped constraint was found empirically to have lower computational cost, with an average MPC rate of 22 compared with 13 for the chance constraint (Table 2).
+E14 p8 | As seen, a considerable deviation (more than 0.01 m) was achieved in both the x- and y-directions toward the origin due to the force of the springs.
+E14 p8 | This was ﬁve times larger than the steady-state amplitude of the deviation obtained using the proposed scheme demonstrated in Figs. 4 and 5.
+E14 p9 | This performance can be better observed in the time history of the tracking error ex, which converged to a bounded region, with less than 2.5-mm amplitude in each of the x- and y-directions of the Cartesian coordinates (1.25% of 20-cm motion range), as depicted in Fig. 10.
+E14 p10 | The designed adaptation (16) of the impedance elements resulted in accurate estimation of the actual pHRI force (with less than 1-N error), even though it was highly time-varying and dependent on the human arm posture along the motion trajectory.
+E15 p9 | The average cost function value of our method is only 19.19% higher than that of LQR, whereas the other two methods show increases of 72.44% and 51.70%, respectively.
+E15 p11 | While BFNN [20] improves these metrics to some extent, its high post-convergence oscillations lead to an elevated average convergence error at 2.13×10−4 m.
+E15 p11 | In contrast, our adaptive gain adjustment effectively reduces convergence time to 0.112 s, and the bias signiﬁcantly enhances post-convergence stability, with a maximum error of only 1.09 × 10−4 m.
+E15 p11 | Consequently, ABBFNN combines these advantages, achieving the fastest convergence at 0.091 s with the smallest convergence error of 3.25 × 10−5 m and 7.01 × 10−5 m.
+## 小结句
+E05 p6 | However, although the joint positions have changed largely, the end-eﬀector can still maintain at a ﬁxed position.
+E05 p8 | The outputs of the DOB are depicted in Fig. 15 , where we can see that the disturbance observer has successfully predicted and compensated for the external disturbances.
+E05 p11 | Hence, the above results have illustrated that the proposed impedance learning framework is eﬀective to iteratively update the impedance parameters to adapt to the environment interaction force.
+E05 p? | Hence, the above results have illustrated that
+E05 p12 | Figs. 28 and 32 have veriﬁed the eﬀectiveness of the proposed learning algorithm, where the decrease of the cost function and interaction force are presented.
+E12 p7 | These data quantitatively validate the following key merits of the proposed CL-VIC: 1) The IE condition can hold after a short learning process, which improves system robustness as exciting the robot in all tasks is not necessary; 2) the variable impedance strategy does not affect tracking accuracy in free motion; 3) the human can smoothly transition the robot into the human-dominant mode and safely interact with the robot; 4) it guarantees safety and robustness with different contact environments.
+E13 p10 | The supplementary video shows that this results in a human easily intervening to adjust position along the rail.
+E13 p11 | This allowed the planned robot trajectory to respond online to changes in the human intent, providing 6-DOF assistance to the human.
+E15 p9 | This demonstrates that VOIA achieves superior interaction performance in unknown environments, enabling safe operation.
+E15 p11 | On the whole, ABBFNN demonstrates excellent tracking control performance, in which the incorporation of bias and adaptive parameters effectively reduces tracking errors and improves the rate of convergence.
+E15 p12 | Hence, it validates the force estimation capability of the momentum-based force observer and demonstrates the impact damper’s ability to reduce instantaneous impact forces.
+E15 p13 | Overall, employing our framework for robot interacting with unknown environment enables efﬁcient, convenient, and accurate control, proving effective in minimizing the requirements of environment knowledge and parameter design.

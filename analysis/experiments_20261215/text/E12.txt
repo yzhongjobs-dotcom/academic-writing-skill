@@ -1,0 +1,143 @@
+
+IV. EXPERIMENTAL STUDIES
+Experiments are performed based on the 7-DoF Panda robot
+to validate the proposed CL-VIC method [see Fig. 4]. Five tasks
+denoted by S1 to S5 are designed to exhibit the characteristics
+of the robot in different modes. S1 is a pickup-like task where
+the robot works in the robot-dominant mode [see Fig. 5(a)].
+S2 is a human-robot interaction task where the robot works in
+ 
+
+=== PDF PAGE 7 ===
+PAN et al.: COMPOSITE LEARNING VARIABLE IMPEDANCE ROBOT CONTROL WITH STABILITY AND PASSIVITY GUARANTEES
+125
+Fig. 9.
+Safety test results of the human-dominant mode by the proposed CL-
+VIC in Task S2. Note that experimental data were collected from 10 subjects.
+the human-dominant mode. S3 and S4 are polishing-like tasks
+with soft and hard surfaces, respectively, where the robot is in
+collaboration mode when it comes into physical contact with
+the surfaces [see Fig. 5(b)]. The human intervenes and turns
+the robot into the human-dominant mode at the end of S1 by
+exerting a force to drag it away from its desired trajectory. In
+S2, the human guides the robot near the initial position of S3
+and exits at the end of S2. Thus, the robot will autonomously
+turn into robot-dominant mode before touching the surfaces in
+S3. S5 is a tool operation task where the robot shakes up and
+down the handle of a camera tripod in the collaboration mode to
+adjust the camera’s orientation back and forth two times between
+poses (a) and (b) [see Fig. 6]. Unlike S3 and S4, which have stiff
+environments, S5 has an environment with zero stiffness, as the
+stiffness of the camera tripod can be omitted.
+The proposed controller (8) with (3), (9), and (17) is applied
+to conduct experiments, in which we set the control parameters
+Kc = diag (18, 18, 18, 18, 14.4, 14.4, 6), Λ = diag (10, 10, 10,
+10, 10, 10, 5), Γ = 0.5I, and ka = 1, kb = 3, the weight param-
+eters Q = diag (0.35I, 5.5I), δ1 = 1, δ2 = 5, δ3 = 2, δ4 = 3,
+α1 = 0.1, α2 = 1, and β = 1.5, and the ﬁlter parameters λ1 =
+12 and λ2 = 25. A composite learning constant impedance
+controller (CL-CIC) is obtained by simply setting ωd = 1 and
+ωs = 0 in (8) of the proposed CL-VIC for comparisons. Note
+that the CL-CIC has the same closed-loop dynamics as the
+robot-dominant mode in Section III-C after the convergence of
+the estimation error ˜W.
+Experimental results by the two controllers are demonstrated
+in Figs. 7 and 8, in which the parameter estimate norm ∥ˆW∥
+converges to a certain constant under the IE condition before
+performing the interaction tasks, and it remains unchanged even
+during the execution of the interaction tasks [see Fig. 7(a)]. The
+usage of the weights ωs = 0 and ωd = 1 during the free motion
+(S1) [see Fig. 7(c), (d)] results in almost the same tracking errors
+e for the CL-VIC and CL-CIC [see Fig. 7(e)], which is consistent
+with the analysis of the robot-dominant mode in Section III-C.
+As the CL-VIC has low stiffness and damping (due to a large
+ωs and a small ωd) during contact [see Fig. 7(c), (d) and 8(c),
+(d)], it shows a larger e in the contact tasks (S3-S5) [see Figs.
+7(f) and 8(b)], which is advantageous to keep the contact torque
+τ e small in both the stiff and damping contact environments,
+avoiding damage to equipment [see Figs. 7(b) and 8(a)]. Besides,
+the robot transitions into the human-dominant mode when the
+TABLE I
+KEY EXPERIMENTAL DATA BY TWO CONTROLLERS IN TASKS S1-S5
+human intervenes, as ωs rapidly increases to 1 [see Fig. 7(c)].
+Hence, the human can freely operate the robot with a safe τ e
+[see Fig. 7(b), (c)]. Moreover, ωd decreases as the robot velocity
+˙q increases [see Fig. 7(d)], which makes the robot respond faster
+to human instruction in the human-dominant mode.
+Some key experimental data by the two methods in Tasks S1–
+S5 are explicitly provided in Table I, including the convergence
+time tc of the parameter estimate ˆW, the peak tracking error
+norm ∥e∥max in S1, and the peak contact torque norm ∥τ∥max
+in S2–S5. These data quantitatively validate the following key
+merits of the proposed CL-VIC: 1) The IE condition can hold
+after a short learning process, which improves system robustness
+as exciting the robot in all tasks is not necessary; 2) the variable
+impedance strategy does not affect tracking accuracy in free
+motion; 3) the human can smoothly transition the robot into
+the human-dominant mode and safely interact with the robot;
+4) it guarantees safety and robustness with different contact
+environments. Note that S2 is skipped for the CL-CIC, as it does
+not support the human-dominant mode. Besides, the tracking
+error e in S2 is not shown due to the complete compliance of
+the robot to the human in this mode.
+To fairly evaluate the safety of the human-dominant mode by
+the proposed CL-VIC in Task S2, we provide test results of 10
+subjects in Fig. 9, where the average of ∥τ∥max is 11.01 N.m.
+In addition, ∥τ∥max by the proposed CL-VIC in the human-
+dominant mode does not apparently increase with the peak joint
+velocitynorm∥˙q∥max,attributedtothedecreasingdampingwith
+the increasing joint velocity ˙q.
+V. CONCLUSION
+This letter has proposed a novel CL-VIC strategy for robots
+to achieve variable target impedance under parametric uncer-
+tainty. The proposed control scheme ensures smooth transitions
+between the robot-dominant and human-dominant modes, and
+the composite learning mechanism ensures the exact estimation
+of the robot dynamics under the much weaker IE condition.
+Thus, the proposed method does not depend on dynamic model
+information and achieves safety and efﬁcacy during interaction.
+Experimental results have validated that the 7-DoF collaborative
+robot with the proposed method transitions stably and smoothly
+between different modes and interacts safely with environments
+under different stiffness values. In the future, we would ex-
+tend the proposed CL-VIC to FJRs that explicitly consider
+underactuated phenomena, which requires some adaptations due
+to the underactuated feature of FJRs.
+ 
+
+=== PDF PAGE 8 ===
+126
+IEEE ROBOTICS AND AUTOMATION LETTERS, VOL. 9, NO. 1, JANUARY 2024
+REFERENCES
+[1] E. Matheson, R. Minto, E. G. Zampieri, M. Faccio, and G. Rosati, “Human-
+robot collaboration in manufacturing applications: A review,” Robotics,
+vol. 8, no. 4, Dec. 2019, Art. no. 100.
+[2] C. Ott, R. Mukherjee, and Y. Nakamura, “A hybrid system framework for
+uniﬁed impedance and admittance control,” J. Intell. Robot. Syst., vol. 78,
+no. 3/4, pp. 359–375, Jul. 2015.
+[3] M. Shariﬁ, A. Zakerimanesh, J. K. Mehr, A. Torabi, V. K. Mushah-
+war, and M. Tavakoli, “Impedance variation and learning strategies in
+human-robot interaction,” IEEE Trans. Syst., Man, Cybern., vol. 52, no. 7,
+pp. 6462–6475, Jul. 2022.
+[4] K. Kronander and A. Billard, “Stability considerations for variable
+impedance control,” IEEE Trans. Robot., vol. 32, no. 5, pp. 1298–1305,
+Oct. 2016.
+[5] F. J. Abu-Dakka and M. Saveriano, “Variable impedance control and
+learning–A review,” Front. Robot. AI, vol. 7, Dec. 2020, Art. no. 590681.
+[6] L. Roveda, A. Testa, A. A. Shahid, F. Braghin, and D. Piga, “Q-learning-
+based model predictive variable impedance control for physical human-
+robot collaboration,” Artif. Intell., vol. 312, Nov. 2022, Art. no. 103771.
+[7] L. Roveda et al., “Model-based reinforcement learning variable impedance
+control for human-robot collaboration,” J. Intell. Robot. Syst., vol. 100,
+no. 2, pp. 417–433, Mar. 2020.
+[8] L. Roveda, L. Mantovani, M. Maccarini, F. Braghin, and D. Piga, “Optimal
+physical human–robot collaborative controller with user-centric tuning,”
+Control Eng. Pract., vol. 139, Oct. 2023, Art. no. 105621.
+[9] S. Suzuki and K. Furuta, “Adaptive impedance control to enhance human
+skill on a haptic interface system,” J. Control Sci. Eng., vol. 2012, pp. 1–10,
+Jan. 2012.
+[10] B. AlQaudi, H. Modares, I. Ranatunga, S. M. Tousif, F. L. Lewis, and D. O.
+Popa, “Model reference adaptive impedance control for physical human-
+robot interaction,” Control Theory Technol., vol. 14, no. 1, pp. 68–82,
+Feb. 2016.
+[11] I. Ranatunga, F. L. Lewis, D. O. Popa, and S. M. Tousif, “Ad

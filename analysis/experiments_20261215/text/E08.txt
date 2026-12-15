@@ -1,0 +1,237 @@
+
+IV. SIMULATION
+To verify the validity of the proposed bimanual control
+algorithm, we employ a bimanual robot consists of a manip-
+ulator with two revolute joints and an arm with one trans-
+late joint, to rigidly grasp a rectangular object, as shown
+in Fig. 3. The object coordinate frame X O OOYO is attached
+to the object mass center Oo. The joint variables of the
+SM and TM are set to qs = x and qt = [q1, q2], with
+base displacements of b = 0.5 and a = 0.3. From Fig. 3,
+we can derive the position vectors of the object coordinate
+and the tool coordinate as po = [qs, b]T , pc = [l1 cos(q1) +
+l2 cos(q1+q2)+a, l1 sin(q1)+l2 sin(q1+q2)]T . We assume that
+the tool-used manipulator tracks a straight line on the object
+as ρ(pto) = xto −yto = 0. The joint coordinate is chosen
+to be d(q) = [qt1, qt2]T and qs(q) = l1(cos(q1) −sin(q1)) +
+l2(cos(q1 + q2) −sin(q1 + q2)) + a.
+Then, the kinematic relationship of the bimanual robot can
+be derived by
+Jt =
+ −l1 sin(q1) −l2 sin(q1 + q2)
+−l2 sin(q1 + q2)
+−l1 cos(q1) + l2 cos(q1 + q2)
+−l2 cos(q1 + q2)
+
+ 
+
+=== PDF PAGE 8 ===
+JIANG et al.: COMPOSITE-LEARNING-BASED ADAPTIVE NEURAL CONTROL FOR DUAL-ARM ROBOTS WITH RELATIVE MOTION
+1017
+Fig. 3.
+Simulated bimanual robot system.
+and
+Js =
+ 1
+0
+
+and
+NT =
+ 1 0
+−l1(s1 + c1) −l2(s12 + c12)
+0 1
+−l2(s12 + c12)
+
+˙NT =
+ 0 0 l1(s1 −c1)˙q1 −l2(s12 −c12)(˙q1 + ˙q2)
+0 1
+l2(s12 −c12)(˙q1 + ˙q2)
+
+.
+The TM robot is chosen as a two-link manipulator, and its
+dynamics is given by
+Mt(qt)¨qt + Ct(qt, ˙qt)˙qt + Gt(qt) = τt + J T
+t (qt) ft
+(64)
+where
+Mt =
+ M11
+M12
+M21
+M22
+
+with
+M11 = (m1 + m2)l2
+1 + m2l2
+2 + 2m2l1l2 cos(q2)
++I1 + I2; M12 = m2l2
+2 + m2l1l2 cos(q2) + I2;
+M22 = m2l2
+2 + I2
+Ct =
+ −c ˙q2 −c(˙q1 + ˙q2)
+c ˙q1
+0
+
+with c = m2l1l2 sin(q2); and Gt = [v1g, v2g]T , with v1 =
+(m1+m2)l1 cos(q2)+m2l2 cos(q1+q2) and v2 = m2l2 cos(q1+
+q2). The SM is a one-link translate manipulator, and its
+dynamics can be described as
+Ms ¨qs = τs −Js(qs)DT
+t ηtξ
+(65)
+where ms = 0.1, Dt = I, and ηt = [1/
+√
+2, −1/
+√
+2]T . The
+parameters of the links are given in Table II.
+The tracking trajectory of the object is given as xod =
+0.15(1 −sin(t + 12)), and the desired trajectory on the object
+surface is deﬁned as xtod = −1.5/12 cos(t + 2) and ytod =
+−1.5/12 cos(t + 2). The desired contact force is set to ξd =
+2N. The initial conditions of the robot joints are set to q1 = 0,
+q2 = 2, ˙q1 = 0, and ˙q2 = 0. The initial object position is set
+TABLE II
+NOMENCLATURE OF THE COORDINATION SYSTEM
+Fig. 4.
+Tracking performance of the object position xod.
+Fig. 5.
+Tracking performance of the joint position q1.
+to xod = and ˙xod = 0. The control gains are selected as K2 =
+diag(15, 10) and  = diag(15, 20), with the command ﬁltered
+parameters being κ = 1 and σ = 50. Assume that the robot
+dynamics Mt, Ms, Ct, and Gt are unknown to users, and an
+RBFNN with 28 = 256 nodes is employed to cancel the effect
+of dynamic uncertainties, with the centers placing on a regular
+lattice as [−1, 1] × [−1.5, 1.5] × [−0.5, 0.5] × [−0.5, 0.5] ×
+[−1, 1]×[−1, 1]×[−1, 1]×[−1, 1]. The gains of the NN are
+selected as β = 15 and λω = 1. The NN is initialized with
+W(0) = 0 and S(0) = 0. To further verify the superiority of
+the proposed bimanual control algorithm, comparative studies
+have also been conducted using the traditional PID controller
+and the NN learning control (NNLC) in [41].
+Next, we analyze the tracking performance of the proposed
+control scheme. Figs. 4–6 show the typical performance of
+qs, q1, and q2 under the proposed controller, a well-turned
+PID controller, and an NNLC controller. We can see from the
+ﬁgures that the proposed composite learning control scheme
+follows the reference trajectory very well with high track-
+ing precision. On the other hand, the tracking of NNLC is
+ 
+
+=== PDF PAGE 9 ===
+1018
+IEEE TRANSACTIONS ON NEURAL NETWORKS AND LEARNING SYSTEMS, VOL. 33, NO. 3, MARCH 2022
+Fig. 6.
+Tracking performance of the joint position q2.
+Fig. 7.
+Tracking error of joint angles e1.
+Fig. 8.
+Tracking error of joint angles e2.
+better than the PID controller; however, steady-state position
+tracking errors still can be observed. The tracking errors of
+the controllers were depicted, as shown in Figs. 7 and 8.
+We can see from the ﬁgures that the tracking errors of the
+proposed controller are less than 0.01 rad in a few seconds
+with fast convergence. As a comparison, the PID controller
+demonstrates large tracking errors in the steady state. Although
+the NNLC achieves adequate control precision, the setting
+time is less than the proposed controller, and also small
+tracking errors existed. The peak of the tracking error of
+the proposed controller is nearly 70% lower than the case
+of the NNLC controller. Therefore, the proposed controller
+demonstrates better control performance than the other two
+controllers. Fig. 9 shows the ﬁlter error of ˜αc. We can see that
+the ﬁlter error is less than 0.001, which implies an accurate
+approximation of the command derivative.
+The NN learning performance and weight convergence are
+depicted, as shown in Figs. 10–16, where the proposed com-
+posite learning algorithm and the NNLC are compared. We can
+Fig. 9.
+Filter error of the command ﬁlter ˜α.
+Fig. 10.
+Approximation performance of the NN with and without composite
+learning.
+Fig. 11.
+Converge of NN weights W1 with composite learning.
+Fig. 12.
+Approximation performance of the NN with and without composite
+learning.
+Fig. 13.
+Converge of NN weights W2 with composite learning.
+see from the ﬁgures that the approximation of the unknown
+function f (xc) is successful (dotted line “.-") by the proposed
+composite learning method. For the NNLC, the approximation
+of f (xc) is not achieved (dotted line “–"). Figs. 11–15 show
+that the NN weight parameters converge to constant values in
+about 10 s, a time interval after which the overall tracking
+performance remains substantially unvaried. The convergence
+of the NN norm is depicted in Fig. 16, where the convergence
+ 
+
+=== PDF PAGE 10 ===
+JIANG et al.: COMPOSITE-LEARNING-BASED ADAPTIVE NEURAL CONTROL FOR DUAL-ARM ROBOTS WITH RELATIVE MOTION
+1019
+Fig. 14.
+Approximation performance of the NN with and without composite
+learning.
+Fig. 15.
+Converge of NN weights W3 with composite learning.
+Fig. 16.
+Norm of the NN weights.
+of NN weight can be observed in a more direct manner. Thus,
+the effectiveness of the proposed composite learning algorithm
+is demonstrated.
+V. CONCLUSION
+In this article, we investigate the control design for bimanual
+robots to perform the relative motion. The dynamic modeling
+of the bimanual robot system is conducted using a holo-
+nomic kinematic constraint. The command ﬁltered backstep-
+ping method is employed for the controller design. Moreover,
+a composite learning algorithm is developed for the adaptation
+of RBFNN by using the integration of learning errors. The
+stability analysis is conducted through the Lyapunov theory.
+Finally, the effectiveness and superiority of the proposed com-
+posite learning algorithm are demonstrated through compara-
+tive simulation studies. Future work includes the asymmetric
+bimanual control of dual-arm robot with the nonrigid surface
+by using the reinforcement learning method.
+REFERENCES
+[1] M. Fuchs et al., “Rollin’ justin–design considerations and realization of
+a mobile platform for a humanoid upper body,” in Proc. IEEE Int. Conf.
+Robot. Autom., May 2009, pp. 4131–4137.
+[2] R. Liza Ahmad Shauri and K. Nonami, “Assembly manipulation of
+small objects by dual-arm manipulator,” Assem. Autom., vol. 31, no. 3,
+pp. 263–274, Aug. 2011.
+[3] R. Bogue, “Robots to aid the disabled and the elderly,” Ind. Robot, Int.
+J., vol. 40, no. 6, pp. 519–524, Oct. 2013.
+[4] Y.-H. Liu, Y. Xu, and M. Bergerman, “Cooperation control of multiple
+manipulators with passive joints,” IEEE Trans. Robot. Autom., vol. 15,
+no. 2, pp. 258–267, Apr. 1999.
+[5] M. Li, H. Yin, K. Tahara, and A. Billard, “Learning object-level
+impedance control for robust grasping and dexterous manipulation,” in
+Proc. IEEE Int. Conf. Robot. Autom. (ICRA), May 2014, pp. 6784–6791.
+[6] C. Yang, C. Chen, W. He, R. Cui, and Z. Li, “Robot learning system
+based on adaptive neural control and dynamic movement primitives,”
+IEEE Trans. Neural Netw. Learn. Syst., vol. 30, no. 3, pp. 777–787,
+Mar. 2019.
+[7] N. Sommer, M. Li, and A. Billard, “Bimanual compliant tactile explo-
+ration for grasping unknown objects,” in Proc. IEEE Int. Conf. Robot.
+Autom. (ICRA), May 2014, pp. 6400–6407.
+[8] C. Yang, C. Zeng, C. Fang, W. He, and Z. Li, “A DMPs-based framework
+for robot learning and generalization of humanlike variable impedance
+skills,” IEEE/ASME Trans. Mechatronics, vol. 23, no. 3, pp. 1193–1203,
+Jun. 2018.
+[9] Y.-H. Liu and S. Arimoto, “Decentralized adaptive and nonadaptive
+position/force controllers for redundant manipulators in cooperations,”
+Int. J. Robot. Res., vol. 17, no. 3, pp. 232–247, Mar. 1998.
+[10] O. Khatib, K. Yokoi, K. Chang, D. Ruspini, R. Holmberg, and A. Casal,
+“Vehicle/arm coordination and multiple mobile manipulator decentral-
+ized cooperation,” in Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst.
+(IROS), vol. 2, Nov. 1996, pp. 546–553.
+[11] J. H. Chung, B.-J. Yi, and W. K. Kim, “Analysis of internal loading
+at multiple robotic systems,” J. Mech. Sci. Technol., vol. 19, no. 8,
+pp. 1554–1567, Aug. 2005.
+[12] L. Feng-yun and L. Tian-sheng, “Development of a robot system for
+complex surfaces polishing b

@@ -81,6 +81,10 @@ references:
       path: ../nature-shared/core/robotics-writing-examples.md
     - condition: the central subject of manuscript-body polishing or restructuring is a robot control, learning, manipulation, locomotion, or physical-interaction system, including paragraph groups, whole-manuscript reasoning, independent Related Work, and Chinese-to-English prose; exclude incidental examples, title/abstract-only, submission administration, and layout requests
       path: ../nature-shared/core/robotics-main-text.md
+    - condition: robotics is the central scientific subject and the user is drafting, restructuring, polishing or checking an experiment or simulation section (setup, comparisons, results, ablation, timing, figure placement); read the experience layer first
+      path: ../nature-shared/core/robotics-experiments.md
+    - condition: selected from robotics-experiments.md for verified original sentences of robotics experiment sections, by function
+      path: ../nature-shared/core/robotics-experiments-examples.md
     - condition: polishing, restructuring, or shortening Results or full main text; deciding what belongs in main text versus captions or SI; preventing revision accretion; reducing statistical or claim repetition; or applying a paragraph necessity test
       path: ../nature-shared/core/main-text-discipline.md
     - condition: target is flagship Nature, Nature Communications, Nature Machine Intelligence, or another Nature Portfolio title and the user is polishing or restructuring Results, Discussion, or their boundary; testing claim escalation; deciding whether local interpretation or robustness advances the claim; or separating necessary recap from redundant re-demonstration

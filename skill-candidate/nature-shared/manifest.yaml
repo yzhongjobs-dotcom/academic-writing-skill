@@ -31,6 +31,10 @@ core:
       path: core/robotics-introduction-expression.md
     - condition: nature-writing or nature-polishing requests shared robotics manuscript-body decisions for a robotics-centred body section or paragraph group, whole-manuscript reasoning, Related Work, or Chinese-to-English; not incidental examples, title/abstract-only, submission administration, or layout
       path: core/robotics-main-text.md
+    - condition: robotics is the central scientific subject and the user is drafting, restructuring, polishing or checking an experiment or simulation section (setup, comparisons, results, ablation, timing, figure placement); read the experience layer first
+      path: core/robotics-experiments.md
+    - condition: selected from robotics-experiments.md for verified original sentences of robotics experiment sections, by function
+      path: core/robotics-experiments-examples.md
     - condition: shared ethics, safety, authorship, disclosure, or non-invention guardrails are needed
       path: core/ethics.md
     - condition: human or animal ethics, clinical research, reporting summaries, image integrity, structures, chemistry, taxonomy, geological, archaeological, or palaeontological compliance is involved

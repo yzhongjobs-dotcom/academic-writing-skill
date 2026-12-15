@@ -1,0 +1,74 @@
+[
+ {
+  "id": "E01",
+  "pdf": "D:/桌面/正文writing skill/文献资料\\A_DMPs-Based_Framework_for_Robot_Learning_and_Generalization_of_Humanlike_Variable_Impedance_Skills.pdf"
+ },
+ {
+  "id": "E02",
+  "pdf": "D:/桌面/正文writing skill/文献资料\\Human-Like_Adaptation_of_Force_and_Impedance_in_Stable_and_Unstable_Interactions.pdf"
+ },
+ {
+  "id": "E03",
+  "pdf": "D:/桌面/正文writing skill/文献资料\\Impedance_Learning_for_Human-Guided_Robots_in_Contact_With_Unknown_Environments.pdf"
+ },
+ {
+  "id": "E04",
+  "pdf": "D:/桌面/正文writing skill/文献资料\\Learning_compliant_grasping_and_manipulation_by_teleoperation_with_adaptive_force_control.pdf"
+ },
+ {
+  "id": "E05",
+  "pdf": "D:/桌面/正文writing skill/文献资料\\Multi-hierarchy interaction control of a redundant robot using impedance learning.pdf"
+ },
+ {
+  "id": "E06",
+  "pdf": "D:/桌面/正文writing skill/文献资料\\Robot_Learning_System_Based_on_Adaptive_Neural_Control_and_Dynamic_Movement_Primitives.pdf"
+ },
+ {
+  "id": "E07",
+  "pdf": "D:/桌面/正文writing skill/文献资料\\Learning_a_Flexible_Neural_Energy_Function_With_a_Unique_Minimum_for_Globally_Stable_and_Accurate_Demonstration_Learning.pdf"
+ },
+ {
+  "id": "E08",
+  "pdf": "D:/桌面/正文writing skill/文献资料\\Composite-Learning-Based_Adaptive_Neural_Control_for_Dual-Arm_Robots_With_Relative_Motion.pdf"
+ },
+ {
+  "id": "E09",
+  "pdf": "D:/桌面/正文writing skill/文献资料\\Neural_Control_of_Bimanual_Robots_With_Guaranteed_Global_Stability_and_Motion_Precision.pdf"
+ },
+ {
+  "id": "E10",
+  "pdf": "D:/桌面/正文writing skill/文献资料\\Physical_HumanRobot_Interaction_of_a_Robotic_Exoskeleton_By_Admittance_Control.pdf"
+ },
+ {
+  "id": "E11",
+  "pdf": "D:/桌面/正文writing skill/文献资料\\Residual_Reinforcement_Learning_for_Robot_Control.pdf"
+ },
+ {
+  "id": "E12",
+  "pdf": "D:/桌面/科研Agent Harness设计/impedance-control-e2e/source-materials\\user-batch\\Composite_Learning_Variable_Impedance_Robot_Control_With_Stability_and_Passivity_Guarantees.pdf"
+ },
+ {
+  "id": "E13",
+  "pdf": "D:/桌面/科研Agent Harness设计/impedance-control-e2e/source-materials\\user-batch-mpvic\\Model predictive impedance control with Gaussian processes for human and environment interaction.pdf"
+ },
+ {
+  "id": "E14",
+  "pdf": "D:/桌面/科研Agent Harness设计/impedance-control-e2e/source-materials\\user-batch-v2\\Impedance_Learning-Based_Adaptive_Control_for_HumanRobot_Interaction.pdf"
+ },
+ {
+  "id": "E15",
+  "pdf": "D:/桌面/科研Agent Harness设计/impedance-control-e2e/source-materials\\user-batch-v2\\Human-Inspired_Adaptive_Optimal_Control_Framework_for_Robot-Environment_Interaction.pdf"
+ },
+ {
+  "id": "E16",
+  "pdf": "D:/桌面/top-researcher-skill/sources/pdfs\\Force_Impedance_and_Trajectory_Learning_for_Contact_Tooling_and_Haptic_Identification.pdf"
+ },
+ {
+  "id": "E17",
+  "pdf": "D:/桌面/科研_response/ilc优化版_tcyb/第一轮大修/分析与回复审稿意见！！！/参考文献\\Robot_Impedance_Iterative_Learning_with_Sparse_Online_Gaussian_Process.pdf"
+ },
+ {
+  "id": "E18",
+  "pdf": "D:/桌面/正文writing skill/文献资料\\Fixed-Time_Neural_Control_of_Robot_Manipulator_With_Global_Stability_and_Guaranteed_Transient_Performance.pdf"
+ }
+]

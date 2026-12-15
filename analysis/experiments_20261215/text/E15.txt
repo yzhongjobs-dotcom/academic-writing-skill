@@ -1,0 +1,415 @@
+
+V. SIMULATIONS AND REAL-WORLD EXPERIMENTS
+In this section, we validate the proposed method through
+simulations, real-world experiments, and comparative analyses
+and employ the UR5 manipulator as experimental platform.
+A. Veriﬁcation of Variable Optimal Impedance Adaptation
+In this part, we use VOIA to obtain complex reference
+trajectories of the manipulator interacting with an unknown
+plane whose z-axis is at 0.15 m. Without loss of generality, we
+focus on the force in z-direction while disregarding friction.
+Furthermore, the parameter settings in VOIA are as fol-
+lows: The initial position of the end-effector is set as
+[−0.5, −0.1, 0.16] m. The running time T is set as 5 s. The
+parameters of the intermediate state variable (3) are set as A =
+−1 and E = 0.1. The proportional, integral, and differential
+gains are set as kp = 0.4, ki = 0.08, and kd = 0.01. The
+impact evaluation parameters are set as η1 = 0.1, η2 = 5.
+The tracking error weight N is set as 100, and the interaction
+force weight H is set as 1. The exploration noise ε is set as
+ε = 10
+nε=1(0.02/nε) sin(nεt). The state of the environment is
+assumed as 0.01˙x + (x −xd) = −fe. The initial impedance
+gain is set as g0 = [−0.1, 0.1]. The desired trajectories are
+two complex curves: butterﬂy curve and rose curve, deﬁned as
+xd,1 =
+⎡
+⎢⎢⎢⎢⎣
+0.035 cos(2πt)(exp(cos(2πt)) −2 cos(8πt)
+−sin(πt/12)5	
+−0.5 −0.035(exp(1) −2)
+0.035 sin(2πt)(exp(cos(2πt)) −2 cos(8πt)
+−sin(πt/12)5	
+−0.1
+0.125
+⎤
+⎥⎥⎥⎥⎦
+ 
+
+=== PDF PAGE 9 ===
+LIU et al.: HUMAN-INSPIRED ADAPTIVE OPTIMAL CONTROL FRAMEWORK
+6093
+Fig. 5.
+Interaction tracking results of VOIA. (a) Tracking results of rose
+curve. (b) Cost function value.
+Fig. 6.
+Comparison of VOIA with LQR, [20], [28]. (a) and (b) Z-axis
+interaction tracking results. (c) Cost function value. (d) Evolution of the
+impedance gain G.
+xd,2 =
+⎡
+⎣
+0.1 cos(4πt) sin(10πt)
+0.1 sin(4πt) sin(10πt)
+0.125
+⎤
+⎦.
+The generated reference trajectory from the rose curve and
+the variation of the cost function are depicted in Fig. 5. It
+can be observed that the proposed method can yield a smooth
+reference trajectory. In terms of the cost function, it progres-
+sively converges with the learning of the optimization feedback
+gain G∗. Subsequently, to demonstrate the beneﬁts of VOIA,
+we consider complex surface objects as the interaction target
+and conduct a comparative analysis with LQR, impedance
+adaptation [28], and method in [20]. The two complex surfaces
+are deﬁned as
+zo,1 = max{0.125, 0.075 sin(10π(y + 0.25)) + 0.075}
+zo,2 = max{−0.1y + 0.15
+0.075 sin(10π(y + 0.25))(−2y + 0.5) + 0.125}.
+Moreover, the desired trajectories to be tracked are deﬁned
+as xd,1 = [−0.5, 0.1t −0.25, 0.125] and xd,2 = [−0.5, 0.1t −
+0.25, −0.1y + 0.15]. The initial position of the end-effector is
+set as [−0.5, −0.25, 0.2] m.
+Fig. 6 illustrates the interaction results of the above meth-
+ods. It is evident that by incorporating the novel variable
+TABLE II
+QUANTITATIVE COMPARISON OF VOIA WITH LQR, [20], [28] DURING
+IMPEDANCE LEARNING
+target stiffness and impact compensator, the proposed method
+can achieve a closer effect to the optimal baseline LQR,
+which interacts with a priori known environment. As shown
+in Fig. 6(c) and (d), VOIA can achieve a lower cost function
+than [20], [28], effectively optimizing the interaction trajectory
+during the learning phase with sudden impact. Additionally,
+the trajectory becomes smoother when combined with the
+auxiliary soft function Gt. Hence, it is demonstrated that the
+proposed VOIA method can generate smooth and continuous
+reference trajectories when facing complex interaction tasks.
+Moreover, this method can achieve robust interactions in
+unknown environments, making its application scope broader
+than LQR. Furthermore, Table II provides a quantitative com-
+parison of the average position error eavg, average force
+error favg, average cost function value costavg, and maximum
+cost function value costmax among the four methods. It is
+evident that our method more closely approximates LQR,
+which requires prior knowledge of the environment, com-
+pared to [28] and [20] for unknown environment models. The
+average cost function value of our method is only 19.19%
+higher than that of LQR, whereas the other two methods show
+increases of 72.44% and 51.70%, respectively. This demon-
+strates that VOIA achieves superior interaction performance
+in unknown environments, enabling safe operation.
+B. Veriﬁcation of Adaptive Bias BFNN Controller
+In this part, we utilize the ABBFNN controller to track the
+complex trajectories mentioned above and interact with the
+plane. Furthermore, we conduct an ablation study and compare
+with bias RBFNN [12] and BFNN [20]. The parameter settings
+in ABBFNN are as follows.
+The number of closest centers nmin is chosen as 3.
+The distance threshold is set as ι = [0.2, 0.3, 0.25]. The
+initial bias is set as b
+=
+[0.5, 0.5, 0.5, 0.5, 0.2, 0.2]T.
+The
+weight
+adjustment
+threshold
+is
+set
+as
+χ
+=
+[0.002, 0.002, 0.002, 0.002, 0.05, 0.05]. The gain adjustment
+step ρ is set as 5. The learning rates are set as ιM = ιV =
+ιg = 1.5, νM = νV = νg = 5. The weight updated thresholds
+are set as ηℓ= 1.
+Fig. 7 illustrates the motion of the manipulator tracking
+these two complex trajectories. For a more in-depth analysis
+of its performance, Fig. 8 presents the control results for the
+rose curve. It is evident from the changes in joint angles and
+end-effector position that the manipulator operates smoothly.
+Furthermore, the tracking error gradually converges and stabi-
+lizes at the level of 10−5 m within 0.1 s. Additionally, Fig. 9
+shows the approximate uncertain dynamics, and the deviations
+between the approximate uncertain dynamics and the assumed
+values of the actual uncertain dynamics, respectively. Table III
+ 
+
+=== PDF PAGE 10 ===
+6094
+IEEE TRANSACTIONS ON SYSTEMS, MAN, AND CYBERNETICS: SYSTEMS, VOL. 55, NO. 9, SEPTEMBER 2025
+(a)
+(b)
+Fig. 7.
+Motion of the manipulator on different curves. (a) Butterﬂy curve.
+(b) Rose curve.
+Fig. 8.
+Control results of ABBFNN. (a) Joint angle of the manipulator.
+(b) End-effector position of the manipulator. (c) Desired and actual trajectory
+of the end-effector. (d) Trajectory tracking error.
+TABLE III
+CONVERGENCE TIME AND POST-CONVERGENCE ERROR OF THE
+APPROXIMATE UNCERTAIN DYNAMICS
+presents the convergence time, average and maximum conver-
+gence error. It can be observed that the adaptive weight update
+laws (16) can actively adapt to uncertain dynamics, achieving
+convergence within 0.25 s with an average approximation
+error stabilized at the level of 10−3. This demonstrates that
+the ABBFNN controller can mitigate deviations in robot
+parameters arising from measurement errors, mechanical wear
+and interactions, thereby achieving an accurate approxima-
+tion of uncertain dynamic model and improving control
+performance.
+The changes in center points and enhancement nodes while
+estimating dynamic parameters are depicted in Fig. 10. As
+the manipulator moves, the centers gradually spread across
+the entire trajectory, and the number of enhancement nodes
+increases correspondingly, facilitating the estimation of uncer-
+tain dynamic model. Fig. 10(d) shows the number of nodes
+Fig. 9.
+Approximate uncertain dynamics and the deviation from actual
+dynamics. (a) and (b) Inertia matrix Mq. (c) and (d) Coriolis and centrifugal
+matrix Vq. (e) and (f) Gravity vector gq.
+obtained in different ι, where ι1 = [0.175, 0.275, 0.225],
+ι2 = [0.2, 0.3, 0.25], ι3 = [0.24, 0.32, 0.28]. It can be seen
+that the number of enhancement nodes adjusts adaptively
+with the change in the distance threshold, which effectively
+reduces the number of neural network parameters and design
+requirements.
+Next, to demonstrate the effectiveness of bias and adaptive
+gain adjustment, an ablation study is conducted, and the
+tracking errors for bias BFNN (BBFNN) and adaptive BFNN
+(ABFNN) are shown in Fig. 11. The dashed line represents
+the baseline results, i.e., the tracking error without improve-
+ments. Clearly, compared to the baseline, the bias effectively
+mitigates post-convergence oscillations, reducing the tracking
+error. Meanwhile, adaptive gain adjustment reduces the overall
+tracking error throughout the process, effectively accelerates
+the rate of convergence, and minimizes the convergence time.
+Then, comparison experiments are conducted. The control
+results of bias RBFNN [12] and BFNN [20] are shown
+in Fig. 12. The dashed line represents the results of the
+proposed method. It can be observed that the tracking error of
+adaptive bias RBFNN is large, reaching 0.015 m in the initial
+interaction stage, making it ineffective to perform complex
+trajectory tracking tasks effectively. BFNN demonstrates good
+control performance but exhibits slow convergence and large
+error ﬂuctuation with oscillation phenomena.
+ 
+
+=== PDF PAGE 11 ===
+LIU et al.: HUMAN-INSPIRED ADAPTIVE OPTIMAL CONTROL FRAMEWORK
+6095
+(a)
+(b)
+(c)
+(d)
+Fig. 10.
+Change of centers μ and enhancement nodes . (a) and (b) Centers
+of the end-effector. (c) and (d) Number of enhancement nodes.
+Fig. 11.
+Ablation study. (a) Tracking error of BBFNN. (b) Tracking error
+of ABFNN.
+(a)
+(b)
+(c)
+(d)
+Fig. 12.
+Comparison of ABBFNN with other methods. (a) and (b) Tracking
+error of bias RBFNN [12] and BFNN [20]. (c) and (d) Desired and actual
+trajectory obtained by [12] and [20].
+Finally, Table IV presents the convergence time, average
+and maximum convergence error of the ablation study and
+comparison experiments. It is obvious that bias RBFNN [12]
+Fig. 13.
+Contact force in interaction control tasks. (a) and (b) Measured and
+estimated forces for interaction with complex surfaces. (c) and (d) Interaction
+forces of the proposed method and [28].
+TABLE IV
+QUANTITATIVE ABLATION STUDY AND COMPARISON OF ABBFNN
+WITH [12] AND [20]
+TABLE V
+QUANTITATIVE RESULTS OF CONTACT FORCE IN INTERACTION TASKS
+performs modestly in terms of convergence time and error,
+with the longest convergence time of 0.489 s. While
+BFNN [20] improves these metrics to some extent, its high
+post-convergence oscillations lead to an elevated average con-
+vergence error at 2.13×10−4 m. In contrast, our adaptive gain
+adjustment effectively reduces convergence time to 0.112 s,
+and the bias signiﬁcantly enhances post-convergence stability,
+with a maximum error of only 1.09 × 10−4 m. Consequently,
+ABBFNN combines these advantages, achieving the fastest
+convergence at 0.091 s with the smallest convergence error of
+3.25 × 10−5 m and 7.01 × 10−5 m. On the whole, ABBFNN
+demonstrates excellent tracking control performance, in which
+the incorporation of bias and adaptive parameters effectively
+reduces tracking errors and improves the rate of convergence.
+C. Veriﬁcation of the Momentum-Based Force Observer
+In this part, we validate the estimation performance of
+the momentum-based force observer and demonstrate the
+effectiveness of the impact compensator.
+ 
+
+=== PDF PAGE 12 ===
+6096
+IEEE TRANSACTIONS ON SYSTEMS, MAN, AND CYBERNETICS: SYSTEMS, VOL. 55, NO. 9, SEPTEMBER 2025
+(a)
+(b)
+(c)
+(d)
+Fig. 14.
+Experiments of different manipulator interaction control tasks.
+Fig. 15.
+Interaction results and comparison of the proposed framework.
+(a) Z-axis interaction tracking results. (b) Measured and estimated interaction
+forces. (c) Value of cost function. (d) Evolution of the impedance gain G.
+TABLE VI
+QUANTITATIVE COMPARISON OF THE PROPOSED FRAMEWORK IN
+REAL-WORLD EXPERIMENT
+Fig. 13 illustrates the momentum-based force observer’s
+evaluation during interaction, with the corresponding quan-
+titative results shown in Table V. It can be seen that the
+observer excels with minimal error, with an average force
+estimation error of 0.003 N in both tasks and a maximum error
+of less than 0.075 N, ensuring accurate tracking of external
+force variations during tasks. Furthermore, with the addition
+of impact compensator, forces during sudden interactions are
+reduced, and vibration during the operation is effectively
+suppressed. Hence, it validates the force estimation capability
+of the momentum-based force observer and demonstrates the
+impact damper’s ability to reduce instantaneous impact forces.
+D. Implementation and Veriﬁcation
+In this part, we conduct real-world experiments, where the
+manipulator is equipped with a Robotiq FT300 Force/Torque
+Sensor. The computer communicates with the robot controller
+and the force/moment transducer via TCP/IP protocol. As to
+the parameters, the initial impedance gain is set as G0 =
+[−30, 1]. The tracking error weight N is set as 500, and
+the interaction force weight H is set as 0.01. The state of
+the environment is assumed as 0.4˙x + 7(x −xd) = −fe.
+The other parameters use the previous deﬁnitions. Fig. 14
+shows the interaction control process, in which the interaction
+objects are composed of expandable polyethylene (EPE),
+further validating the proposed framework’s practicality and
+effectiveness.
+The complex surface interaction results of Fig. 14(b) are
+shown in Fig. 15, and compared with LQR and [28]. And
+the corresponding quantized data is shown in Table VI. It is
+evident that the performance of LQR declines signiﬁcantly due
+to the unknown model of EPE. In contrast, our framework still
+maintains good interaction capability. Furthermore, despite
+the presence of interaction and noninteraction stages due
+to changes in the interaction objects, the proposed frame-
+work demonstrates strong adaptability to such changes. It
+can autonomously adjust parameters, mitigate impacts, and
+quickly learn impedance gain to achieve optimal interaction
+performance during interaction. Moreover, the force observer
+exhibits good estimation capability, thus effectively simplify-
+ing the control system.
+The trajectory tracking results of Fig. 14(c) are illustrated
+in Fig. 16. It can be seen that the proposed control framework
+demonstrates effective tracking performance, consistent with
+ 
+
+=== PDF PAGE 13 ===
+LIU et al.: HUMAN-INSPIRED ADAPTIVE OPTIMAL CONTROL FRAMEWORK
+6097
+(a)
+(b)
+(c)
+(d)
+Fig. 16.
+Tracking results of the proposed framework. (a) Joint angle changes
+in tracking control. (b) End-effector position of the manipulator. (c) Trajectory
+tracking error. (d) Value of cost function.
+Fig. 17.
+Experiment when the material of environment changes.
+(a)
+(b)
+(c)
+(d)
+Fig. 18.
+Interaction results when the material of the environment changes.
+(a) Z-axis interaction tracking results. (b) Measured and estimated interaction
+forces. (c) Value of cost function. (d) Evolution of the impedance gain G.
+the simulation results. The tracking error is able to converge
+within 0.5 s. Due to the presence of interaction objects,
+the error between za and zd stabilizes at 0.022 m, thereby
+minimizing the cost function (6) composed of tracking error
+and force error.
+Moreover, to further validate the framework’s adaptability
+to changes in the environment, we conducted an experiment
+where the material of the environment is altered. The process
+and results are shown in Figs. 17 and 18. It can be observed
+that despite the sudden changes in interaction forces due to
+material variations, the proposed framework effectively adapts
+to these changes by learning the impedance gain and adjusting
+the trajectory to achieve friendly interaction with different
+materials. The evolution of cost function further demonstrates
+the framework’s adaptability and robustness to changes.
+Overall, employing our framework for robot interacting with
+unknown environment enables efﬁcient, convenient, and accu-
+rate control, proving effective in minimizing the requirements
+of environment knowledge and parameter design.
+VI. CONCLUSION
+This
+article
+proposes
+a
+novel
+adaptive
+optimization
+interaction control framework, inspired by the characteris-
+tics of human arm muscles, for optimal interaction between
+uncertain dynamic robots and unknown environments. The
+framework integrates VOIA and ABBFNN controller to ensure
+that the robot can achieve smooth operations and adapt to
+changes during interactions, demonstrating good adaptation,
+model approximation, optimal interaction, powerful tracking,
+and oscillation suppression capabilities. It is theoretically
+proved that the controller is UUB stable under the constraint
+Lyapunov function. Simulation, experimentation, and compar-
+isons validate the effectiveness of the framework in dealing
+with changing interaction tasks, showing its potential to
+improve safety, promote human-like operations, and facilitate
+the practical application of robots in various ﬁelds. It is of great
+practical signiﬁcance for further addressing robot-environment
+interactions in complex scenarios. Future work will focus
+on exploring ways to improve the framework’s performance,
+particularly in complex environments with disturbances, by
+introducing more efﬁcient optimization algorithms and lever-
+aging interactive behavior prediction models.
+REFERENCES
+[1] Y. Xie et al., “Robot-assisted transesophageal ultrasound and the virtual
+admittance-based master-slave control method thereof,” IEEE/ASME
+Trans. Mechatronics, vol. 28, no. 5, pp. 2505–2516, Oct. 2023.
+[2] D. Guo, R. Y. Zhong, Y. Rong, and G. G. Q. Huang, “Synchronization
+of shop-ﬂoor logistics and manufacturing under IIoT and digital twin-
+enabled graduation intelligent manufacturing system,” IEEE Trans.
+Cybern., vol. 53, no. 3, pp. 2005–2016, Mar. 2023.
+[3] Z. Li, C. Xu, Q. Wei, C. Shi, and C.-Y. Su, “Human-inspired
+control of dual-arm exoskeleton robots with force and impedance
+adaptation,” IEEE Trans. Syst., Man, Cybern., Syst., vol. 50, no. 12,
+pp. 5296–5305, Dec. 2020.
+[4] C. Yang, G. Peng, Y. Li, R. Cui, L. Cheng, and Z. Li, “Neural networks
+enhanced adaptive admittance control of optimized robot-environment
+interaction,” IEEE Trans. Cybern., vol. 49, no. 7, pp. 2568–2579,
+Jul. 2019.
+[5] S. H. Yan, D. Xu, and X. Tao, “Hierarchical policy learning with demon-
+stration learning for robotic multiple peg-in-hole assembly tasks,” IEEE
+Trans. Ind. Informat., vol. 19, no. 10, pp. 10254–10264, Oct. 2023.
+[6] H. Huang et al., “Robust passivity-based dynamical systems for compli-
+ant motion adaptation,” IEEE/ASME Trans. Mechatronics, vol. 27, no. 6,
+pp. 4819–4828, Dec. 2022.
+[7] G. Peng, C. L. P. Chen, and C. Yang, “Robust admittance control of opti-
+mized robot-environment interaction using reference adaptation,” IEEE
+Trans. Neural Netw. Learn. Syst., vol. 34, no. 9, pp. 5804–5815,
+Sep. 2023.
+ 
+
+=== PDF PAGE 14 ===
+6098
+IEEE TRANSACTIONS ON SYSTEMS, MAN, AND CYBERNETICS: SYSTEMS, VOL. 55, NO. 9, SEPTEMBER 2025
+[8] X. Li, Q. Lu, J. Chen, N. Jiang, and K. Li, “A robust region control
+approach for simul

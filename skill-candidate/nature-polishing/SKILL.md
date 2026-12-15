@@ -116,6 +116,12 @@ facts, shared integrity and terminology rules, or current venue requirements.
 When a generic or Nature-style preference would erase a technical condition,
 preserve the condition and report the resulting style choice.
 
+For a robotics experiment or simulation section (setup, comparisons, results,
+ablation, timing), also read `../nature-shared/core/robotics-experiments.md`
+for paragraph logic, expression and figure placement, and consult
+`../nature-shared/core/robotics-experiments-examples.md` for verified original
+sentences by function. Use the examples for sentence patterns, not content.
+
 ### 5. Reach for references only when needed
 
 The files under `references/` are deep references, not defaults. Open them on demand per the `references.on_demand` table in the manifest, for example when the user explicitly asks for phrasebank-style alternatives or a stricter style audit.

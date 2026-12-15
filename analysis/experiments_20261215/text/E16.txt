@@ -1,0 +1,871 @@
+
+IV. SIMULATIONS
+We will now illustrate how the learning controller of previous
+section functions, by simulating the human motor adaptation
+in a representative interaction task [15]. This study observed
+the adaptation of force and trajectory in humans during con-
+tact with a rigid or compliant environment. Similarly, we simu-
+lated the adaptation of the reference trajectory occurring when
+one is required to push against environments of various stiff-
+ness. In this simulation, the desired force in forward direction is
+speciﬁed as
+Fd =
+
+−5[1 −cos(πt)]N,
+0 ≤t ≤1s;
+−10N,
+otherwise.
+(28)
+The interaction force of (8) is computed as
+f = F ∗+ K∗
+S y
+(29)
+corresponding to the rest position 0. The rigid environment is
+characterized by F ∗= −4N and K∗
+S = −1000 N/m and the
+compliant environment by F ∗= −3N and K∗
+S = −300 N/m.
+The environment is rigid for the ﬁrst 200 trials j = 1 . . . 200
+and compliant for another 200 trials j = 201 . . . 400. The con-
+trol and learning parameters used for simulation are α = 10,
+Γ = 200, β = 0, QS = 6 × 104, QF = 3.6, Qr = 0.02.
+Simulation results are shown in Fig. 2(a). The left
+column/panels exhibit that the desired force is achieved in the
+case of a rigid environment. The middle panels illustrate that
+when the environment suddenly becomes compliant, the de-
+sired force cannot be reached because of the trajectory control
+component. However, the trajectory iteratively moves forward
+and the interaction force increases. After learning, the reference
+trajectory has adapted to penetrate the environment surface and
+the desired interaction force is achieved again. Note that while
+the same desired force is achieved in the rigid environment, the
+reference trajectory changes with the different environments.
+The right panels illustrate the “after-effects” of the learning:
+when the environment becomes rigid again, the interaction force
+surpasses the desired force.
+These results correspond to the behavior observed in human
+experiments [16]. Note the adaptation of force, impedance, and
+trajectory involved in the evolution: the reference trajectory
+adapts to achieve the desired force, while feedforward force
+and impedance adapt to track the updated reference trajectory.
+However, in Fig. 2(a), the updated feedforward force and
+impedance do not converge to the values of the environment.
+This is due to the redundancy between the feedforward
+force and impedance as explained in Section III-A. While
+the combination of the feedforward force and impedance
+guarantees compensation for the interaction dynamics, it is not
+set to identify each component’s contribution.
+The identiﬁcation of the environment’s parameters can be
+addressed by introducing a PE signal yielding sufﬁciently rich
+information of the system. We illustrate this by adding a random
+binary excitation to the system as exhibited in Fig. 2(b). It can
+be seen that the identiﬁed interaction force and position values
+are similar to those in Fig. 2(a), but in this case the updated
+feedforward force and impedance converge to the environment’s
+values. The results in Fig. 2(a) and (b) also illustrate the meaning
+of redundancy between the feedforward force and impedance, as
+different values of feedforward force and impedance lead to the
+same interaction force and position. In practice, noise leading to
+the environment identiﬁcation could stem from a rough surface
+along which the robot is moving [see Fig. 2(b)], while sliding on
+a smooth surface would lead to results similar to that in Fig. 2(a).
+These results, together with the results of [16], show that the
+model of Section II predicts the adaptation of force, impedance,
+and trajectory observed when humans interact with various sta-
+ble, unstable, stiff, and compliant environments [8], [11], [14],
+[15], [28], [29].
+To illustrate the difference of the new controller relative to
+the adaptive controller of [13], Fig. 3 presents a simulation
+of polishing along (the x-axis of) a curved surface with both
+of these controllers. As shown in Fig. 3(a), as the controller
+of [13] tries to track the original reference trajectory (which
+is set as a straight line along the x-axis), this leads to a large
+contact force of around 20 N, which is undesirable. In contrast,
+Fig. 3(b) shows that with the new controller the robot’s trajectory
+comes close to the surface with learning (see “150th trial”),
+by tracking the updated reference trajectory, while the contact
+force tends to the desired force of about 1 N. Therefore, the
+new adaptive controller is extending the controller of [13]. It is
+able to successfully perform tasks requiring contact with rigid
+surfaces of unknown shape, and to identify the geometry and
+impedance properties of the surface it is interacting with.
+V. ROBOTIC VALIDATION
+The proposed controller was implemented on the DLR LWR
+shown in Fig. 4 [17], [18] and tested in various experiments.
+Four tasks were carried out: adaptation to a rigid surface, cut-
+ting, drilling, and haptic exploration, which are described in this
+section.
+A. Adaptive Interaction With a Rigid Surface
+To illustrate the trajectory adaptation to a rigid environment,
+one axis of the robot was programed to repeat a movement of
+0.7 radian amplitude following a smooth ﬁfth-order polynomial
+reference, with zero start and end velocity and acceleration as
+shown in Fig. 5. After the robot converged on the reference
+trajectory (dashed blue trace), it was presented with a virtual
+ 
+
+=== PDF PAGE 6 ===
+LI et al.: FORCE, IMPEDANCE, AND TRAJECTORY LEARNING FOR CONTACT TOOLING AND HAPTIC IDENTIFICATION
+1175
+Fig. 2.
+Concurrent adaption of force, impedance, and trajectory (a) without noise and (b) with noise satisfying PE. From top to bottom: interaction force, actual
+trajectory (solid) and updated reference trajectory (dotted), updated stiffness, and updated feedforward force. From left to right: after learning in a rigid environment,
+in a compliant environment (plotted from blue to red in every 16 trials), and exposition to a rigid environment after learning in the compliant environment.
+Fig. 3.
+Simulation of haptic exploration of a surface of unknown shape and mechanical properties along x-axis (a) with the controller of [13] and (b) with the
+new controller. The top panels show the robot’s trajectory and the bottom panels the contact force. The new controller avoids large interaction force and enables
+regulation of the force, while identifying the interaction surface geometry.
+ 
+
+=== PDF PAGE 7 ===
+1176
+IEEE TRANSACTIONS ON ROBOTICS, VOL. 34, NO. 5, OCTOBER 2018
+Fig. 4.
+Setup of experiments described in Section V with the DLR LWR, the
+Dremel driller attached to the robot end-effector in the zoomed end-effector and
+the scalpel in the main panel.
+Fig. 5.
+Adaptation to a rigid surface. (a) 1-DOF robot. (b) Actual and reference
+trajectories.
+obstacle in velocity space (blue trace) that prevented it from
+following the reference. This obstacle was generated by dis-
+connecting the proposed controller output to the motor, and
+instead moving the robot along the obstacle using a high-gain
+PD controller, while the proposed controller was still active in
+the background. This simulated a situation where the controller
+was unable to generate sufﬁcient motor output to overcome the
+obstacle.
+When the obstacle was suddenly removed in the ﬁfth adapta-
+tion trial, the robot movement was found to mirror the obstacle
+(red trace), as the robot initially tried to increase the torque to
+counter the obstacle. The obstacle was then reintroduced from
+the sixth trial onwards. When the obstacle was removed again
+in the 25th trial, the actual trajectory (black trace) and refer-
+ence trajectory (dashed black trace) can be clearly seen to have
+adapted to the shape of the obstacle. The robot movement no
+longer mirrored the obstacle, i.e., it has learned not to apply
+a too large force in order to counter the obstacle, but instead
+has adapted its reference trajectory. The actual trajectory (black
+trace) can be seen to lie to the right-hand side of the plan (dashed
+black trace), indicating that the robot still did apply some contact
+force onto the obstacle after 25 trials. This behavior is similar to
+the adaptation observed in humans [14] as was analyzed in [16].
+B. Cutting Experiment
+Several experiments were then carried out to test adaptation
+of impedance and force during the interaction with unknown
+environments. For this purpose, a cutter or a drill was mounted
+on the LWR as shown in Fig. 4. Different from the previous
+simulation and the ﬁrst experiment, in the next experiments it-
+eration was in time rather than by repeating a trajectory. In this
+case, the LWR moved at low speed so that adaptation could
+catch the environment characteristics along the trajectory. The
+controller was programed to tune the adaptation gains differ-
+ently along each axis of the end-effector frame {ex, ey, ez}. A
+ﬁxed high stiffness (2000 N/m) was maintained at the robot end
+effector in the {y ≡0} plane, while the adaptive controller was
+used in the x- and z-directions. Stiffness saturation was set at
+2000 N/m in all directions during the experiments. The same
+set of adaptation gains of β = 0.01, QF = 5, QS = 120, and
+Qr = 0.01 was used during all the experiments in order to test
+the versatility of the adaptive controller in dealing with different
+tasks and environments without any manual tuning of the learn-
+ing parameters. Qr was set as zero in the cutting and drilling
+experiments.
+We performed two cutting experiments using a scalpel that
+was ﬁxed on the LWR end effector using a customized tool
+holder. The scalpel blade was maintained at a 65◦angle to the
+surface. We used a heterogeneous test object in the ﬁrst exper-
+iment that was made of a 2-mm balsa wood layer covered by a
+2 mm layer of materials with different mechanical properties:
+balsa wood, plastic honeycomb panel, and brown corrugated
+cardboard. As can be seen in Fig. 6(b), the stiffness and feed-
+forward force were automatically adapted during the task to the
+speciﬁc material; stiffness increased due to the vibrations gener-
+ated during the crossing of the carton and honeycomb sections
+and decreased during the crossing of the balsa wood section.
+On the other hand, the feedforward force increased during the
+crossing of the balsa wood section, because the wood is dense
+and generates a constant resistance to cutting.
+The second cutting experiment was performed on a 3-cm
+thick expanded styrofoam board (made of 4 mm polystyrene
+balls agglomerated together, but with a smooth surface). The
+top surface of the board was painted in black to illustrate the
+damage done to the surface by the scalpel. Due to the material
+properties of styrofoam, it tends to stick to the blade and tear
+when the depth is too large for a given speed. We ﬁrst deter-
+mined a constant “depth/velocity” pair for our blade that leads to
+material tear (due to stick-slip) during cutting. Cutting was then
+carried out with this “depth/velocity” pair, ﬁrst using a ﬁxed
+high impedance (1500 N/m), then with the proposed adaptive
+controller starting from the same 1500 N/m stiffness value. As
+it can be seen in Fig. 6(c), our adaptive controller avoided the
+tearing phenomenon generated by the speciﬁc set of parameters
+(e.g., blade angle, velocity, and depth) though lowering the robot
+stiffness.
+C. Drilling
+We then compared drilling of a heterogeneous material using
+a ﬁxed impedance (1500 N/m), and with adaptation using the
+ 
+
+=== PDF PAGE 8 ===
+LI et al.: FORCE, IMPEDANCE, AND TRAJECTORY LEARNING FOR CONTACT TOOLING AND HAPTIC IDENTIFICATION
+1177
+Fig. 6.
+Cutting through different materials. (a) View of the surface assem-
+bled with different materials (balsa wood, cardboard, and honeycomb plastic).
+(b) From top to bottom: blade trajectory across the section of the surface in the
+vertical plane; variations of the forces Fx and Fz along x- and z-directions,
+recorded by the 6-DOF force/torque sensor mounted between the robot and the
+scalpel; stiffness (Kx and Kz ) and feedforward force (FFx and FFz ) adapta-
+tion during the cutting task. (c) Visual results of cutting expanded styrofoam
+with/out biomimetic adaptation and associated force proﬁle (along the cutting
+direction x).
+proposed controller. Drilling was tested using a Dremel hand
+driller attached to the end-effector (through the force/torque
+sensor) at approximately 18 cm from the end-effector main axis.
+The force/torque sensor was used for the purpose of recording
+but not used in the proposed controller. The 3.2-mm diameter
+drill had to penetrate a heterogeneous block of material made of
+balsa wood layers (easy to drill) and some dense carton layers
+(requiring larger forces for drilling). As can be seen in Fig. 7,
+our controller was able to perform the task with results similar
+to the rigid impedance controller. However, at certain drilling
+speeds, the rigid impedance controller exhibited a “resonance”
+phenomenon [see Fig. 7(b)] that generated large vibrations in
+the horizontal plane (whose amplitude was proportional to the
+penetration of the drill bit), and consequently poorer quality of
+the drilled hole [larger variations in the diameter of the hole,
+Fig. 7.
+Drilling heterogeneous material. (a) Section of the block. (b) Compar-
+ison of vibrations level in the horizontal plane transmitted to the robot structure
+(read on the force sensor) when using a driller speed generating “resonance,”
+without (red) and with (green) stiffness adaptation. (c) Adapting impedance
+reduced the hole carried out by the drill.
+as seen in the bottom of Fig. 7(c)]. The proposed controller
+attenuated these vibrations, resulting in a hole with a diameter
+closer to the real drill bit diameter.
+D. Haptic Identiﬁcation
+To test concurrent adaptation of force, impedance, and tra-
+jectory, we implemented a haptic exploration experiment. The
+robot was required to traverse various surface proﬁles on a test
+surface while maintaining a constant contact force, a task that is
+similar to the polishing of an unknown surface. However, we de-
+signed the task to test the ability of the new controller to “skim”
+a surface with minimum force. We purposely used a very low
+desired interaction force level of 0.05 N and a soft foam surface
+so as to be able to visually check whether the robot would push
+and deform this surface.2
+The test surface was developed on a wooden plank
+sized 85 × 95 cm. Various proﬁles, including convex bumps,
+concave troughs, and cylindrical obstacles, were created on this
+surface by ﬁxing metal and plastic objects [see Fig. 8(a)]. A
+3-cm thick layer of packing foam was then overlaid on the sur-
+face. The test surface included a high friction pad created using
+twisted nylon ropes and a hole in the surface. The test surface
+was placed on a table under the robot, which was equipped with
+a 12-cm long aluminium ﬁnger at the end-effector. The robot
+reference was set to scan the plane of the table over a range
+of 120 cm and with a constant speed of 0.1 m/s (except for
+the accelerations and de-accelerations in the movement limits).
+The reference was set in the task space and the trajectory was
+developed using the interpolator of the manipulator.
+Fig. 8(b) shows the surface traced by the robot. Fig. 8(c)
+shows the tool-tip coordinates of the robot in the x–y plane of
+the table with the color gradient representing the z-coordinate
+(height above the table). Fig. 8(d) plots the endpoint stiffness of
+the robot as it performed the surface exploration while Fig. 8(e)
+2See the video in https://www.youtube.com/watch?v=UZFL6oTHQBg.
+ 
+
+=== PDF PAGE 9 ===
+1178
+IEEE TRANSACTIONS ON ROBOTICS, VOL. 34, NO. 5, OCTOBER 2018
+Fig. 8.
+Haptic exploration of a surface with unknown geometry and mechanics. From left to right: (a) Photo of the test surface that was used for the pilot
+experiment. (b) 3-D scan of the test surface. (c) Volume identiﬁed by the robot while scanning the surface along the line superimposed on top and two lateral
+views. (d) End point stiffness during exploration. (e) Nearly constant interaction force of about 0.05 N maintained on the surface.
+shows the contact force along the vertical z-axis as measured
+from the end-point force/torque sensor (not used for control).
+We conducted an analysis of the force sensor inside the surface
+boundaries, which exhibit a force of 0.0338 N in average with
+a standard deviation of 0.0088 N. To show that this is not an
+offset on the force sensor, or noise, we compared this value to the
+one from outside the surface in the same experiment. The value
+from outside the surface (when there is no contact) is 0.0151 N
+in average with a standard deviation of 0.0109 N, which is
+statistically smaller than the one inside the surface boundaries
+(p < 0.001). Stiffness is maintained at a low value throughout
+the exploration and increases only in the edges of the surface
+and in the region with irregularities. The stiffness change thus
+indicates the texture properties of the surface.
+VI. DISCUSSION
+Many tasks with end-effector held tools are inherently unsta-
+ble, require large contact forces, and are subject to disturbances
+due to the irregularities on the tooled surface. While robots
+have been conceived to address these challenges in speciﬁc and
+well-deﬁned situations, humans routinely use tools in different
+tasks such as drilling, cutting, and polishing, adapting to various
+environments, despite large sensorimotor noise. In fact, human
+intelligence has been characterized by the skilful use of tools
+[30], and speciﬁc neural structures could be identiﬁed in humans
+[31] that correspond to force and impedance adaptations. While
+we do not pretend to match such manipulation intelligence, the
+controller analyzed in this paper exhibited a versatile interac-
+tion behavior, and was also shown to model human interaction
+properties in typical situations [16].
+Our controller for contact tooling and haptic identiﬁcation au-
+tomatically adapts feedforward force, mechanical impedance,
+and trajectory to the environment dynamics in order to mini-
+mize trajectory error and effort while applying a desired force.
+It compensates for the interaction force and instability to track
+the planned reference trajectory. During this process, the con-
+troller is able to estimate the interaction force with the un-
+known environment through adaptation of feedforward force
+and impedance. It extends the functionality of the controller
+introduced in [13], by automatically adapting its reference tra-
+jectory to comply with rigid environments, and to maintain a
+desired interaction force.
+The proposed controller, developed based on the assumption
+of a linearized interaction force [(6)], can interact with a rigid
+environment or a compliant force ﬁeld, or with humans. It can
+be used to automatically tune physical assistance in, e.g., a
+rehabilitation robot [32]. It does not require a force sensor as
+the force is estimated by the algorithm. Using a force sensor will
+however speed up the adaptation of feedforward force, stiffness,
+and trajectory, although this may depend on the quality of the
+force signal and on its noise.
+The stability and convergence of this novel nonlinear
+adaptive controller have been rigorously analyzed using the
+Lyapunov theory. An implementation on the DLR 7-DOF LWR
+demonstrated its effectiveness and versatility in representative
+interaction tasks including cutting, drilling, and haptic explo-
+ration. With this controller, the robot constantly adapts its
+behavior to the environment, rather than rigidly trying to go
+through. Feedforward force adaptation is essential for tasks like
+cutting, where the material irregularities continuously modify
+the required cutting force. Impedance adaptation helps counter
+these variations, while maintaining minimum stiffness of the
+cutting tool. Trajectory adaptation enables maintenance of con-
+tact force during tasks like polishing and prevents the robot
+from applying very high forces in the presence of unforeseen
+obstacles.
+ 
+
+=== PDF PAGE 10 ===
+LI et al.: FORCE, IMPEDANCE, AND TRAJECTORY LEARNING FOR CONTACT TOOLING AND HAPTIC IDENTIFICATION
+1179
+Experimental results demonstrated superior performance of
+the novel adaptive controller relative to a ﬁxed impedance con-
+troller: smoother interaction, reduced control effort, and au-
+tomatic adaptation (avoiding tedious trial-and-error and ﬁne
+tuning). Moreover, the properties of the unknown environment
+could be identiﬁed through adaptation during slow interaction
+movements yielding haptic exploration. As in any tooling task,
+our algorithm does require some basic parameter deﬁnition for
+each tooling operation such as cutting speed and depth of cut
+prescribed by tool manufacturer for a given tool-surface combi-
+nation. However, it does not require any information or model
+of the surface irregularities, material, and shape of the tooled
+surface.
+The proposed controller can be applied to interact with en-
+vironments that can be described by (6), characterized by peri-
+odic or constant parameters. If the environment parameters keep
+changing and the periodicity condition is not satisﬁed, e.g., when
+interacting with a human arm, the controller can still success-
+fully adapt as long as the environment parameter changes are
+slow, but may fail otherwise. Larger controller learning rates
+(QF , QK , QD, Qr) may enable it to adapt to fast changing en-
+vironments, although too large learning rates may reduce the
+system robustness. On the other hand, improper choice of ini-
+tial controller parameters may lead to task failure. For instance,
+during a surface polishing task, a controller with high initial
+stiffness can make the robot get stuck in rough stiff surface.
+The interesting meta learning issue of choosing the appropriate
+learning rates and initial parameters need to be investigated in
+further studies.
+APPENDIX
+A. Proof of Theorem 1
+A Lyapunov-like analysis of the closed-loop learning con-
+trol is carried out here in four steps. The ﬁrst three steps con-
+sider the difference between two consecutive periods of the Lya-
+punov function candidates Jr (error of contact force), Jc (resid-
+ual impedance errors), and Je (tracking error), respectively.
+Step 4 then uses the results of the ﬁrst three steps to examine the
+difference between two consecutive periods of the overall cost
+J ≡Jr + Jc + Je.
+Step 1: Contact force error
+Considering the deﬁnition of Jr in (21), we have
+ΔJr(t) ≡Jr(t) −Jr(t −T)
+= 1
+2
+ t
+t−T
+[ξr(τ) −ξd(τ)]T QT
+r [ξr(τ) −ξd(τ)] dτ
+−1
+2
+ t
+t−T
+[ξr(τ) −ξd(τ)]T QT
+r [ξr(τ −T) −ξd(τ −T)] dτ
++ 1
+2
+ t
+t−T
+[ξr(τ) −ξd(τ)]T QT
+r [ξr(τ −T) −ξd(τ −T)] dτ
+−1
+2
+ t
+t−T
+[ξr(τ −T) −ξd(τ −T)]T QT
+r ×
+[ξr(τ −T) −ξd(τ −T)] dτ
+= 1
+2
+ t
+t−T
+[ξr(τ) −ξd(τ)]T QT
+r Δξr(τ) dτ
++ 1
+2
+ t
+t−T
+[ξr(τ −T) −ξd(τ −T)]T QT
+r Δξr(τ) dτ
+=
+ t
+t−T
+[ξr −ξd −1
+2Δξr]T QT
+r Δξr dτ
+(as ξd(t) = ξd(t −T))
+⩽
+ t
+t−T
+[Qr(ξr(τ) −ξd(τ))]T Δξr(τ) dτ .
+(30)
+According to (15) to (17), we rewrite this inequality as
+ΔJr ⩽
+ t
+t−T
+[Qr(ξr −Fd + F + F)]T Δξr dτ
+=
+ t
+t−T
+(−LT Δξr + Qr F)T Δξr dτ.
+(31)
+Step 2: Residual impedance error
+Consider the difference between Jc of two consecutive
+periods
+ΔJc ≡Jc −Jc(t −T)
+(32)
+= 1
+2
+ t
+t−T
+[( F T Q−1
+F F −F T (τ −T)Q−1
+F F(τ −T))
++tr( KT
+S Q−1
+S
+KS −KT
+S (τ −T)Q−1
+S
+KS(τ −T)
++( KT
+DQ−1
+D KD −KT
+D(τ −T)Q−1
+D KD(τ −T))] dτ
+where tr(·) stands for the trace of a matrix. We compute
+F T (τ)Q−1
+F F(τ) −F T (τ −T)Q−1
+F F(τ −T)
+= [ F T (τ)Q−1
+F F(τ) −F T (τ)Q−1
+F F(τ −T)]
++ [ F T (τ)Q−1
+F F(τ −T) −F T (τ −T)Q−1
+F F(τ −T)]
+= −F T (τ)Q−1
+F ΔF(τ) −F T (τ −T)Q−1
+F ΔF(τ)
+= −(2 F T (τ) + ΔF(τ))Q−1
+F ΔF(τ)
+⩽−2 F T (τ)Q−1
+F ΔF(τ)
+= −2 F T (τ)[ε(τ) −β(τ)F(τ) + QT
+r Δξr(τ)] .
+(33)
+Similarly we have
+tr[ KT
+S (τ)Q−1
+S
+KS(τ) −KT
+S (τ)(τ −T)Q−1
+S
+KS (τ −T)]
+⩽−2tr{ KT
+S (τ)[ε(τ)xT (τ) −β(τ)KS (τ)]}
+tr[ KT
+D(τ)Q−1
+d
+KD(τ) −KT
+D(τ −T)Q−1
+D KD(τ −T)]
+⩽−2tr[ KT
+D(τ)(ε(τ) ˙xT (τ) −β(τ)KD(τ))] .
+(34)
+Substituting (33) and (34) into (32) and considering (31), we
+obtain
+ΔJr + ΔJc ⩽
+ t
+t−T
+−ΔξT
+r LΔξr −F T (ε −βF)
+(35)
+−tr[ KT
+S (εxT −βKS )] −tr[ KT
+D(ε ˙xT −βKD)] dτ .
+ 
+
+=== PDF PAGE 11 ===
+1180
+IEEE TRANSACTIONS ON ROBOTICS, VOL. 34, NO. 5, OCTOBER 2018
+Step 3: Tracking error
+The rest of the derivations deals with the residual in above
+inequality, which is similar to that in [13]. For completeness,
+we outline this in the following. In particular, we consider the
+time derivative of Je
+˙Je = εT M ˙ε + 1
+2εT ˙Mε = εT M ˙ε + εT Cε
+(36)
+as [33]
+zT ˙Mz ≡2zT Cz
+∀z .
+(37)
+Considering the closed-loop dynamics (10), above equation can
+be written as
+˙Je(t) ≡εT ( F T + KT
+S x + KT
+D ˙x −Γε) .
+(38)
+Integrating ˙Je from t −T to t and considering (35), we obtain
+ΔJe =
+ t
+t−T
+−εT Γε + F T ε + tr( KT
+S εxT ) + tr( KT
+Dε ˙xT ) dτ .
+(39)
+Step 4: Overall cost J
+Considering (35) and (39), we can now calculate
+ΔJ = ΔJc + ΔJr + ΔJe
+⩽
+ t
+t−T
+−εT Γε −ΔξT
+r LΔξr
++ β[ F T F + tr( KT
+S KS + KT
+DKD)] dτ
+=
+ t
+t−T
+−εT Γε −ΔξT
+r LΔξr −β[ F T F
++ tr( KT
+S KS + KT
+D KD)]
++ β[ F T F ∗+ tr( KT
+S K∗
+S + KT
+DK∗
+D)] dτ .
+(40)
+According to (40), a sufﬁcient condition for ΔJ ⩽0 is
+λΓ∥ε∥2 + λL∥Δξr∥2 + β(∥F∥2 + ∥vec( KS )∥2
++∥vec( KD)∥2) −β(∥F∥∥F ∗∥+ ∥vec( KS )∥∥vec(K∗
+S)∥
++∥vec( KD)∥∥vec(K∗
+D)∥) ≥0.
+(41)
+Therefore, the following inequality is satisﬁed:
+λΓ∥ε∥2 + λL∥Δξr∥2 + β
+2 (∥F∥2 + ∥vec( KS )∥2
++ ∥vec( KD)∥2) ≤β
+2 (∥F ∗∥2 + ∥vec(K∗
+S )∥2 + ∥vec(K∗
+D)∥2).
+(42)
+The above inequality can be proved by contradiction: assum-
+ing the above inequality is invalid yields ΔJ < 0 and thus
+J decreases iteratively. This indicates that ∥ε∥, ∥Δξr∥, ∥F∥,
+∥vec( KS )∥or ∥vec( KD)∥(and thus the left-hand side of the
+above inequality) become even smaller, which contradicts the
+hypothesis.
+From the above inequality, we obtain (22), which indicates
+that Δξr and ε can be made arbitrarily small by choosing sufﬁ-
+ciently large λΓ and λL. Moreover, if we select β ≡0, Δξr and
+ε will converge to zero.
+B. Stability Analysis When Neglecting Damping
+Consider the cost function
+J′
+r ≡1
+2
+ t
+t−T
+(xr −xd)T K∗T
+S QT
+r (xr −xd) dτ .
+(43)
+Following similar procedures to (30) and (31), we obtain
+ΔJ′
+r ⩽
+ t
+t−T
+[−LT Δxr + Qr( F + KSxr)]T Δxr dτ . (44)
+Considering further the cost function
+J′
+c ≡1
+2
+ t
+t−T
+F T Q−1
+F F + vecT ( KS )Q−1
+S vec( KS ) dτ
+(45)
+and following similar procedures from (32) to (35), we obtain
+ΔJ′
+r + ΔJ′
+c ⩽
+ t
+t−T
+−ΔxT
+r LΔxr −F T (ε −βF)
+−tr[ KT
+S (ε xT −βKS )] dτ .
+(46)
+The rest is similar to the case with damping and thus omitted.
+REFERENCES
+[1] O. Khatib, “A uniﬁed approach for motion and force control of robot
+manipulators: The operational space formulation,” IEEE J. Robot. Autom.,
+vol. RA-3, no. 1, pp. 43–53, Feb. 1987.
+[2] K. Kiguchi and T. Fukuda, “Position/force control of robot manipulators
+for geometrically unknown objects using fuzzy neural networks,” IEEE
+Trans. Ind. Electron., vol. 47, no. 3, pp. 641–649, Jun. 2000.
+[3] Z.-W. Luo, K. Ito, and M. Yamakita, “Estimation of environment models
+using vector ﬁeld and its application to robot’s contact tasks,” in Proc.
+IEEE Int. Conf. Neural Netw., Nov. 1995, vol. 5, pp. 2546–2549.
+[4] N. Hogan, “Impedance control: An approach to manipulation,” Trans.
+ASME J. Dyn. Syst. Meas. Control, vol. 107, no. 1, pp. 1–24,
+1985.
+[5] D. Braun, M. Howard, and S. Vijayakumar, “Optimal variable stiffness
+control: Formulation and application to explosive movement tasks,” Auton.
+Robots, vol. 33, no. 3, pp. 237–53, 2012.
+[6] A. Ajoudani, M. Gabiccini, N. Tsagarakis, and A. Bicchi, “Human-like
+impedance and minimum effort control for natural and efﬁcient ma-
+nipulation,” in Proc. IEEE Int. Conf. Robot. Autom., 2013, pp. 4499–
+4505.
+[7] M. Erden and A. Billard, “Robotic assistance by impedance compensation
+for hand movements while manual welding,” IEEE Trans. Cybern., vol. 46,
+no. 11, pp. 2459–72, Nov. 2016.
+[8] E. Burdet, R. Osu, D. Franklin, T. Milner, and M. Kawato, “The central ner-
+vous system stabilizes unstable dynamics by learning optimal impedance,”
+Nature, vol. 414, no. 6862, pp. 446–449, 2001.
+[9] D. Franklin, R. Osu, E. Burdet, M. Kawato, and T. Milner, “Adaptation to
+stable and unstable dynamics achieved by combined impedance control
+and inverse dynamics model,” J. Neurophysiology, vol. 90, no. 5, pp. 3270–
+3282, 2003.
+[10] D. Franklin, G. Liaw, T. Milner, R. Osu, E. Burdet, and M. Kawato,
+“Endpoint stiffness of the arm is directionally tuned to instability in the
+environment,” J. Neurosci., vol. 27, no. 29, pp. 7705–7716, 2007.
+[11] D. Franklin et al., “CNS learns stable, accurate, and efﬁcient movements
+using a simple algorithm,” J. Neurosci., vol. 28, no. 44, pp. 11165–11173,
+2008.
+[12] K. Tee, D. Franklin, M. Kawato, T. Milner, and E. Burdet, “Concurrent
+adaptation of force and impedance in the redundant muscle system,” Biol.
+Cybern., vol. 102, no. 1, pp. 31–44, 2010.
+[13] C. Yang, G. Ganesh, S. Haddadin, S. Parusel, A. Albu-Schaeffer, and
+E. Burdet, “Human-like adaptation of force and impedance in stable and
+unstable interactions,” IEEE Trans. Robot., vol. 21, no. 5, pp. 918–30,
+Oct. 2011.
+[14] V. Chib, J. Patton, K. Lynch, and F. Mussa-Ivaldi, “Haptic identiﬁcation of
+surfaces as ﬁelds of force,” J. Neurophysiology, vol. 95, no. 2, pp. 1068–
+1077, 2005.
+ 
+
+=== PDF PAGE 12 ===
+LI et al.: FORCE, IMPEDANCE, AND TRAJECTORY LEARNING FOR CONTACT TOOLING AND HAPTIC IDENTIFICATION
+1181
+[15] M. Casadio, A. Pressman, and S. Mussa-Ivaldi, “Learning to push and
+learning to move: The adaptive control of contact forces,” Frontiers Com-
+put. Neurosci., vol. 9, no. 118, pp. 1–17, 2015.
+[16] Y. Li, N. Jarrass´e, and E. Burdet, “Versatile interaction control and haptic
+identiﬁcation in humans and robots,” in Geometric and Numerical Foun-
+dations of Movements, J.-P. Laumond, N. Mansard, and J.-B. Lasserre,
+Eds., vol. 117. New York, NY USA: Springer, 2017, pp. 187–206.
+[17] A. Albu-Sch¨affer, C. Ott, and G. Hirzinger, “A uniﬁed passivity based
+control framework for position, torque and impedance control of ﬂexible
+joint robots,” Int. J. Robot. Res., vol. 26, no. 1, pp. 23–39, 2007.
+[18] A. Albu-Sch¨affer
+et al., “Soft robotics: From torque feedback con-
+trolled lightweight robots to intrinsically compliant systems,” IEEE Robot.
+Autom. Mag., vol. 15, no. 3, pp. 20–30, Jan. 2008.
+[19] G. Ganesh, A. Albu-Schaeffer, M. Haruno, M. Kawato, and E. Burdet,
+“Biomimetic motor behavior for simultaneous adaptation of force,
+impedance and trajectory in interaction tasks,” in Proc. IEEE Int. Conf.
+Robot. Autom., 2010, pp. 2705–2711.
+[20] G. Ganesh, N. Jarrass´e, S. Haddadin, A. Albu-Schaeffer, and E. Burdet, “A
+versatile biomimetic controller for contact tooling and haptic exploration,”
+in Proc. IEEE Int. Conf. Robot. Autom., 2012, pp. 3329–3334.
+[21] S. Arimoto, S. Kawamura, and F. Miyazaki, “Bettering operation of robots
+by learning,” J. Field Robot., vol. 1, no. 2, pp. 123–140, 1984.
+[22] D. A. Bristow, M. Tharayil, and A. G. Alleyne, “A survey of itera-
+tive learning control,” IEEE Control Syst., vol. 26, no. 3, pp. 96–114,
+Jun. 2006.
+[23] Z. Bien and J.-X. Xu, Iterative Learning Control: Analysis, Design, Inte-
+gration and Applications. New York, NY, USA: Springer, 2012.
+[24] K. L. Moore, Iterative Learning Control for Deterministic Systems.
+New York, NY, USA: Springer, 2012.
+[25] E. Burdet, A. Codourey, and L. Rey, “Experimental evaluation of nonlinear
+adaptive controllers,” IEEE Control Syst. Mag., vol. 18, no. 2, pp. 39–47,
+Apr. 1998.
+[26] K. Astrom and B. Wittenmark, Adaptive Control. Reading, MA, USA:
+Addison-Wesley, 1995.
+[27] S. Jung, T. Hsia, and R. Bonitz, “Force tracking impedance control for
+robot manipulators with an unknown environment: theory, simulation, and
+experiment,” Int. J. Robot. Res., vol. 20, no. 9, pp. 765–774, 2001.
+[28] R. Shadmehr and F. Mussa-Ivaldi, “Adaptive representation of dynamics
+during learning of a motor task,” J. Neurosci., vol. 74, no. 5, pp. 3208–
+3224, 1994.
+[29] R. Osu, E. Burdet, D. Franklin, T. Milner, and M. Kawato, “Different
+mechanisms in adaptation to stable and unstable dynamics,” J. Neuro-
+physiology, vol. 90, no. 5, pp. 3255–3269, 2003.
+[30] K. Vaesen, “The cognitive bases of human tool use,” Behavioral Brain
+Sci., vol. 35, no. 4, pp. 203–218, 2012.
+[31] M. Haruno, G. Ganesh, E. Burdet, and M. Kawato, “Distinct neural cor-
+relates of reciprocal- and co-activation of muscles in dorsal and ventral
+premotor cortices,” J. Neurophysiology, vol. 107, pp. 126–133, 2012.
+[32] N. Jarrass´e, T. Charalambous, and E. Burdet, “A framework to describe,
+analyze and generate interactive motor behaviors,” PLoS ONE, vol. 7,
+no. 11, 2012, Art. no. e49945.
+[33] C. de Wit, B. Siciliano, and G. Bastin, Theory of Robot Control.
+New York, NY, USA: Springer, 1996.
+Yanan Li (S’10–M’14) received the B.Eng. and
+M.Eng. degrees from the Harbin Institute of Technol-
+ogy, Harbin, China, in 2006 and 2008, respectively,
+and the Ph.D. degree from the National University of
+Singapore, Singapore, in 2013.
+He is currently a Lecturer in control engineering
+with the Department of Engineering and Design, Uni-
+versity of Sussex, Sussex, U.K. From 2015 to 2017,
+he was a Research Associate with the Department of
+Bioengineering, Imperial College London, London,
+U.K. From 2013 to 2015, he was a Research Scien-
+tist with the Institute for Infocomm Research, Agency for Science, Technology
+and Research, Singapore. His general research interests include human–robot
+interaction, assistive robotics, human motor control, and control theory and
+applications.
+Gowrishankar Ganesh (M’08) received the Bache-
+lor’s of Engineering (ﬁrst-class, Hons.) degree from
+the Delhi College of Engineering, New Delhi, India,
+in 2002 and the Master’s of Engineering degree from
+the National University of Singapore, Singapore, in
+2005, both in mechanical engineering. He received
+the Ph.D. degree in bioengineering from Imperial
+College London, London, U.K., in 2010.
+He was an Intern Researcher with the Com-
+putational Neuroscience Laboratories, Advanced
+Telecommunication Research (ATR), Kyoto, Japan,
+from 2004 to 2010. Following his Ph.D., he was with the National Institute
+of Information and Communications Technology as a Specialist Researcher
+until December 2013. Since January 2014, he has been a Senior Researcher
+with the Centre National de la Recherch´e Scientiﬁque (CNRS), and is currently
+located at the CNRS-AIST Joint Robotics Lab, Tsukuba, Japan. He is a Visit-
+ing Researcher with the National Institute of Advanced Industrial Science and
+Technology, Centre for Information and Neural Networks, Osaka, Japan, ATR,
+and the Laboratoire d’Informatique, de Robotique et de Micro´electronique de
+Montpellier, Montpellier, France. His research interests include human sensory-
+motor control and learning, robot control, social neuroscience, and robot–human
+interactions.
+Nathana¨el Jarrass´e received the M.Sc. degree in
+industrial systems engineering from Arts et M´etiers
+ParisTech, Paris, France, and the M.Sc. and the Ph.D.
+degrees in robotics from University Pierre and Marie
+Curie, Paris, France.
+He has been a Postdoctoral Research Associate
+with the Human Robotics Group, Department of Bio-
+engineering, Imperial College London, and is now a
+Tenured Researcher for the National Center for Sci-
+entiﬁc Research, ISIR, Sorbonne Universit´e, Paris,
+France. His research focuses on physical human–
+robot interaction for medical applications, and aims at developing robotic in-
+teractive systems (prostheses, exoskeletons, instrumented objects) to study and
+characterize the human sensorimotor system, and to improve assistance and
+rehabilitation of individuals affected by motor skill loss.
+Sami Haddadin (M’11) received the Dipl.-Ing. de-
+gree in electrical engineering in 2005, the M.Sc.
+degree in computer science in 2009 from Techni-
+cal University of Munich (TUM), Munich, Germany,
+the Honours degree in technology management in
+2007 from Ludwig Maximilian University, Munich,
+Germany, and TUM, and the Ph.D. degree in safety
+in robotics from RWTH Aachen University, Aachen,
+Germany, in 2011.
+He is currently a Full Professor and the Director
+of the Institute of Automatic Control, Leibniz Uni-
+versity Hannover, Hanover, Germany. He organized/edited several international
+robotics conferences and journals and published more than 140 scientiﬁc arti-
+cles. His research interests include physical human–robot interaction, nonlinear
+robot control, real-time motion planning, real-time task and reﬂex planning,
+robot learning, optimal control, human motor control, variable impedance actu-
+ation, and safety in robotics.
+Dr. Haddadin received numerous awards at the top international robotics
+conferences and journals. Among other things, he received the 2015 IEEE/RAS
+Early Career Award, the 2015 RSS Early Career Spotlight, the 2015 Alfried
+Krupp Award, the 2017 Deutscher Zukunftspreis (German Presidents Award
+for Innovation in Science and Technology), and was selected in 2015 and 2016
+as Capital Young Elite Leader under 40 in Germany for the domain “Politics,
+State, & Society.”
+ 
+
+=== PDF PAGE 13 ===
+1182
+IEEE TRANSACTIONS ON ROBOTICS, VOL. 34, NO. 5, OCTOBER 2018
+Alin Albu-Sch¨aeffer (M’93) received the M.S. de-
+gree in electrical engineering from the Technical Uni-
+versity of Timis¸oara, Timis¸oara, Romania, in 1993
+and the Ph.D. degree in automatic control from the
+Technical University of Munich, Munich, Germany,
+in 2002.
+Since 2012, he has been the Head of the Institute
+of Robotics and Mechatronics, German Aerospace
+Center (DLR), which he joined in 1995 as a Ph.D.
+candidate. Moreover, he is a Professor with the Tech-
+nical University of Munich, holding the Chair for
+“Sensor Based Robotic Systems and Intelligent Assistance Systems” with the
+Computer Science Department. His personal research interests include robot
+design, modeling and control, nonlinear control, ﬂexible joint and variable com-
+pliance robots, impedance and force control, physical human–robot interaction,
+bioinspired robot design and control.
+Dr. Albu-Sch¨aeffer received several awards, including the IEEE King-Sun Fu
+Best Paper Award of the Transactions on Robotics in 2012 and several ICRA and
+IROS Best Paper Awards as well as the DLR Science Award. He was strongly
+involved in the development of the DLR light-weight robot and its commercial-
+ization through technology transfer to KUKA.
+Etienne Burdet (S’92–M’96) received the M.S. de-
+gree in mathematics, the M.S. degree in physics, and
+the Ph.D. degree in robotics, all from ETH-Zurich,
+Zurich, Switzerland.
+He is a Professor and Chair in human robotics with
+Imperial College London, London, U.K. His main re-
+search interest includes human–machine interaction.
+He uses an integrative approach of neuroscience and
+robotics to investigate human sensorimotor control,
+and to design efﬁcient assistive devices and training
+systems for neuro-rehabilitation, which are tested in
+clinical trials.
+ 

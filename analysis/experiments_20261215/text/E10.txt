@@ -1,0 +1,305 @@
+
+IV. EXPERIMENTS
+The experiments for the proposed adaptive control schemes
+are designed to verify its effectiveness, which has been con-
+ducted by the developed robotic exoskeleton located in South
+China University of Technology (SCUT) laboratory shown in
+Fig. 3. Two dc motors are equipped for the exoskeleton robot
+system as actuators and the selection of the actuators is on the
+basis of our actual needed torque in experiments and the external
+force in the tasks. DC motors are chosen as Maxon EC90Flat,
+and the motor drivers are chosen as Elmo SOL-WHI5/60E01.
+The motor drivers are connected with the industrial personal
+computer (IPC) using CANopen Communication Module. The
+maximum baud rate of the CAN bus is 1 Mb/s. The maximum
+sampling rate of the force sensor is 1 kHz in the outer loop
+and the sampling rate of the control loop is 123 Hz in the inner
+loop. Fig. 3 presents the experimental platform, which contains
+the robotic system with a force sensor, a unit of the execu-
+ 
+
+=== PDF PAGE 6 ===
+LI et al.: PHYSICAL HUMAN–ROBOT INTERACTION OF A ROBOTIC EXOSKELETON BY ADMITTANCE CONTROL
+9619
+TABLE I
+INFORMATION OF THE SUBJECTS
+tive drivers, and an industrial personal computer. The executive
+drivers are used to generate a driving torque for the actuators and
+gather the motion information in the tasks from the force sensor
+and encoders of actuators, while the IPC is used to execute the
+programs that involve the control on the experiment platform.
+The
+gains
+of
+the
+controller
+are
+chosen
+as
+K1 =
+diag[24.5, 30.6], K2 = diag[3.3, 2.1], Kd = diag[2.2, 2.8].
+The gains Γi and Γd,i are deﬁned as Γ1 = 0.01I, Γ2 = 0.01I,
+Γd,1 = 0.04I, and Γd,2 = 0.04I. Small positive constants θi
+and θd,i are chosen as θ1 = 0.5, θ2 = 0.5, θd,1 = 0.1, and
+θd,2 = 0.1.
+Three experimental subjects participated in the experiment.
+Table I shows the relevant information of the three subjects.
+During the task of the experiment, the subject holds the end-
+effector and moves according to his own intention back and
+forth in an appropriate range, which can be expressed by the
+shaped reference trajectory. The interaction force is generated
+and measured by the force sensor equipped at the end of the
+robotic exoskeleton. With the adaptive control method proposed
+in this paper, the interaction force will decrease and the errors
+of tracking the reference trajectory are convergent.
+The results are shown in Figs. 4–8. Figs. 4(a) and (b), 5(a) and
+(b), and 6(a) and (b) show the tracking situation of the shoulder
+joint (q1) and the elbow joint (q2) of the robot. Figs. 4(c), 5(c),
+and 6(c) show the trajectories in task space. Figs. 4(d), 5(d), and
+6(d) show the output of the stiffness observer. The interaction
+forces measured by the force sensor are shown in Fig. 8, and
+the interaction torques are shown in Figs. 4(g), 5(g), and 6(g),
+respectively. From these ﬁgures, we can see that the interaction
+forces and torques are decreasing such that the task can be
+performed easily and effectively.
+The velocities of the two robot joints are shown in Figs. 4(e),
+5(e), and 6(e). The input torques of the robot joints are shown
+in Figs. 4(h), 5(h), and 6(h). In order to analyze the qualities
+of the manipulability, the force ellipsoids of the exoskeleton
+are presented in Figs. 4(f), 5(f), and 6(f). As is mentioned
+in [26], according to the Jacobian in (4), taking the singu-
+lar value decomposition of J, we have J = UΣV T , where
+U = [u1, u2] ∈R2×2 and V ∈R2×2 are orthogonal matrices,
+Σ = diag[σ1, σ2] is a diagonal matrix of singular values. The
+principal axes are given by (1/σ1)u1 and (1/σ2)u2. The manip-
+ulability measure is deﬁned as w = | det J| = L1L2|sin(q2)|.
+Therefore, if the angle of the elbow joint q2 = π
+2 , the exoskele-
+ton takes its best posture.
+In [27]–[31], admittance and impedance control were inves-
+tigated to deal with the human–robot interaction. In [27], an
+admittance control scheme was proposed in the human–robot
+Fig. 4.
+Experimental results of subject 1. (a) Tracking trajectory of the
+shoulder joint. (b) Tracking trajectory of the elbow joint. (c) Trajectory
+in task space. (d) Stiffness. (e) Velocity measurement of two joints.
+(f) Force ellipsoid of subject 1. (g) τe . (h) Input torques of the joints.
+cooperation tasks with online adaptation of the admittance con-
+trol gains. However, the scheme did not consider the shaping of
+the reference trajectory or the model matching error. In [28], a
+two-loop admittance control formulation was developed to as-
+sist humans with varying levels of skill to achieve task-speciﬁc
+objectives, where the inner loop guaranteed robustness and sta-
+bility of the motion control and the outer loop tuned the ad-
+mittance model. However, the mass, damping, and stiffness pa-
+rameters were not designed in the control scheme, such that
+the impedance information of the human–robot system might
+not be acquired. In this paper, reference trajectory shaping is
+considered in (17) and the adaption is able to make the model
+matching error w in (7) converge to 0. The impedance param-
+eters are obtained by (12) and used to derive the coefﬁcients
+in (21), such that the outer loop is tuned to make the model
+matching error converge to 0.
+In [29], an interaction control strategy was presented for a gait
+rehabilitation robot that was driven by a series elastic actuator.
+However, the strategy did not consider the trajectory shaping
+and the stiffness coefﬁcient was constant and chosen according
+to the actuator, such that the parameter might not reﬂect the
+ 
+
+=== PDF PAGE 7 ===
+9620
+IEEE TRANSACTIONS ON INDUSTRIAL ELECTRONICS, VOL. 65, NO. 12, DECEMBER 2018
+Fig. 5.
+Experimental results of subject 2. (a) Tracking trajectory of the
+shoulder joint. (b) Tracking trajectory of the elbow joint. (c) Trajectory
+in task space. (d) Stiffness. (e) Velocity measurement of two joints.
+(f) Force ellipsoid of subject 2. (g) τe . (h) Input torques of the joints.
+varying stiffness of the human subjects. In [30], an impedance
+control structure was presented for the human–robot interaction,
+which consisted of a robot-speciﬁc inner loop and a task-speciﬁc
+outer loop. The optimal impedance parameters were obtained
+through reinforcement learning, but the method did not consider
+the adaption of the reference trajectory. In [31], impedance con-
+trol was proposed for the human–robot comanipulation to make
+the robot adaptive to the human motor behavior. The stiffness of
+the robot was obtained through the electromyography signals of
+human muscles, but the method did not considered the relation-
+ship between force and the robot motion. The work mentioned
+above did not consider the shaping of the reference trajectory.
+In this paper, the stiffness is updated according to the force and
+the robot motion in a closed loop (12). The reshaped trajec-
+tory (17) is able to make the robot perform according to the
+desired model (6) such that the robot motion is compliant and
+the comanipulation would be effective.
+In order to compare between the proposed method and the
+method that uses constant impedance, a group of comparative
+experiment has been conducted. The results of the compara-
+tive experiment are shown in Fig. 7. In the comparative ex-
+Fig. 6.
+Experimental results of subject 3. (a) Tracking trajectory of the
+shoulder joint. (b) Tracking trajectory of the elbow joint. (c) Trajectory
+in task space. (d) Stiffness. (e) Velocity measurement of two joints.
+(f) Force ellipsoid of subject 3. (g) τe . (h) Input torques of the joints.
+periment, the impedance parameters are chosen as constants:
+KF = diag[1, 1], KD = diag[0.9, 1.5], KP = diag[0.4, 1.2].
+The interaction forces are shown in Fig. 8.
+In the conventional method used in the comparative exper-
+iment, the adaption of the stiffness (12) is not used and the
+impedance parameters are chosen as constants. Thus, the coef-
+ﬁcients calculated by the stiffness through (21) might not make
+the reference trajectory compliant to the interaction force. That
+is to say, the interaction force would not decrease as is shown
+in Fig. 8. In the proposed adaptive admittance control, to solve
+the cost function (5), the reference trajectory shaping (17) and
+the stiffness adaption (12) are both presented to make the robot
+motion compliant to the interaction force exerted by the hu-
+man subjects. Thus, the interaction force would be minimized
+comparing
+to
+the
+conventional
+method
+using
+constants
+impedance parameters, which can be seen in Fig. 8.
+In summary, the novelties and effectiveness of the proposed
+method can be clariﬁed as follows. (i) The reference trajecto-
+ries of the robot are reshaped according to the interaction force
+exerted by the human subjects, which is veriﬁed by the exper-
+iments 1–3 in Figs. 4(a)–(c), 5(a)–(c), and 6(a)–(c). Figs. 4(a),
+5(a), and 6(a) show the reference trajectories and the actual
+trajectories of the shoulder joint in the experiments 1–3, respec-
+ 
+
+=== PDF PAGE 8 ===
+LI et al.: PHYSICAL HUMAN–ROBOT INTERACTION OF A ROBOTIC EXOSKELETON BY ADMITTANCE CONTROL
+9621
+Fig. 7.
+Comparative experimental result. (a) Tracking trajectory of the
+shoulder joint. (b) Tracking trajectory of the elbow joint. (c) Trajectory in
+task space. (d) τe .
+Fig. 8.
+Interaction force.
+tively. Similarly, Figs. 4(b), 5(b), and 6(b) show the trajectories
+of the elbow joint. Figs. 4(c), 5(c), and 6(c) show the trajectories
+in task space. We can see that the trajectories changed accord-
+ing to the interaction force so that the motion of the robot was
+compliant with the human subjects. (ii) The impedance param-
+eters can be obtained through the proposed estimated stiffness
+(12) based on the varying stiffness of the human subjects, which
+has been veriﬁed by the experiments 1–3 in Figs. 4(d), 5(d),
+and 6(d); those ﬁgures show the time-varying stiffness of the
+three human subjects in the experiments 1–3, respectively, and
+indicate the impedance parameters varying in real time, and the
+outer loop control has been tuned to make the robot perform
+according to the desired impedance model. (iii) The interaction
+force in the proposed method was smaller comparing with the
+conventional method used in the comparative experiment, which
+has been veriﬁed by the experiments 1–4 in Fig. 8 showing the
+interaction force exerted by the human subjects, which indicates
+that the robot is more compliant to human operation with small
+human effort when using the proposed control.
+The estimation accuracy of the interaction force can be
+explained according to (14) and (15). The information of the
+interaction force is included in the update law of the stiff-
+ness (12), which is feedback in a closed loop. Using the stiff-
+ness update law, the errors of the stiffness and the interaction
+force would converge with uniformly ultimately bounded er-
+rors, which are illustrated in (14) and (15). Thus, the estimation
+accuracy of the interaction force can be guaranteed.
+Under the adaptive admittance control proposed in this paper,
+the interaction force is gradually reduced synchronously with
+the adaption of the stiffness estimated by the observer. The re-
+duction of the interaction force can demonstrate that the robotic
+exoskeleton is showing compliance to the human behavior dur-
+ing the task. In summary, from these results we can see that our
+proposed control approach is effective in the physical interaction
+between human and robot.
+V. CONCLUSION
+This paper presented a framework of adaptive admittance
+control by incorporating the human’s motion intention, which
+consists of double control loops. The inner loop was used to
+deal with the unknown masses and moments of inertia of the
+robot dynamics in a feedback way, while the outer loop was
+used to tune the interaction model by considering the motion
+intention of human subjects. The adaptive technique has been
+utilized to deal with the unknown dynamics in the inner loop
+such that the effect of the task performed in the outer loop can be
+ensured. The experimental results show the better performance
+of the proposed admittance control in physical interaction tasks
+between humans and robots. Without prior ofﬂine model tuning,
+the proposed control approach can also be robust even if the
+robotic dynamics are unknown beforehand.
+APPENDIX A
+PROOF OF THEOREM 1
+Lemma 2 (see [32]): Considering the signals g(t), α(t), and
+h(t) satisfying the following condition:
+g(t) ≤α(t) +
+ t
+0
+h(δ)g(δ)dδ
+(42)
+then we have
+g(t) ≤α(t) +
+ t
+0
+α(δ)h(δ)e
+ t
+δ h(s)dsdδ.
+(43)
+Combining the control law (36), and z1 (27), z2 (28), we can
+change the control τ into the following form:
+τ = −K(x −xr) −K2( ˙x −˙xr) + Y (Z) ˆW + ˆf −τe (44)
+where K = K2Γ is the stiffness coefﬁcient and the control is
+function of time t. We can deﬁne as
+sr(t) = Kxr(t) + K2 ˙xr(t)
+(45)
+s(t) = Kx(t) + K2 ˙x(t)
+(46)
+where ˙xr(t) ≈
+1
+Δt (xr(t) −xr(t −Δt)). Consider the time t +
+Δt in (45), we have sr(t + Δt) = Kxr(t + Δt) + K2 ˙xr(t +
+Δt). From (17) and (20), substitute xr(t + Δt) = xr(t) −
+ 
+
+=== PDF PAGE 9 ===
+9622
+IEEE TRANSACTIONS ON INDUSTRIAL ELECTRONICS, VOL. 65, NO. 12, DECEMBER 2018
+Lz(t) and w = ˙z + Γz into sr(t + Δt), one can obtain
+sr(t + Δt) = Kxr(t + Δt) + K2 ˙xr(t + Δt)
+= K(xr(t) −Lz(t)) + K2( ˙xr(t) −L ˙z(t))
+= Kxr(t) + K2 ˙xr(t) −(KLz(t) + K2L ˙z(t))
+= sr(t) −K2Lw(t).
+(47)
+Deﬁne x = xe as the trajectory that satisﬁes the following
+equation:
+(¨xe −¨xd) + KD( ˙xe −˙xd) + KP (xe −xd) = KF Fe. (48)
+Then, we have w = 0 and Fe is the external force when x = xe.
+The actual trajectory is initialized at the initial time: x(t0) =
+xd(t0). Substituting control (44) into the interaction dynamics,
+we can have
+M(x)¨x + C ˙x + G + fdis = −s + sr + Y ˆW + ˆf
+(49)
+With the trajectory xe, we can also deﬁne the reference trajectory
+xre that satisﬁes
+M(xe)¨xe + C ˙xe + G + fdis = −se + sre + Y ˆW + ˆf (50)
+where se = Kxe + K2 ˙xe and sre = Kxre + K2 ˙xre deriving
+from (45), and w = 0 when x = xre.
+Considering N(x, ˙x) = C ˙x+ G+ fdis−Y ˆW −ˆf + s, then
+(49) and (50) can be written as follows:
+M(x)¨x + N(x, ˙x) = sr
+(51)
+M(xe)¨xe + N(xe, ˙xe) = sre.
+(52)
+Deﬁning ΔM =M(x)−M(xe), ΔN =N(x, ˙x) −N(xe, ˙xe),
+Δx = x −xe, Δsr = sr −sre, ΔF = Fx −Fe. Combining
+(51), (52), (48), and (20), we have
+Δ¨x = M −1(x)(Δsr −ΔN −ΔM ¨xe)
+(53)
+w = Δ¨x + KDΔ ˙x + KP Δx −KF ΔF
+(54)
+where Δ¨x and w are functions about the time t. From (48), (54),
+and the deﬁnition that Δsr(t + Δt) = sr(t + Δt) −sr(t),
+Δsr(t) = sr(

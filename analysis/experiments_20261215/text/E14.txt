@@ -1,0 +1,375 @@
+
+V. EXPERIMENTAL STUDIES
+The proposed adaptive impedance-varying control scheme
+is evaluated practically through comprehensive experimen-
+tal studies. For this purpose, the Quanser rehabilitation
+robot (Quanser Consulting Inc., Markham, ON, Canada) was
+employed with two DOFs designed for horizontal planar
+motions of the upper limb. The kinematics and dynamics
+of this robot were previously comprehensively presented
+and mathematically parameterized [65], [66] to execute the
+control laws and adaptation rules. The Quanser Real-Time
+Control (QUARC) environment was utilized as the control
+software in these experiments with 1-kHz sampling rate.
+A. Resistive Environment-Robot Interaction
+The proposed strategy was ﬁrstly evaluated via rendering
+a resistive force ﬁeld by a stiff environment designed to
+have physical interaction with the robot (instead of human)
+and generate a time-varying interaction force in different
+directions. Employing this test bed, the controller performance
+was analyzed more systematically before involving human
+users (described in Section V-B). As illustrated in Fig. 2, a set
+of four springs were attached to the robot’s end-effector and
+a moving target (trajectory) was followed using the proposed
+strategy. The robot position in the xy plane and the target
+location was demonstrated by the red hollow and blue solid
+circles, respectively, on a monitor. The left screen in Fig. 2
+shows the online variation of the robot’s impedance parameters
+determined by the update rule (16).
+The gain values in the proposed nonlinear control law (9)
+and the update rules (15)–(17) utilized in this experimental
+assessment on the Quanser rehabilitation robot are listed
+in Table I. These values were determined by trial-and-error and
+performing initial experiments to achieve optimal tracking and
+ﬂexibility performance of the pHRI system. Speciﬁcally, this
+gain adjustment led to a fast and smooth transient response
+in trajectory tracking and parameter adaptation as well as an
+appropriate convergence of the system’s steady-state response
+to a bounded region (compact set) described in Section IV. The
+physical ﬂexibility of the robot was analyzed to display enough
+deviation from the desired trajectory based on the human
+Fig. 2.
+Robotic set-up for the ﬁrst experiments on the impedance-varying
+control strategy: Quanser rehabilitation robot attached to a spring-based stiff
+environment. The right monitor displays robot and desired (target) positions
+in the xy plane and the left monitor depicts the time-varying impedance
+components of the robot obtained from the adaptation law (16).
+TABLE I
+EMPLOYED GAIN VALUES IN EXPERIMENTAL IMPLEMENTATION OF
+THE PROPOSED CONTROL AND ADAPTATION LAWS
+interaction by appropriate regulation of adaptation gains. For
+instance, increasing the update rate i in comparison with
+ i (i = K, B, f ) in the adaptation rules (15)–(17) results
+in the reduction of the estimated impedance elements. This
+would further relax the control effort (10) by providing more
+weight to the ﬂexibility rather than tracking convergence. This
+compromise was explained in Section III-C, and the ﬂowchart
+of gain tuning for the control and adaptation laws is presented
+in Fig. 3. Note that the increments mentioned in this ﬂow
+diagram were applied gradually and can be selected based on
+the initial gain values and the employed robotic system. The
+parameter β was chosen to be 0.001 to have a large enough
+slope for the function tanh(ϵx/β) in (11) around ϵx = 0 with
+adequate similarity to sgn(ϵx) as discussed in Section III-A.
+However, the chattering issue in the control effort was avoided
+during the convergence of closed-loop response due to the
+continuity of tanh function. In this condition and having
+c = 0.2785 in (21), the magnitude of cβ = 0.0002785 in (25)
+is very small and negligible relative to the size of the ﬁnal
+compact set (26).
+The Cartesian position of the robot end-effector in the xy
+plane is illustrated in Fig. 4. The robot response converged
+to the vicinity of the desired target after adequate time.
+This performance can be better seen in Fig. 5, which depicts
+ 
+
+=== PDF PAGE 8 ===
+1352
+IEEE TRANSACTIONS ON CONTROL SYSTEMS TECHNOLOGY, VOL. 30, NO. 4, JULY 2022
+Fig. 3.
+Flow diagram of gain tuning for the control and adaptation laws (7)
+and (15)–(17) by performing initial experiments.
+Fig. 4.
+Cartesian position trajectory of the robot end-effector in xy plane
+relative to the desired moving target trajectory.
+the tracking error ex in the x- and y-directions, which
+approached values less than 2 mm after 100 s of the robot
+interaction with the environment (1% of 20-cm motion range).
+This convergence of the tracking error to a small bounded
+region is due to the controller’s design and the adaptation of
+robot impedance, dynamic parameters, and the robust SMC
+gain during the interaction task, as proven in Section IV.
+The convergence rate can be regulated based on any task
+requirements through the simultaneous regulation of control
+and adaptation gains.
+The autonomous variation of impedance components is
+shown in Fig. 6 for the stiffness ˆKh, damping ˆBh and feed-
+forward force ˆfff. These values were acquired online from the
+update rule (16) and transformed to the Normal-Tangential
+(N-T) coordinates relative to the circular motion path. Note
+Fig. 5.
+Convergence of the tracking error in x- and y-directions to a bounded
+small value (less than 2 mm in each direction).
+that the normal and tangential axes are perpendicular and
+parallel to the concurrent tangent of the target trajectory,
+respectively. These results imply that the adaptive impedance
+parameters remain bounded relative to the actual human limb
+impedance (Kh, Bh and
+fff), as analyzed in Section IV.
+Moreover, this adaptation (16) was able to estimate the
+main mechanical properties of the environment such as its
+main stiffness elements and feedforward forces. Accordingly,
+the maximum stiffness element in Fig. 6(a) was approximated
+as ˆKh22 ≈65 N/m in the normal direction, which is perpendic-
+ular to the trajectory and toward the center of 2-D space (the
+rest conﬁguration in the springs set). Also, the major feedfor-
+ward force fff2 was in the same normal direction as demon-
+strated in Fig. 6(c), which was estimated around 6 N due to
+0.1 m deﬂection of the spring-based setup toward the circular
+path of motion in Fig. 4. Therefore, the proposed impedance
+adaptation (16) could approximate the environment’s physical
+characteristics and adjust the robot impedance accordingly.
+For further comparative analysis, a previous impedance-
+varying strategy proposed in [44] was implemented with the
+same resistive force ﬁeld (see Fig. 2) and circular trajectory.
+The same approach was employed to adjust the gains of
+this controller as the one introduced at the beginning of this
+section and demonstrated in Fig. 3. The system response
+using the previous strategy [44] in following the desired
+trajectory and interacting with the stiff environment is illus-
+trated in Fig. 7(a) and the corresponding tracking error is
+shown in Fig. 7(b). As seen, a considerable deviation (more
+than 0.01 m) was achieved in both the x- and y-directions
+toward the origin due to the force of the springs. This
+was ﬁve times larger than the steady-state amplitude of the
+deviation obtained using the proposed scheme demonstrated
+in Figs. 4 and 5. This larger deviation using the previous
+method [44] is due to the lack of consideration of robot and
+environment uncertainties. The result of impedance variation
+suggested in [44] for adjusting the robot stiffness components
+is depicted in Fig. 7(c), which are transformed to the N-T
+coordinates. Considering the stationary environment stiffness,
+this performance implies the lack of convergence to spe-
+ciﬁc steady-state values that we achieved [see Fig. 6(a)] by
+employing the proposed impedance-varying scheme. Overall,
+signiﬁcant changes in the impedance regulation in response
+to the external force and ignoring unstructured uncertainties
+ 
+
+=== PDF PAGE 9 ===
+SHARIFI et al.: IMPEDANCE LEARNING-BASED ADAPTIVE CONTROL FOR HUMAN–ROBOT INTERACTION
+1353
+Fig. 6.
+Autonomous variation of impedance parameters. (a) Stiffness ˆKh,
+(b) damping ˆBh, and (c) feedforward force ˆfff based on the update rule (16),
+which are transformed to the Normal-Tangential coordinates.
+of the system in [44] resulted in larger deviations from the
+desired trajectory in comparison with the performance of the
+proposed impedance-varying control strategy.
+B. Human–Robot Interaction
+In this experiment, a human operator grasped the robot’s
+end-effector handle and a moving target (trajectory) was
+followed by implementing the proposed autonomous controller
+for pHRI. As shown in Fig. 8, the user can observe his/robot
+position in the xy plane with respect to the target location
+demonstrated on the right screen. Online variations of the
+robot’s impedance parameters are also illustrated by the screen
+on the left side of Fig. 8.
+The robot-handle/human-hand trajectory in 2-D space is
+represented in Fig. 9. The bounded convergence of this
+pHRI response (x) to the target motion (xdes) was achieved,
+although the human operator deviates outside and inside of
+the desired trajectory due to his interaction behavior. These
+deviations were larger at the beginning of the interaction
+Fig. 7.
+Response of a previous impedance-varying method [44]. (a) position
+trajectory of the robot in following a circular trajectory in Cartesian coordi-
+nates, (b) tracking error (deviation) ex, and (c) variation of the robot stiffness
+ˆKh transformed to the N-T space.
+before the adequate adaptation of the robot impedance to
+the operator’s impedance was achieved. This performance
+can be better observed in the time history of the tracking
+error ex, which converged to a bounded region, with less
+than 2.5-mm amplitude in each of the x- and y-directions
+of the Cartesian coordinates (1.25% of 20-cm motion range),
+as depicted in Fig. 10.
+This outcome was attained as a result of estimating human
+impedance by the adaptation law (16). The online variation
+ 
+
+=== PDF PAGE 10 ===
+1354
+IEEE TRANSACTIONS ON CONTROL SYSTEMS TECHNOLOGY, VOL. 30, NO. 4, JULY 2022
+Fig. 8. Robotic interface for the second experiment on the impedance-varying
+control strategy: Quanser rehabilitation robot interacting with a human
+operator. The right monitor displays robot and desired (target) positions in the
+xy plane and the left monitor depicts the time-varying impedance components
+of the robot determined from the adaptation law (16).
+Fig. 9.
+Human–robot motion in xy cartesian coordinates relative to the
+desired target trajectory.
+Fig. 10.
+Bounded convergence of the tracking error in x and y coordinates
+(with a ﬁnal bound less than 2.5 mm in each direction).
+of these impedance components is illustrated in Fig. 11(c).
+Similar to the previous set of experiments, levels of appropriate
+stiffness and damping elements ( ˆKh and ˆBh) for the robot were
+found after a short period of interaction with the human, and
+the rest of the interaction force was treated as the feedforward
+Fig. 11.
+Autonomous estimation of desired impedance parameters in pHRI.
+(a) Stiffness ˆKh, (b) damping ˆBh, and (c) feedforward force ˆfff based on the
+update rule (16).
+force ˆfff based on the modeling and control of the interaction
+force in (4) and (10).
+To assess the estimated pHRI force, direct force measure-
+ment was obtained in these experiments using an ATI Gamma
+F/T sensor (ATI Industrial Automation, Apex, NC, USA)
+attached to the robot end-effector. This measured force was
+not employed in the controller’s structure and it was only
+obtained for the evaluation of the proposed impedance adap-
+tation strategy. The summation of estimated stiffness-based,
+damping-based and feedforward forces based on (4) is shown
+in Fig. 12 together with the measured value of the interaction
+force fhum. The designed adaptation (16) of the impedance
+elements resulted in accurate estimation of the actual pHRI
+force (with less than 1-N error), even though it was highly
+time-varying and dependent on the human arm posture along
+the motion trajectory. Since this user applied forces mostly
+toward the +x- and −y-directions [shown in Figs. 11(c)
+and 12], the robot showed ﬂexibility and deviated toward the
+right and bottom relative to the target trajectory in 2-D space
+(see Fig. 9).
+ 
+
+=== PDF PAGE 11 ===
+SHARIFI et al.: IMPEDANCE LEARNING-BASED ADAPTIVE CONTROL FOR HUMAN–ROBOT INTERACTION
+1355
+Fig. 12. Measured value of the interaction force fhum and its estimation as the
+summation of estimated stiffness-based and damping-based and feedforward
+forces based on (4) in x- and y-directions.
+Fig. 13.
+Online variation of the sliding-mode gain ˆηx to make the controlled
+HRI robust against human force estimation error and modeling mismatch in
+the robot dynamics using (17).
+It is worth mentioning that the small error in the human
+force estimation and modeling mismatch in the robot dynamics
+were considered by func in (2) and (5). The proposed controller
+was made robust against these uncertainties by the designed
+adaptation law (17) for the sliding-mode gain ˆηx, as proven
+in Section IV. The online variation and the ﬁnal value of
+this gain vector can be observed in Fig. 13. Based on the
+stability analysis in Section IV, this robust gain’s adaptation
+together with the adaptation for the impedance and robot
+parameters as well as the control laws resulted in pHRI
+stability and boundedness of tracking and estimation errors.
+The oscillations seen in the closed-loop system’s response
+were due to the tracking of repetitive trajectories of the motion
+and ﬂuctuation of the error around zero, and not because of
+the chattering phenomenon. The chattering was avoided by
+employing a hyperbolic tangent function instead of the discon-
+tinuous sign function in the robust term (11). To investigate
+this point further, the control effort fcon generated by the
+proposed strategy (6) in this experiment (see Fig. 9) is shown
+in Fig. 14. As two time periods with high variations were
+focused on Fig. 14, no high-frequency chattering occurred for
+the command control signals.
+To elaborate more on the performance of the proposed
+controller, the tracking and adaptation features of this strat-
+egy were evaluated for a triangle trajectory, demonstrated
+in Fig. 15. The sharp corners of this trajectory and the result-
+ing sudden changes in the motion velocity and acceleration
+Fig. 14.
+Control force fcon generated by the proposed strategy (6) for the
+HRI shown in Fig. 9.
+Fig. 15.
+Triangular reference trajectory with rounded edges in xy cartesian
+coordinates and human–robot response motion.
+Fig. 16.
+Convergence of the tracking error with a ﬁnal bound less than 5 mm
+in each of x- and y-directions.
+affected the physical interaction between the robot and human.
+As a result, the peaks of tracking errors in Fig. 16 occurred
+at these moments of the trajectory corners.
+ 
+
+=== PDF PAGE 12 ===
+1356
+IEEE TRANSACTIONS ON CONTROL SYSTEMS TECHNOLOGY, VOL. 30, NO. 4, JULY 2022
+Fig. 17.
+Estimation of the human feedforward force
+ˆfff in tracking a
+triangular trajectory.
+Fig. 18.
+Adjustment of the robust gain ˆηx based on (17) in the case of
+triangular movement.
+Due to these sudden variations of the motion and corre-
+sponding errors, the estimation of human feedforward force
+experienced sudden jumps, as shown in Fig. 17, compared to
+the previous circular motion in Fig. 11(c). Some of these jumps
+are highlighted by black circles; however, an appropriate
+estimation of the human force with convergence to certain
+levels is seen in a broader view. Moreover, the estimation
+of the controller’s robust gain vector ˆηx for this triangular
+motion is illustrated in Fig. 18. The adjustment of this gain’s
+components according to the update rule (17) also had some
+sharp oscillations because of the jumps in the tracking error
+(see Fig. 16) due to the variation of HRI with a high-curvature
+trajectory (see Fig. 15). While some peaks occurred in the
+robust gains at the beginning of this interaction in following
+the triangular trajectory (depicted by black circles in Fig. 18)
+compared to the previous case (see Fig. 13), the proposed
+intelligent adaptation law was able to approximate the required
+level of these gains during the ﬁrst 20 s of the motion.
+Note that the magnitudes of i and i in any of adaptation
+laws (15)–(17) affects the magnitude of the tracking error
+(ϵx) and robot behavior, as discussed in Section III-C and
+analyzed in Section IV. For instance, by relaxing i and
+raising i in these variation rules, the robot becomes more
+ﬂexible physically for the human and higher deviation levels
+are admitted.
+VI. CONCLUDING REMARKS
+In this study, a nonlinear impedance-varying control method
+was developed for an intelligent pHRI. This autonomous
+strategy facilitated a stable collaboration between the robot
+and the human considering their modeling uncertainties, and
+without employing any measurement of interaction force.
+New update rules were deﬁned for the online estimation of
+the human impedance components (stiffness and damping
+matrices) and human feedforward force. Another adaptation
+law was formulated to estimate the robot dynamic parameters.
+Moreover, a variation scenario was designed for the SMC
+gain to overcome mismatch and disturbances in the pHRI
+model.
+The stability of the robotic system using the proposed
+controller, in terms of the UUB of the tracking error and
+the estimation errors of human and robot parameters, was
+proven using a comprehensive Lyapunov analysis. In this
+regard, a compromise between tracking convergence and the
+physical ﬂexibility of the robot was addressed. Deviation from
+the desired pHRI task trajectory remained bounded while the
+human impedance and robot dynamics parameters and the
+appropriate controller’s gain were estimated with bounded
+errors.
+Experimental studies were carried out using the Quanser
+robot to evaluate the performance of the proposed autonomous
+impedance-varying controller, where a resistive spring-based
+environment and a human operator were involved. Suitable fast
+adjustment of the robot impedance and the controller’s robust
+gain based on the interaction with the human–environment
+was achieved to ensure stability while converging to a small
+bounded vicinity of the target trajectory (less than 2% of the
+motion range). The proposed autonomous impedance adapta-
+tion rule was capable of estimating the environment’s stiff-
+ness and feedforward forces. In addition, the obtained online
+approximation for the total pHRI interaction force through this
+impedance adaptation had high accuracy in comparison with
+the measured force.
+This control strategy can be utilized in various pHRI tasks
+such as autonomous movement therapies, assistive exoskele-
+tons, and surgery operations where no force sensors are
+augmented to the robot. In future work, more sophisticated
+(higher- or fractional- order) dynamical systems can be con-
+sidered for the human limb interacting with the robot to
+model more biomechanical details in various applications. The
+proposed impedance learning method can also be extended
+for more complex robotic systems such as tele-robotic sys-
+tems including two or more robots communicating with each
+other and interacting with different human operators and/or
+environments.
+REFERENCES
+[1] M. Shariﬁ, S. Behzadipour, and G. Vossoughi, “Nonlinear model refer-
+ence adaptive impedance control for human–robot interactions,” Control
+Eng. Pract., vol. 32, pp. 9–27, Nov. 2014.
+[2] A. Bicchi, M. A. Peshkin, and J. E. Colgate, Safety for Physical Human–
+Robot Interaction. Berlin, Germany: Springer, 2008, pp. 1335–1348.

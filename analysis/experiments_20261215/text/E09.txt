@@ -1,0 +1,218 @@
+
+IV. EXPERIMENTAL STUDIES
+The Baxter bimanual robot, as shown in Fig. 5, is used in
+the experiment. It is of two 7-DOF arms and advanced sensing
+technologies, including position, force, and torque sensors and
+control at every joint. The resolution for the joint sensors is
+14 bits with 360◦(0.022◦per tick resolution), while the maxi-
+mum joint torques that can be applied to the joints are 50 N·m
+(the ﬁrst four joints) and 15 N·m (the last three joints).
+ 
+
+=== PDF PAGE 7 ===
+1168
+IEEE TRANSACTIONS ON INDUSTRIAL INFORMATICS, VOL. 13, NO. 3, JUNE 2017
+Fig. 6.
+Tracking performance of the manipulated object. (a) x. (b) y. (c) θ. (d) Task space trajectory.
+In the experiment, the Baxter robot is commanded to grasp
+an object by using its two robotics arms with grippers mounted
+on the end-effectors. For each robotic arm, we initialized the
+position of the joints to make the arm locating in a horizontal
+plane as shown in Fig. 5. For simplicity and without loss of
+generality, we use three parallel revolute joints (s0, e1, w1) of
+each arm to derive the motion in the experiment. The grasped
+object is a cylinder made of plastic, with 0.1 kg in weight, 0.1 m
+in length, and 0.06 m in diameter. The internal forces could
+be calculated by using torque sensors equipped with each joint
+together with gravity compensation model built in [43] and in
+terms of (5).
+In order to well approximate the robot dynamics and
+considering both the accuracy and the computational efﬁciency,
+we divide the inputs of RBFNN into two groups, with one group
+containing [qT
+i , ˙αT
+i ]T ∈R6 and another [qT
+i , ˙qT
+i , αT
+i ]T ∈R9,
+and employ three centers for each input dimension of the NNs,
+and ended up with totally l1 = 20 412 NN nodes for each NN.
+The centers of the NNs nodes are evenly spaced between the
+upper and lower bounds of the motion range and speed limits
+of each joint in [−1.7, 1.7] × [−1.05, 2.61] × [−1.57, 2.09] ×
+[−1.5, 1.5] × [−1.5, 1.5] × [−1.5, 1.5] [−1.7, 1.7] × [−1.05,
+2.61] × [−1.57, 2.09] × [−1.5, 1.5] × [−1.5, 1.5] × [−1.5,
+1.5] × [−1.5, 1.5] × [−1.5, 1.5] × [−1.5, 1.5]. And the NNs
+weight matrix are initialized as
+ˆW1(0) = 0 ∈R3l1 ×3 and
+ˆW2(0) = 0 ∈R3l2 ×3. And the gains of NN adaptive law
+are chosen as Θ1 = diag{2}, Θ2 = diag{2}. The designed
+parameters K1 and K2i of the controller are speciﬁed as
+K1 = diag{10, 9, 9}, K21 = K22 = diag{9, 4.5, 1.2}. And the
+parameters ϖ in the controller (32) are selected as ϖ = 0.1.
+In the experiment, the object is required to trace the following
+trajectory speciﬁed in the Cartesian space:
+⎛
+⎜
+⎝
+x
+y
+θ
+⎞
+⎟
+⎠=
+⎛
+⎜
+⎝
+0.65 + 0.1 sin(2π/5t)
+0.12 cos(2π/5t)
+0
+⎞
+⎟
+⎠.
+(45)
+The initial conﬁguration of the object is (0.55, 0.2, 0.2),
+and the initial velocity is set to ˙x(0) = 0, ˙y(0) = 0, ˙θ(0) = 0.
+The desired internal forces are chosen as fd1 = [0, 3, 0], fd2 =
+[0, −3, 0]. The parameters of the performance function (9)
+are designed with ρ01 = ρ02 = 0.2, ρ03 = 0.4, ρ∞1 = ρ∞2 =
+0.012, ρ∞3 = 0.025, and ak = 2.5, β1k = β2k = 1, k = 1, 2, 3.
+A. Experimental Results
+The experimental results are presented in Figs. 6–9. The track-
+ing performance of the manipulated object in task space is shown
+Fig. 7.
+Tracking error of the object manipulation. (a)–(c) Tracking errors
+with the proposed controller. (d)–(f) Tracking errors with the modiﬁed
+controllers u1(t) and u2(t).
+in Fig. 6(d), where the proposed controller is observed with a
+good performance when following a circular trajectory. The
+tracking trajectories with respect to x, y, and θ are depicted in
+Fig. 6(a)–(c). The tracking errors of the manipulated object are
+shown in Fig. 7(a)–(c). As shown in these ﬁgures, the grasped
+object follows the reference trajectories very well, and the track-
+ing errors converge to a neighborhood around zero without vi-
+olation of the prescribed transient bound (red-dashed line “-”).
+The trajectories of control inputs, internal force errors, joint po-
+sitions, and NN weight norm are depicted as shown in Figs. 8
+and 9. We can see from the ﬁgures that closed-loop signals
+are bounded and the internal force errors converge to a neigh-
+borhood of zero. In addition, comparative experimental results
+based on two modiﬁed controllers are shown in Fig. 7(d)–(f)
+(u1(t) controller without NN adaptation; u2(t) controller with-
+out both transient and NN control). As shown in these ﬁgures,
+without using the NN control and transient control, the tracking
+errors violated the prescribed transient bounds, while relatively
+larger steady-stage errors are observed without using the NN
+control. The experimental results illustrate that our proposed
+ 
+
+=== PDF PAGE 8 ===
+YANG et al.: NEURAL CONTROL OF BIMANUAL ROBOTS WITH GUARANTEED GLOBAL STABILITY AND MOTION PRECISION
+1169
+Fig. 8.
+Control inputs and internal force errors of each arm of the Baxter
+robot. (a) τ1. (b) τ2. (c) ˜f1 = f1 −fd1 . (d) ˜f2 = f2 −fd2 .
+Fig. 9.
+Trajectory of joint position and the convergence of NN weight.
+(a) Joint angles qij. (b) NN weight norm ||Wij|| (i = 1, 2, j = 1, 2, 3).
+controller can successfully guarantee the tracking errors remain-
+ing in the predeﬁned region and ensure the prescribed transient
+bounds to be never violated.
+V. CONCLUSION
+In this paper, we designed an adaptive neural control for
+general dual-arm robot systems, with prescribed tracking per-
+formance and guaranteed global stability. By introduction of a
+set of boundary functions and then introducing them into the
+controller design, speciﬁed motion precision in both transient
+and steady states are achieved. The transient responses such as
+overshoot, settling time, and ﬁnal tracking RBFNNs are em-
+ployed to approximate the unknown dynamics of both the robot
+arms and the manipulated object. Semiglobal stability achieved
+by the conventional neural control has been extended to global
+stability by incorporation of a switching mechanism into the
+controller. The resulted neural control also ensures proper in-
+ternal force applied on the object, as speciﬁed by the designer.
+Experiment studies have demonstrated the effectiveness of the
+proposed control scheme.
+APPENDIX
+Proof of Theorem 2: Combining (6) and (32), we can obtain
+the error dynamics equation as
+Mi ˙zi + Cizi + Gi + εi + (I −Qi)(−Φa
+i −Φb
+i ) + K2izi
+= JT (qi) ˜fi −JT
+i (qi)P.
+(46)
+Then, multiplying Ji(qi)M−1
+i
+on both sides on the (46), we
+have
+Mci ˜fi = Ji(qi)M−1
+i (I −Qi)(−Φa
+i −Φb
+i ) + Mci P
++ Ji(qi)M−1
+i
+
+(Ci + K2i)zi + Gi + εi
+
++ Ji(qi) ˙zi
+(47)
+where
+Mci = Ji(qi)M−1
+i JT (qi).
+Since
+Ji(qi)zi = ˙e +
+(−K1 + σ)e, we can obtain that
+˙Ji(qi)zi + Ji(qi) ˙zi = ¨e + Λ˙e
+(48)
+where
+Λ = −K1 + σ.
+Substituting
+(48)
+into
+(46),
+we
+have
+Mci ˜fi = ¨e + Λ˙e + χi,
+where
+χi = Ji(qi)M−1
+i (I −
+Qi)(−Φa
+i −Φb
+i ) + Mci P + Ji(qi)M−1
+i ((Ci + K2i)zi + Gi +
+εi) −˙Ji(qi)zi.
+Then, let us compute the term and consider the fol-
+lowing equality by using the property of internal forces,
+U ˜f = H, where ˜f = [ ˜
+f T
+1 , ˜
+f T
+2 ]T , H = [χT
+1 −χT
+2 , 0]T , and U =
+[Mc1 −Mc2
+I
+I
+]. Since the terms Mc1 and Mc2 are positive deﬁ-
+nite, we can obtain that U is bounded and invertible. As analyzed
+in the proof of Theorem 1, qi, ˙qi, e, and zi are all bounded, and
+we can deduce that χi is also bounded; hence, H is bounded.
+Therefore, the vector of internal forces errors ˜f are bounded.
+This completes the proof.
+■
+REFERENCES
+[1] Y.-H. Liu and S. Arimoto, “Decentralized adaptive and nonadaptive po-
+sition/force controllers for redundant manipulators in cooperations,” Int.
+J. Robot. Res., vol. 17, no. 3, pp. 232–247, 1998.
+[2] B. Bona, M. Indri, and N. Smaldone, “Rapid prototyping of a model-based
+control with friction compensation for a direct-drive robot,” IEEE/ASME
+Trans. Mechatronics, vol. 11, no. 5, pp. 576–584, Oct. 2006.
+[3] M. Foumani, I. Gunawan, K. Smith-Miles, and M. Y. Ibrahim, “Notes on
+feasibility and optimality conditions of small-scale multifunction robotic
+cell scheduling problems with pickup restrictions,” IEEE Trans. Ind.
+Informat., vol. 11, no. 3, pp. 821–829, Jun. 2015.
+[4] C. Chen, Z. Liu, Y. Zhang, C. L. P. Chen, and S. Xie, “Saturated Nussbaum
+function based approach for robotic systems with unknown actuator dy-
+namics,” IEEE Trans. Cybern., vol. 46, no. 10,

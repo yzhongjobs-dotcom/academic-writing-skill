@@ -1,0 +1,268 @@
+
+6. Validation
+This section presents four sets of experiments to validate the
+various features of the proposed framework. These validation
+experiments should provide useful pointers for the application
+of the proposed method in real-world scenarios (the blue part
+in Fig. 2). Videos are attached as multimedia and can be found
+at https://youtu.be/Of2O3mHfM94. MPC and GP parameters used
+for each experiment can be found at the repository https://gitlab.
+cc-asp.fraunhofer.de/hanikevi/gp-mpc-impedance-control.
+6.1. Contact uncertainty and stiffness
+We first used a contact task to validate safe contact with
+the environment. In particular, we examined the effects of force
+chance constraint and well-damped constraint as contact vari-
+ance or stiffness increases. The robot was taught a task moving
+from free space into contact, which resulted in GP models as seen
+in Section 5.4. The contact location could be varied by adding
+blocks (Fig. 6(b)), and the environment made stiff by locking
+out a compliant element (Fig. 6(c)). For each contact condition
+– soft, high variance, and stiff – the corresponding model from
+Section 5.4 was used, and only the MPC parameters relating
+to the chance constraint (f
+= 12, ϵ = 0.5, chosen by hand
+tuning) and well-damped constraint (ξ = 1.2) are changed. The
+low impedance test condition kept the minimum mass 5 Kg and
+damping 500 Ns/m.
+The force trajectories during contact are shown in Fig. 7,
+averaged over three trials, where variance is indicated by the
+Fig. 6. Mean and covariance of GP models for various contact situations where contact occurs on the right side at −0.34 m, real data in dots and corresponding
+model in matching color. Learning from human-guided contact (a) introduces acceptable error in contact location and stiffness, (b) variation in contact location
+induces higher variance GP models, and (c) the hinge function can represent a range of environment stiffnesses.
+8
+
+=== PDF PAGE 9 ===
+K. Haninger, C. Hegeler and L. Peternel
+Robotics and Autonomous Systems 165 (2023) 104431
+Table 2
+Objectives and constraints of the MPC framework, with definition, validation, and average MPC loop rate as evaluated by playing
+back the data recorded from the rail assembly problem.
+Feature
+Functionality
+Defined
+Experiment
+Rate (Hz)
+Baseline
+–
+26.2
+Human
+Discrete modes
+Human goal estimation
+Dual peg-in-hole Section 6.1
+10.6
+Human joint torque
+Human ergonomics
+(11)
+Polishing Section 6.3
+16.6
+Model variance
+Repeatable task DOF
+(1)
+Rail Section 6.2
+24.2
+Task
+Constraint uncertainty
+(1)
+Contact Section 6.1
+Disturbance reject
+Task performance
+(16)
+Polishing Section 6.3
+14.6
+Well-damped
+Contact stability
+(20)
+contact Section 6.1
+22.2
+Chance constraint
+Safety
+(18)
+Contact Section 6.1
+13.0
+Fig. 7. Contact forces under contact conditions of soft (top, 45 N/mm), higher
+variance (middle, ±1 cm) and stiff (bottom, 126 N/mm). The two contact con-
+straints are compared, chance constraint (18) and well-damped (20). When the
+contact location has higher variance, the chance constraint is more conservative
+(middle). The well-damped constraint stabilizes contact with the high-stiffness
+environment by increasing damping (bottom), but does not interfere with the
+low-stiffness contact where increased damping is not needed (top).
+shaded area. In the soft contact condition, the difference is small
+as the constraints were not violated. As the variance in the
+environment increased, the low impedance MPC had a higher
+contact force, but both constraints reduced this peak force. The
+chance constraint had more oscillation, but the well-damped
+constraint was smoother. As the stiffness of the environment
+increased, the low impepdance MPC had a higher peak contact
+force, and had unstable contact (i.e., lost contact due to oscilla-
+tion). The well-damped constraint had more stable contact with
+fewer oscillations, compared to the chance-constrained MPC.
+In the supplementary video, it can be seen that these con-
+straints also affected the behavior approaching contact. Once the
+chance constraint was activated, the robot pulled back from the
+contact approach. This was typically accompanied by infeasible
+optimization problems (i.e., no solution meeting constraints could
+be found). This problem was empirically more pronounced when
+using a GP with a hinge function, thus the poor conditioning of
+stiff contact was identified as a contributing cause. Alternatively,
+the well-damped constraint paused to allow the damping to
+increase before making contact. Also, the well-damped constraint
+was found empirically to have lower computational cost, with
+an average MPC rate of 22 compared with 13 for the chance
+constraint (Table 2).
+Fig. 8. Rail assembly and polishing tasks, where the DOF which the human
+should determine are shown in green.
+Fig. 9. Impedance values in the rail assembly task, showing principle axes of
+damping and mass in task space along three trajectories. The DOF with task
+variation (green arrow) has consistently lower damping values, allowing easier
+human manipulation along this axis.
+6.2. Rail assembly
+Here we present a rail assembly task, where the location of the
+switch along the rail may vary according to factors not known to
+the robot, such as existing parts. However, the rail mounting itself
+is repeatable. This task was taught in three demonstrations from
+various initial conditions, with varying goal locations along the
+rail. The desired behavior is that this division of repeatable task
+DOF and variation can be automatically extracted from data, such
+that the robot allows the human to more easily manipulate this
+DOF, i.e., has a lower impedance in the DOF that varies.
+9
+
+=== PDF PAGE 10 ===
+K. Haninger, C. Hegeler and L. Peternel
+Robotics and Autonomous Systems 165 (2023) 104431
+Fig. 10. Impedance values in the polishing task, showing that (b) frequency disturbance increases the mass across from the path, and (c) the human joint torque
+cost reduces impedance when farther from human, where more joint torque would be required. In (d) impedance over time is shown, where dotted is y-axis, solid
+x. The transition at 31 seconds corresponds to the corner in the trajectory.
+Table 3
+RMS velocity below and above 15 Hz, approximating the intentional motion
+and vibration, respectively. The high impedance and disturbance term suppress
+high-frequency vibration, but the high impedance results in a slow system.
+MPC type
+High imp.
+Baseline
+Dist.
+Dist. + Jt.
+High-freq RMS
+5.4e−6
+7.3e−6
+6.5e−6
+7.6e−6
+Low-freq RMS
+0.8e−4
+4.2e−4
+4.2e−4
+4.1e−4
+The results can be seen in Fig. 9, which shows the linear
+impedance parameters of mass and damping over space in three
+validation experiments. It can be seen that the impedance initial-
+ized at low values, but as the rail was approached, the impedance
+in the repeatable DOF was increased substantially, while kept low
+in the DOF which varied. The supplementary video shows that
+this results in a human easily intervening to adjust position along
+the rail. The task could also be achieved autonomously after the
+demonstrations when a cost was added to keep a positive force
+reference in the approach direction ∥15 −f r
+2∥.
+6.3. Polishing
+We also examined a polishing task where the human had
+to guide a robot-supported polishing spindle along a path. In
+this case, the human was determining speed along the path,
+while polishing vibration should not affect the robot’s trajectory.
+To balance the rejection of polishing force disturbance against
+the need for the human to easily manipulate the robot, a force
+disturbance cost was added to the MPC problem. An ergonomic
+cost is also added, based on the assumed human arm geometry,
+and tested. The supplementary video shows polishing on a flat
+surface, corresponding to Fig. 8(b), and a round object to show
+the ability to handle orientation.
+As seen in Fig. 10, the different cost function terms affected
+the rendered impedance along the polishing path. When the
+frequency-domain disturbance was added, the directionality of
+the impedance was significantly affected, resulting in a higher
+impedance cross to the direction of motion, reducing oscillation
+cross from the direction of motion. This resulted in a reduction
+of high-frequency velocity, as seen in Fig. 11 and Table 3. Adding
+Fig. 11. Velocity realized in polishing experiments, colors match coordinate
+system in Fig. 8(b). The standard cost function is compared with adding
+disturbance cost. It can be seen that the disturbance result decreases the
+high-frequency (> 10 Hz) velocity of the robot.
+a penalty on human joint torques reduced the impedance when
+farther from the human, as an equivalent force at a greater
+distance requires more shoulder joint torques due to poor force
+manipulability. However, the human joint cost did not improve
+the vibration suppression as significantly as the disturbance cost
+as seen in Table 3.
+6.4. Double peg-in-hole
+This task involved multiple possible goals from the human,
+with the two goals indicated in Fig. 12(a). While the human
+objective was not known in advance, the belief was updated
+10
+
+=== PDF PAGE 11 ===
+K. Haninger, C. Hegeler and L. Peternel
+Robotics and Autonomous Systems 165 (2023) 104431
+Fig. 12. Dual peg-in-hole task.
+online as seen in Fig. 12(b). This update in the belief resulted
+in different force trajectories, as seen in Fig. 12(c). This allowed
+the planned robot trajectory to respond online to changes in the
+human intent, providing 6-DOF assistance to the human.
+7. Conclusion
+This paper presented an MPC framework for impedance con-
+trol in contact with humans and the environment. The use of
+Gaussian Processes to model external force allows explicit consid-
+eration of variability in demonstrations (rail assembly), confidence
+in the skill (higher covariance outside demonstrations), and un-
+certain environment constraints (Fig. 6(b)). By using a GP model
+per human goal, a discrete goal can be estimated online to han-
+dle uncertainty in human goal. This approach can also consider
+frequency-domain disturbance models for external perturbations.
+By using stochastic trajectories, the impedance parameters can
+be directly optimized. Furthermore, it is empirically found that
+trajectory covariance in the cost function is helpful for admittance
+parameters to converge.
+While flexible, the approach has some limitations, many aris-
+ing from contact. Learning contact forces from human-led demon-
+strations is limited as human forces are not distinguished from
+the environment—autonomous data collection is also needed.
+While the hinge function in GPs allows better modeling of stiff
+contact, the integration over these stiff contact models requires a
+small step size, even with implicit integrators. Without suitable
+integrator parameters, the contact may be lost in the future
+trajectory and constraints such as chance or well-damped lose
+effectiveness. These inequality constraints are effectively solved
+in an interior-point method, but care must be taken to keep the
+problem feasible, e.g., allowing fast changes in damping to react
+to fast changes in projected environment stiffness.
+Further limitations arise from the GP models, which cannot
+model certain types of uncertainty—this includes variation in
+noise over the state space,
+variation in human behavior due
+to changes in the robot policy, or correlations between DOF in
+the force signals. Variation in demonstrations is only captured
+through optimization of the hyperparameters, which can only
+affect the GP covariance per DOF, not locally. Heteroscedastic GPs,
+or fitting non-diagonal elements can address these issues, but
+computationally-efficient methods are needed. Optimization of
+the GP parameters needs strong regularization, especially to keep
+comparable between DOF or different GP models. Additionally,
+GPs as implemented here cannot capture frequency-domain in-
+formation, so adapting to suppress vibration required a separate
+model.
+Declaration of competing interest
+The authors declare the following financial interests/personal
+relationships which may be considered as potential competing
+interests: Kevin Haninger reports financial support was provided
+by European Research Council.
+Data availability
+Code and data in Gitlab link.
+Acknowledgments
+This project has received funding from the European Union’s
+Horizon 2020 research and innovation programme under grant
+agreement
+Nos
+820689–SHERLOCK
+and
+101058521–
+CONVERGING.
+Appendix A. Supplementary data
+Supplementary material rela
