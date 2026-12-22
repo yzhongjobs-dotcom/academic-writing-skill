@@ -27,30 +27,27 @@ a compact internal source-to-prose map, not a checklist answered from memory:
   original facts show it is wrong. Preserve category-defining modifiers when
   shortening or translating; a familiar broader name is not automatically an
   equivalent name.
-- In the other direction, map the selected contributions from the original
-  facts into the paragraph. For each retained key design, identify the task
-  need, enabling action or information, and supported effect. Check the adjacent
-  sentences for the relation needed to explain that effect, including its
-  input/output handoff or the object of an estimation or compensation action
-  when applicable. An implementation convenience alone may not explain the
-  design's purpose. This map selects necessary relations, not every source detail.
+- In the other direction, start from the core claim and ask what a reader needs
+  in order to accept it: the difficulty, the design with the information or
+  action behind its effect, and the decisive evidence. Confirm that each is in
+  the paragraph and linked to its neighbours. Then ask of each remaining
+  sentence what the reader would lose without it; content whose loss changes
+  nothing about the claim returns to the Method or the results.
 - Attach a model assumption or guarantee condition to the assertion it limits.
   An author note cannot supply a condition necessary for a reader of the abstract
   to interpret that assertion. Keep implementation requirements distinct from
   proof assumptions; do not expand either into a proof inventory.
-- For each verification item, record the contribution it supports and what
-  would become unsupported or materially different if that item were removed.
-  Combine or remove items with the same support function, including a summary
-  followed by the same result unpacked as settings or curve directions. Retain
-  a separate finding when it supplies independent necessary evidence or a
-  consequential boundary. Preserve the source-specific scope when combining.
+- Give the verification as the finding that supports the core claim. Findings
+  with the same support function become one statement; a separate one remains
+  when it supports a different part of the claim or sets its boundary. Preserve
+  the source-specific scope when combining.
 
 Repair determinate mismatches and missing necessary relations using the selected
 references' actual consecutive sentences and ordinary English. Then compare the
 repaired phrases and their local context with the source-to-prose map and run
-the shared expression check. Follow the author's length requirement; otherwise
-use the selected abstracts' information load to trim excess. Preserve mature
-wording and reasonable variants. Report only genuinely unresolved scientific
+the shared expression check. Follow the author's or the journal's length
+requirement, otherwise 150–200 words. Preserve mature wording and reasonable
+variants. Report only genuinely unresolved scientific
 questions outside the abstract; do not defer a source-resolvable error to
 manual revision. The map is internal unless an execution record or the author
 requests it.

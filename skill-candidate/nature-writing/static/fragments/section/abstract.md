@@ -1,107 +1,77 @@
 # Section: Abstract (writing)
 
-The abstract is the manuscript's shortest evidence chain, not a compressed
-Introduction. A working abstract may be drafted early from supported author
-content; align the final abstract with actual results, guarantees, and boundaries.
+Many readers see only the abstract. It gives them what they need to accept the
+work: which problem it solves, why the core design or finding solves it, and
+what shows that it does. Everything else belongs to the later sections. A
+working abstract may be drafted early from supported author content; align the
+final abstract with the actual results, guarantees and boundaries.
 
-For robotics-centred abstracts, use the conditionally loaded shared
-`robotics-writing-examples.md` common instructions and abstract selection/use
-guidance during generation and expression checks: start with A06 as the default
-language anchor, then choose matching main passages from A07/A02/A04/A05 and local
-supplements as needed. Method, construction, criterion, comparison,
-and system contributions need not adopt a discovery-first funnel. A supported
-method-first opening is valid; neither the fact-pack order nor a gap-before-method
-pattern determines the abstract order. For a method contribution opening,
-use the selected main reference's actual form: `This paper proposes …` (A06),
-`This article presents …` (A07), or a matching paper/article construction from
-the other approved main abstracts. Adapt the method, object, task, and
-conditions; do not independently switch the opening to `We …`. Apply the
-common expression core to name each subsequent scientific object directly.
+## Deciding the content
 
-## Discovery-centred option
+Write one sentence, for yourself, that states the core claim. Then choose what
+the reader needs in order to understand and accept it: the difficulty that makes
+the design necessary, the design with the information or action that makes it
+effective, and the strongest evidence. Distinguish the proposed design from the
+established tools it uses. A supporting part is named by its role; a detail that
+is accurate but does not change whether the reader accepts the claim stays in
+the Method or the results.
 
-`precise problem / gap -> answer-enabling design -> main discovery -> decisive support / boundary -> implication`
+Read the chosen content as a chain: each sentence takes up the object or the
+question left by the one before it, so that the design arrives as the answer to
+the difficulty. When a link is missing, state it in the sentence where it
+belongs.
 
-Choose and combine moves according to the author's scientific content and
-the selected references' actual realizations. This sequence is an option for
-a discovery-centred argument.
-
-## Illustrative paragraph movement
-
-1. State the problem and exact unresolved question with minimal background.
-2. Explain only the design logic needed to see how the question is answered.
-3. Present the central finding or technical contribution.
-4. Give decisive supporting findings and their necessary conditions.
-5. Draw a supported implication if it adds information.
-
-## Pattern variants for technical / method-heavy papers
-
-For ML, CV, materials, or method-heavy manuscripts, select or combine suitable
-moves from `references/abstract.md`:
-
-- `challenge -> contribution`
-- `challenge -> insight -> contribution`
-- `multiple contributions`
-
-Open `references/abstract.md` for templates and examples.
-
-## Contribution and reference adaptation
-
-Establish the author-supported contributions, distinguishing the proposed
-designs from the established tools they use. Make the task need and the reason
-for key design choices clear in the contribution sentence group. Connect each
-retained design to the problem it addresses and the action or information that
-provides its effect. Select an information source, compensated uncertainty,
-output handoff or another enabling relation when it explains that choice or
-effect; omit internal calculations that do not. A technical name suffices when
-these relationships are already clear.
-
-Choose the main reference by these scientific relationships. Adapt its
-whole-paragraph content choices and consecutive sentence logic, replacing
-objects, designs, purposes, effects, conditions and evidence with author facts.
-Use its actual mature syntax and wording directly where applicable. Fit better
-local realizations from other references into the same argument. Establish
-this correspondence while composing, rather than choosing an independent
-outline and adding a few borrowed phrases afterwards.
-
-Judge consecutive sentences together: is the design's role clear, does its
-information or action explain the advantage, and does its output lead to the
-next object? Restore a missing contribution relation before shortening;
-remove accurate details that do not serve it or delimit the claim. These are
-content decisions, not a requirement for every paper to have every relation,
-or for every contribution to fit one sentence. Preserve necessary object
-identity and scientific scope.
+Aim for 150–200 words unless the journal sets a limit. Length comes from the
+choice of content, so a draft that runs over is shortened by taking out the
+content its claim does not need.
 
 If the user asks to discuss the abstract first, give a short Chinese main line
 with the intended emphasis and major inclusions and omissions. For a direct
 drafting or polishing request, make the same decisions internally and proceed
 without a confirmation stage.
 
-## Verification expression
+## Robotics-centred abstracts
 
-Use `Numerical simulation results demonstrate …` (A07) as the default
-realization for supported numerical findings and `Experimental studies are also carried out to …` (A04) for an actual experimental study purpose. Read
-their English and selection notes from the loaded example reference. Adapt
-the evidence object, action strength and complement to author science; use
-another approved main-reference realization when it better fits the evidence
-and established style. A study purpose is not a demonstrated result.
+Settle the logic with LS02 in the shared `robotics-logic-skeletons.md`, then
+write with the actual English selected through `robotics-writing-examples.md`:
+A06 is the default language anchor, with matching main passages from
+A07/A02/A04/A05 and local supplements as needed. Choose the main reference by
+the scientific relationships, adapt its content choices and consecutive
+sentence logic while composing, and use its mature syntax and wording directly
+where they fit, with all scientific content replaced by the author's.
 
-Select the strongest evidence sufficient to establish the core contribution's
-claimed effect and scope. Keep an additional result when omitting it would
-leave a necessary claim unsupported or change its interpretation or boundary.
-A supported capability, comparison or task-dependent effect can be specific
-without itemizing settings or curves. Report a shared conclusion jointly when
-sources support it; keep source-specific findings and conditions where they
-affect that conclusion. Include numbers and platforms when they make the
-selected evidence assessable or delimit the claim; omit an unneeded
-experimental branch together with its details. Do not turn an observed trend
-into an unconditional claim.
+Method-first and problem-first openings are both available. For a method
+contribution, open with the reference's actual form, `This paper proposes …`
+(A06) or `This article presents …` (A07), adapted to the author's method,
+object, task and conditions. Name each later scientific object directly.
 
-Match theoretical guarantees to their model, object, strength and necessary
-conditions. Retain a condition that defines a contribution or limits its
-guarantee; omit proof detail that does neither. Preserve the distinction between
-theory, simulation and experiment, and the scope of each source when combining
-their conclusions. Do not invent results or close with generic validity.
+## Discovery-centred and technical abstracts in other fields
+
+For a discovery-centred argument, a suitable order is
+`precise problem / gap -> answer-enabling design -> main discovery -> decisive support / boundary -> implication`.
+For ML, CV, materials or method-heavy manuscripts, `references/abstract.md`
+gives templates and examples for `challenge -> contribution`,
+`challenge -> insight -> contribution` and `multiple contributions`. These are
+options; the author's content decides.
+
+## Evidence and guarantees
+
+State the finding that supports the core claim, with the platform or task that
+delimits it. Results that support the same claim are given as one conclusion;
+a second finding is added when it supports a different part of the claim or
+changes its boundary. A number is given when it is itself the main claim or the
+reader cannot judge the finding without it.
+
+`Numerical simulation results demonstrate …` (A07) is the default realization
+for supported numerical findings, and `Experimental studies are also carried out
+to …` (A04) for the purpose of an actual experimental study; a study purpose is
+not a demonstrated result. Another approved main-reference realization may fit
+the evidence and established style better.
+
+Name a theoretical guarantee by its type and object, with the condition that
+defines the contribution or without which the statement would mislead. Keep
+theory, simulation and experiment distinct when combining their conclusions, and
+keep an observed trend an observation.
 
 ## Delivery check
 

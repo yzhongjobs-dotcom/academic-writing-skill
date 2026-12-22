@@ -65,35 +65,55 @@ Remark, appendix, or nowhere).
 
 ## LS02｜Abstract
 
-**Common logic (all 20).** The abstract stays at the level of what each part
-is and what it does: no equations, no gains, no numbers from the method. It
-follows the order in which the method runs or the order of the Method
-sections (R13, G07, L03, P05, P17), so the abstract is a compressed walk
-through the algorithm, not a list of advantages.
+**The question it answers.** Many readers see only the abstract. It gives
+them what they need to accept the work: which problem it solves, why the core
+design solves it, and what shows that it does. How each step is carried out is
+the Method's question.
 
 **What it carries, in order:**
-1. The task or problem, often together with the method's name in the first
-   sentence (G02, G04, G05, G08, G09, G10, Fuzzy2023, L03). A separate
-   background sentence and a separate gap sentence are optional: 10/20 have
-   neither (G02, G04, G05, G08, G09, G10, L03, P05, P17, Fuzzy2023).
-2. Each component with the one difficulty it handles or the one role it
-   plays (P03, G06, G05, G07, P17). When several difficulties are listed
-   first, each later component sentence answers one of them (G06 s1–s5, P03).
-3. At most one mechanism sentence, for the core construct only, saying why it
-   works at the level of what information it uses (P05 "an integration of the
-   historic data of NN regression", p.1; G10 s3).
-4. One comparison, when the paper has one, made with a class of methods and on
-   principle — an assumption or a requirement removed — not with a named paper
-   and not with numbers (G02 "does not require repeating the interaction with
-   the environment in time", p.1; G01 IE versus PE; T02 versus learning that
-   relies on sample completeness; G08 versus fixed speed per iteration). When
-   one sentence covers several classes, the stated difference holds for each.
-5. One guarantee sentence naming the type of result and the tool, not its
-   conditions (G07, G08, G05, Fuzzy2023); papers whose theory is borrowed or
-   absent leave it out (G04, P03, P17).
-6. One validation sentence naming the platform or task. The strength word
-   matches the evidence: "validity" or "effectiveness" for simulation only
-   (P05, G06), a comparison only when a comparison was run (G05 names ANIC).
+1. **The task and what makes it hard.** Often one sentence that also names the
+   method (G02, G04, G05, G08, G09, G10, Fuzzy2023, L03). When the core design
+   only makes sense once a limit of existing methods is known, one or two
+   sentences state that limit as a mechanism, so that the design reads as its
+   answer (G01, R13, K16).
+2. **The core design and why it works.** The construct is named with its role,
+   and one sentence says what information or property makes it effective (P05
+   "an integration of the historic data of NN regression", p.1; G08; G10 s3).
+   This is where the space goes.
+3. **The supporting parts, by role.** Each gets a sentence or a clause saying
+   what it does for the method (P03, G05, G06, P17); a borrowed tool that the
+   argument does not turn on is left to the Method. Parts appear in the order
+   in which one makes the next necessary, usually the order of the Method
+   sections.
+4. **The guarantee.** One sentence or clause with the type of result (G05, G07,
+   G08, Fuzzy2023), and the condition only when relaxing it is the contribution
+   (G01, interval instead of persistent excitation). Papers whose theory is
+   borrowed or absent leave it out (G04, P03, P17).
+5. **The evidence.** One sentence with the platform or task and the one finding
+   that supports the core claim. The strength word matches the evidence:
+   "validity" or "effectiveness" for simulation only (P05, G06), a comparison
+   when one was run (G05 names ANIC; G03).
+
+A comparison with existing work is made with a class of methods and on
+principle, as an assumption or requirement removed (G02 "does not require
+repeating the interaction with the environment in time", p.1; G08). When one
+sentence covers several classes, the stated difference holds for each.
+
+**Level.** Each part is told by what it is and what it achieves. An algorithm
+is given by the difficulty that calls for it, what it updates and to what end
+(P05 "to deal with the inevitable dynamic uncertainties"; G02 "a learning law is
+proposed to update the robot's reference trajectory so that a desired
+interaction force is achieved", p.1), with the computation in each step left to
+the Method. Equations, gains, derivations and parameter settings belong to the
+later sections. Results are stated as findings; none of the 18 abstracts gives an
+error figure, so a number is used when it is itself the main claim.
+
+**Length.** 150–200 words, or the journal's limit. The 18 abstracts whose text
+was counted (all but C01 and T02) run from 91 to 187 words in 4 to 9 sentences, and 16 of them give the evidence one
+sentence. A longer draft usually describes a step, a borrowed tool or a second
+result that the reader does not need in order to accept the core claim; find
+that content and take it out whole, so that the remaining sentences keep their
+links.
 
 **Variant.** A paper whose contribution is a condition or an analysis spends
 most of the abstract on the problem chain and gives the method in one sentence

@@ -1,0 +1,36 @@
+diff -r /d/pip_env/temp/claude/s/235337351838/scratchpad/skill_base/nature-shared/core/robotics-contribution-examples.md /d/pip_env/temp/claude/s/235337351838/scratchpad/skill_new/nature-shared/core/robotics-contribution-examples.md
+177,178c177,179
+< **What transfers.** The contrast clause holds only the closest work's
+< principle. The paper's design is the subject of the main clause,
+---
+> **What transfers.** The contrast clause states the closest work's principle,
+> at the feature this design changes, so that the effect sentence can answer it
+> (LS03). The paper's design is the subject of the main clause,
+diff -r /d/pip_env/temp/claude/s/235337351838/scratchpad/skill_base/nature-shared/core/robotics-logic-skeletons.md /d/pip_env/temp/claude/s/235337351838/scratchpad/skill_new/nature-shared/core/robotics-logic-skeletons.md
+117,125c117,132
+< - **Against whom, on principle**: what the closest methods assume, require or
+<   cannot handle, and what this design removes or adds (G08 "Unlike
+<   time-dependent trajectory IL methods [22], [23]", p.2; P05 tracking-error
+<   versus weight convergence; Fuzzy2023 "the assumption that the weight
+<   estimation is bounded … can be relaxed", p.2). A borrowed tool is
+<   "introduced" or "employed"; the novelty is placed on how it is used (P05
+<   contribution 3, P03 BLF, C01 energy tank, G10 Remark 2). The difference is
+<   stated against the closest work, so a property that the borrowed tool already
+<   has is credited to the tool.
+---
+> - **Against whom, on principle, and what changes**: the contrast names the
+>   feature of the closest methods that this design changes (what they assume,
+>   require, or lose by the way they work), and the effect says what becomes of
+>   that same feature. Fuzzy2023 names the assumed boundedness of the weight
+>   estimates and says it "can be relaxed" (p.2); P05 item 3 does the same with
+>   the PE requirement; G08 names the reliance on force sensing devices and then
+>   estimates the force without them (p.2); T02 names control that relies only on
+>   inputs and outputs and says the resulting overfitting is avoided (p.2). When
+>   the preceding paragraph has just explained why the feature is a limit, naming
+>   it is enough (C01). An effect that the compared methods also achieve does not
+>   distinguish the design; the one that answers the contrast takes its place.
+> - **Where the novelty sits when tools are borrowed**: the sentence is led by
+>   what the design achieves for this problem, and the source of the tool follows
+>   in a subordinate phrase. The tool is "introduced" or "employed", the novelty
+>   is placed on how it is used (P05 contribution 3, P03 BLF, C01 energy tank,
+>   G10 Remark 2), and a property the tool already has is credited to the tool.
