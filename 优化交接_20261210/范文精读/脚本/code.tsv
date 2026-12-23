@@ -1,0 +1,60 @@
+A_DMPs-Based|P|B L L M D D P P E|K|simultaneously encode the movement trajectories and the stiffness profiles|C|设计|stiffness generalization and movement generalization can be efficiently realized
+Adaptive_Neural_Network_Control_of_AUV|M|M B D T D G E|R|introduced to evaluate the long-time performance|N||
+Adaptive_Parameter_Est|P|L M K D D G E|K|the information of parameter estimation error was properly integrated|L|设计|relax the requirement of persistent excitation condition
+Admittance-Based_Adaptive_Coop|M|M D T T X E|P|a switching function is presented to guarantee the global stability|S|设计|Different from the conventional NN approximation method
+Admittance-Based_Controller|M|M D D P T P G E|P|complies with the human operation and avoids collision|N||
+An_HQP|P|B M D D D P E|P|so that the physical constraints and obstacle avoidance constraints are satisfied|N||
+Asymmetric_Bimanual|P|B D D D D E|K|motion intention extracted from the measurement of the subject|N||
+Composite-Learning-Based|M|M X D D T K D G E|K|an integration of the historic data of NN regression|D|第二句|Different from the traditional symmetric bimanual robot control
+Explicit-Implicit|P|B M D D D D D E R|K|uses an explicit model to infer subgoals and an implicit model|R|证据|promising performance compared to other baseline methods
+Extended_State|M|M B D D G E|R|to estimate the unknown external disturbances|R|证据|performs better than a conventional
+Finite-Time_Conv|P|B M D D P E|P|converge to small neighborhoods around their ideal values in a finite time|L|设计|relax the conventional persistent excitation condition
+Fixed-Time_Fuzzy|M|M D D E|P|such that the tracking errors will not violate the prescribed output constraints|N||
+Fixed-Time_Neural|P|B M D D X E|P|can be extended to global stability|S|设计|the semiglobal stability of the conventional NN control systems can be extended
+Force-Dependent|P|B L L M K E R R|K|are defined as functions of force and force rate|L|证据|ensures stability without compromising the desired impedance characteristics
+Force_Impedance|P|B M K G E R|K|reference trajectory is adapted to limit the interaction force|R|证据|outperform conventional controllers in contact tooling
+Force_Observer|M|M D D X T G E|P|the interacting force can be maintained at a desired level|L|设计|the proposed method can remove this limitation
+Haptic_Ident|M|M T D D E|P|exact matching with the reference model can be achieved after the initial iteration|N||
+Human-Like|M|M K X E R|K|by adapting feedforward force and impedance|C|设计|can deal with unstable situations
+Human-Robot_Interactive|M|M D D K E|K|iteratively estimate the polishing stiffness and incorporate it into the path updating law|L|设计|faster error convergence compared with traditional
+Impedance_Learning_for_Human|P|B M D P P E|P|attenuate disturbances by learning appropriate robot impedance|R|证据|superior to previous velocity-based impedance adaptation
+Impedance_Learning_for_Robots|M|M D D T P E|P|a defined cost function is minimized|N||
+Impedance_and_Trajectory|M|M T P E|R|used to compensate for contacting with the environment|N||
+Learning_Stable|P|B L L M D K P E|K|used to encode the variable stiffness behaviors|S|设计|maintain stability and control performance simultaneously
+Learning_a_Flexible|P|B L M D D P P E|K|learning a stability certificate, represented by a neural energy function|S|设计|This article solves the issue by
+Learning_compliant|M|M T D D K P E|K|derived from a computational model of the biomimetic control strategy|R|证据|more reliable performances than
+Neural_Control_of_Bimanual|P|B L B D T D E|P|extend the semiglobal stability achieved by conventional neural control to global stability|S|设计|extend the semiglobal stability achieved by conventional neural control
+Neural_Control_of_Robot|M|M X D D T E|P|to handle the output error constraints|L|设计|remove the feasibility condition that most BLF-based controllers should meet
+Neural_Learning|P|B M D P D G E|P|reduces the computational complexity of the entire process|N||
+Physical_Human|M|M D D D D G E|R|to deal with the uncertain robotic dynamics|N||
+Physics-Informed_Deep|P|B L M D K E R R R R O|K|integrates physical knowledge as a soft constraint|R|证据|faster inference speed
+Robot_Learning_System|M|M T T D P D T E|P|more features of the skill can be extracted from multiple demonstrations|N||
+Robot_Skill|P|B L D D E|P|align the multiple trial paths|L|设计|In order to overcome such deficiencies
+Robust_Admittance|M|M B D D E|P|to minimize the cost function and achieve the optimal interaction performance|N||
+Spatial_Iterative_Learning_Control_for_Robotic|M|M B D X E|P|so that a desired interaction force is achieved|L|设计|does not require repeating the interaction with the environment in time
+Spatial_Iterative_Learning_Control_for_Robots|M|M D T G E|P|to maintain a desired interaction force|N||
+Stability_Criterion|P|B B L M D O K P O|K|finding maximum and minimum allowable thruster forces and comparing them|C|设计|cannot be applied to
+Teleoperation|M|M B B D D G E R|R|to simultaneously compensate for the effects|R|证据|superior performance over the conventional methods
+A_Unified_Framework_of_Hybrid|P|B B L M K E|K|projecting the force into the redundant space of the visual task|L|设计|Any geometric knowledge of contact surfaces is not required
+A_task-param|M|M K P E|K|extracting an attractor path whose variations depend on the relevance of the frame|N||
+Adaptive_Fuzzy_Neural|M|M D P D T G E|R|used to address the effect of state constraints|L|设计|no need to get the prior knowledge
+Adaptive_Lyapunov|P|B B L M B B G P|P|yields asymptotic regulation of the mass and robot links|C|设计|one controller is responsible for achieving the control objective
+An_Optimal_Variable|M|M D P D D D E|K|transform the design problem to a constrained convex optimization problem|L|设计|without using the ground-truth information
+Composite_Learning_Variable|P|B L M D D G E|P|target impedance models can be achieved under interval excitation|L|设计|much weaker than persistent excitation
+Diffusion-Based|P|B L M D D K R R O|K|reconstructs simulated Zero-Force Trajectories|R|证据|100% success in multi-geometry peg-in-hole insertion
+Event-Triggered|M|M T T G E|P|significantly reduce the computational burden and the communication cost|R|证据|achieve better efficiency
+Fuzzy_Control_System|M|M D D G D E|R|merging the benefits of fuzzy control and iterative learning control|N||
+GeoDEx|P|B B L L M E R|K|using geometric primitives such as plane, cone and ellipsoid|R|证据|14x speed-up
+IL-SOGP|P|B B M E|K|removing similar data points from previous iterations|R|证据|accelerates iterative convergence compared to
+Iterative_learning_control_for_whole|M|M D D E|R|to follow the desired trajectory|N||
+Iterative_learning_of_variable|M|M D D E|P|to minimize a task-oriented cost function|N||
+Kinesthetic|P|B B M T D D E|R|utilized to statistically encode|N||
+Learning_Variable_Impedance_Control_for_Aerial|P|B B L M K D E P K R|K|combines datadriven and model-based control methods|R|证据|cannot be achieved using fine-tuned state of the art
+Learning_the_sense|P|B L M D D P|K|entirely from the simulation data|C|设计|directly transferable across multiple tactile sensors without further training
+Modern_Compliant|P|B M D R E R|R|to reveal their technical natures|R|证据|have significant advantages for tracking control
+Neural_Adaptive_Adm|P|B L M D D D T E|P|ensuring unified regulation of transient and steady-state|N||
+Reactive Diffusion|P|B L L M D K R O O|K|a slow latent diffusion policy for predicting high-level action chunks|R|证据|significantly improves performance compared to
+Reinforcement_Learning-Based|P|B L M T E R|R|utilized to tune stiffness parameters|R|证据|performs better than the fixed admittance control
+Residual_Reinf|P|B L L B M K E|K|decomposing them into a part that is solved efficiently by conventional|N||
+Stability_Considerations|P|B B B L E M E|K|relates the stiffness, and also the time derivative of the stiffness to the damping|L|设计|state-independent stability constraint
+Variable-Parameter|P|B M D D D D E R|P|dynamically adjust impedance parameters|L|证据|manual adjustment of impedance parameters is unnecessary
