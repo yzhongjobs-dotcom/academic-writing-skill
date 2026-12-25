@@ -15,7 +15,7 @@ the papers that use it and the condition under which it is the better choice.
 A pattern seen in one paper only is not a pattern. The study read the
 Abstract, contributions and whole Method of 20 papers: P03, P05, P17, T02,
 R13, L03, C01, K16, Fuzzy2023 (confirmed exemplars) and G01–G11 (sources at
-the end). Each paper's full logic skeleton, with page-verified quotes, is in
+the end); LS02 rests on a wider reading of 60 abstracts. Each paper's full logic skeleton, with page-verified quotes, is in
 `../../../优化交接_20261210/逻辑骨架/<code>_*.md`. PDF pages count from the
 first page of the file.
 
@@ -65,55 +65,111 @@ Remark, appendix, or nowhere).
 
 ## LS02｜Abstract
 
-**The question it answers.** Many readers see only the abstract. It gives
-them what they need to accept the work: which problem it solves, why the core
-design solves it, and what shows that it does. How each step is carried out is
-the Method's question.
+The proposed method is the subject of the abstract. The reader learns what is
+proposed, why it is needed, which idea makes it work, what property or ability it
+therefore has, and what shows this. A good abstract lets an expert say "it achieves this by
+that" after one reading, and makes the expert want to see how.
 
-**What it carries, in order:**
-1. **The task and what makes it hard.** Often one sentence that also names the
-   method (G02, G04, G05, G08, G09, G10, Fuzzy2023, L03). When the core design
-   only makes sense once a limit of existing methods is known, one or two
-   sentences state that limit as a mechanism, so that the design reads as its
-   answer (G01, R13, K16).
-2. **The core design and why it works.** The construct is named with its role,
-   and one sentence says what information or property makes it effective (P05
-   "an integration of the historic data of NN regression", p.1; G08; G10 s3).
-   This is where the space goes.
-3. **The supporting parts, by role.** Each gets a sentence or a clause saying
-   what it does for the method (P03, G05, G06, P17); a borrowed tool that the
-   argument does not turn on is left to the Method. Parts appear in the order
-   in which one makes the next necessary, usually the order of the Method
-   sections.
-4. **The guarantee.** One sentence or clause with the type of result (G05, G07,
-   G08, Fuzzy2023), and the condition only when relaxing it is the contribution
-   (G01, interval instead of persistent excitation). Papers whose theory is
-   borrowed or absent leave it out (G04, P03, P17).
-5. **The evidence.** One sentence with the platform or task and the one finding
-   that supports the core claim. The strength word matches the evidence:
-   "validity" or "effectiveness" for simulation only (P05, G06), a comparison
-   when one was run (G05 names ANIC; G03).
+This pattern comes from a sentence-by-sentence reading of 60 abstracts: 37
+co-authored by Yiming Jiang, Chenguang Yang or Yanan Li, and 23 by others. The
+record and the counts are in `../../../优化交接_20261210/范文精读/摘要/`.
 
-A comparison with existing work is made with a class of methods and on
-principle, as an assumption or requirement removed (G02 "does not require
-repeating the interaction with the environment in time", p.1; G08). When one
-sentence covers several classes, the stated difference holds for each.
+**Parts, in order**
 
-**Level.** Each part is told by what it is and what it achieves. An algorithm
-is given by the difficulty that calls for it, what it updates and to what end
-(P05 "to deal with the inevitable dynamic uncertainties"; G02 "a learning law is
-proposed to update the robot's reference trajectory so that a desired
-interaction force is achieved", p.1), with the computation in each step left to
-the Method. Equations, gains, derivations and parameter settings belong to the
-later sections. Results are stated as findings; none of the 18 abstracts gives an
-error figure, so a number is used when it is itself the main claim.
+| Part | What it says | How much |
+|---|---|---|
+| Opening | The method, for which object and task, under which difficulty; or first the problem that calls for it | 27 open with the method; 33 open with the problem, and 30 of these reach the method after one to three sentences |
+| Difference | The difference that the core design makes: what in the existing way of working causes the difficulty, and what this method does instead | After a method opening, 21 of 27 have no such sentence and 6 have one |
+| Method | One sentence for each design: what is designed, and what it does or guarantees | The body, about three sentences |
+| Guarantee | The name of the property that is proved | One sentence (16 papers), a clause of a design sentence, or nothing when the theory is not a contribution |
+| Evidence | Platform or task, and the one conclusion that supports the core claim | One sentence in 44 papers, two in 10; the closing evidence sentence of the 37 has a median of 19 words |
 
-**Length.** 150–200 words, or the journal's limit. The 18 abstracts whose text
-was counted (all but C01 and T02) run from 91 to 187 words in 4 to 9 sentences, and 16 of them give the evidence one
-sentence. A longer draft usually describes a step, a borrowed tool or a second
-result that the reader does not need in order to accept the core claim; find
-that content and take it out whole, so that the remaining sentences keep their
-links.
+Open with the method when the task and its difficulty are familiar to the field
+(uncertain robot dynamics, unknown environments: P05, P09, P17, Fuzzy2023, G02,
+G08). Open with the problem when the problem itself is what the reader does not
+yet see, as when two goals conflict or a standard analysis fails (R13, G01, K16).
+
+**How deep each part goes.** Depth follows importance:
+- A borrowed tool is told by its **role**: what it is used for (P17, the RBFNN
+  "to compensate for the effect caused by the dynamic environments").
+- A design of the paper is told down to the **property** it brings, one that the
+  theory or the experiments can confirm (Fuzzy2023, "such that the tracking
+  errors will not violate the prescribed output constraints").
+- The core design, usually one, also gives its **key idea**: which information
+  it uses, or what it changes in the structure of the problem (P05, "an
+  integration of the historic data of NN regression such that information of the
+  estimate error can be utilized to improve the convergence"). Of the 25 abstracts that state a key
+  idea, 21 also state an advantage; of the 11 that stop at roles, 5 do. The key
+  idea is what makes the novelty visible.
+- The **guarantee** and the **evidence** are told as conclusions: the property by
+  its name ("semiglobally uniformly ultimately bounded", "practical fixed-time
+  convergence"), the experiments by what they establish about the core claim. A
+  condition enters when it is itself the advance, as in G01, "under interval
+  excitation that is much weaker than persistent excitation".
+
+Equations, update steps, derivations, parameters, the assumptions of a theorem
+and the details of the trials stay in the later sections.
+Detailed comparisons with particular papers, and secondary technical benefits,
+stay in the contribution list: Fuzzy2023 leaves the relaxed assumption on the
+weight estimates there, and L03 the absence of a regressor.
+
+**The advantage.** It is concrete, and it belongs to the design that produces it:
+
+| Kind | Example | Place |
+|---|---|---|
+| A limitation or requirement removed | G02, "does not require repeating the interaction with the environment in time" | With the design |
+| A stronger property | Semiglobal stability "extended to global stability" (Fixed-Time Neural Control) | With the design |
+| A new ability | P09, "can deal with unstable situations that are typical of tool use" | With the design |
+| Better performance | G03, "outperform conventional controllers in contact tooling" | In the evidence sentence |
+
+One main advantage carries the abstract: the one that the key idea of the core
+design produces. It is stated with that design, the opening may announce it, and
+the evidence confirms it. What a supporting design achieves is told as its role or
+property in its own sentence. The comparison is with a class of
+methods ("conventional", "existing"), and when one sentence covers several
+classes the stated difference holds for each.
+
+**Why this method.** The difficulty on the page is the one that the key idea of
+the core design answers, and it leads to this design rather than to its general
+class. It takes one sentence or less, in one of three places: the difficulty named
+in the opening; the difference, which gives the cause in the existing way of
+working and what the new method does about it (G08, "Compared with the trajectory
+iteration algorithm based on time domain, which requires maintaining a fixed
+motion speed for each iteration, the proposed method can remove this
+limitation"); or, after a problem opening, the problem itself (R13, where
+the accuracy lost to the stability guarantee is what the learned certificate
+recovers). When a paper differs from existing work in several ways, the abstract
+uses the difference its core design makes. The reason is complete when a reader
+who knows the other routes sees why they do not serve.
+
+**What links the sentences.** Each design answers a need that is already on the
+page: the task, the difficulty, or what the previous design leaves open (G10,
+"To ensure the stability, a minimal complementary input is designed"; P17, the
+controller tracks the trajectories that the motion model generates). After a
+method opening, the second sentence is already a design or the difference (22 of
+27). The core design comes as early as it can be understood (P05, P09), and the
+other designs follow the order in which each uses the result of the one before
+(P17, G10). With the needs visible, a list of modules becomes an argument.
+
+**Writing the outline.** The amount of content is decided here, before any
+English.
+1. State the core claim in one sentence: the difficulty, what is proposed, its key
+   idea and its main advantage. Difficulty and key idea fit each other as question
+   and answer.
+2. Mark each part of the method as borrowed, own or core, which sets its depth.
+3. Lay out about seven sentences: the opening; the reason, where the opening does
+   not already give it; the core design in one or two;
+   each other design the claim depends on in one, with a borrowed tool as a clause
+   of the design that uses it; the guarantee; the evidence. When the material asks
+   for more, keep what the core claim depends on and leave the rest to the
+   contribution list.
+4. For each sentence, give its function, the need or object it takes up, the
+   evidence behind it, and the A09 sentence with the same function that it will
+   follow.
+
+**Length.** Seven sentences of ordinary length give 150–180 words, where most of
+the 60 abstracts lie (median 154, middle half 135–174); 200 words, or the
+journal's limit, is the upper bound.
 
 **Variant.** A paper whose contribution is a condition or an analysis spends
 most of the abstract on the problem chain and gives the method in one sentence

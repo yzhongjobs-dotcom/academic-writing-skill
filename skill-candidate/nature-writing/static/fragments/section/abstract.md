@@ -1,29 +1,28 @@
 # Section: Abstract (writing)
 
-Many readers see only the abstract. It gives them what they need to accept the
-work: which problem it solves, why the core design or finding solves it, and
-what shows that it does. Everything else belongs to the later sections. A
-working abstract may be drafted early from supported author content; align the
-final abstract with the actual results, guarantees and boundaries.
+Many readers see only the abstract. The proposed method, or the main finding, is
+its subject: the reader learns what is proposed, why it is needed, which idea
+makes it work, what it therefore achieves, and what shows this. A working abstract may be drafted
+early from supported author content; align the final abstract with the actual
+results, guarantees and boundaries.
 
 ## Deciding the content
 
-Write one sentence, for yourself, that states the core claim. Then choose what
-the reader needs in order to understand and accept it: the difficulty that makes
-the design necessary, the design with the information or action that makes it
-effective, and the strongest evidence. Distinguish the proposed design from the
-established tools it uses. A supporting part is named by its role; a detail that
-is accurate but does not change whether the reader accepts the claim stays in
-the Method or the results.
+Write one sentence, for yourself, that states the core claim: the difficulty, what
+is proposed, its key idea and its main advantage. The difficulty is the one that
+the key idea answers, so that the reader sees why this method is needed. Then give each part the depth its
+importance deserves. An established tool is told by its role, a design of the
+paper by the property it brings, and the core design also by its key idea. How
+each step is computed stays in the Method.
+
+State the advantage concretely, as a limitation removed, a stronger property, a
+new ability or a better result, next to the design or evidence that supports it.
 
 Read the chosen content as a chain: each sentence takes up the object or the
-question left by the one before it, so that the design arrives as the answer to
-the difficulty. When a link is missing, state it in the sentence where it
-belongs.
+need left by the one before it, so that each design arrives as an answer.
 
-Aim for 150–200 words unless the journal sets a limit. Length comes from the
-choice of content, so a draft that runs over is shortened by taking out the
-content its claim does not need.
+Lay the content out as about seven sentences before writing any English (LS02);
+this gives 150–180 words, with 200 or the journal's limit as the upper bound.
 
 If the user asks to discuss the abstract first, give a short Chinese main line
 with the intended emphasis and major inclusions and omissions. For a direct
@@ -32,18 +31,17 @@ without a confirmation stage.
 
 ## Robotics-centred abstracts
 
-Settle the logic with LS02 in the shared `robotics-logic-skeletons.md`, then
-write with the actual English selected through `robotics-writing-examples.md`:
-A06 is the default language anchor, with matching main passages from
-A07/A02/A04/A05 and local supplements as needed. Choose the main reference by
-the scientific relationships, adapt its content choices and consecutive
-sentence logic while composing, and use its mature syntax and wording directly
-where they fit, with all scientific content replaced by the author's.
+Settle the logic with LS02 in the shared `robotics-logic-skeletons.md`. Then
+write each sentence from an actual sentence with the same function in A09 of
+`robotics-writing-examples.md`, with all scientific content replaced by the
+author's. A06 is the default anchor for the language of the whole paragraph,
+with A07/A02/A04/A05 as further main references.
 
-Method-first and problem-first openings are both available. For a method
-contribution, open with the reference's actual form, `This paper proposes …`
-(A06) or `This article presents …` (A07), adapted to the author's method,
-object, task and conditions. Name each later scientific object directly.
+A method contribution opens with the reference's actual form, `This paper
+proposes …` (A06) or `This article presents …` (A07), adapted to the author's
+method, object, task and conditions, and the next sentence is already the
+difference or a design. LS02 says when to open with the problem instead. Name each later scientific object
+directly.
 
 ## Discovery-centred and technical abstracts in other fields
 
@@ -56,11 +54,11 @@ options; the author's content decides.
 
 ## Evidence and guarantees
 
-State the finding that supports the core claim, with the platform or task that
-delimits it. Results that support the same claim are given as one conclusion;
-a second finding is added when it supports a different part of the claim or
-changes its boundary. A number is given when it is itself the main claim or the
-reader cannot judge the finding without it.
+Both are told as conclusions. The evidence sentence names the platform or task
+and the one finding that confirms the main advantage; findings that support the
+same claim become one statement, and a second finding is given when the core claim
+has a second part that needs it. A number is given when it is itself the main
+claim or the reader cannot judge the finding without it.
 
 `Numerical simulation results demonstrate …` (A07) is the default realization
 for supported numerical findings, and `Experimental studies are also carried out
@@ -68,10 +66,12 @@ to …` (A04) for the purpose of an actual experimental study; a study purpose i
 not a demonstrated result. Another approved main-reference realization may fit
 the evidence and established style better.
 
-Name a theoretical guarantee by its type and object, with the condition that
-defines the contribution or without which the statement would mislead. Keep
-theory, simulation and experiment distinct when combining their conclusions, and
-keep an observed trend an observation.
+A theoretical guarantee is given by the name of the property and the object that
+has it. Choose the name and the finding so that they are true as they stand:
+boundedness is called boundedness, the convergence of an estimator is stated of
+the estimator, and a comparison names what was compared. Assumptions, gain
+conditions, numbers of subjects and trial settings then stay in the sections that
+report them; a condition enters the abstract when relaxing it is the advance.
 
 ## Delivery check
 

@@ -33,20 +33,18 @@ a compact internal source-to-prose map, not a checklist answered from memory:
   the paragraph and linked to its neighbours. Then ask of each remaining
   sentence what the reader would lose without it; content whose loss changes
   nothing about the claim returns to the Method or the results.
-- Attach a model assumption or guarantee condition to the assertion it limits.
-  An author note cannot supply a condition necessary for a reader of the abstract
-  to interpret that assertion. Keep implementation requirements distinct from
-  proof assumptions; do not expand either into a proof inventory.
-- Give the verification as the finding that supports the core claim. Findings
-  with the same support function become one statement; a separate one remains
-  when it supports a different part of the claim or sets its boundary. Preserve
-  the source-specific scope when combining.
+- Check that each guarantee and each finding is true as it stands: the property
+  carries its exact name and object, and the finding claims what the study showed.
+  Correct an overstated one by choosing the exact name or the narrower verb;
+  assumptions and trial settings stay in the sections that report them.
+- Give the verification as the conclusion that supports the core claim. Findings
+  with the same support function become one statement.
 
 Repair determinate mismatches and missing necessary relations using the selected
 references' actual consecutive sentences and ordinary English. Then compare the
 repaired phrases and their local context with the source-to-prose map and run
 the shared expression check. Follow the author's or the journal's length
-requirement, otherwise 150–200 words. Preserve mature wording and reasonable
+requirement, otherwise the length given in LS02. Preserve mature wording and reasonable
 variants. Report only genuinely unresolved scientific
 questions outside the abstract; do not defer a source-resolvable error to
 manual revision. The map is internal unless an execution record or the author

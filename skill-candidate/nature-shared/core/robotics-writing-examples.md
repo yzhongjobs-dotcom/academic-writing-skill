@@ -230,7 +230,7 @@ When the abstract and the contribution list present the same design, read the au
 
 A08（*Residual Reinforcement Learning for Robot Control*）按需补充已有方法互补、任务分工到信号组合的摘要写法；其正文 B14 说明耦合优化和比较结果如何接作用解释。不改变 A06 默认锚点或上述主要参考分工。
 
-摘要的信息取舍、方法优势、长度及验证表达由当前 `section/abstract.md` 承担，通用句法和对象清晰度由两端共同加载的 `scientific-expression.md` 承担。本文件提供实际英文和取舍，供两层规则按需适配，不另维护一套摘要或通用规范。
+摘要写什么、写到哪一层、优势放在哪里及长度由 LS02（robotics-logic-skeletons.md）承担；提纲中每一句的英文从 A09 选取功能相同的原句，再用 A06、A07 核对整段的推进与语言习惯；通用句法和对象清晰度由两端共同加载的 `scientific-expression.md` 承担。本文件提供实际英文和取舍，供两层规则按需适配，不另维护一套摘要或通用规范。
 
 ## Introduction reference selection
 
@@ -257,7 +257,7 @@ A cards use the author's current abstract selections and retained local illustra
 |---|---|---|
 | 摘要、贡献、Method 的逻辑提纲（先于英文） | [robotics-logic-skeletons.md](robotics-logic-skeletons.md)：LS01 提纲流程；LS02 摘要；LS03 贡献；LS04–LS09 Method | 整节→小节→段落三级中文提纲，每步注明依据与参照范文；作者确认后再按下列各行写英文 |
 | 整体思路与证据分工 | B01、B13 | 全文／Section：双组件与构造依赖；与作者已有思路核对，不强制相同章序 |
-| 摘要 | A06 默认语言锚点；A07 核心对象／验证实现；A02、A04、A05 主要参考；A01、A03、A08 按需补充 | Paragraph 至 Phrase／Word，并核对全文承诺；按本文贡献选择具体英文及信息取舍，不强制同一结构 |
+| 摘要 | A09 按句子功能选原句；A06 默认语言锚点；A07 核心对象／验证实现；A02、A04、A05 主要参考；A01、A03、A08 按需补充 | Paragraph 至 Phrase／Word，并核对全文承诺；按本文贡献选择具体英文及信息取舍，不强制同一结构 |
 | 引言／文献段落组 | [B15 默认表达锚点；B16–B18 按需补充](robotics-introduction-examples.md#selection) | 整节任务、完整段落、连续句与具体表达：按作者任务、信息条件、性能目标或组件依赖选读正向实例，生成与复核使用同一材料 |
 | 贡献点（列表或贡献段） | [robotics-contribution-examples.md](robotics-contribution-examples.md)：K01、K02 列表，K04 对照最接近工作；B03 贡献段 | 整块／单条／句与词：按进展类型（新设计、改进已有方法、借用工具、放宽条件、新表述）选卡，模仿逻辑、句数与措辞 |
 | Method 整节与段落 | [robotics-method-examples.md](robotics-method-examples.md)：M01、M02、M14 整节推进（M14 按算法依赖排序）；M03–M10、M12、M13、M15 段落（M13 用设计的数据集改写学习器的预测；M15 用辅助项使不可测误差可用）；M11 句式与省略 | 整节／段落／句：小节开头、设计细节动机、新构造、缺口与借用工具、公式前后、结果之后 |
@@ -406,6 +406,80 @@ different level in each position, under one concept name:
 **支持与取舍。** 摘要为解释互补设计保留常规控制能力、接触难点、已有 RL 能力及组合关系，未展开 TD3、回放、奖励公式或调参步骤；也未列全部实验。§VI（pp.4–6／6026–6028）以样本／最终表现、错位插入、控制噪声及固定侧块迁移支持作用。出版摘要只说明成功任务，不报告具体对照数字；本文有关键比较时可以用准确结果替换这一概括。§III.A 的指数稳定论述限于忽略学习残差且子空间可稳定化的基准误差系统，不是完整学习闭环定理；实机噪声只测偏置，千步迁移只适用于固定侧块。不能从 `demonstrate`推出无条件稳定、安全或普适成功。
 
 **可迁移实现与变体。** 当作者确有已有方法互补关系，可从整段的“能力依据—任务难点—另一能力—职责安排—具体组合—验证”及这些连续句法出发，替换作者自己的对象、动作、作用和证据。`by`须分别承担真实机制、设计方式或验证方式，`which`须指向正确对象；配合 B14 核查分工是否仍受耦合约束。若读者已知背景，可直接提出方法，保留必要作用和组合关系；不把前三句设为配额。`very efficiently`、`brittle and inaccurate`和`have been demonstrated`各需作者材料支撑；不为模仿制造既有工作的缺陷或引用。成熟表达适用时直接沿用，原文背景铺垫及泛称成功并非必须照搬的长度或结尾。
+
+### A09｜Sentences by function: the actual English for each step of the outline
+
+For each sentence of the outline (LS02), choose a sentence below with the same
+function, keep its construction, and replace its science with the author's.
+The quotations are verbatim from published abstracts, apart from repaired line
+breaks. When none fits, take the construction from A01–A08.
+
+**Proposing the method** (method, object, task, difficulty)
+- "This article presents an adaptive control method for dual-arm robot systems to perform bimanual tasks under modeling uncertainties." (P05)
+- "In this article, an adaptive fixed-time fuzzy control scheme is proposed for an uncertain robot manipulator with user-defined performance." (Fuzzy2023)
+- "This paper presents a novel human-like learning controller to interact with unknown environments." (P09)
+- "This article proposes a spatial learning control system for robots to achieve a desired behavior during interacting with unknown environments." (G08)
+
+**Leading in from the problem** (the ability that exists, then its limit)
+- "However, the stability guarantee may sacrifice the demonstration learning accuracy." (R13)
+- "However, achieving variable target impedance with guaranteed stability is not trivial, particularly under parametric uncertainty in the robot dynamics." (G01)
+- "To this end, this letter proposes a force-dependent variable impedance controller (FVIC) that provides compliance in the presence of reference uncertainty and improves the position tracking accuracy as the certainty of the reference position increases." (FVIC)
+
+**Naming the difference**
+- "Different from the traditional symmetric bimanual robot control, we study the dual-arm robot control with relative motions between robotic arms and a grasped object." (P05)
+- "Different from existing iterative learning control methods in the literature, this method does not require repeating the interaction with the environment in time" (G02)
+- "Compared with the trajectory iteration algorithm based on time domain, which requires maintaining a fixed motion speed for each iteration, the proposed method can remove this limitation" (G08)
+
+**A borrowed tool and its role**
+- "In this controller, a radial basis function neural network is used to compensate for the effect caused by the dynamic environments." (P17)
+- "Then, adaptive online estimation for impedance parameters is employed to deal with the nonlinear and variable stiffness property of the limb model." (P03)
+- "The critic NN is introduced to evaluate the long-time performance of the designed control in the current time step, and the action NN is used to compensate for the unknown dynamics." (AUV neural control)
+
+**A design and the property it brings**
+- "A novel symmetrical barrier Lyapunov function is designed based on the error conversion mechanism and the performance function such that the tracking errors will not violate the prescribed output constraints." (Fuzzy2023)
+- "A neural learning law is designed to ensure finite-time convergence of the neural weight learning, such that exact matching with the reference model can be achieved after the initial iteration." (G09)
+- "A switching mechanism is integrated into the control design such that the semiglobal stability of the conventional NN control systems can be extended to global stability." (Fixed-Time Neural Control)
+
+**A design introduced by its need**
+- "To ensure the stability, a minimal complementary input is designed for the learned second-order impedance system." (G10)
+- "In addition, to deal with the inevitable dynamic uncertainties, a radial basis function neural network (RBFNN) is employed for the robot, with a novel composite learning law to update the NN weights." (P05)
+- "To overcome the potential instability problem in the presence of delayed communication channels, wave variables and their corrections are effectively embedded into the control system" (Teleoperation control)
+
+**One design feeding the next** (the object handed over is named again)
+- "Besides, a neural-network-based controller is designed for the robot to track the trajectories generated from the motion model." (P17)
+- "First, an admittance model is creatively applied to generate reference trajectory online for each manipulator according to the desired path of the rigid object, which is the reference input of the controller." (Admittance-based cooperative control)
+- "With the learned neural energy function, a globally asymptotically stable ADS with predefined position constraint is further formulated." (R13)
+- "These two components are then integrated into the admittance model to construct a highlevel interaction strategy that generates compliant reference trajectories for smooth and stable collaboration." (Neural adaptive admittance control)
+
+**The key idea of the core design**
+- "The composite learning is mainly based on an integration of the historic data of NN regression such that information of the estimate error can be utilized to improve the convergence." (P05)
+- "In this FVIC, the stiffness and damping of the robot are defined as functions of force and force rate, respectively, to ensure compliance and stability." (FVIC)
+- "the controller compensates for the disturbance in the environment in interaction tasks by adapting feedforward force and impedance" (P09)
+- "the information of parameter estimation error was properly integrated into the proposed identification algorithm, such that enhanced estimation performance was achieved" (finite-time parameter estimation)
+- "Any geometric knowledge of contact surfaces is not required by projecting the force into the redundant space of the visual task rather than the surface’s normal space." (Hybrid vision-force control)
+
+**The ability gained**
+- "In contrast with conventional learning controllers, the new controller can deal with unstable situations that are typical of tool use and gradually acquire a desired stability margin." (P09)
+- "By using the formulation of the GMR result, the regression task can be completed without using the ground-truth information of the human impedance parameters." (G10)
+- "In contacting with the environment, the force is estimated by a force observer, so sensing devices are not required." (G08)
+
+**The guarantee** (the name of the property is enough)
+- "Furthermore, the uniform convergence of the system is proved by Lyapunov’s method." (Neural learning framework)
+- "Through Lyapunov’s theory, the system is proved to be stable, and all the states are bounded." (G08)
+- "An analysis of the interaction dynamics using Lyapunov theory yields the conditions for convergence of the closed-loop interaction mediated by this controller." (G03)
+- "The proposed method can achieve variable active stiffness and damping with guaranteed exponential stability and passivity of the closed-loop system, which ensures safe interaction." (G01)
+
+**The evidence**
+- "Comparative simulations and experiments are conducted on a robot platform to verify the effectiveness of the proposed method." (G08)
+- "Numerical simulation results demonstrate the validity of the proposed control and learning algorithm." (P05)
+- "The implementation of this controller for typical interaction tasks including drilling, cutting, and haptic exploration shows that this controller can outperform conventional controllers in contact tooling." (G03)
+- "The numerical simulation and experimental tests demonstrate that the proposed ETANIC scheme can achieve better efficiency for controlling the robotic systems to perform the interaction tasks with the environment in comparison to the adaptive neural IC (ANIC)." (G05)
+
+**Use.** Prefer the plain verbs of these sentences ("used", "employed",
+"designed", "developed", "integrated"). Repeating the name of an object links
+two sentences more clearly than a connective. Self-praise found in some sources
+("novel", "effectively", "properly") adds nothing that the stated property does
+not already say, and a guarantee names the property obtained, not only the tool.
 
 ## 正文：全文与章节组织
 
