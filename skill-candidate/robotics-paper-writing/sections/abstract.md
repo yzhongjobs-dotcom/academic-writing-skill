@@ -16,7 +16,7 @@ English for each sentence comes from `../examples/abstract.md`.
 | Part | What it says | How much |
 |---|---|---|
 | Opening | The method, for which object and task, under which difficulty; or first the problem that calls for it | 27 open with the method; 33 open with the problem, and 30 of these reach the method after one to three sentences |
-| Difference | The difference that the core design makes: what in the existing way of working causes the difficulty, and what this method does instead | After a method opening, 21 of 27 have no such sentence and 6 have one |
+| Difference | The difference that the core design makes: what in the existing way of working causes the difficulty, and what this method does instead | Always present. After a method opening it is a sentence of its own in 6 of 27; in the other 21 the opening already names the difficulty that the core design answers |
 | Method | The core design with its key idea and what it brings; the other designs the claim depends on | About three sentences: at most three in 44 of the 60 |
 | Guarantee | The name of the property that is proved | One sentence (16 papers), a clause of a design sentence, or nothing when the theory is not a contribution |
 | Evidence | Platform or task, and the one conclusion that supports the core claim | One sentence in 44 papers, two in 10; the closing evidence sentence of the 37 has a median of 19 words |
@@ -43,7 +43,9 @@ recovers). When a paper differs from existing work in several ways, the abstract
 uses the difference its core design makes.
 
 The reason is complete when a reader who knows the other routes sees why they
-do not serve. Every weakness named on the page is answered on the page: a
+do not serve. It covers each choice that an expert would question at first
+reading: why this class of method (a feedforward input rather than feedback,
+learning rather than a model), and why this design within the class. Every weakness named on the page is answered on the page: a
 weakness that the method does not address, or that the evidence does not test,
 is left to the Introduction. When the design follows from a property of the
 problem (two unknowns that cannot be learned together, a period that varies),
@@ -116,14 +118,19 @@ The amount of content is decided here, before any English. Write it in Chinese.
    key idea and its main advantage. Difficulty and key idea fit each other as
    question and answer.
 2. Mark each part of the method as borrowed, own or core, which sets its depth.
-3. Lay out about seven sentences: the opening; the reason, where the opening
-   does not already give it; the method in about three, of which the core design
-   takes one or two and all other designs together take the rest; the
-   guarantee; the evidence. A supporting design never takes more sentences
-   than the core design, and a borrowed tool is a clause. When the material asks
-   for more, merge the supporting designs into one sentence, or leave them to
-   the contribution list.
-4. For each sentence, give its function, the need or object it takes up, the
+3. Lay out about seven sentences: the opening; the reason; the method in about
+   three, of which the core design takes one or two and all other designs
+   together take the rest; the guarantee; the evidence. The reason is a sentence
+   of its own unless the opening already states the cause that the core design
+   answers; naming the difficulty alone does not give the cause. A supporting
+   design never takes more sentences than the core design, and a borrowed tool
+   is a clause.
+4. When the material asks for more than this, cut in a fixed order: first the
+   details of borrowed tools, then the separate sentences of supporting designs
+   (merge them into one, or leave them to the contribution list), then
+   secondary findings. What the core claim stands on stays: the reason, the
+   key idea of the core design and what it brings, and the decisive evidence.
+5. For each sentence, give its function, the need or object it takes up, the
    evidence behind it, and the A09 sentence with the same function that it will
    follow.
 

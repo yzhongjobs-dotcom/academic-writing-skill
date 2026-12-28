@@ -12,6 +12,11 @@
 
 详细方法参考 top-researcher-skill 仓库的 `docs/maintenance.md`。本准则只供维护 skill 时使用，不写进 skill 正文。
 
+# 机器人与控制论文写作 skill 的位置
+
+- `skill-candidate/` 中是新结构：`robotics-paper-writing/`（入口 `SKILL.md`，各部分指导在 `sections/`，范例在 `examples/`），`nature-writing`、`nature-polishing`、`nature-shared` 是不含机器人内容的通用基座。新结构尚未通过比较；本机 `~/.claude/skills/` 安装的仍是上一个通过的版本 v6（提交 5b60634）。新结构通过比较后，四个文件夹一起安装，安装后两处须一致。
+- 继续优化时，先读 `云端协作/` 中的四个文件，再读 `优化交接_20261210/自主优化闭环.md`。
+
 # Project synchronization
 
 The user has authorized uploading this project's files to `https://github.com/yzhongjobs-dotcom/academic-writing-skill`.
