@@ -9,7 +9,10 @@ CHAIN = {19: (34, 31, 16), 40: (12, 18, 43), 47: (38, 10, 16), 53: (58, 44, 3), 
 
 def abstract(n):
     a = re.search(rf'^## {n}\. .*?\n\s*(.*?)(?=^## |\Z)', text, re.S | re.M).group(1)
-    return re.sub(r'\s+', ' ', a).strip()
+    a = re.sub(r'\s+', ' ', a).strip()
+    for x, y in (('SPbased', 'SP-based'), ('threedimensional', 'three-dimensional')):  # PDF 提取时丢失的连字符
+        a = a.replace(x, y)
+    return a
 
 def write(path, s):
     os.makedirs(os.path.dirname(path), exist_ok=True)
