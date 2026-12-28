@@ -1,0 +1,128 @@
+diff --git a/skill-candidate/robotics-paper-writing/sections/abstract.md b/skill-candidate/robotics-paper-writing/sections/abstract.md
+index e181d64..30dffa4 100644
+--- a/skill-candidate/robotics-paper-writing/sections/abstract.md
++++ b/skill-candidate/robotics-paper-writing/sections/abstract.md
+@@ -80,13 +80,13 @@ Depth follows importance:
+   by its name ("semiglobally uniformly ultimately bounded", "practical fixed-time
+   convergence"), the experiments by what they establish about the core claim.
+ 
+-Equations, update steps, the inputs of an update law, solvers, derivations,
+-parameters, the assumptions of a theorem and the details of the trials stay in
+-the later sections; a condition enters when relaxing it is itself the advance
+-(G01, "under interval excitation that is much weaker than persistent
+-excitation"). Detailed comparisons with particular papers and secondary
+-technical benefits stay in the contribution list: Fuzzy2023 leaves the relaxed
+-assumption on the weight estimates there, and L03 the absence of a regressor.
++Why a design is needed belongs to the abstract; how it is built belongs to the
++later sections: equations, update steps, the inputs of an update law, solvers,
++derivations, parameters, the assumptions of a theorem and the details of the
++trials. A condition enters when relaxing it is itself the advance (G01, "under
++interval excitation that is much weaker than persistent excitation").
++Comparisons with particular papers stay in the contribution list, where
++Fuzzy2023 gives the relaxed assumption on its weight estimates.
+ 
+ ## The advantage
+ 
+@@ -108,13 +108,34 @@ sentence covers several classes the stated difference holds for each.
+ 
+ ## What links the sentences
+ 
+-Each design answers a need that is already on the page: the task, the
+-difficulty, or what the previous design leaves open (G10, "To ensure the
+-stability, a minimal complementary input is designed"; P17, the controller tracks
+-the trajectories that the motion model generates). The core design comes as
+-early as it can be understood (P05, P09), and the other designs follow the order
+-in which each uses the result of the one before (P17, G10). Repeating the name of
+-the object handed over links two sentences more clearly than a connective.
++The method reads as an argument when a reader who has only the sentences so far
++could say why the next design is this one. The English itself supplies three
++things:
++
++- **The need**, which comes from the task, from a property of the problem, or
++  from what the previous design leaves open. Half a sentence in front of the
++  design usually carries it: "To ensure the stability, a minimal complementary
++  input is designed" (G10); "Considering the uncertain dynamics of the robot, an
++  adaptive control algorithm integrating neural networks is employed" (Spatial
++  iterative control). For a need the field knows well, the purpose may
++  follow the design instead ("to compensate for the unknown dynamics", AUV
++  neural control).
++- **The ground of the need**, when the field would not supply it: which quantity
++  depends on which, or why the usual way fails here. It comes before the design.
++  G02 first says that the predefined trajectory generates an interaction force,
++  so a law that updates the trajectory to reach a desired force is expected; K16
++  first says that the standard analysis is not valid for impedance parameters
++  that vary over time, so a new stability constraint is expected.
++- **An answer to that need.** The design acts on the quantity in which the need
++  was stated, and every difficulty the abstract names is taken up by one of the
++  designs. ESO2017 names unmeasured velocities, unknown disturbances and
++  uncertain hydrodynamics; its observer estimates the first two, and its adaptive
++  gain estimates the bound of the uncertainties.
++
++The core design comes as early as it can be understood (P05, P09), and the other
++designs follow the order in which each uses the result of the one before (P17,
++G10). Repeating the name of the object handed over links two sentences more
++clearly than a connective.
+ 
+ ## The outline decides the content
+ 
+@@ -127,22 +148,25 @@ The amount of content is decided here, before any English. Write it in Chinese.
+ 3. Lay out the sentences: the opening; the reason, as a sentence of its own
+    unless the opening already states the cause that the core design answers
+    (naming the difficulty alone does not give the cause); the core design in one
+-   or two; each other design the claim depends on in one, which opens from the
+-   need it answers (what the previous sentence leaves open, or a property of the
+-   problem); the guarantee; the evidence. A sentence that states why the next
+-   design is needed is part of the argument, not redundancy: without it the
+-   designs read as a list.
++   or two; each other design the claim depends on in one; the guarantee; the
++   evidence. Write each design as a chain, "need (with its ground) -> design ->
++   what it brings", and read the chains in order: each need follows from what
++   stands before it, and each design answers its need. A sentence that gives the
++   ground of the next design is part of the argument; without it the designs read
++   as a list. A borrowed tool has no chain of its own: it is a clause of the
++   design it serves, or it is left out.
+ 4. Each sentence carries one design or one step of the argument. When the
+-   material asks for more than about 200 words, remove what the reader of the
+-   abstract does not need, in this order: the names and internals of borrowed
+-   tools (an optimizer, a solver, a filter), how a design is formulated or
+-   solved, phrases that only announce a method of proof or a structure
+-   ("Through Lyapunov's theory", "In the outer loop" when the order already
+-   shows it), then secondary findings. Do not merge sentences to save words:
+-   two plain sentences read faster than one dense one.
+-5. For each sentence, give its function, the need or object it takes up, the
+-   evidence behind it, and the A09 sentence with the same function that it will
+-   follow.
++   material asks for more than about 200 words, keep the chain from the difficulty
++   through each design, and the decisive evidence: the result that shows the key
++   idea at work, with the condition that tests it. Remove the rest in this order:
++   the names and internals of borrowed tools (an optimizer, a solver, a filter),
++   how a design is formulated or solved, phrases that only announce a method of
++   proof or a structure ("Through Lyapunov's theory", "In the outer loop" when
++   the order already shows it), then secondary findings. Do not merge sentences
++   to save words: two plain sentences read faster than one dense one.
++5. For each sentence, give its function, its content, the evidence behind it, and
++   the A09 sentence with the same function that it will follow. The need and its
++   ground are content, in the words the English will say, not a note beside it.
+ 
+ Most of the 60 abstracts have 135–174 words (median 154); 200 words, or the
+ journal's limit, is the upper bound. The length follows from what the outline
+@@ -191,11 +215,14 @@ fresh context that receives only the draft, the author material and this file.
+    find its support and compare the category, action, object, scope and
+    strength; narrow an overstated one by choosing the exact name or the narrower
+    verb.
+-2. **Against the core claim.** Confirm that the difficulty, the core design
+-   with its key idea and what it brings, and the decisive evidence are all on
+-   the page and linked. Ask of each remaining sentence what the reader would
+-   lose without it; content whose loss changes nothing returns to the later
+-   sections.
++2. **Against the core claim.** Read the English alone, without the outline.
++   Confirm that the difficulty, the core design with its key idea and what it
++   brings, and the decisive evidence are all on the page and linked. At each
++   design, stop before it and point to the words from which a reader would expect
++   it; when the words are missing, or lead to a different design, repair the
++   sentence that should have prepared it. Ask of each remaining sentence what the
++   reader would lose without it; content whose loss changes nothing returns to
++   the later sections.
+ 3. **Against the exemplars.** Compare the draft with the one or two complete
+    abstracts in `../examples/abstract.md` closest in type: the number of method
+    sentences, how deep each design goes, and whether the novelty and the
