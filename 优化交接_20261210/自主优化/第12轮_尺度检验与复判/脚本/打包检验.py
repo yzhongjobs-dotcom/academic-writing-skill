@@ -38,7 +38,7 @@ for j, seed in (('甲', 1201), ('乙', 1202)):
         batch = [g[2 * i], g[2 * i + 1], b[i]]
         r.shuffle(batch)
         os.makedirs(d, exist_ok=True)
-        shutil.copy(ROUND + '评审说明_范文对齐_待检验.md', f'{d}/评审说明.md')
+        shutil.copy(ROUND + '评审说明_第1次检验稿.md', f'{d}/评审说明.md')
         shutil.copy(BASE + '评审校准/设计理由_判断口径.md', f'{d}/设计理由_判断口径.md')
         for k, n in enumerate(batch, 1):
             key[f'{j}{name}-{k}'] = n
