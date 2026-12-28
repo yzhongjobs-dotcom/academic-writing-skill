@@ -31,7 +31,7 @@ nearby term that is **not** interchangeable. For example, an estimated
 stiffness profile is not a directly measured EMG signal, and finite-time and
 fixed-time name different guarantees. This extends the ledger; it does not
 replace the canonical-name and non-invention rules below. Use the requesting
-skill's robotics body reference for source anchors and context.
+the `robotics-paper-writing` skill for source anchors and context.
 
 ## 2. Present the ledger to the user
 

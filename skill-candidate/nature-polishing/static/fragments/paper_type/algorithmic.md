@@ -4,7 +4,7 @@ The argument proposes a procedure, tool, or system and must show that it perform
 
 For a robotics system, compare the task and assumptions, claimed guarantee or
 capability, component or proof, tested condition, and boundary before revising
-section order. The shared robotics body reference supplies the domain checks;
+section order. The `robotics-paper-writing` skill supplies the domain checks;
 an ablation is useful where it isolates a component, not obligatory per module.
 
 ## What the reader expects

@@ -23,7 +23,7 @@ paragraphs** for a meaningful comparison axis, prior capability, operating
 conditions, remaining gap, and its consequence for the study's design. One
 paragraph may perform only part of the comparison. Do not add a limitation or
 transition at every paragraph end merely to make the funnel look uniform;
-use the shared robotics body reference for the domain checks.
+use the `robotics-paper-writing` skill for the domain checks.
 
 Do not summarize the Results section here. Do not summarize the Conclusion here.
 

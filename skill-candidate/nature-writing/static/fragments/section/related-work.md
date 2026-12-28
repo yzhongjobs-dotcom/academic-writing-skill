@@ -14,7 +14,7 @@
   group does not connect to the paper's decision or evidence, reconsider it.
 - Avoid both extremes: do not bash prior work, do not flatter it. State what prior work showed and where its scope ended.
 - Cite the source you actually read. Do not chain-cite review papers as if they were primary sources.
-- For robotics manuscripts, use the shared robotics reference to choose
+- For robotics manuscripts, use the `robotics-paper-writing` skill to choose
   comparison axes such as sensing, interaction partner, guarantee, or terrain.
 
 ## When Related Work is a separate section vs folded into Introduction

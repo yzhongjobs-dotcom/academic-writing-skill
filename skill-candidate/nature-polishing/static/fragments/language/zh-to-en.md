@@ -8,7 +8,7 @@ When the source is Chinese or strongly Chinese-influenced English, do not transl
 2. Reconstruct explicit logical links: contrast, cause, implication, limitation. Chinese academic prose often elides these connectives — restore them.
 3. Verify terminology, causality, and hedging strength against the source.
 4. Keep technical terms, gene/protein names, model names, dataset names, and statistical terms stable; do not "translate" them into rough paraphrases.
-5. Load and apply the English sentence and paragraph rules from `language/en.md` only after the logic is rebuilt. In robotics body prose, use the shared robotics reference to keep measured signals, estimated quantities, controller inputs, and guarantees distinct.
+5. Load and apply the English sentence and paragraph rules from `language/en.md` only after the logic is rebuilt. In robotics body prose, use the `robotics-paper-writing` skill to keep measured signals, estimated quantities, controller inputs, and guarantees distinct.
 
 ## Common Chinese-influenced patterns to fix
 

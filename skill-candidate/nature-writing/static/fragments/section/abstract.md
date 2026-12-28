@@ -21,7 +21,7 @@ new ability or a better result, next to the design or evidence that supports it.
 Read the chosen content as a chain: each sentence takes up the object or the
 need left by the one before it, so that each design arrives as an answer.
 
-Lay the content out as about seven sentences before writing any English (LS02);
+Lay the content out as about seven sentences before writing any English;
 this gives 150–180 words, with 200 or the journal's limit as the upper bound.
 
 If the user asks to discuss the abstract first, give a short Chinese main line
@@ -31,17 +31,7 @@ without a confirmation stage.
 
 ## Robotics-centred abstracts
 
-Settle the logic with LS02 in the shared `robotics-logic-skeletons.md`. Then
-write each sentence from an actual sentence with the same function in A09 of
-`robotics-writing-examples.md`, with all scientific content replaced by the
-author's. A06 is the default anchor for the language of the whole paragraph,
-with A07/A02/A04/A05 as further main references.
-
-A method contribution opens with the reference's actual form, `This paper
-proposes …` (A06) or `This article presents …` (A07), adapted to the author's
-method, object, task and conditions, and the next sentence is already the
-difference or a design. LS02 says when to open with the problem instead. Name each later scientific object
-directly.
+Use the `robotics-paper-writing` skill.
 
 ## Discovery-centred and technical abstracts in other fields
 

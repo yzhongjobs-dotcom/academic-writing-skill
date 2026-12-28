@@ -8,7 +8,7 @@ target is Nature / Nature Portfolio. Consider a discovery loop, a
 core-capability validation envelope, or a capability ladder when the evidence
 supports one. For a robotics control paper, do not impose an archetype over
 distinct proof, simulation, hardware, or operating-condition tests; use the
-conditionally loaded shared robotics body reference.
+the `robotics-paper-writing` skill.
 
 Results writing should:
 

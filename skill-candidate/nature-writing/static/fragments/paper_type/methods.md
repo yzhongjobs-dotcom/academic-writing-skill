@@ -4,7 +4,7 @@ A methods paper proposes a technique and must convince the reader it works, is r
 
 For a robotics control method, distinguish a theorem's guarantee under stated
 assumptions from performance observed in simulation or hardware. Map both to
-the claim they actually support using the shared robotics body reference.
+the claim they actually support using the `robotics-paper-writing` skill.
 
 ## Argument chain
 

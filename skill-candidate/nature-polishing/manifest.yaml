@@ -75,18 +75,6 @@ references:
   on_demand:
     - condition: complete abstract polishing or autonomous delivery; execute source-to-prose comparison against original author material
       path: ../nature-shared/core/abstract-delivery.md
-    - condition: task is manuscript and robotics is the central scientific subject; polishing or restructuring the Abstract; LS02 gives its content, level and length
-      path: ../nature-shared/core/robotics-logic-skeletons.md
-    - condition: robotics is central; Introduction-only polishing, restructuring, translation or feedback reads this dedicated task index directly, then matching positive English and analysis
-      path: ../nature-shared/core/robotics-introduction-examples.md
-    - condition: robotics is the central scientific subject of manuscript polishing or restructuring; abstract or other body, overall reasoning, standalone paragraphs, or feedback, including Chinese-to-English; read common instructions and task index then selected A cards for abstract or B cards for body; exclude Introduction-only, incidental robotics, title-only, submission administration, and layout
-      path: ../nature-shared/core/robotics-writing-examples.md
-    - condition: the central subject of manuscript-body polishing or restructuring is a robot control, learning, manipulation, locomotion, or physical-interaction system, including paragraph groups, whole-manuscript reasoning, independent Related Work, and Chinese-to-English prose; exclude incidental examples, title/abstract-only, submission administration, and layout requests
-      path: ../nature-shared/core/robotics-main-text.md
-    - condition: robotics is the central scientific subject and the user is drafting, restructuring, polishing or checking an experiment or simulation section (setup, comparisons, results, ablation, timing, figure placement); read the experience layer first
-      path: ../nature-shared/core/robotics-experiments.md
-    - condition: selected from robotics-experiments.md for verified original sentences of robotics experiment sections, by function
-      path: ../nature-shared/core/robotics-experiments-examples.md
     - condition: polishing, restructuring, or shortening Results or full main text; deciding what belongs in main text versus captions or SI; preventing revision accretion; reducing statistical or claim repetition; or applying a paragraph necessity test
       path: ../nature-shared/core/main-text-discipline.md
     - condition: target is flagship Nature, Nature Communications, Nature Machine Intelligence, or another Nature Portfolio title and the user is polishing or restructuring Results, Discussion, or their boundary; testing claim escalation; deciding whether local interpretation or robustness advances the claim; or separating necessary recap from redundant re-demonstration
@@ -101,7 +89,7 @@ references:
       path: references/published-article-patterns.md
     - condition: empirical 2025 Nat Commun diction calibration — observed connector frequencies and evidence-faithful hedge/booster/tense choices, not compulsory vocabulary
       path: references/nat-comms-2025-diction.md
-    - condition: needs section-specific move orders or phrase patterns outside the robotics-centred Introduction scope; robotics-centred Introduction uses the shared robotics Introduction index
+    - condition: needs section-specific move orders or phrase patterns outside the robotics-centred Introduction scope; robotics-centred Introduction uses the `robotics-paper-writing` skill
       path: references/section-moves.md
     - condition: needs hedging, transition, evidence, limitation, future-work phrases
       path: references/phrasebank-playbook.md

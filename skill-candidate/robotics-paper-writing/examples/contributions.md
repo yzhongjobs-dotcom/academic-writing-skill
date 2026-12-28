@@ -2,16 +2,15 @@
 
 Read this file when a robotics or control paper writes or revises its
 contribution statements, either as a numbered list at the end of the
-Introduction or as a contribution paragraph. It is selected from the task index
-of [robotics-writing-examples.md](robotics-writing-examples.md), whose common
-instructions and author requirements stay in force (requirements 6 to 8 for
-packaging, the division between Abstract and contributions, and the layered
-expression of a concept).
+Introduction or as a contribution paragraph. It is used with
+[../sections/contributions.md](../sections/contributions.md); the author
+requirements in [../SKILL.md](../SKILL.md) stay in force, in particular the
+concept name and the level of a concept in each position (step 1).
 
 The cards are organized in three layers, as for the Introduction: the whole
 contribution block (K01–K03), a single contribution (K04–K08) and sentence and
 word choices (K09). Each card quotes complete original sentences, gives its
-logic skeleton (see LS03 of robotics-logic-skeletons.md), the function of
+logic skeleton (see ../sections/contributions.md), the function of
 each sentence and states what transfers. The scientific content of
 an exemplar never transfers; the author's own design, comparison and evidence
 replace it. Quotations only join layout line breaks and repair hyphenation.
@@ -20,7 +19,7 @@ PDF pages count from the first page of the file.
 How to use the cards:
 1. Settle in Chinese what the contribution is: the design, the closest work
    and the principle in which they differ, and the evidence for the effect,
-   as LS03 of [robotics-logic-skeletons.md](robotics-logic-skeletons.md)
+   as [the contributions guide](../sections/contributions.md)
    describes; the author confirms the core contribution before English is
    written. Every step of the outline appears in the draft, in its order, and
    the draft adds no claim the outline does not hold.
@@ -80,7 +79,7 @@ then positions the design against the two closest works on principle
 convergence), and the three items answer those limits one to one: framework,
 learning law, borrowed condition. The evidence matches each item: item 2 has
 the weight-error convergence of Theorem 1 and Remark 6, item 3 the argument of
-Remark 2 (LS03).
+Remark 2 (../sections/contributions.md).
 
 **What transfers.** Comparisons with the closest works can sit in the
 paragraph before the list, so that each item states only the design and its
@@ -111,14 +110,14 @@ control, BLF constraints, finite or fixed time), each ending with what this
 paper does on that line; the three items answer them in order. The comparison
 with prior work sits at the level of an assumption ("they assume it, we prove
 it"), and its evidence is the proof, discussed again in Remark 2 after it
-(LS03, LS08).
+(../sections/contributions.md; LS08 in ../sections/method.md).
 
 **What transfers.** When an item must name prior work, the cited work is the
 object of the change (an assumption that is relaxed, a requirement that is
 removed), described by what it assumes, not by a judgment. A second sentence
 opened by "Then," adds the consequence of the first.
 
-**Boundaries.** E26 in robotics-introduction-expression.md gives an adapted
+**Boundaries.** E26 in introduction-expression.md gives an adapted
 version of these items; this card quotes the original. The source joins
 design and guarantee with a semicolon in item 1; write the guarantee as its own sentence or a such that clause instead.
 
@@ -141,13 +140,13 @@ Movement Primitives*, TNNLS 30(3), 2019 (P17), §I, PDF p.2.
 acknowledged as similar → its cost, as a fact about how its stability is
 obtained → the difference in scope (motion modelling only versus generation
 plus tracking) → the effect, supported by experiments only and therefore
-stated qualitatively (LS03).
+stated qualitatively (../sections/contributions.md).
 
 **What transfers.** Similarity first, then the difference in what each work
 covers, then the effect with "This design enables". Usable when the venue or
 the author prefers a paragraph to a numbered list.
 
-B03 in robotics-writing-examples.md (P11) is a second contribution paragraph:
+B03 in body.md (P11) is a second contribution paragraph:
 it turns from works that handle one interaction to the paper's joint setting,
 gives the reason a simple combination fails and the idea that resolves it.
 
@@ -172,7 +171,7 @@ paragraph C01 has stated what the closest works cannot do (their closed loop
 is complicated and the impedance hard to specify); the contribution therefore
 only needs to set principle against principle. The guarantee ("ensuring
 passivity") is backed by Proposition 1 and Theorem 1, and the experiment
-compares against classical impedance control (LS03).
+compares against classical impedance control (../sections/contributions.md).
 
 **What transfers.** The contrast clause holds only the closest work's
 principle. The paper's design is the subject of the main clause,
@@ -192,7 +191,7 @@ passivity"), not the guarantee again. The source's "this allows to" is written a
 "this allows X to".
 
 **Author-approved realization (TCYB revision, contribution (i)).** Imitating
-s2 and s3, with the paper's own concept name (see requirement 6):
+s2 and s3, with the paper's own concept name (the concept name, ../SKILL.md step 1):
 
 > In contrast to the SOGP in [5], [6], which retains data by their novelty in the kernel space, an ILC-informed fast-AGP is developed to predict the impedance parameters for the ILC in [18] from a time–iteration memory. This allows the ILC to reach the desired performance in fewer iterations.
 
@@ -302,6 +301,6 @@ In the table, "..." marks the slot for the author's own content.
 to 40 words, and all items of a list have the same level of detail. An item
 that also carries the K04 contrast with the closest work runs to two sentences
 of about 45 to 60 words (C01 s2–s3 are 56 words); it may be longer than
-the other items of the list, which are kept as they are (requirement 13). The effect
+the other items of the list, which are kept as they are (../SKILL.md, working with the author). The effect
 verb matches the evidence: "proved" and "guaranteed" follow a proof, measured
 improvements follow experiments.

@@ -98,18 +98,6 @@ references:
       path: ../nature-shared/core/abstract-delivery.md
     - condition: autonomous complete abstract delivery after Drafting; a distinct Polishing pass with original author material, excluding Drafting-only requests
       path: ../nature-polishing/SKILL.md
-    - condition: task is manuscript and robotics is central; Introduction-only drafting, restructuring, translation or feedback reads this dedicated task index directly, then matching positive English and analysis
-      path: ../nature-shared/core/robotics-introduction-examples.md
-    - condition: task is manuscript and robotics is the central scientific subject; drafting or restructuring the Abstract, contribution list or Method; read first, write and confirm the Chinese logic outline before any English
-      path: ../nature-shared/core/robotics-logic-skeletons.md
-    - condition: task is manuscript and robotics is the central scientific subject; abstract or other body drafting, restructuring, overall reasoning, standalone paragraphs, or feedback, including Chinese-to-English; read common instructions and task index then selected A cards for abstract or B cards for body; exclude Introduction-only, incidental robotics, title-only, submission administration, and layout
-      path: ../nature-shared/core/robotics-writing-examples.md
-    - condition: task is manuscript and the central subject is a robot control, learning, manipulation, locomotion, or physical-interaction system; drafting or restructuring any body section or paragraph group, whole-manuscript reasoning, or independent Related Work, including Chinese-to-English prose; exclude incidental examples, title/abstract-only, submission-package, and layout requests
-      path: ../nature-shared/core/robotics-main-text.md
-    - condition: robotics is the central scientific subject and the user is drafting, restructuring, polishing or checking an experiment or simulation section (setup, comparisons, results, ablation, timing, figure placement); read the experience layer first
-      path: ../nature-shared/core/robotics-experiments.md
-    - condition: selected from robotics-experiments.md for verified original sentences of robotics experiment sections, by function
-      path: ../nature-shared/core/robotics-experiments-examples.md
     - condition: task is manuscript and the user is drafting, restructuring, or compressing Results or full main text; deciding what belongs in main text versus captions or SI; preventing revision accretion; reducing statistical or claim repetition; or building the shortest sufficient evidence chain
       path: ../nature-shared/core/main-text-discipline.md
     - condition: target is flagship Nature, Nature Communications, Nature Machine Intelligence, or another Nature Portfolio title and the user is drafting or restructuring Results, Discussion, or their boundary; testing claim escalation; deciding whether local interpretation or robustness advances the claim; or separating necessary recap from redundant re-demonstration
@@ -128,7 +116,7 @@ references:
       path: references/abstract.md
     - condition: drafting/revising a Nature-family broad-audience summary paragraph or non-robotics introduction opening
       path: references/nature-summary-paragraph.md
-    - condition: non-robotics Introduction task or contribution framing when deeper guidance is needed; robotics-centred Introduction uses only the shared robotics Introduction index and its task-selected learning material
+    - condition: non-robotics Introduction task or contribution framing when deeper guidance is needed; robotics-centred Introduction uses only the `robotics-paper-writing` skill and its task-selected learning material
       path: references/introduction.md
     - condition: rebuilding related work as topic synthesis
       path: references/related-work.md
@@ -152,5 +140,5 @@ references:
       path: ../nature-shared/core/research-compliance.md
     - condition: deeper Chinese-author repair patterns beyond the language fragment
       path: references/chinese-author-workflow.md
-    - condition: user wants concrete abstract/introduction/method examples; robotics-centred Introduction uses the shared robotics Introduction index instead
+    - condition: user wants concrete abstract/introduction/method examples; robotics-centred Introduction uses the `robotics-paper-writing` skill
       path: references/examples/index.md

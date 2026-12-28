@@ -16,7 +16,7 @@ Each module should answer:
 If any element is missing, the module reads as a black box. Flag the gap.
 For robotics control, state the operating condition before a guarantee and
 identify what an introduced quantity becomes in the next step. Use the shared
-robotics body reference for the condition-to-guarantee and input-to-output
+the `robotics-paper-writing` skill for the condition-to-guarantee and input-to-output
 checks; do not add a motive sentence around every routine equation.
 
 ## Pre-writing checklist

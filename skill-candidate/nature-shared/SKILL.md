@@ -33,20 +33,5 @@ Use this package only as a dependency of another installed Nature skill.
 - Use `core/nature-abstract.md` for corpus-derived Nature-style
   discovery-centred abstract compression, claim hierarchy, selective numeric
   support, and field-level payoff; do not present it as official journal policy.
-- Load `core/robotics-main-text.md` only when nature-writing or
-  nature-polishing requests it for a robotics-centred manuscript body. It
-  refines domain decisions without overriding source facts, shared integrity
-  safeguards, or target-journal requirements.
-- Load `core/robotics-experiments.md` (experience layer) and, as needed,
-  `core/robotics-experiments-examples.md` (verified sentences by function)
-  when nature-writing or nature-polishing works on a robotics experiment or
-  simulation section.
-- Load `core/robotics-writing-examples.md` for robotics-centred abstracts or
-  body work, including overall reasoning, standalone paragraphs, translation,
-  and feedback. Read common use/check instructions, task index, and selected
-  cards (A for abstracts, B for body); do not preload the full corpus. Exclude
-  incidental robotics, title-only, submission administration, and layout.
-  Abstract-only tasks do not load the body module. Its cards and task-linked
-  references are the example authority; project PDFs and reports are optional
-  source lookups.
+- Robotics and control manuscripts are handled by the separate `robotics-paper-writing` skill; this package holds no robotics material.
 - Return to the requesting skill for task logic, output format, and final QA.

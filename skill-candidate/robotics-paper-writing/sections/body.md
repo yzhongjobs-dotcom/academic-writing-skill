@@ -1,23 +1,12 @@
-# Robotics manuscript body: evidence-grounded decisions
+# Body sections: whole manuscript, Related Work, paragraphs and sentences
 
-Load this file only when the central subject of a manuscript-body drafting,
-restructuring, or polishing task is a robot control, learning, manipulation,
-locomotion, or physical-interaction system. It also applies to an independent
-Related Work section about such a system and to Chinese-to-English body prose.
-Do not load it for an incidental robotics example, a non-robotics paper,
-submission administration, titles or abstracts alone, or layout work.
-
-This is a domain refinement of the requesting skill, not a new paper-writing
-workflow or a journal policy. Author-provided facts and evidence, current venue
-requirements, the shared non-invention and terminology rules, and the relevant
-paper-type and section jobs remain in force. The examples below show decisions
-under particular technical conditions; none is a required sentence pattern.
-For concrete English realization and the common expression check, Introduction-only
-work uses [robotics-introduction-examples.md](robotics-introduction-examples.md)
-directly; other tasks use [robotics-writing-examples.md](robotics-writing-examples.md)
-as routed by the requesting skill. The [19-paper evidence report](../../../机器人论文正文写作证据分析.md)
-is an optional project lookup, not a runtime dependency.
-PDF page numbers count from the first PDF page, not the printed journal page.
+Read once for any body part of a robotics or control paper (Introduction,
+Method, Experiments, Related Work, conclusion) and for whole-manuscript
+reasoning. The examples below show decisions under particular technical
+conditions; none is a required sentence pattern. Concrete English comes from
+`../examples/body.md`, and for the Introduction from `../examples/introduction.md`.
+The [19-paper evidence report](../../../机器人论文正文写作证据分析.md) is an
+optional lookup. PDF page numbers count from the first PDF page.
 
 ## Evidence and manuscript prose
 
@@ -28,7 +17,7 @@ PDF page numbers count from the first PDF page, not the printed journal page.
   and request the missing information in author notes outside the manuscript.
 - Keep descriptions of supplied materials, drafting uncertainty, requests for
   author confirmation, and submission-readiness advice outside manuscript
-  prose, in the requesting skill's missing-input or revision notes. The prose
+  prose, in notes outside the manuscript. The prose
   should state the scientific problem, design, evidence, and supported scope.
   Retain necessary technical conditions and local evidence/citation placeholders.
 
@@ -58,11 +47,11 @@ PDF page numbers count from the first PDF page, not the printed journal page.
   repeated condition when it bounds a new guarantee, comparison, or inference;
   compress or delete a restatement that adds no reasoning. Keep each necessary
   qualifier attached to its claim rather than appending the same limitation
-  inventory to every section. See `main-text-discipline.md` §9.
+  inventory to every section.
 
 ## Introduction and Related Work
 
-- For Introduction, read the dedicated `robotics-introduction-examples.md`
+- For Introduction, read the dedicated `../examples/introduction.md`
   index directly. Its section, paragraph and expression material realizes the
   author's scientific line, field-value opening, literature capabilities,
   design reasons and effects, and conceptual content selection. Drafting and

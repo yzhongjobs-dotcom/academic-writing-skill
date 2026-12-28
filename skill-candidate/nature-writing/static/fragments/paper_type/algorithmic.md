@@ -10,7 +10,7 @@ For robotics systems, map each promised capability or guarantee to its
 operating assumptions, component or proof, test, and boundary before ordering
 the sections. Use an ablation when it discriminates a claimed component role;
 do not require one experiment for every module. See the conditionally loaded
-shared robotics body reference.
+the `robotics-paper-writing` skill.
 
 ## Drafting rules
 

@@ -1,6 +1,6 @@
 # 机器人论文实验部分：案例层
 
-配合 [robotics-experiments.md](robotics-experiments.md)（经验层）使用。按功能查原句，学句型和逻辑，不照搬内容。
+配合 [../sections/experiments.md](../sections/experiments.md)（经验层）使用。按功能查原句，学句型和逻辑，不照搬内容。
 引文均逐字摘自原文实验部分，已用脚本对照 PDF 提取文本核实；页码为 PDF 页码。逐篇完整分析（段落功能表、全部摘句、图表清单、值得学与不宜学）在 `analysis/experiments_20261215/cases/E*.md`，原文提取在同目录 `text/`。
 
 ## 论文清单

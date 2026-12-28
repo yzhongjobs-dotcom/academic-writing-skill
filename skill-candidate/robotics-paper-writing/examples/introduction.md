@@ -4,8 +4,8 @@ Use this shared reference for robotics-centred Introduction drafting,
 restructuring, polishing, translation and feedback. This file is the dedicated
 Introduction task index and reference-coordination entry. Read it directly for
 Introduction-only work; the other-section card collection is not its input.
-Apply the requesting skill's workflow,
-author evidence, Terminology Ledger and `scientific-expression.md` throughout.
+Apply the four steps of ../SKILL.md,
+author evidence, Terminology Ledger and `../expression.md` throughout.
 
 ## Selection
 
@@ -22,7 +22,7 @@ B16 / P05, B17 / Fuzzy2023 and B18 / ESO2017 where their scientific relationship
 fit the current paragraph. Replace example facts, objects, comparisons,
 conditions and guarantees with the author's own science.
 
-Read [detail, allocation and information density](robotics-introduction-section.md#detail-allocation)
+Read [detail, allocation and information density](../sections/introduction.md#detail-allocation)
 when planning the section, then use the corresponding part of the selected
 example during paragraph drafting and Polishing review. Compare how fully its
 capabilities, conditions and adoption reasons develop, how compactly it explains
@@ -43,13 +43,13 @@ relationship. Load the needed parts as the argument develops.
 
 | Current scientific task | Section organization | Complete paragraph and sentence progression | Concrete English realization |
 | --- | --- | --- | --- |
-| Field value enters a specific research problem | [Field value](robotics-introduction-section.md#field-value) | [P17 I01](robotics-introduction-paragraphs.md#p17-i01), [ESO I01](robotics-introduction-paragraphs.md#eso-i01) | [E01](robotics-introduction-expression.md#e01)–[E03](robotics-introduction-expression.md#e03) |
-| A paragraph develops one task and prepares the next | [Paragraph tasks](robotics-introduction-section.md#paragraph-tasks) | [P17 I04](robotics-introduction-paragraphs.md#p17-i04) | [E04](robotics-introduction-expression.md#e04), [E06](robotics-introduction-expression.md#e06), [E17](robotics-introduction-expression.md#e17) |
-| Literature establishes capabilities and continues the same work's mechanism or effect | [Prior capability](robotics-introduction-section.md#prior-capability) | [P05 I02](robotics-introduction-paragraphs.md#p05-i02), [P17 I04](robotics-introduction-paragraphs.md#p17-i04) | [E05](robotics-introduction-expression.md#e05)–[E13](robotics-introduction-expression.md#e13), [E18](robotics-introduction-expression.md#e18) |
-| Task or information conditions establish a design need | [Prior capability and conditions](robotics-introduction-section.md#prior-capability) | [P05 I02](robotics-introduction-paragraphs.md#p05-i02), [Fuzzy I03](robotics-introduction-paragraphs.md#fuzzy-i03) | [E14](robotics-introduction-expression.md#e14)–[E18](robotics-introduction-expression.md#e18), [E20](robotics-introduction-expression.md#e20) |
-| Established reasons lead to a design and its effect | [Design and role](robotics-introduction-section.md#design-role) | [P17 I04](robotics-introduction-paragraphs.md#p17-i04) → [P17 I05](robotics-introduction-paragraphs.md#p17-i05), [Fuzzy I02](robotics-introduction-paragraphs.md#fuzzy-i02) | [E13](robotics-introduction-expression.md#e13), [E19](robotics-introduction-expression.md#e19), [E21](robotics-introduction-expression.md#e21), [E22](robotics-introduction-expression.md#e22) |
-| Multiple designs connect through responsibility and the same output | [Design connection](robotics-introduction-section.md#design-connection) | [P17 I07](robotics-introduction-paragraphs.md#p17-i07) | [E17](robotics-introduction-expression.md#e17), [E23](robotics-introduction-expression.md#e23) |
-| A contribution lead and numbered items recover the earlier needs and supported roles | [Contributions](robotics-introduction-section.md#contributions), including P05 and Fuzzy numbered examples | [P17 I08](robotics-introduction-paragraphs.md#p17-i08) for responsibility and effect | [E25](robotics-introduction-expression.md#e25)–[E26](robotics-introduction-expression.md#e26) for the lead and items; [E24](robotics-introduction-expression.md#e24) for their scientific content |
+| Field value enters a specific research problem | [Field value](../sections/introduction.md#field-value) | [P17 I01](introduction-paragraphs.md#p17-i01), [ESO I01](introduction-paragraphs.md#eso-i01) | [E01](introduction-expression.md#e01)–[E03](introduction-expression.md#e03) |
+| A paragraph develops one task and prepares the next | [Paragraph tasks](../sections/introduction.md#paragraph-tasks) | [P17 I04](introduction-paragraphs.md#p17-i04) | [E04](introduction-expression.md#e04), [E06](introduction-expression.md#e06), [E17](introduction-expression.md#e17) |
+| Literature establishes capabilities and continues the same work's mechanism or effect | [Prior capability](../sections/introduction.md#prior-capability) | [P05 I02](introduction-paragraphs.md#p05-i02), [P17 I04](introduction-paragraphs.md#p17-i04) | [E05](introduction-expression.md#e05)–[E13](introduction-expression.md#e13), [E18](introduction-expression.md#e18) |
+| Task or information conditions establish a design need | [Prior capability and conditions](../sections/introduction.md#prior-capability) | [P05 I02](introduction-paragraphs.md#p05-i02), [Fuzzy I03](introduction-paragraphs.md#fuzzy-i03) | [E14](introduction-expression.md#e14)–[E18](introduction-expression.md#e18), [E20](introduction-expression.md#e20) |
+| Established reasons lead to a design and its effect | [Design and role](../sections/introduction.md#design-role) | [P17 I04](introduction-paragraphs.md#p17-i04) → [P17 I05](introduction-paragraphs.md#p17-i05), [Fuzzy I02](introduction-paragraphs.md#fuzzy-i02) | [E13](introduction-expression.md#e13), [E19](introduction-expression.md#e19), [E21](introduction-expression.md#e21), [E22](introduction-expression.md#e22) |
+| Multiple designs connect through responsibility and the same output | [Design connection](../sections/introduction.md#design-connection) | [P17 I07](introduction-paragraphs.md#p17-i07) | [E17](introduction-expression.md#e17), [E23](introduction-expression.md#e23) |
+| A contribution lead and numbered items recover the earlier needs and supported roles | [Contributions](../sections/introduction.md#contributions), including P05 and Fuzzy numbered examples | [P17 I08](introduction-paragraphs.md#p17-i08) for responsibility and effect | [E25](introduction-expression.md#e25)–[E26](introduction-expression.md#e26) for the lead and items; [E24](introduction-expression.md#e24) for their scientific content |
 
 The section resource supplies six organization tasks with complete paragraph
 groups. The paragraph resource supplies nine complete examples and a task,
@@ -119,11 +119,11 @@ contribution, the earlier need it addresses and its supported role or effect.
 Choose item count and grouping from those scientific relationships. Use P17 I08
 and E24 for responsibility and effect within the items, and P05/Fuzzy for the
 lead and numbered realization. For each item, also read the card of
-[robotics-contribution-examples.md](robotics-contribution-examples.md) that
+[contributions.md](contributions.md) that
 matches its type of advance (K04 when the item is positioned against the
-closest work) and author requirements 6 to 8 in
-[robotics-writing-examples.md](robotics-writing-examples.md#author-requirements-for-abstracts-contributions-method-and-revisions). Deliver the complete Introduction in the
-requesting skill's format.
+closest work), [../sections/contributions.md](../sections/contributions.md)
+and step 1 of [../SKILL.md](../SKILL.md). Deliver the complete Introduction in the
+output format of ../SKILL.md.
 
 Adapt a continuous expression unit from its English and analysis together.
 Map the source's scientific object, action and relation to the author's content.
@@ -178,7 +178,7 @@ English. Check the realized subjects, actions, objects, reference continuations,
 comparators, conditions, design–effect links and named input/output handoffs.
 Preserve already accurate author content and suitable mature wording; repair
 actual scientific, structural or expression problems within the requested scope.
-Apply `scientific-expression.md` to the resulting phrases, sentences and adjacent
+Apply `../expression.md` to the resulting phrases, sentences and adjacent
 paragraphs before delivery. The same organization and expression material serves
 both generation and review.
 

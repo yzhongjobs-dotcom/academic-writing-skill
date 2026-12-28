@@ -29,14 +29,7 @@ group with the actual consecutive sentences, mature syntax and wording of a
 matching reference, with author facts replacing its scientific content. The
 draft's own order, method-first or problem-first, is kept when it works.
 
-For robotics-centred abstracts, the logic is LS02 in the shared
-`robotics-logic-skeletons.md`, and the English comes through
-`robotics-writing-examples.md`: A09 gives actual sentences by function, and A06
-is the default anchor for the language of the whole paragraph, with
-A07/A02/A04/A05 as further main references. A
-method contribution opens with the reference's actual form, `This paper proposes
-…` (A06) or `This article presents …` (A07); correct an independently chosen
-`We …` opening under this author style. For a discovery-centred argument, a
+Robotics-centred abstracts use the `robotics-paper-writing` skill. For a discovery-centred argument, a
 suitable order is
 `precise problem/gap -> answer-enabling design -> main discovery -> decisive support/boundary -> implication`.
 

@@ -15,26 +15,6 @@ core:
   on_demand:
     - condition: nature-writing or nature-polishing loads common English scientific generation and internal phrase-to-sentence-to-context checks, including translation and feedback
       path: core/scientific-expression.md
-    - condition: nature-writing or nature-polishing handles a robotics-centred abstract or other body, overall reasoning, standalone paragraph, or feedback, including Chinese-to-English; read common instructions and task index then selected A cards for abstract or B cards for body; exclude Introduction-only, incidental robotics, title-only, submission administration, and layout
-      path: core/robotics-writing-examples.md
-    - condition: selected by the robotics task index or the robotics Introduction index for contribution statements, as a numbered list or a contribution paragraph; read the card matching the type of advance
-      path: core/robotics-contribution-examples.md
-    - condition: selected by the robotics task index for a robotics Method section or Method paragraph; read the section-progression, paragraph or sentence card matching the current part
-      path: core/robotics-method-examples.md
-    - condition: direct entry for robotics Introduction-only drafting, restructuring, translation, polishing or feedback, or selected for the Introduction part of wider work; read Selection and task-matched positive section, paragraph and expression learning, with P17 as the default anchor
-      path: core/robotics-introduction-examples.md
-    - condition: selected by the robotics Introduction index to determine field-value-to-problem progression, paragraph tasks, prior abilities and conditions, design reasons and roles, interfaces or contribution closure
-      path: core/robotics-introduction-section.md
-    - condition: selected by the robotics Introduction index for complete paragraphs and sentence-by-sentence scientific progression matching the author's current task
-      path: core/robotics-introduction-paragraphs.md
-    - condition: selected by the robotics Introduction index for concrete continuous English, subject-action-object relations, literature continuations, design-effect expressions and ordinary collocations
-      path: core/robotics-introduction-expression.md
-    - condition: nature-writing or nature-polishing requests shared robotics manuscript-body decisions for a robotics-centred body section or paragraph group, whole-manuscript reasoning, Related Work, or Chinese-to-English; not incidental examples, title/abstract-only, submission administration, or layout
-      path: core/robotics-main-text.md
-    - condition: robotics is the central scientific subject and the user is drafting, restructuring, polishing or checking an experiment or simulation section (setup, comparisons, results, ablation, timing, figure placement); read the experience layer first
-      path: core/robotics-experiments.md
-    - condition: selected from robotics-experiments.md for verified original sentences of robotics experiment sections, by function
-      path: core/robotics-experiments-examples.md
     - condition: shared ethics, safety, authorship, disclosure, or non-invention guardrails are needed
       path: core/ethics.md
     - condition: human or animal ethics, clinical research, reporting summaries, image integrity, structures, chemistry, taxonomy, geological, archaeological, or palaeontological compliance is involved

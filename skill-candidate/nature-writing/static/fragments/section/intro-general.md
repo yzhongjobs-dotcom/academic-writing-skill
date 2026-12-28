@@ -44,6 +44,6 @@ Tell the user which variant you picked and why.
 - Draft backward from the Results claims: every central Introduction question
   needs a Results answer, and every central Results claim needs a motivated
   question.
-- For robotics body writing, use `robotics-main-text.md` to select the actual
+- For robotics body writing, use the `robotics-paper-writing` skill to select the actual
   comparison axis and map the group of literature paragraphs to the study's
   design decision. Do not impose this four-paragraph arrangement.

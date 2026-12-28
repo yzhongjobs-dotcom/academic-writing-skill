@@ -2,17 +2,17 @@
 
 Read this file when a robotics or control paper drafts or revises its Method
 (controller design, learning law, estimator, model construction and their
-theory). It is selected from the task index of
-[robotics-writing-examples.md](robotics-writing-examples.md), whose common
-instructions and author requirements stay in force (requirements 4, 5 and 9 to
-13 concern the Method). B04, B05 and B07 in that file remain the cards for
+theory). It is used with
+[../sections/method.md](../sections/method.md); the author requirements in
+[../SKILL.md](../SKILL.md) and [../expression.md](../expression.md) stay in
+force. B04, B05 and B07 in [body.md](body.md) remain the cards for
 estimation chains, method choice and modelling assumptions around an equation.
 
 The cards are organized in three layers: how a Method section progresses
 (M01, M02, M14), the paragraphs that carry a Method (M03–M10, M12, M13, M15) and
 sentence patterns with what to leave out (M11). Each card quotes complete original sentences,
 gives its logic skeleton (what each step does, why it sits there, which
-pattern of robotics-logic-skeletons.md it instances), states the function of
+pattern of ../sections/method.md it instances), states the function of
 each sentence and what transfers. The science of an
 exemplar never transfers. Quotations only join layout line breaks and repair
 hyphenation; an equation that interrupts a quotation is marked as such. PDF
@@ -20,8 +20,8 @@ pages count from the first page of the file.
 
 How to use the cards:
 1. Write the Chinese outlines of the section, the subsection and the
-   paragraph, in that order, as [robotics-logic-skeletons.md](robotics-logic-skeletons.md)
-   (LS01) describes; the author confirms the section outline, and the levels
+   paragraph, in that order, as [../sections/method.md](../sections/method.md)
+   (Three outlines) describes; the author confirms the section outline, and the levels
    below are self-reviewed. Every step of the outline appears in the draft, in
    its order, and the draft adds no claim the outline does not hold.
    Each step is carried by what it says, not by a sentence of its own: a step
@@ -34,7 +34,7 @@ How to use the cards:
    an equation, stating a property. Judge a card sentence by what it does in
    its paragraph, not by its sentence pattern. Set the exemplar's steps beside
    the steps of the paper's algorithm and decide, each with a reason, what is
-   imitated and what is not (requirement 16).
+   imitated and what is not (../SKILL.md, working with the author).
 3. When a card has a paragraph at the same position with the same function,
    imitate its logic and expression together, with the author's content: each
    sentence of the draft follows one main card sentence, compared at the same
@@ -90,7 +90,7 @@ author's notes), §IV, PDF p.5.
 
 The section runs in this order:
 1. The opening paragraph (quoted and analysed in B06 of
-   robotics-writing-examples.md): the property of a repetitive task, what it
+   body.md): the property of a repetitive task, what it
    means for the disturbance coefficients, and "We modify here the adaptive
    impedance control proposed in Section III for repetitive tasks".
 2. The disturbance in spatial form (19), from which the control is redesigned
@@ -178,7 +178,7 @@ The limit is a mechanism, not a missing feature, so that the design that
 follows reads as its remedy.
 
 **What transfers.** This opening belongs to a subsection that introduces a
-core new construct (requirement 11). It addresses a class of methods or a
+core new construct (LS10 in ../sections/method.md). It addresses a class of methods or a
 practical condition, not one named paper. The limit is stated through its
 cause, and the design follows in a purpose clause or an "In this paper"
 sentence. The whole opening takes two to four sentences. A subsection that

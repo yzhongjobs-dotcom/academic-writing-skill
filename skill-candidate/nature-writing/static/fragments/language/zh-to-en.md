@@ -15,7 +15,7 @@ Chinese academic notes often pack background, motivation, method, and implicatio
 
 Then write English in the order required by the section, not in the order of the Chinese sentence.
 After rebuilding the logic, apply `language/en.md` to the English prose. For
-robotics body text, use the shared robotics reference to distinguish a
+robotics body text, use the `robotics-paper-writing` skill to distinguish a
 measured signal, estimated physical quantity, controller parameter, and
 mathematical guarantee before choosing English subjects and verbs.
 

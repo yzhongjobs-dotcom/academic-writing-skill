@@ -30,7 +30,7 @@ Answer these before writing:
 
 The versions below illustrate possible moves and English realizations. Select,
 combine, or omit moves to fit the author's scientific argument; their sentence
-counts and order are examples. Use the loaded shared robotics reference for
+counts and order are examples. Use the `robotics-paper-writing` skill for
 main/supplemental reference coordination and expression checks in robotics work.
 Method-first realizations from approved abstracts are equally available when
 they express the supported contribution clearly; no gap sentence or move order

@@ -44,7 +44,7 @@ Repair determinate mismatches and missing necessary relations using the selected
 references' actual consecutive sentences and ordinary English. Then compare the
 repaired phrases and their local context with the source-to-prose map and run
 the shared expression check. Follow the author's or the journal's length
-requirement, otherwise the length given in LS02. Preserve mature wording and reasonable
+requirement, otherwise the length given in the section fragment. Preserve mature wording and reasonable
 variants. Report only genuinely unresolved scientific
 questions outside the abstract; do not defer a source-resolvable error to
 manual revision. The map is internal unless an execution record or the author

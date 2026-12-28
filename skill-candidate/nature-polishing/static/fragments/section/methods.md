@@ -15,7 +15,7 @@ It is acceptable to abbreviate by citing an earlier report only when that report
 For robotics control methods, check that system assumptions, initial
 conditions, controller or estimator, mathematical guarantee, and the quantity
 passed to the next module remain connected. Distinguish what was measured
-from what was estimated or imposed. Use the shared robotics body reference for
+from what was estimated or imposed. Use the `robotics-paper-writing` skill for
 these checks before changing voice or splitting a theorem sentence; do not
 add unreported assumptions or turn every equation into a fixed prose pattern.
 

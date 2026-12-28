@@ -93,40 +93,7 @@ positioning from citation decoration, calibrate modal strength to evidence,
 and turn limitations and future work into claim-specific reasoning. This is
 general writing guidance rather than an official journal rule.
 
-For robotics-centred Introduction-only work, read
-`../nature-shared/core/robotics-introduction-examples.md` directly. Its Selection
-and scientific-task table provide the common reference coordination and entry
-to the positive section, paragraph and expression units. Do not read the
-other-section `robotics-writing-examples.md` card collection for this task.
-
-For other `task=manuscript` requests, when robotics is the central scientific subject, read
-`../nature-shared/core/robotics-writing-examples.md`: common instructions and
-task index, then relevant English cards with their analysis and selection notes.
-Use A cards for abstracts and B cards for body work, whole-manuscript reasoning,
-standalone paragraphs, and feedback. Apply its main/supplemental reference
-coordination during generation and internal phrase-to-context check before
-delivery, including Chinese-to-English work. Do not load it for incidental
-robotics, title-only, submission administration, or layout. Do not preload all
-cards or PDFs. Abstract-only tasks use it without the body module below.
-
-For `task=manuscript`, when the central subject is a robot control, learning,
-manipulation, locomotion, or physical-interaction system, load
-`../nature-shared/core/robotics-main-text.md` for any body section or paragraph
-group, independent Related Work, or whole-manuscript reasoning task, including
-Chinese-to-English drafting.
-Read it once after the relevant paper-type and section fragments and before
-sentence drafting. Do not load it for an incidental robotics example,
-title/abstract-only request, submission package, or layout task. Use its domain tests to
-specialize default structure and wording, while preserving author evidence,
-shared integrity and terminology rules, and current venue requirements. If a
-generic or Nature-style suggestion conflicts with a necessary technical
-condition or a verified manuscript fact, preserve the condition or fact.
-
-For a robotics experiment or simulation section (setup, comparisons, results,
-ablation, timing), also read `../nature-shared/core/robotics-experiments.md`
-for paragraph logic, expression and figure placement, and consult
-`../nature-shared/core/robotics-experiments-examples.md` for verified original
-sentences by function. Use the examples for sentence patterns, not content.
+For a manuscript whose central subject is a robot or control system (control, learning, estimation, manipulation, locomotion or physical interaction), use the `robotics-paper-writing` skill instead of this one for every manuscript part. The robotics notes left in the fragments of this skill then do not apply.
 
 For `task=submission-package`, follow `static/fragments/task/submission-package.md` and `references/submission-package.md` instead. Build the deliverable matrix and readiness audit; do not force manuscript paragraph architecture onto administrative submission materials.
 
@@ -137,7 +104,7 @@ If essential evidence or boundary is missing, write a placeholder and list it un
 The files under `references/` are deep references and the example library, not defaults. Open them on demand per the `references.on_demand` table in the manifest. Typical triggers:
 
 - The user asks for a concrete example or template → `references/examples/index.md`;
-  robotics-centred Introduction examples use the shared robotics Introduction index.
+  robotics-centred Introduction examples use the `robotics-paper-writing` skill.
 - A section's draft has structural problems that the section fragment alone does not explain → the matching `references/<section>.md`.
   Robotics-centred Introduction structure uses the shared robotics Introduction
   index and its selected learning passages.

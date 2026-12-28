@@ -26,7 +26,7 @@ sequence, paragraph count, gap at each paragraph end, or result-reporting quota.
 The author's facts, scientific relations, expression requirements, and target
 venue govern their use. For robotics, follow the common example index to
 task-selected Introduction passages; retain its P17 expression anchor and use
-the shared `robotics-introduction-examples.md` section, paragraph and expression
+the `robotics-paper-writing` skill section, paragraph and expression
 material for default organization and English. That material governs field-value
 opening, prior capabilities and conditions, design reasons and effects, and the
 necessity of method information. Select deeper general
