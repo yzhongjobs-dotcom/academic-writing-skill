@@ -1,0 +1,42 @@
+{
+ "j1-1": {
+  "pair": "S04",
+  "target": "A"
+ },
+ "j1-2": {
+  "pair": "S01",
+  "target": "A"
+ },
+ "j1-3": {
+  "pair": "S07",
+  "target": "B"
+ },
+ "j1-4": {
+  "pair": "S05",
+  "target": "A"
+ },
+ "j1-5": {
+  "pair": "S03",
+  "target": "B"
+ },
+ "j2-1": {
+  "pair": "S04",
+  "target": "B"
+ },
+ "j2-2": {
+  "pair": "S01",
+  "target": "B"
+ },
+ "j2-3": {
+  "pair": "S07",
+  "target": "A"
+ },
+ "j2-4": {
+  "pair": "S05",
+  "target": "B"
+ },
+ "j2-5": {
+  "pair": "S03",
+  "target": "A"
+ }
+}
