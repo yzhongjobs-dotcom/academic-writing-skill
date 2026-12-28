@@ -1,17 +1,18 @@
 """把每份稿子、事实材料和 3 篇范文原文放进各自的评审文件夹（两名评审各一份）。
-用法（仓库根目录）：python 打包对齐.py <稿子目录，含 第1次、第2次> <输出目录>"""
+用法（仓库根目录）：python 打包对齐.py <稿子目录，含 第1次、第2次> <输出目录> [论文 ...]（不写论文则全部打包）"""
 import os, re, shutil, sys
 
-src, out = sys.argv[1:3]
+src, out, *papers = sys.argv[1:]
 BASE = '优化交接_20261210/'
-EX = {'D1': (16, 34, 15), 'D2': (18, 43, 40), 'D3': (31, 16, 7), 'D4': (34, 43, 59)}
+EX = {'D1': (16, 34, 15), 'D2': (18, 43, 40), 'D3': (31, 16, 7), 'D4': (34, 43, 59), 'X2': (10, 3, 16)}
 text = open(BASE + '范文精读/摘要/原文摘要.md', encoding='utf-8').read()
 
 def exemplar(n):
     return re.search(rf'^## {n}\. (.*?)\n\s*(.*?)(?=^## |\Z)', text, re.S | re.M).groups()
 
 for run in ('1', '2'):
-    for p, nums in EX.items():
+    for p in papers or EX:
+        nums = EX[p]
         draft = open(f'{src}/第{run}次/{p}.md', encoding='utf-8').read()
         body = re.split(r'## Abstract\s*\n', draft)[1].split('\n## ')[0].strip()
         for j in ('j1', 'j2'):
