@@ -1,0 +1,4 @@
+Comparing with the existing results, the contributions of this article are summarized as follows.
+1) A bounded BLF (BBLF) is proposed. Different from most of the existing BLF-based controllers, the error-constrained controller with the proposed saturated barrier function in this article is designed on the premise of taking the case when constraints violation occurs into consideration.
+2) Inspired by [14], a modified auxiliary system is introduced into the antisaturation tracking scheme to handle the input saturation effect, where the system states will converge to zeros if no control input saturation occurs.
+3) A simplified RBFNN structure is adopted to greatly reduce the complexity of the network. Furthermore, a simple criterion is proposed to quantify the contribution of the four items that constitute the adaptive neural control law, so as to examine their respective effectiveness.
