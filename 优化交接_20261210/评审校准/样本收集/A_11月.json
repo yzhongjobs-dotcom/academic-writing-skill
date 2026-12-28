@@ -1,0 +1,853 @@
+[
+ {
+  "id": "A01",
+  "position": "R4-1 本文相对[6]的理论优势（中文内容提纲）",
+  "lang": "zh",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "## 三、按这个标准，本文相对 [6] 的增量（中文内容稿，先确认内容再写英文）\n\n**整体能力**：[6] 证明了 GP 能加速阻抗 ILC，但前提有三个：数据选择依赖人工设定的相似度阈值，学习率固定，内环需要精确的机器人模型。本文**去掉了这三个前提**，使 GP 增强的阻抗 ILC 在机器人模型未知、环境未知时仍能加速收敛，而且单步计算有界。这就是组合的价值：三个前提中任何一个还在，这个能力就不成立。\n\n**增量 1：与 ILC 递推相容的稀疏 GP，去掉了相似度阈值的取舍**\n- [6] 的问题：SOGP 把 ILC 数据当成平稳数据流处理，同一时刻反复出现的数据被判为\"不新颖\"。为了让新知识进入模型，只能按阈值删掉前次迭代的数据，结果是\"保留旧知识\"和\"学到新知识\"二者不可兼得（[6] 自己的讨论）。\n- 本文：fast-AGP 同时以\"本次迭代的近期数据\"和\"前次迭代同一时刻附近的样本块\"为条件，两种知识都保留，不需要阈值取舍。\n- 特例关系要说出它的好处：**当 GP 只保留前次迭代同一时刻的数据时，所提学习律就退化为经典阻抗 ILC。** 所以 fast-AGP 是在经典 ILC 记忆上的推广：保留了经典 ILC 的递推结构，又利用了同次迭代内的趋势和跨任务的泛化能力。[6] 的数据选择不具有这种退化关系。\n- 佐证：命题（III-A），以及 SOGP、AGP、fast-AGP 三方消融。\n\n**增量 2：学习率不再依赖未知环境，每次迭代的阻抗变化有界**\n- [6] 的问题：阻抗 ILC 的有效学习增益取决于未知的环境动力学和任务权重，收敛条件本身就依赖未知环境，所以固定学习率无法事先选定（[6] 引言也承认\"no suitable way to guide the learning rate setting\"）。在真实接触中，过大的更新还可能导致阻抗突变。\n- 本文：在每个时刻上沿迭代估计梯度的矩并归一化，使学习率近似独立于未知环境的增益；同时每次迭代的阻抗变化有确定的上界，保证了反复物理接触中的安全性。权重衰减抑制阻抗漂移。\n- 佐证：引理（III-B），以及在不同 S_e、W_x 下学习率固定时的对比实验。\n\n**增量 3：放宽精确模型假设**\n- [6] 的问题：外环梯度的推导要求内环准确跟踪，[6] 靠精确模型的计算力矩控制来保证，因此需要准确的机器人模型。\n- 本文：用不需要显式模型的 CRBFNN 保证跟踪，并给出跟踪误差有界的结论（Theorem 1），使外环梯度在模型未知时依然成立。少量神经元让它与 fast-AGP 能在同一控制周期内完成计算。\n- 佐证：Theorem 1；如果附录 A 补充分解，还可以说明跟踪误差界怎样影响阻抗学习的最终精度。\n\n**如实承认的代价**：单步计算比 SOGP 高，这是同时保留两种知识的代价；但它有界，并且在控制周期内完成（与 R4-3 的回复一致）。",
+   "ref": "@@283",
+   "author_quote": "不对，你这个表达非常非常的奇怪，我给你的要求是很专业的说明本文方法为什么好，要专业，你懂吗？而你上来就写三个前提以及本文去掉了前提，这很奇怪你懂吗？",
+   "author_ref": "@@286",
+   "time": "11-22T04:08"
+  },
+  "approved": {
+   "text": "## 总体主张（回应\"组合没有价值\"）\n\n**[6] 只在经典 ILC 的更新律里利用了任务的重复性；GP 记忆、更新步长、内环跟踪这三处，都没有考虑\"同一时刻、跨迭代\"的结构。本文在这三处分别利用这一结构，而且三者作用于同一个误差界里的不同项：去掉任何一个，剩下的那一项就会成为瓶颈。**\n\n所以三个组件不是并列拼装，而是互补的：分别控制最终误差的不同来源，以及收敛速度。\n\n---\n\n## 优势 1：与 ILC 递推一致的 GP 记忆（fast-AGP）——核心贡献\n\n- **[6] 的局限（机制层面）**\n  - ILC 数据的特点是：同一时刻的输入每次迭代几乎重复，标签（阻抗）却在逐次变化，也就是说目标在迭代方向上非平稳。\n  - SOGP 默认目标平稳，按\"输入是否新颖\"挑点，所以重复时刻的新标签进不来。[6] 只能靠相似度阈值 w 硬删旧点来补救，而 w 本身就是一个两难。\n  - 它的记忆和 ILC 递推是脱节的：从 SOGP 的记忆出发，推不回经典 ILC。\n- **本文的机制**：遗忘加权的非平稳建模，保留本次迭代内的趋势；再加上前一次迭代同相位的局部样本块，把预测锚定在 ILC 递推上。\n- **可以主张的理论优势**\n  1. **经典阻抗 ILC 是 fast-AGP 的特例**（只保留前次同一时刻的点，且噪声趋于 0 时，式 (16) 退化为式 (12)）。所以本文是对经典 ILC 的**一致推广**，[6] 不是。\n  2. **最终精度更高**：附录 A 的最终误差界正比于记忆残差 d。到达不动点时，前次迭代块里存的正是理想阻抗 θ*(t)，后验均值能在该时刻附近复现它，d 只剩噪声收缩和核平滑误差。SOGP 用 15 个点去覆盖整条轨迹，留下的插值误差不会随迭代消失。\n  3. **单步计算有界**，与累计数据量无关（附录 C 已有）。\n- **佐证**\n  - 理论：1 可以直接推导，几行即可；2 是附录 A 的推论，需要写出 d 的上界，工作量中等。\n  - 实验（待补）：SOGP、只换成 AGP 不加 j−1 块、完整 fast-AGP 三方消融；再画出每个时刻的预测值与前次迭代值之差随迭代的变化。\n\n## 优势 2：与环境无关、逐时刻的迭代域步长（自适应梯度优化）\n\n- **[6] 的局限**：固定学习率 α。更深一层的问题是，ILC 修正项的有效增益里含有未知的环境参数（M_e⁻¹、S_e）和任务权重，收敛条件本身就依赖未知环境，而且接触段和自由段的梯度相差数个量级。所以**不存在一个对所有时刻、所有环境都合适的固定 α**。\n- **本文的机制**：在每个时刻上，沿迭代方向估计一阶、二阶矩，再做归一化和解耦权重衰减。\n- **可以主张的理论优势**\n  1. **步长与未知环境的增益近似无关**：梯度量级远大于 ε 时，归一化项对梯度尺度不变，学习率因此不再需要按环境去调。\n  2. **每次试验的阻抗变化有界**：单次更新量以 γ 乘一个只由 β₁、β₂ 决定的常数为上界。接触段即使梯度突增，阻抗也不会跳变，这关系到物理交互的安全。[6] 的固定步长没有这个性质。\n  3. **在 ILC 理论中的定位**：一阶矩相当于高阶 ILC（用多次历史迭代的信息），权重衰减相当于泄漏或遗忘因子 ILC，后者能在非重复扰动下保证有界。本文用一个自适应更新律同时实现了逐时刻预条件、高阶 ILC 和泄漏 ILC。\n- **佐证**\n  - 理论：1、2 各写一个简短引理即可（Adam 的已知界加上齐次性）；3 只是概念对应，引用 ILC 文献即可。\n  - 实验（待补）：固定学习率不变，改变 S_e 和 W_x，看固定步长 ILC 是否需要重新调参，而本文不需要；同时统计每次迭代的最大 |Δθ|。\n\n## 优势 3：内外环一致的阻抗学习（CRBFNN）\n\n- **[6] 的局限**：外环梯度 ∂f_e/∂B_d = ė 的推导，前提是内环精确跟踪。[6] 靠精确模型的计算力矩控制来保证这一点，但没有分析模型误差会怎样传到外环。\n- **本文的机制**：不依赖模型的 CRBFNN 内环，跟踪误差一致最终有界；神经元很少，能和 fast-AGP 共享同一个控制周期。\n- **可以主张的理论优势**\n  - **显式刻画了内环跟踪误差对阻抗学习的影响**：跟踪误差会作为偏置进入梯度项，并入附录 A 的 d。CRBFNN 的 UUB 界（Theorem 1）给出了这个偏置的上界。因此外环收敛到的邻域大小，同时受记忆残差和内环跟踪界控制。\n- **佐证**\n  - 理论：扩展附录 A，把 d 拆成\"记忆残差 + 跟踪偏置\"两项。这是三个组件放进同一个界、反驳\"拼装\"最硬的证据。\n  - 实验（待补）：内环换成带模型误差的计算力矩控制，比较外环收敛到的任务代价。\n\n---\n\n## 不能说的（避免包装过头）\n- 不说 \"first\"。\n- 不说单步计算比 SOGP 快：实际更慢，这是锚定记忆的代价，要主动承认，口径与 R4-3 的回复一致。\n- 不说全局收敛：附录 A 是局部结论，需要写明条件。\n- 不说\"对任意环境都不需要调参\"：只能说步长与环境增益近似无关。",
+   "ref": "@@267",
+   "author_quote": "这次的优势就写的很对，不过不能什么都加入正文",
+   "author_ref": "@@269",
+   "time": "11-22T03:51"
+  },
+  "context": "审稿人4意见1认为本文把[18]、[6]、[26]、AdamW、[14]/[37]等部件组合起来，相对[6]的方法学价值没有说清。助手向作者提出本文相对[6]的理论优势（中文内容提纲，确认内容后才写英文回复）；作者要求像顶刊创新点那样专业地写出科研增量。",
+  "note": "同一位置同一功能：向作者说明相对[6]的优势。作者对前一稿（267）说'写的很对'，对后一稿（283，改成'[6]有三个前提、本文去掉'）说奇怪。时间顺序上认可稿在前、否定稿在后。"
+ },
+ {
+  "id": "A02",
+  "position": "R4-1 本文相对[6]的理论优势（中文内容提纲）",
+  "lang": "zh",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "按这个方式，三项改进的内容如下（中文，先定内容再写英文）：\n\n**1. fast-AGP：同时利用同次迭代的趋势和前次迭代的阻抗**\n- **做了什么**：fast-AGP 的条件集同时包含两部分：当前迭代中按遗忘因子加权的近期样本，以及前一次迭代同一时刻附近的相位一致样本块。\n- **为什么好**：\n  - 阻抗预测同时利用了\"本次迭代中前面时刻已学到的变化趋势\"和\"前次迭代同一时刻学到的阻抗\"，所以收敛更快。学到的状态到阻抗的映射也能迁移到相似任务。\n  - 前次迭代的信息由样本块直接保留，不需要像 [6] 的 SOGP 那样，用相似度阈值在保留旧数据和加入新数据之间取舍。\n  - 只保留前次迭代同一时刻的样本时，学习律退化为经典阻抗 ILC。也就是说，fast-AGP 在 ILC 原有递推的基础上加入了 GP 预测，ILC 的递推结构被完整保留。\n  - 单步计算有固定上界，与累计数据量无关。\n\n**2. 自适应梯度优化：每个时刻有自己的自适应步长**\n- **做了什么**：在每个时刻上，沿迭代估计梯度的一阶矩和二阶矩，用它们归一化当次更新，再加上解耦权重衰减。\n- **为什么好**：\n  - 梯度项的量级由未知环境和任务权重决定，接触段和自由段可能相差很大。归一化后，各时刻的更新幅度对这种量级变化不敏感，不需要针对具体环境调学习率。[6] 用的是固定学习率。\n  - 每次迭代的阻抗变化有确定的上界，反复物理接触时不会出现阻抗突变，更新更平稳。\n  - 一阶矩综合多次迭代的梯度，平滑了 betterment 近似带来的噪声；权重衰减抑制阻抗参数漂移。\n\n**3. CRBFNN 控制器：不需要精确模型的准确跟踪**\n- **做了什么**：用 K-means 根据参考轨迹数据选取少量神经元，再用自适应相位补偿提高逼近能力，在线补偿未知的机器人动力学。\n- **为什么好**：\n  - 阻抗学习的梯度关系 (11) 以准确跟踪参考轨迹为前提。CRBFNN 在不需要显式机器人模型的情况下保证了跟踪误差有界（Theorem 1）。[6] 采用的是计算力矩控制，需要精确的机器人模型。\n  - 只用 20 个神经元，计算量小，能与 fast-AGP 在同一个控制周期内完成计算。\n\n**整体（回应\"组合的价值\"，放在最后一句）**：fast-AGP 决定每次更新从哪里出发，自适应梯度优化决定每次更新走多远，CRBFNN 保证更新所用的梯度是准确的。三者分别作用于阻抗学习律 (16) 的不同环节，共同使阻抗学习收敛更快、更新更平稳，并且不依赖精确的机器人模型。代价是单步计算比 SOGP 高，但有界，并且在控制周期内完成。",
+   "ref": "@@287",
+   "author_quote": "我觉得还是没有很专业的说出为什么优势，甚至写的还不如上一版本",
+   "author_ref": "@@288",
+   "time": "11-22T04:12"
+  },
+  "approved": {
+   "text": "## 核心认识（三项设计的共同来源）\n\n在阻抗 ILC 中，同一时刻的输入在每次迭代中几乎重复，但该时刻的学习目标（阻抗参数）在迭代之间不断修正。数据因此按\"时刻 × 迭代\"两个方向组织，并且**沿迭代方向非平稳**。\n\n阻抗学习律 (16) 的每次更新由三样东西决定：\n- 更新从哪里出发：GP 预测；\n- 每次走多远：步长；\n- 学习信号是否可靠：梯度项，它依赖内环跟踪。\n\n[6] 只在经典 ILC 的更新律里利用了重复性：GP 被当作对数据流的平稳回归，步长是固定的，梯度的可靠性靠精确模型来保证。本文让这三样都与\"时刻 × 迭代\"的结构保持一致。\n\n---\n\n## 优势 1：与 ILC 递推相容的稀疏 GP（fast-AGP，核心贡献）\n\n**[6] 为什么受限**\n- SOGP 默认目标平稳，按输入在再生核希尔伯特空间中的新颖性维护基向量集合。\n- 同一时刻反复出现的新数据输入相近、标签不同。在平稳模型看来，它们既不新颖，又与旧点互相冲突。[6] 只能用相似度阈值删除前次迭代的相似点：阈值小，前次迭代学到的阻抗被删掉；阈值大，新修正进不来（[6] 自己的讨论）。[已有，[6] Sec. III-B]\n- 这一两难来自**模型假设与数据结构的失配**，不是参数没调好，所以调阈值只能在两种损失之间折中。\n- [6] 用 15 个点覆盖整条轨迹，大多数时刻的预测来自远处几个点的插值，不是该时刻上一次迭代学到的值。[已有，[6] Sec. IV-A 参数]\n\n**本文的设计**：条件集按数据的两个方向构成。\n- 时刻方向：当前迭代的近期样本按遗忘因子加权（继承自 [26] 的非平稳建模），捕捉本次迭代内已经完成的修正趋势。\n- 迭代方向：前次迭代同一时刻附近的相位一致样本块（本文新增），保留 ILC 递推已经学到的阻抗。\n\n两者都有固定的规模上限。[已有，第 517 行、附录 C]\n\n**优势的层次**\n1. **它是经典阻抗 ILC 记忆的严格推广。** 条件集和诱导点只取前次迭代同一时刻的一个样本、且噪声方差趋于零时，后验均值等于 θ^{j-1}(t)，式 (16) 退化为式 (12)。取局部样本块并结合当前迭代样本时，又同时具有 GP 的局部平滑和泛化能力。因此，经典 ILC 的逐点记忆和 GP 预测都是这一类学习律中的成员，本文在保留 ILC 递推结构的前提下加入了 GP 预测，而不是用 GP 替代 ILC 记忆。[推导]\n2. **前次迭代的知识由构造保留，不需要阈值取舍。** 保留旧知识靠迭代方向的样本块，学习新知识靠时刻方向的加权窗口，两者分属条件集的不同部分，不再互相竞争。[推导]\n3. **最终精度受记忆保真度控制。** 附录 A 的最终误差界正比于 GP 在理想阻抗处的复现残差 d。在不动点附近，前次迭代样本块存的正是理想阻抗，后验均值在该时刻附近复现它，残差只来自噪声收缩和局部核平滑。全局稀疏集合则会留下不随迭代消失的插值误差。[待证：需在附录 A 写出 d 的上界]\n4. **代价如实承认。** 同时以两个方向的数据为条件、诱导点随时刻更替，使单步计算高于 SOGP（6.79 ms 对 2.28 ms），但上界为 O(TL²+L³)，与累计数据量无关，并且在控制周期内完成。[已有，附录 C、表 I]\n\n**佐证**：III-A 的特例命题；只换 GP 模块的三方消融（SOGP / AGP 不加前次样本块 / fast-AGP）；每个时刻上 GP 预测与 θ^{j-1}(t) 之差随迭代的变化曲线。[待证]\n\n---\n\n## 优势 2：逐时刻、沿迭代的自适应步长（自适应梯度优化）\n\n**[6] 为什么受限**\n- 修正项为 γ·g^j(t)，其中 g^j(t) = e^j(t)(ν̇^j(t) − ν̇_d(t))ᵀ。经过 betterment 近似，ν̇ 通过 Q（含 M_e⁻¹）和输出权重 S 依赖于未知环境。所以**每个时刻的有效学习增益等于 γ 乘以一个随时刻和环境变化的因子**；经典的收敛条件 ‖I − β′SQ‖ < 1 本身就含有未知的 M_e。[推导，由式 (5)–(12)]\n- 自由运动段与接触段、S_e(t) 不同的时刻，这个因子相差很大。单一的固定步长必然使有的时刻过冲、有的时刻几乎不动，迭代域的收敛速度在各时刻之间不均匀。稿件第 1317 行对硬件上刚度调整幅度小的解释（梯度小），正是这一现象。[已有]\n- [6] 使用固定学习率，并在引言中承认没有合适的方法设定学习率以保证收敛速度。[已有，[6] Sec. I]\n- 此外，betterment 近似的梯度本身带有逐次迭代的噪声。\n\n**本文的设计**：在每个时刻 t 上，沿迭代序号 j 累积一阶矩 m^j(t) 和二阶矩 v^j(t)，进行偏差校正与归一化，再对 GP 预测施加解耦权重衰减（式 (19)–(23)）。矩的累积轴是\"同一时刻跨迭代\"，正好对应 ILC 中每个时刻各自构成的迭代学习过程。标准 AdamW 是沿优化步对整个参数向量累积矩；本文的改造在于选择了这个累积轴。[已有，式 (19)–(23)]\n\n**优势的层次**\n1. **对环境决定的增益具有尺度不变性。** 若某一时刻的梯度项在各次迭代中被同一个正因子缩放，则 ε = 0 时归一化项 m̂/√v̂ 完全不变；梯度量级远大于 ε 时近似不变。效果上，这相当于对每个时刻做对角预条件，有效步长不再依赖未知的环境增益和任务权重，各时刻的收敛速度趋于一致。[推导；稿件取 ε = 0.05，需写明条件]\n2. **每次迭代的阻抗变化有界。** 归一化项的模以只由 β₁、β₂ 决定的常数为界，所以单次迭代的阻抗变化不超过 γ 乘以该常数，与梯度大小无关。反复物理接触中不会因为某次梯度突增而出现阻抗跳变。[推导，引理]\n3. **它是 ILC 中两种经典鲁棒化结构的统一实现。**\n   - 一阶矩用指数加权组合多次历史迭代的梯度，相当于高阶 ILC，能平滑逐次迭代的梯度噪声；\n   - 解耦权重衰减使更新写成 (1 − δγ)θ̂ − γḡ，相当于泄漏（遗忘因子）ILC。后者在 ILC 理论中用于保证非重复扰动下的有界性，这里还抑制了 GP 预测误差逐次累积导致的阻抗漂移。\n\n   [推导；需引用高阶 ILC 和遗忘因子 ILC 的经典文献]\n\n**佐证**：III-B 的引理（尺度不变性和单次变化上界）；固定 γ 不变、改变 S_e 和 W_x 时，固定步长与本文方法的收敛对比；每次迭代最大 |Δθ| 的统计；有无自适应梯度优化的消融。[待证]\n\n---\n\n## 优势 3：不依赖模型、且与外环计算预算相容的内环跟踪（CRBFNN）\n\n**[6] 为什么受限**\n- 外环梯度关系 (11) 由阻抗模型 (7) 推出，前提是 x^j(t) 准确跟踪 x_r(t)。[已有，第 313 行]\n- 若存在跟踪误差，计算梯度时用的 ė^j 与阻抗模型中的真实灵敏度 ẋ_d − ẋ_r 之间相差跟踪误差的导数，梯度方向因此产生偏差。跟踪误差中不随迭代重复的部分（扰动、摩擦变化），在迭代域中相当于非重复扰动，会使阻抗学习只能收敛到一个邻域，邻域大小随跟踪误差增大。[推导]\n- [6] 用精确模型的计算力矩控制使跟踪误差近似为零，并在局限中承认需要精确模型。[已有，[6] Sec. III-D]\n- 基于模型的自适应控制只能补偿可以写成已知回归矩阵乘以参数的不确定性，负载变化、摩擦和未建模柔性留下的残差仍会进入学习信号。[已有，上一轮 C4 回复的论证]\n\n**本文的设计**\n- CRBFNN 沿参考轨迹在线逼近未知动力学 f(φ_d)，不需要显式的动力学结构。\n- 参考轨迹的数据在执行前即可获得，所以能用 K-means 预先选取神经元（Remark 1）。\n- 自适应相位补偿让少量神经元也能获得足够的逼近能力。\n\n[已有，III-C]\n\n**优势的层次**\n1. **在没有显式模型的条件下，保证学习信号所依赖的跟踪误差有界。** Theorem 1 给出跟踪误差一致最终有界，界的大小由设计参数决定。因此梯度偏差和迭代域中的非重复扰动都有界，阻抗学习的最终误差界随之有界。[已有 Theorem 1；与外环的联系待证，需扩展附录 A]\n2. **与 fast-AGP 的计算预算相容，这是设计上的必要条件，不是附带的好处。** fast-AGP 的单步计算已高于 SOGP，内环和外环必须在同一控制周期内完成。CRBFNN 只用 20 个神经元（格点 RBFNN 需要 729 个），单步计算随神经元数线性增长，使两者能在同一周期内完成。[已有，第 1122 行；硬件计时，第 1335 行]\n\n**佐证**：Theorem 1；图 5、图 6（逼近与跟踪对比）；内环换成带模型误差的计算力矩控制，比较外环收敛到的任务代价。[待证]\n\n---\n\n## 整体（回应\"组合有什么价值\"）\n\n三项设计都来自同一个认识，即阻抗 ILC 的数据按\"时刻 × 迭代\"组织，并沿迭代方向非平稳：\n- fast-AGP 让 GP 记忆沿两个方向构成；\n- 自适应梯度优化让步长按每个时刻沿迭代自适应；\n- CRBFNN 保证每个时刻的学习信号在没有模型的条件下仍然可靠，并且不挤占 fast-AGP 的计算预算。\n\n它们分别处理阻抗学习律中更新的起点、步长和学习信号，任何一个不与这一结构一致，另外两个的作用都会受限。例如，若梯度有偏，记忆再准确，也只是在保存有偏的修正。这就是组合本身的价值：它构成一个记忆、步长和学习信号都与 ILC 结构一致的 GP 阻抗学习框架，而不是三个模块的并列。\n\n**须如实承认的代价**：单步计算高于 SOGP，但有界，并且在控制周期内完成，口径与 R4-3 的回复一致。",
+   "ref": "@@292",
+   "author_quote": "就是要像你写的这一段（我目前引用的内容）一样，有理有据且清晰的把il-sogp的问题写出来，再把我们的优势写出来，每句话都应该有逻辑且专业",
+   "author_ref": "@@339",
+   "time": "11-22T08:59"
+  },
+  "context": "同A01：R4-1回复前，向作者说明本文三项设计相对[6]好在哪里的中文内容提纲。",
+  "note": "否定稿287只写'做了什么、所以收敛更快/更平稳/不用调参'这类结果形容词；认可稿292写'[6]为何受限→本文设计→带条件的性质→佐证'。作者在318也说'非常好，你这里列出的是理论优势'。"
+ },
+ {
+  "id": "A03",
+  "position": "R4-1 英文回复正文",
+  "lang": "en",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "**English Response**\n\n**Response:** The authors sincerely thank the reviewer for the constructive comment. As the reviewer pointed out, the impedance learning formulation in Section II-A follows [18], and the GP-based impedance learning structure in Section III-A follows [6]. The fast-AGP, the adaptive gradient optimization, and the CRBFNN controller are developed from [26], [27], and [14], [37], respectively. We agree that Contribution (i) should cite [6]. Accordingly, Contribution (i) has been revised to cite [6], and the developments relative to [6] have been clarified in Sections I and III and Appendix A.\n\n> [框内] In repetitive interaction tasks, the same time instant is revisited in successive iterations. The method in [6] uses this repetition only through the classical ILC update. This paper further uses it in three parts of the impedance learning law in (16), namely the GP prediction, the update magnitude, and the trajectory tracking on which the gradient terms rely. The GP prediction and the trajectory tracking determine the two terms of the ultimate error bound in Appendix A, and the update magnitude determines how the impedance parameters approach this bound over iterations.\n> 1) Fast-AGP keeps the GP prediction consistent with the ILC recursion, and the classical impedance ILC is a special case of it.\n> 2) The adaptive gradient optimization makes the update magnitude at each time instant approximately independent of the unknown environment and bounds the impedance change in each iteration.\n> 3) The tracking error bound of the CRBFNN controller determines the bias in the gradient terms of impedance learning.\n\n**1) Fast-AGP consistent with the ILC recursion.**\n\nDifferent from SOGP in [6], fast-AGP keeps the GP prediction consistent with the ILC recursion. In ILC, the robot passes through nearly the same states at the same time instant in successive iterations, while the impedance parameters at this time instant are updated in every iteration. SOGP in [6] selects data points according to their novelty in the reproducing kernel Hilbert space, and a new data point at a revisited state has low novelty. Therefore, [6] deletes similar data points from the previous iteration using a similarity threshold. As discussed in [6], a small threshold removes the knowledge learned in the previous iteration, whereas a large threshold prevents new knowledge from being learned.\n\nFast-AGP weights the data of the current iteration by a forgetting factor and updates the conditioning set with a phase-consistent local sample block around $t$ from iteration $j-1$. As a result, the classical update law in (12) is a special case of the impedance learning law in (16). When the conditioning set and the inducing set contain only the data point at $t$ from iteration $j-1$ and the noise variance $\\sigma_n^2$ tends to zero, the fast-AGP prediction reduces to the previous-iteration impedance parameters $\\mathcal{B}_d^{j-1}(t)$ and $\\mathcal{S}_d^{j-1}(t)$. In Appendix A, the ultimate output error is bounded by the residual between the feasible impedance parameters and their fast-AGP prediction. Since the phase-consistent sample block contains the previous-iteration impedance parameters around the same time instant, this residual is mainly determined by the noise variance $\\sigma_n^2$ and the kernel smoothing around $t$. This property is stated as Proposition 1 in Section III-A.\n\n**2) Adaptive gradient optimization over iterations at each time instant.**\n\nDifferent from the fixed learning rate in [6], the adaptive gradient optimization adjusts the update magnitude at each time instant over iterations. The gradient terms $g_B^j(t)$ and $g_S^j(t)$ in (18) depend on the unknown environment dynamics and the output weighting matrix $\\mathbf{S}$, and their magnitudes can differ greatly between free motion and contact. With a fixed learning rate, the same learning rate leads to different update magnitudes at different time instants and in different environments. As also noted in [6], there is no suitable way to set the learning rate of impedance iterative learning to ensure the convergence rate.\n\nIn (19)–(23), the first and second moment estimates are accumulated over iterations at each time instant $t$. As stated in Lemma 1 in Section III-B, when the magnitudes of the gradient terms are much larger than the small constant $\\epsilon$, the normalized terms $\\bar g_B^j(t)$ and $\\bar g_S^j(t)$ in (22) are approximately invariant to the scaling of the gradient terms. Moreover, the impedance change in each iteration is bounded by the learning rate multiplied by a constant determined by the decay rates $\\beta_1$ and $\\beta_2$. In addition, the decoupled weight decay in (23) acts as a leakage term on the predicted impedance parameters and suppresses parameter drift.\n\n**3) Inner-loop tracking in impedance learning.**\n\nThe developed framework accounts for the effect of the inner-loop tracking error on impedance learning. The gradient relation in (11) is obtained when the robot tracks the reference trajectory $x_r(t)$. The method in [6] employs a computed-torque position controller and assumes an accurate robot model. In this paper, the tracking error enters the gradient terms in (18) as a bias, which forms the second term of the residual in Appendix A. The CRBFNN controller tracks $x_r(t)$ without an explicit robot model, and Theorem 1 provides the bound of its tracking error. Therefore, the ultimate output error of impedance learning is bounded by the residual of the fast-AGP prediction and the tracking error bound of the CRBFNN controller. The motivation for the CRBFNN controller is detailed in our response to Comment 4.\n\nAs suggested by the reviewer, Contribution (i) has been revised to cite [6], and the above developments have been added to Section I, Sections III-A to III-C, and Appendix A. The effects of fast-AGP and the adaptive gradient optimization are further examined by the ablation study in our response to Comment 2. For your convenience, the revised text is listed below. Please see Section I, Page [X], Section III, Pages [X]–[X], and Appendix A, Page [X] of the revised manuscript for details.\n\n**The update text of the contributions in Section I**\n\n> *(i) Building on the GP-based impedance iterative learning in [6], an ILC-informed Fast Adaptive Sparse Gaussian Process (fast-AGP) is developed, which keeps the impedance prediction consistent with the ILC recursion by conditioning on a phase-consistent local sample block from the previous iteration. The classical impedance ILC is a special case of the proposed method. Fast-AGP reduces the required learning iterations and enables generalization across similar tasks, while its per-step computation is higher than that of SOGP [5] and remains bounded.*\n>\n> *(ii) Inspired by AdamW [27], an adaptive gradient optimization strategy is designed for ILC, where the moment estimates are accumulated over iterations at each time instant. The update magnitude is approximately invariant to the scaling of the gradient terms determined by the unknown environment, and the impedance change in each iteration is bounded.*\n>\n> *(iii) Unlike the traditional lattice-neuron-based adaptive RBFNN control method [3], [4], the developed controller integrates K-means neuron optimization and an adaptive phase compensation mechanism without an explicit robot model. Its tracking error bound determines the bias in the gradient terms of impedance learning, which is included in the convergence analysis of the proposed framework.*\n\n**The update text in Section III-A (Proposition 1)**\n> [待稿件修改后填入]\n\n**The update text in Section III-B (Lemma 1)**\n> [待稿件修改后填入]\n\n**The update text in Appendix A**\n> [待稿件修改后填入]\n\n---\n\n**中文翻译**\n\n**回复：** 作者衷心感谢审稿人提出的建设性意见。正如审稿人所指出的，第 II-A 节的阻抗学习形式沿用了 [18]，第 III-A 节基于 GP 的阻抗学习结构沿用了 [6]。fast-AGP、自适应梯度优化和 CRBFNN 控制器分别在 [26]、[27] 以及 [14]、[37] 的基础上发展而来。我们同意贡献 (i) 应当引用 [6]。据此，贡献 (i) 已修改为引用 [6]，并且第 I 节、第 III 节和附录 A 已阐明本文相对 [6] 的发展。\n\n> [框内] 在重复性交互任务中，相继的迭代会重复经过同一时刻。[6] 中的方法仅通过经典 ILC 更新利用了这种重复性。本文进一步在 (16) 阻抗学习律的三个部分中利用了它，即 GP 预测、更新幅度，以及梯度项所依赖的轨迹跟踪。GP 预测和轨迹跟踪决定了附录 A 中最终误差界的两项，更新幅度则决定阻抗参数在迭代中如何趋近这一误差界。\n> 1）fast-AGP 使 GP 预测与 ILC 递推保持一致，经典阻抗 ILC 是其特例。\n> 2）自适应梯度优化使每个时刻的更新幅度与未知环境近似无关，并使每次迭代的阻抗变化有界。\n> 3）CRBFNN 控制器的跟踪误差界决定了阻抗学习梯度项中的偏置。\n\n**1）与 ILC 递推一致的 fast-AGP。**\n\n与 [6] 中的 SOGP 不同，fast-AGP 使 GP 预测与 ILC 递推保持一致。在 ILC 中，机器人在相继的迭代中于同一时刻经过几乎相同的状态，而该时刻的阻抗参数在每次迭代中都会被更新。[6] 中的 SOGP 根据数据点在再生核希尔伯特空间中的新颖性选取数据点，而在重复经过的状态上，新数据点的新颖性很低。因此，[6] 用一个相似度阈值删除前一次迭代中的相似数据点。正如 [6] 所讨论的，阈值太小会删除前一次迭代学到的知识，而阈值太大会使新知识无法被学习。\n\nfast-AGP 用遗忘因子对当前迭代的数据加权，并用第 $j-1$ 次迭代中 $t$ 附近的相位一致局部样本块更新条件集。由此，(12) 的经典更新律是 (16) 阻抗学习律的一个特例：当条件集和诱导点集只包含第 $j-1$ 次迭代在 $t$ 处的数据点、且噪声方差 $\\sigma_n^2$ 趋于零时，fast-AGP 的预测退化为前次迭代的阻抗参数 $\\mathcal{B}_d^{j-1}(t)$ 和 $\\mathcal{S}_d^{j-1}(t)$。在附录 A 中，最终输出误差以可行阻抗参数与其 fast-AGP 预测之间的残差为界。由于相位一致样本块包含同一时刻附近的前次迭代阻抗参数，该残差主要由噪声方差 $\\sigma_n^2$ 和 $t$ 附近的核平滑决定。这一性质在第 III-A 节以命题 1 给出。\n\n**2）在每个时刻上沿迭代进行的自适应梯度优化。**\n\n与 [6] 中的固定学习率不同，自适应梯度优化在每个时刻上沿迭代调整更新幅度。(18) 中的梯度项 $g_B^j(t)$ 和 $g_S^j(t)$ 取决于未知的环境动力学和输出加权矩阵 $\\mathbf{S}$，其量级在自由运动与接触之间可能相差很大。在固定学习率下，同一学习率在不同时刻和不同环境中会产生不同的更新幅度。[6] 也指出，阻抗迭代学习缺乏合适的学习率设置方法来保证收敛速度。\n\n在 (19)–(23) 中，一阶矩和二阶矩估计在每个时刻 $t$ 上沿迭代累积。如第 III-B 节引理 1 所述，当梯度项的量级远大于小常数 $\\epsilon$ 时，(22) 中的归一化项 $\\bar g_B^j(t)$ 和 $\\bar g_S^j(t)$ 对梯度项的尺度近似不变。此外，每次迭代的阻抗变化以学习率乘以一个由衰减率 $\\beta_1$ 和 $\\beta_2$ 决定的常数为界。另外，(23) 中的解耦权重衰减作为预测阻抗参数上的泄漏项，抑制参数漂移。\n\n**3）阻抗学习中的内环跟踪。**\n\n所提框架考虑了内环跟踪误差对阻抗学习的影响。(11) 中的梯度关系是在机器人跟踪参考轨迹 $x_r(t)$ 时得到的。[6] 中的方法采用计算力矩位置控制器，并假设机器人模型精确已知。本文中，跟踪误差作为偏置进入 (18) 中的梯度项，构成附录 A 中残差的第二项。CRBFNN 控制器在不需要显式机器人模型的情况下跟踪 $x_r(t)$，Theorem 1 给出了其跟踪误差的界。因此，阻抗学习的最终输出误差以 fast-AGP 预测残差和 CRBFNN 控制器的跟踪误差界为界。选择 CRBFNN 控制器的动机在我们对意见 4 的回复中详细说明。\n\n按照审稿人的建议，贡献 (i) 已修改为引用 [6]，上述发展已加入第 I 节、第 III-A 至 III-C 节以及附录 A。fast-AGP 和自适应梯度优化的作用由我们对意见 2 的回复中的消融实验进一步检验。为方便审阅，修改后的文本列于下方。详见修改稿第 I 节第 [X] 页、第 III 节第 [X]–[X] 页以及附录 A 第 [X] 页。\n\n**第 I 节贡献的修改文本**\n\n> （i）在 [6] 基于 GP 的阻抗迭代学习的基础上，提出一种面向 ILC 的快速自适应稀疏高斯过程（fast-AGP），通过以前一次迭代的相位一致局部样本块为条件，使阻抗预测与 ILC 递推保持一致。经典阻抗 ILC 是所提方法的一个特例。fast-AGP 减少了所需的学习迭代次数，并能推广到相似任务，同时其单步计算高于 SOGP [5]，但保持有界。\n>\n> （ii）受 AdamW [27] 启发，为 ILC 设计了一种自适应梯度优化策略，其矩估计在每个时刻上沿迭代累积。更新幅度对由未知环境决定的梯度项尺度近似不变，并且每次迭代的阻抗变化有界。\n>\n> （iii）不同于传统的格点神经元自适应 RBFNN 控制方法 [3]、[4]，所设计的控制器结合了 K-means 神经元优化和自适应相位补偿机制，不需要显式的机器人模型。其跟踪误差界决定了阻抗学习梯度项中的偏置，并被纳入所提框架的收敛性分析。\n\n**第 III-A 节（命题 1）、第 III-B 节（引理 1）及附录 A 的修改文本**\n\n> [待稿件修改后填入]",
+   "ref": "@@278",
+   "author_quote": "先不谈表达如何，内容写的还是比较奇怪，达不到顶刊作者水平，此处要讲的是理论优势/科研增量",
+   "author_ref": "@@280",
+   "time": "11-22T04:05"
+  },
+  "approved": {
+   "text": "**English Response**\n\n**Response:** The authors sincerely thank the reviewer for the constructive comment. As the reviewer pointed out, the impedance learning formulation in Section II-A follows [18], and the GP-based impedance learning structure in Section III-A follows [6]. The fast-AGP, the adaptive gradient optimization, and the CRBFNN controller are developed from [26], [27], and [14], [37], respectively. We agree that Contribution (i) should cite [6]. Accordingly, Contribution (i) has been revised to cite [6], and the developments relative to [6] have been clarified in Sections I and III and Appendices A and C.\n\n> [框内] In repetitive interaction, the inputs at the same time instant nearly repeat over iterations, whereas the impedance parameters at this time instant are corrected in every iteration. The data of impedance learning are therefore organized along the time and iteration axes and are non-stationary over iterations. The method in [6] uses this repetition only through the classical ILC update. Building on [6], this paper develops three elements of the impedance learning law in (16) according to this structure:\n> 1) Fast-AGP conditions the impedance prediction on both the current iteration and the previous iteration at the same time instant, and the classical update law in (12) is a limiting case of (16).\n> 2) The adaptive gradient optimization normalizes the update at each time instant by its gradient history over iterations. The learning process is invariant to the overall scale of the output weighting matrix, and the impedance correction in each iteration is bounded independently of the gradient magnitude.\n> 3) The CRBFNN controller provides the trajectory tracking on which the gradient terms rely without an explicit robot model, and the effect of its tracking error on the gradient terms is bounded by Theorem 1.\n\n**1) Fast-AGP.**\n\nSOGP in [6] treats the impedance data as a stationary data stream. A new data point enters its basis-vector set only when its novelty in the reproducing kernel Hilbert space is large. In ILC, however, a new data point at a revisited time instant has nearly the same input as the previous-iteration data point but a corrected impedance label. Such a data point has low novelty and conflicts with the previous-iteration data point under a stationary model. Therefore, [6] deletes similar data points from the previous iteration using a similarity threshold. As discussed in [6], a small threshold removes the knowledge learned in the previous iteration, whereas a large threshold prevents new knowledge from being learned. This trade-off results from the mismatch between the stationary model and the data structure of ILC, and tuning the threshold only shifts the balance between the two losses.\n\nFast-AGP constructs the conditioning set along the two axes of the data. Along the time axis, the recent data of the current iteration are weighted by a forgetting factor [26] to capture the corrections already made in the current iteration. Along the iteration axis, a phase-consistent local sample block around $t$ from iteration $j-1$ retains the impedance parameters learned by the ILC recursion. Since the previous-iteration knowledge and the new corrections are held by different parts of the conditioning set, the previous-iteration knowledge is retained without a similarity threshold.\n\nAs stated in Proposition 1 in Section III-A, the impedance learning law in (16) then updates the impedance parameters from a weighted combination of the previous-iteration impedance parameters around $t$ and the impedance parameters already updated in the current iteration. When only the previous-iteration sample at $t$ is used, (16) takes the form of ILC with a forgetting factor [R1], and the classical update law in (12) is recovered as the limiting case. Hence, fast-AGP extends the classical ILC update with GP prediction while preserving the ILC recursion. In the convergence analysis in Appendix A, the ultimate output error depends on how accurately fast-AGP reproduces the feasible impedance parameters, and the phase-consistent block provides the previous-iteration impedance parameters at the same time instant for this reproduction. The cost is a higher per-step computation than SOGP, which is bounded by (54) and discussed in our response to Comment 3.\n\n**2) Adaptive gradient optimization.**\n\nIn the update law in (12), the correction at time instant $t$ is the learning rate multiplied by the gradient terms $g_B^j(t)$ and $g_S^j(t)$ in (18). The gradient terms are computed from the derivative of the output error, which depends on the unknown environment dynamics and the output weighting matrix $\\mathbf{S}$. Their magnitudes therefore differ between free motion and contact and between environments. With a fixed learning rate, the same $\\gamma$ leads to large corrections at some time instants and small corrections at others, and replacing $\\mathbf{S}$ with $c\\mathbf{S}$ is equivalent to replacing $\\gamma$ with $c\\gamma$. As also noted in [6], there is no suitable way to set the learning rate of impedance iterative learning to ensure the convergence rate.\n\nIn the adaptive gradient optimization, the first and second moment estimates in (19) and (20) are accumulated over iterations at each time instant $t$, so that the update at each time instant is normalized by its own gradient history. As stated in Lemma 1 in Section III-B, the impedance parameters generated by (23) are invariant to the overall scale of $\\mathbf{S}$ when the small constant $\\epsilon$ is zero. Moreover, the correction of the impedance parameters in each iteration is bounded by the learning rate multiplied by a constant determined by the decay rates $\\beta_1$ and $\\beta_2$, independently of the gradient magnitude. The first moment combines the gradients of past iterations as in higher-order ILC [R2], and the decoupled weight decay acts as a forgetting factor on the predicted impedance parameters [R1].\n\n**3) CRBFNN controller.**\n\nThe gradient terms in (18) are derived in (11) under the condition that the robot tracks the reference trajectory $x_r(t)$. The method in [6] satisfies this condition with a computed-torque position controller, which requires an accurate robot model. In practical interaction, payload variations, friction, and other unmodeled dynamics cause tracking errors. The tracking error and its derivative then add terms to the gradient terms, so the impedance update responds to the tracking error in addition to the interaction performance.\n\nThe CRBFNN controller approximates the unknown robot dynamics online without an explicit robot model, and Theorem 1 bounds its tracking error. As discussed after the convergence analysis in Appendix A, the additional terms in the gradient terms are therefore bounded by the tracking bound. Its neurons are selected from the reference trajectory data by K-means, so that the controller and fast-AGP run within the same control period. The motivation for the CRBFNN controller is detailed in our response to Comment 4.\n\nAs suggested by the reviewer, Contribution (i) has been revised to cite [6]. Proposition 1 and Lemma 1 have been added to Sections III-A and III-B, with the proof of Lemma 1 given in Appendix C, and the above discussion on the convergence analysis has been added to Appendix A. For your convenience, the revised text is listed below. Please see Section I, Page [X], Section III, Pages [X]–[X], and Appendices A and C, Pages [X]–[X] of the revised manuscript for details.",
+   "ref": "@@340",
+   "author_quote": "非常好，然后进入稿件修改",
+   "author_ref": "@@341",
+   "time": "11-22T09:09"
+  },
+  "context": "审稿人4意见1的英文回复（TCYB返修，文本框概述加三项分述），回应'组合模块相对[6]的价值未界定'。",
+  "note": "否定稿278把'GP预测和轨迹跟踪决定误差界的两项、更新幅度决定如何趋近误差界'等推导内部视角写进回复，作者说达不到顶刊作者水平；认可稿340按'[6]的根因→本文设计→有证明支撑的性质→代价'重写。认可稿后来又因证明被复核否定而修改（见340开头的说明），但作者在341对该稿内容和写法表示认可。278中末尾含'待稿件修改后填入'占位。"
+ },
+ {
+  "id": "A04",
+  "position": "R4-1 本文相对[6]的增量（分析稿）",
+  "lang": "zh",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "## 可以说的点\n\n### 一、已有指标更好，并解释为什么好\n\n**1. 收敛速度：换一个更能说明问题的指标**\n- 已有证据：同一框架下只替换 GP 模块（表 I），达到阈值所需迭代数是 7 对 10，累计代价是 17.46 对 21.07。图 7 中，Case 1 是 80.40 对 86.01，Case 2 是 64.83 对 66.86。\n- 关于\"提升小\"：第 10 次迭代的代价，各方法最后都会接近同一个最优值，所以终点差距天然不大。[6] 自己相对经典 IL 的提升也只有约 2.4%（0.749 对 0.731）。对 ILC 来说，更有意义的是**达到同样性能需要几次迭代**，这里少了 30%。\n- 为什么好：瓶颈 1（数据选择）加瓶颈 2（步长）。\n- **建议补一组机制证据**：随迭代画出每个相位上的 GP 预测误差，或者对比 inducing set 中前次迭代信息的占比。这样能证明\"快\"是因为保留了 ILC 修正信息，而不只是调参调出来的。\n\n**2. 泛化能力**\n- [6] 的卖点之一是泛化，而我们的图 4 只和 [18] 比较。必须在泛化实验里加入 IL-SOGP。\n- 能讲的机制：fast-AGP 学到的\"状态到阻抗\"映射包含迭代方向的修正信息，迁移时起点更好。**这一点要看实验结果才能说。",
+   "ref": "@@204",
+   "author_quote": "首先，不是[6]自己承认有哪些你就只关注哪些，论文往往会弱化自己的弱点。你关注的方向就不对啊，比如“收敛速度：换一个更能说明问题的指标”“调参负担和超参数敏感性”，这也太小了，我要你包装的是顶刊的科研增量",
+   "author_ref": "@@207",
+   "time": "11-20T14:05"
+  },
+  "approved": {
+   "text": "## 一、本文相对 IL-SOGP 的理论优势\n\n| # | 优势 | 理论依据 | 对应模块 |\n|---|---|---|---|\n| 1 | **记忆与 ILC 数据的模型假设一致，没有滞后** | ILC 中同一相位的阻抗标签每次迭代都在变。SOGP 假设目标平稳、证据永久累积，后验会把多次迭代的标签平均掉，滞后于 ILC 进展。fast-AGP 在时间轴上用遗忘因子，在迭代轴上只锚定前一次迭代同相位的值，相当于\"上一次的值 + 本次趋势\"，没有累积滞后 | AGP 底座 + j−1 块 |\n| 2 | **经典阻抗 ILC 是特例** | 条件集只保留 j−1 同相位一个点、噪声趋于 0 时，式 (16) 退化为式 (14)；保留噪声时多出一个泄漏因子。[6] 的全局稀疏记忆不包含这个特例 | j−1 块 |\n| 3 | **记忆残差更小，最终误差界更小** | 附录 A 的最终误差界正比于 d（GP 在不动点处的复现残差）。锚定前次同相位、诱导点集中在当前相位，残差 d 比用 15 个点覆盖整条轨迹的全局稀疏记忆小 | AGP 底座 + j−1 块 |\n| 4 | **步长对未知环境具有尺度不变性** | ILC 修正项的有效增益依赖未知的 M_e、S_e 和权重；二阶矩归一化把它消去，各相位以可比的速率收敛 | 迭代域归一化更新 |\n| 5 | **每次试验的阻抗变化有界** | 归一化后单次更新量 \\|Δθ\\| 约以 γ 为界，接触段梯度突增也不会让阻抗跳变 | 迭代域归一化更新 |\n| 6 | **内环偏置可控** | 外环梯度推导以内环精确跟踪为前提，跟踪误差会作为偏置进入 d。CRBFNN 的 UUB 界限制了这个偏置，而且不需要精确模型 | CRBFNN |\n| 7 | **单步计算有固定上界** | O(TL²+L³)，与累计样本数无关 | fast-AGP |\n\n注意第 7 条不是相对 SOGP 的优势：SOGP 的单步计算更低。这一条只能说明\"有界、可预先估计\"。",
+   "ref": "@@221",
+   "author_quote": "非常好，然后你是否清楚response怎么写？",
+   "author_ref": "@@224",
+   "time": "11-20T14:44"
+  },
+  "context": "作者要求为审稿人4意见1找出本文相对[6]（IL-SOGP）值得主张的理论优势/科研增量；助手给出分析稿供作者判断。",
+  "note": "否定稿204从[6]自己承认的局限出发（换指标、调参负担、平滑性等），作者说方向不对、太小；认可稿221的表格直接列模型假设一致、特例关系、误差界、步长尺度不变等原理层优势。224'非常好'后接着问response怎么写，认可较笼统，但紧跟在221之后。把'可以说的点'分节而非全文截取；中间还有209一稿（作者无明确表态）。"
+ },
+ {
+  "id": "A05",
+  "position": "引言：[6]段落补核心句（R4修改）",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "> …However, its data selection is based mainly on novelty in the kernel space, which may discard samples useful for subsequent ILC updates, **because the states at the same time instant recur in successive iterations while their impedance parameters are updated.** … It updates inducing points using a recency-weighted information criterion and preserves impedance information propagated by the ILC recursion **through a phase-consistent sample block from the previous iteration.**",
+   "ref": "@@347",
+   "author_quote": "从m1来看这个表达还是极其不专业，这是打补丁！",
+   "author_ref": "@@348",
+   "time": "11-22T09:50"
+  },
+  "approved": {
+   "text": "> A sparse online Gaussian process was incorporated into iterative learning to model variable impedance with a reduced set of data points [5], [6]. However, its data selection is based mainly on novelty in the kernel space. **In ILC, the robot states at the same time instant are nearly the same in different iterations, so the samples with updated impedance parameters may be discarded.** In this paper, we develop …（后文不变）",
+   "ref": "@@349",
+   "author_quote": "非常好，这次比之前好很多",
+   "author_ref": "@@350",
+   "time": "11-22T10:08"
+  },
+  "context": "引言第四段，介绍[6]的SOGP及其局限。审稿人4要求交代相对[6]的定位；作者要求在原文基础上只补缺的核心句（ILC数据的特点），修改要自然，不像回应审稿人。",
+  "note": "两稿都补'为什么会丢掉有用样本'这一层原因：否定稿把because分句和'through a phase-consistent sample block'短语挂在原句末尾；认可稿把原因写成独立短句。350的'非常好'针对整批示例（外加对III节小节首句的一个疑问），不是只针对此例，且此处原文后来在11:06又被作者批评'ILC的数据特点与SOGP的局限写的啰嗦'（对应后续版本，不是这一稿）。"
+ },
+ {
+  "id": "A06",
+  "position": "III-C 开头：CRBFNN动机（R4修改）",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "> **Since the impedance update in (16) relies on accurate tracking of $x_r(t)$, the tracking controller should compensate for the robot dynamics without an explicit model. Model-based adaptive control requires a known linear parameterization of the robot dynamics, which may not account for payload variations, friction, and other unmodeled effects [R3], [R4]. Therefore,** a compensated RBFNN (CRBFNN) controller is developed to track the reference trajectory $x_r(t)$ generated by the impedance model (6), and the reference trajectory $q_r(t)$ in joint space is derived from the robot's inverse kinematics.",
+   "ref": "@@347",
+   "author_quote": "其他的几个示例也是，这是顶刊论文写作啊，你这些表达都很差啊",
+   "author_ref": "@@348",
+   "time": "11-22T09:50"
+  },
+  "approved": {
+   "text": "> In this section, a compensated RBFNN (CRBFNN) controller is developed to track the reference trajectory $x_r(t)$ generated by the impedance model (6), and the reference trajectory $q_r(t)$ in joint space is derived from the robot's inverse kinematics. **Model-based adaptive control requires a linear parameterization of the robot dynamics, which is difficult to obtain in the presence of payload variations, friction, and other unmodeled effects. The CRBFNN approximates the unknown dynamics online without such a parameterization [R3], [R4].**",
+   "ref": "@@366",
+   "author_quote": "很好，把这些和之前确定的那些都编入root.tex",
+   "author_ref": "@@367",
+   "time": "11-22T10:47"
+  },
+  "context": "第III-C节（CRBFNN控制器）开头。审稿人4意见4要求说明为什么不用基于模型的自适应控制；作者要求正文自然、简洁，像顶刊method写法。",
+  "note": "否定稿在原句前补两句并用Therefore接回；认可稿保留开头原句，其后加两句（局限、CRBFNN如何避开）。367的'很好'针对366整批（2a-3b），不是仅针对此条；之后在382/386中此句只被改了'Different from→Unlike'等小处，387'基本ok'。"
+ },
+ {
+  "id": "A07",
+  "position": "III-C 开头：CRBFNN动机（R4修改）",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "partial",
+  "rejected": {
+   "text": "> **The impedance update in (16) requires the robot to track the reference trajectory $x_r(t)$ accurately. Model-based adaptive control can compensate for parametric uncertainties, but it requires a linear parameterization of the robot dynamics, which is difficult to obtain in the presence of payload variations, friction, and other unmodeled dynamics [R3], [R4]. Therefore,** a compensated RBFNN (CRBFNN) controller is developed to track the reference trajectory $x_r(t)$ …（原句其余不变）",
+   "ref": "@@349",
+   "author_quote": "我仍然有1个问题，在分析过的顶会顶刊中，method部分的小section的第一句话会是“The gradient terms in (18) depend ...”和“The impedance update in (16) requires the robot to...”吗，例 3和例 4原本的写法是我在顶会顶刊中见过的，简洁准确的说明这一节的内容，而你新加的虽然符合审稿人4的意见，不过他符合顶会顶刊的标准吗？",
+   "author_ref": "@@350",
+   "time": "11-22T10:08"
+  },
+  "approved": {
+   "text": "> In this section, a compensated RBFNN (CRBFNN) controller is developed to track the reference trajectory $x_r(t)$ generated by the impedance model (6), and the reference trajectory $q_r(t)$ in joint space is derived from the robot's inverse kinematics. **Model-based adaptive control requires a linear parameterization of the robot dynamics, which is difficult to obtain in the presence of payload variations, friction, and other unmodeled effects. The CRBFNN approximates the unknown dynamics online without such a parameterization [R3], [R4].**",
+   "ref": "@@366",
+   "author_quote": "很好，把这些和之前确定的那些都编入root.tex",
+   "author_ref": "@@367",
+   "time": "11-22T10:47"
+  },
+  "context": "同A06：第III-C节开头。",
+  "note": "否定稿349这一例作者没有直接说'差'，而是质疑'符合顶刊标准吗'（同时他在350说'这次比之前好很多'），因此标partial。作者没有明说新句式不行，是在该问题后助手查证范文，发现没有一篇用这种技术依赖句开头（352）。"
+ },
+ {
+  "id": "A08",
+  "position": "III-A 开头：动机与fast-AGP定位（R4修改）",
+  "lang": "en",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "> In repetitive interaction tasks, the robot states at each time instant recur in successive iterations, while the corresponding impedance parameters are updated. To exploit the impedance parameters learned in both the previous and current iterations, fast-AGP is developed to predict the impedance parameters in ILC. Following [6], fast-AGP models the mapping from the robot state $\\mathcal Z(t)=[f_e(t),x(t),\\dot x(t),x_d(t),\\dot x_d(t)]$ to the impedance parameters as follows:",
+   "ref": "@@358",
+   "author_quote": "“To exploit the impedance parameters learned in both the previous and current iterations”这个表达不准确或者说不专业，我觉得这里写的还是怪怪的，不太符合顶会顶刊的逻辑",
+   "author_ref": "@@359",
+   "time": "11-22T10:29"
+  },
+  "approved": {
+   "text": "> In repetitive interaction tasks, the robot states at each time instant recur in successive iterations, while the corresponding impedance parameters are updated in each iteration. To learn the impedance parameters from such data, which are nonstationary over iterations, fast-AGP is developed based on the adaptive sparse GP in [26]. Following [6], fast-AGP models the mapping from the robot state $\\mathcal Z(t)=[f_e(t),x(t),\\dot x(t),x_d(t),\\dot x_d(t)]$ to the impedance parameters as follows:",
+   "ref": "@@360",
+   "author_quote": "嗯，这次写的还不错",
+   "author_ref": "@@361",
+   "time": "11-22T10:35"
+  },
+  "context": "第III-A节（基于GP的阻抗学习）开头。审稿人4要求写清本文fast-AGP相对[6]的定位；作者要求开头'先写一句实际情况，再接目的从句+设计'，简洁专业。",
+  "note": "同一位置的三句开头：否定稿第二句目的从句写的是手段（利用前后两次迭代学到的阻抗），认可稿改为写要处理的对象和难点（沿迭代非平稳的数据），并交代基于[26]。后来该段在11:25又被改成'In repetitive tasks, the samples at each time instant ...'（见A10）。"
+ },
+ {
+  "id": "A09",
+  "position": "III-A 开头：动机与fast-AGP定位（R4修改）",
+  "lang": "en",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "> **To exploit the impedance information learned in both the previous iteration and the earlier instants of the current iteration,** fast-AGP is integrated into the GP-based impedance learning in [6] to enable generalization, accelerate convergence, and support real-time updates.",
+   "ref": "@@356",
+   "author_quote": "我觉得此处还是得先写一句实际情况，再接目的从句，不过要保持简洁和专业，而且“将 fast-AGP 引入 [6] 的基于 GP 的阻抗学习中”这个表达很怪，不够准确。",
+   "author_ref": "@@357",
+   "time": "11-22T10:28"
+  },
+  "approved": {
+   "text": "> In repetitive interaction tasks, the robot states at each time instant recur in successive iterations, while the corresponding impedance parameters are updated in each iteration. To learn the impedance parameters from such data, which are nonstationary over iterations, fast-AGP is developed based on the adaptive sparse GP in [26]. Following [6], fast-AGP models the mapping from the robot state $\\mathcal Z(t)=[f_e(t),x(t),\\dot x(t),x_d(t),\\dot x_d(t)]$ to the impedance parameters as follows:",
+   "ref": "@@360",
+   "author_quote": "嗯，这次写的还不错",
+   "author_ref": "@@361",
+   "time": "11-22T10:35"
+  },
+  "context": "同A08。",
+  "note": "否定稿是单句版本（目的从句+'fast-AGP is integrated into the GP-based impedance learning in [6]'），作者认为缺实际情况句且'引入[6]'说法怪。356给的备选（先写实际情况）作者随后要求采用，在358实现。"
+ },
+ {
+  "id": "A10",
+  "position": "III-A 开头：动机（R4修改，第二轮）",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "partial",
+  "rejected": {
+   "text": "> In repetitive tasks, the robot visits similar states at each time instant over iterations, whereas the impedance parameters associated with these states are updated in each iteration. To learn impedance parameters from such nonstationary data, fast-AGP is developed based on the adaptive sparse GP [26].",
+   "ref": "@@382",
+   "author_quote": "你确定你按要求核查了每个方面吗？\n我随便看一眼就找到了问题，比如用词哪儿有“visits”这种用法，再比如你这些都是为了严谨添加了内容是吗，但是我不要加内容啊",
+   "author_ref": "@@383",
+   "time": "11-22T11:22"
+  },
+  "approved": {
+   "text": "- **修改稿**：In repetitive tasks, the samples at each time instant have similar robot states over iterations but updated impedance parameters. To learn impedance parameters from such nonstationary samples, fast-AGP is developed based on the adaptive sparse GP [26].",
+   "ref": "@@386",
+   "author_quote": "基本ok，改完后再按要求从头到尾的检查一遍",
+   "author_ref": "@@387",
+   "time": "11-22T11:25"
+  },
+  "context": "第III-A节开头两句。助手在逐条检查全部蓝色修改，作者要求只改表达和逻辑、不增加内容。",
+  "note": "否定稿加了'visits'和'associated with these states'等；认可稿只把主语改成samples以接上后句的'such nonstationary samples'。387只说'基本ok'，故partial；同一份386中其余修改作者也是同一句'基本ok'。"
+ },
+ {
+  "id": "A11",
+  "position": "引言：[6]的局限句（R4修改，第二轮）",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "partial",
+  "rejected": {
+   "text": "> However, its data selection is based mainly on novelty in the kernel space. Since the robot states at the same time instant are similar over iterations, samples useful for subsequent ILC updates may be judged redundant and discarded.",
+   "ref": "@@382",
+   "author_quote": "你确定你按要求核查了每个方面吗？\n我随便看一眼就找到了问题，比如用词哪儿有“visits”这种用法，再比如你这些都是为了严谨添加了内容是吗，但是我不要加内容啊",
+   "author_ref": "@@383",
+   "time": "11-22T11:22"
+  },
+  "approved": {
+   "text": "- **修改稿**：Since the robot states at the same time instant are similar over iterations, samples useful for subsequent ILC updates may be discarded.",
+   "ref": "@@386",
+   "author_quote": "基本ok，改完后再按要求从头到尾的检查一遍",
+   "author_ref": "@@387",
+   "time": "11-22T11:25"
+  },
+  "context": "引言第四段，介绍[6]的SOGP局限处的核心句。",
+  "note": "383没有点名这一处，只说'这些都是为了严谨添加了内容'；386助手自己承认'judged redundant'是额外加的内容。认可稿只加了robot一词，与III-A统一术语。两边态度都是概括性的，标partial。"
+ },
+ {
+  "id": "A12",
+  "position": "贡献(i)",
+  "lang": "en",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "> This paper develops an ILC-informed Fast Adaptive Sparse Gaussian Process (fast-AGP) for impedance learning, which estimates optimized impedance parameters from previous interaction observations, effectively reducing the required learning iterations compared with the ILC methods in \\cite{ref19,human_guided} and IL-SOGP in \\cite{CAA}, and enabling generalization across similar tasks.",
+   "ref": "@@418",
+   "author_quote": "其次，你对本文的贡献点理解的不深刻，你只是简单的补了一句[6]，但实际上啥也没改，我觉得缺核心内容",
+   "author_ref": "@@419",
+   "time": "11-23T06:55"
+  },
+  "approved": {
+   "text": "> In contrast to the SOGP in \\cite{ILSOGP2024,CAA}, which selects data by novelty in the kernel space, an ILC-informed fast-AGP is designed to organize impedance data along the iteration domain, such that its prediction can retain the previous-iteration impedance of the ILC in \\cite{ref19} without sacrificing current-iteration updates. Thus, fewer learning iterations are required.",
+   "ref": "@@544",
+   "author_quote": "现在的创新性和高级感和内容准确性都达标了",
+   "author_ref": "@@545",
+   "time": "11-23T09:15"
+  },
+  "context": "第I节贡献列表的第(i)条。审稿人4指出原贡献(i)只引[18]、[21]，漏了[6]（IL-SOGP），也没写清本文相对[6]的增量；作者要求按顶刊贡献点写法重写，既准确又有创新感、高级感。",
+  "note": "否定稿只在原句里补了对[6]的比较对象；认可稿（544）把对比提到原理层（核空间新颖性 vs 沿迭代域组织数据），并以'without sacrificing'写出化解[6]自述两难的能力。认可稿是作者说'创新性、高级感和内容准确性都达标'的那一版；表达之后还被继续打磨（见B07之后）。"
+ },
+ {
+  "id": "A13",
+  "position": "贡献(i)",
+  "lang": "en",
+  "kind": "overall",
+  "strength": "strong",
+  "rejected": {
+   "text": "> Different from IL-SOGP in \\cite{CAA}, an ILC-informed Fast Adaptive Sparse Gaussian Process (fast-AGP) is developed from the adaptive sparse GP in \\cite{ref26} by introducing a phase-consistent sample block from the previous iteration, such that the impedance information propagated by the ILC recursion in \\cite{ref19} can be preserved under recency-weighted updates. Thus, the required learning iterations are reduced, and the learned model provides initial impedance parameters for similar tasks.",
+   "ref": "@@497",
+   "author_quote": "这个写的又过长，而且明显不专业，达不到顶刊标准",
+   "author_ref": "@@498",
+   "time": "11-23T08:13"
+  },
+  "approved": {
+   "text": "> In contrast to the SOGP in \\cite{ILSOGP2024,CAA}, which selects data by novelty in the kernel space, an ILC-informed fast-AGP is designed to organize impedance data along the iteration domain, such that its prediction can retain the previous-iteration impedance of the ILC in \\cite{ref19} without sacrificing current-iteration updates. Thus, fewer learning iterations are required.",
+   "ref": "@@544",
+   "author_quote": "现在的创新性和高级感和内容准确性都达标了",
+   "author_ref": "@@545",
+   "time": "11-23T09:15"
+  },
+  "context": "第I节贡献列表的第(i)条。审稿人4指出原贡献(i)只引[18]、[21]，漏了[6]（IL-SOGP），也没写清本文相对[6]的增量；作者要求按顶刊贡献点写法重写，既准确又有创新感、高级感。",
+  "note": "否定稿把实现细节（在[26]基础上引入前一次迭代的相位一致样本块、recency-weighted更新）写进贡献，作者说过长、不专业，并问'a phase-consistent sample block这种要写吗'。"
+ },
+ {
+  "id": "A14",
+  "position": "贡献(i)",
+  "lang": "en",
+  "kind": "logic",
+  "strength": "partial",
+  "rejected": {
+   "text": "> An ILC-informed fast-AGP is designed for impedance learning such that the impedance information propagated by the ILC recursion can be preserved in the impedance prediction. Then, fewer learning iterations are required than with the SOGP in \\cite{ILSOGP2024,CAA}, and the learned model can initialize impedance learning in similar tasks.",
+   "ref": "@@508",
+   "author_quote": "这次写的还不错，但就是感觉没有顶刊创新性，你懂我的感觉吗，因为核心的一句创新点就是“the impedance information propagated by the ILC recursion can be preserved in the impedance prediction”，而其实我们的方法比sogp有多个方面要好，而且，我让你学会包装创新点，我觉得你没有很好的从skill和我的经验和顶会顶刊中学到这一点，顶会顶刊中哪怕很小的创新点都能包装的很高级",
+   "author_ref": "@@511",
+   "time": "11-23T08:28"
+  },
+  "approved": {
+   "text": "> In contrast to the SOGP in \\cite{ILSOGP2024,CAA}, which selects data by novelty in the kernel space, an ILC-informed fast-AGP is designed to organize impedance data along the iteration domain, such that its prediction can retain the previous-iteration impedance of the ILC in \\cite{ref19} without sacrificing current-iteration updates. Thus, fewer learning iterations are required.",
+   "ref": "@@544",
+   "author_quote": "现在的创新性和高级感和内容准确性都达标了",
+   "author_ref": "@@545",
+   "time": "11-23T09:15"
+  },
+  "context": "第I节贡献列表的第(i)条。审稿人4指出原贡献(i)只引[18]、[21]，漏了[6]（IL-SOGP），也没写清本文相对[6]的增量；作者要求按顶刊贡献点写法重写，既准确又有创新感、高级感。",
+  "note": "作者对该稿说'还不错'但嫌没有顶刊创新性（核心创新只写成内部机制'信息被保留在预测中'），因此标partial；该稿的'such that ... can be preserved'句式来自范文07-2，作者在509询问过出处。"
+ },
+ {
+  "id": "A15",
+  "position": "贡献(i)",
+  "lang": "en",
+  "kind": "overall",
+  "strength": "strong",
+  "rejected": {
+   "text": "> In contrast to the SOGP in \\cite{ILSOGP2024,CAA}, which retains data by their novelty in the kernel space, an ILC-informed fast-AGP is developed to retain data by their phase and recency in the iteration domain. Its impedance prediction thus allows the ILC in \\cite{ref19} to reach the desired performance in fewer iterations.",
+   "ref": "@@640",
+   "author_quote": "不好，这个改的与上一版有好有坏，好的地方在于上一版的第一句和第二句的分配确实不好，坏的地方在于你写的还不如上一版有高级感和创新性",
+   "author_ref": "@@641",
+   "time": "11-23T16:42"
+  },
+  "approved": {
+   "text": "> In contrast to the SOGP in \\cite{ILSOGP2024,CAA}, which retains data by their novelty in the kernel space, an ILC-informed fast-AGP is developed to predict the impedance parameters for the ILC in \\cite{ref19} from a time–iteration memory. This allows the ILC to reach the desired performance in fewer iterations.",
+   "ref": "@@657",
+   "author_quote": "嗯，先把当前确认过的修改：这两处修改+对结论和III-B 开头的修改提交",
+   "author_ref": "@@661",
+   "time": "11-23T16:59"
+  },
+  "context": "第I节贡献列表的第(i)条。审稿人4指出原贡献(i)只引[18]、[21]，漏了[6]（IL-SOGP），也没写清本文相对[6]的增量；作者要求按顶刊贡献点写法重写，既准确又有创新感、高级感。（此时摘要已定稿，作者在讨论'同一内容在摘要、贡献、方法、结论各处换层次表达'。）",
+  "note": "认可稿是贡献(i)后来写入论文的版本（提交ce7be71），用概念名'time–iteration memory'与[6]的'核空间'对照，作者在16:51说'time–iteration memory不错'，在661要求提交'确认过的修改'。作者对认可稿没有逐字说'很好'，是通过'确认过的修改'认可，且之前一直要求更高级的包装，故态度可信但措辞偏弱。"
+ },
+ {
+  "id": "A16",
+  "position": "贡献(i)",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "> In contrast to the SOGP in \\cite{ILSOGP2024,CAA}, which retains data by their novelty in the kernel space, an ILC-informed fast-AGP is developed with a time–iteration memory, which retains the previous-iteration impedance while adapting to the current updates of the ILC in \\cite{ref19}. This allows the ILC to reach the desired performance in fewer iterations.",
+   "ref": "@@646",
+   "author_quote": "嗯，time–iteration memory不错，不过“retains the previous-iteration impedance while adapting to the current updates of the ILC in \\cite{ref19}”这种表达好吗，是否又没达到之前顶会顶刊贡献点的写法标准？",
+   "author_ref": "@@647",
+   "time": "11-23T16:51"
+  },
+  "approved": {
+   "text": "> In contrast to the SOGP in \\cite{ILSOGP2024,CAA}, which retains data by their novelty in the kernel space, an ILC-informed fast-AGP is developed to predict the impedance parameters for the ILC in \\cite{ref19} from a time–iteration memory. This allows the ILC to reach the desired performance in fewer iterations.",
+   "ref": "@@657",
+   "author_quote": "嗯，先把当前确认过的修改：这两处修改+对结论和III-B 开头的修改提交",
+   "author_ref": "@@661",
+   "time": "11-23T16:59"
+  },
+  "context": "第I节贡献列表的第(i)条。审稿人4指出原贡献(i)只引[18]、[21]，漏了[6]（IL-SOGP），也没写清本文相对[6]的增量；作者要求按顶刊贡献点写法重写，既准确又有创新感、高级感。",
+  "note": "否定稿的概念名被作者认可，但概念后面挂'retains ... while adapting ...'分句复述机制；认可稿删去该分句，职能+概念名，第二句用This allows写作用。助手在649承认这与之前被否定的'tracking ... while preserving ...'同类。"
+ },
+ {
+  "id": "A17",
+  "position": "贡献(i)",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "partial",
+  "rejected": {
+   "text": "> In contrast to the SOGP in \\cite{ILSOGP2024,CAA}, which retains data by their novelty in the kernel space, an ILC-informed fast-AGP is developed to predict the impedance parameters for the ILC in \\cite{ref19} from a memory that weights recent updates and keeps the previous-iteration impedance around the same phase. This allows the ILC to reach the desired performance in fewer iterations.",
+   "ref": "@@634",
+   "author_quote": "贡献点改的没有高级感了：“weights recent updates and keeps the previous-iteration impedance around the same phase”，又没说明白“ recent updates ”，而且后面的表达又啰嗦又不高级",
+   "author_ref": "@@635",
+   "time": "11-23T16:27"
+  },
+  "approved": {
+   "text": "> In contrast to the SOGP in \\cite{ILSOGP2024,CAA}, which retains data by their novelty in the kernel space, an ILC-informed fast-AGP is developed to predict the impedance parameters for the ILC in \\cite{ref19} from a recency-weighted and phase-consistent memory. This allows the ILC to reach the desired performance in fewer iterations.",
+   "ref": "@@616",
+   "author_quote": "很好，对于最终版的摘要和贡献点1，你可以修改并提交了",
+   "author_ref": "@@619",
+   "time": "11-23T15:53"
+  },
+  "context": "第I节贡献列表的第(i)条。审稿人4指出原贡献(i)只引[18]、[21]，漏了[6]（IL-SOGP），也没写清本文相对[6]的增量；作者要求按顶刊贡献点写法重写，既准确又有创新感、高级感。（此时摘要里已写'recency-weighted and phase-consistent memory'，作者担心各处用同一词组读着疲劳。）",
+  "note": "认可稿616是被作者说'很好，最终版'的一版（当时），但约一小时后作者又要求在'包装'层面找更高级写法（639、641），所以认可是阶段性的，标partial。否定稿是为避免与摘要用同一词组而把两个修饰语展开成机制短语。"
+ },
+ {
+  "id": "A18",
+  "position": "摘要：fast-AGP句",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "Furthermore, \\textcolor{blue}{an ILC-informed Fast Adaptive Sparse Gaussian Process (fast-AGP) is developed, which serves as a recency-weighted and phase-consistent memory of the learned impedance and is updated online with each new observation.}",
+   "ref": "@@591",
+   "author_quote": "这两处改的都不好，你学习并参考那些大量的顶会顶刊写法了吗",
+   "author_ref": "@@594",
+   "time": "11-23T15:17"
+  },
+  "approved": {
+   "text": "> First, an ILC-informed Fast Adaptive Sparse Gaussian Process (fast-AGP) is developed as a data-driven model to predict the impedance parameters for each ILC update. This model serves as a recency-weighted and phase-consistent memory of the learned impedance and is iteratively updated during learning.",
+   "ref": "@@618",
+   "author_quote": "很好，对于最终版的摘要和贡献点1，你可以修改并提交了",
+   "author_ref": "@@619",
+   "time": "11-23T15:53"
+  },
+  "context": "摘要中介绍三项设计的方法句里，关于fast-AGP的那一句（其余两句分别是自适应优化策略和CRBFNN）。摘要面向所有读者，作者要求用一个概念点出方法本质（'记忆'），再用修饰语区别于[6]，并仿范文摘要的写法。",
+  "note": "作者在592说'内容和逻辑很好，只是表达有点小问题'，594又说'这两处改的都不好'（指摘要句和一条贡献句），所以否定主要针对表达（句型绕）。认可稿把一句拆成两句：职能（data-driven model to predict ...）+性质（recency-weighted and phase-consistent memory）。认可稿在619被说'很好'之前，作者在615说'这次的很好，只是两个很小的表达问题'，随后按616/618修改（'It'改'This model'）。"
+ },
+ {
+  "id": "A19",
+  "position": "摘要：fast-AGP句",
+  "lang": "en",
+  "kind": "overall",
+  "strength": "strong",
+  "rejected": {
+   "text": "> Furthermore, a recency-weighted and phase-consistent memory of the learned impedance is constructed, represented by an ILC-informed Fast Adaptive Sparse Gaussian Process (fast-AGP) and updated online with each new observation.",
+   "ref": "@@595",
+   "author_quote": "我觉得贡献点写的还行，但摘要改的不行",
+   "author_ref": "@@598",
+   "time": "11-23T15:20"
+  },
+  "approved": {
+   "text": "> First, an ILC-informed Fast Adaptive Sparse Gaussian Process (fast-AGP) is developed as a data-driven model to predict the impedance parameters for each ILC update. This model serves as a recency-weighted and phase-consistent memory of the learned impedance and is iteratively updated during learning.",
+   "ref": "@@618",
+   "author_quote": "很好，对于最终版的摘要和贡献点1，你可以修改并提交了",
+   "author_ref": "@@619",
+   "time": "11-23T15:53"
+  },
+  "context": "摘要中介绍三项设计的方法句里，关于fast-AGP的那一句（其余两句分别是自适应优化策略和CRBFNN）。摘要面向所有读者，作者要求用一个概念点出方法本质（'记忆'），再用修饰语区别于[6]，并仿范文摘要的写法。",
+  "note": "否定稿仿R13摘要，用概念'记忆'作主语、fast-AGP作载体；助手在599自己总结为违背'以原摘要为底稿、三个方法句平行'。作者598的'摘要改的不行'对应595后的摘要稿。"
+ },
+ {
+  "id": "A20",
+  "position": "III-B 开头：交代AdamW来源",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "> \\textcolor{blue}{Inspired by AdamW \\cite{ref25}, an adaptive moment-based optimization strategy is designed to further enhance learning efficiency and ensure stable parameter updates.} This strategy uses moment estimation, bias correction, and decoupled weight decay to iteratively adjust the impedance parameters under dynamic environments.",
+   "ref": "@@634",
+   "author_quote": "III-B 开头没必要这么改啊，在原文基础上补一句Inspired by AdamW \\cite{ref25}即可",
+   "author_ref": "@@635",
+   "time": "11-23T16:27"
+  },
+  "approved": {
+   "text": "> To further enhance learning efficiency and ensure stable parameter updates, an adaptive moment-based optimization strategy \\textcolor{blue}{inspired by AdamW \\cite{ref25}} is designed.",
+   "ref": "@@638",
+   "author_quote": "结论和III-B 开头的修改很对，就这么修改",
+   "author_ref": "@@639",
+   "time": "11-23T16:32"
+  },
+  "context": "第III-B节（自适应梯度优化）开头句。审稿人4指出AdamW来源要交代；作者要求在原文基础上补一句来源即可。",
+  "note": "否定稿把句首重组为'Inspired by ..., X is designed to ...'；认可稿保持原句，只在名词后插入'inspired by AdamW'。"
+ },
+ {
+  "id": "A21",
+  "position": "结论：局限一句（单步计算量）",
+  "lang": "en",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "\\textcolor{blue}{Moreover, the per-step computation of fast-AGP grows with the size of the local sample block, which may limit its use at higher control rates.}",
+   "ref": "@@634",
+   "author_quote": "结论的修改是“fast-AGP 的单步计算量随局部样本块的规模增大，这可能限制其在更高控制频率下的应用”，“限制其在更高控制频率下的应用”是对的，但前面准确吗？而且可以更简洁吗？",
+   "author_ref": "@@635",
+   "time": "11-23T16:27"
+  },
+  "approved": {
+   "text": "> Moreover, the per-step computation of fast-AGP may limit its use at higher control rates.",
+   "ref": "@@638",
+   "author_quote": "结论和III-B 开头的修改很对，就这么修改",
+   "author_ref": "@@639",
+   "time": "11-23T16:32"
+  },
+  "context": "结论段中'框架也存在局限'部分新增的一句。审稿人4要求承认单步计算更高；作者认为结论不应与SOGP对比，局限应写方法自身属性（作者在631说'结论怎么会与sogp对比呢'）。",
+  "note": "否定稿把原因归于样本块规模，助手在638核对附录复杂度O((T+h)L^2+L^3)后承认'以偏概全'；认可稿只写属性和后果。"
+ },
+ {
+  "id": "A22",
+  "position": "引言：fast-AGP与AdamW两句（第四段末）",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "> …It updates inducing points using a recency-weighted information criterion and preserves impedance information propagated by the ILC recursion. **\\textcolor{blue}{This memory allows the ILC to accumulate impedance knowledge across iterations and transfer it to similar tasks, while supporting real-time online updates.} Furthermore, inspired by AdamW [ref25], we design an \\textcolor{blue}{adaptive moment-based optimization strategy that replaces the fixed learning rate of ILC with a step size adapted to the gradient history at each time instant}.**",
+   "ref": "@@783",
+   "author_quote": "我觉得写的还是不好，比如这种废话“replaces the fixed learning rate of ILC”，再比如用词就用“adaptive optimization strategy”啊，还有为什么原本的“using moment estimates and decoupled weight decay”不写呢？",
+   "author_ref": "@@784",
+   "time": "11-24T12:45"
+  },
+  "approved": {
+   "text": "> …preserves impedance information propagated by the ILC recursion. **\\textcolor{blue}{Thus,} fast-AGP improves \\textcolor{blue}{the convergence efficiency of ILC and its generalization to similar tasks} while supporting real-time online updates.** Furthermore, inspired by AdamW [ref25], we design an adaptive optimization strategy to scale the ILC updates using moment estimates and decoupled weight decay, improving update stability and reducing the required iterations.",
+   "ref": "@@791",
+   "author_quote": "可以，目前确定了哪几个改动，哪几个待定？可以先修改这几处，待定的保留但不写入稿件，我否定过的改动删掉",
+   "author_ref": "@@795",
+   "time": "11-24T12:55"
+  },
+  "context": "引言第四段介绍本文fast-AGP和自适应优化策略的两句。助手建议删去'improves generalization and convergence efficiency'一句（可能被读成优于[6]）；作者追问顶刊引言是否要写方法优势，并要求准确、高级。",
+  "note": "否定稿把两句都改成概念层能力句，改动大并用词偏离原文；认可稿是最小改动（加Thus，把性能落到ILC收敛效率和向相似任务泛化，AdamW句保留原文）。作者在790对中间一稿说'用原文句型句式不就行了吗'，795的'可以'针对最小改动稿，但795是一条概括性确认。"
+ },
+ {
+  "id": "A23",
+  "position": "引言：贡献列表前的引导句",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "> **Based on the above discussion, this paper proposes a novel ILC framework \\textcolor{blue}{based on \\cite{ref19}, in which fast-AGP provides the starting point of each impedance update, the adaptive optimization strategy scales the update, and the NN-based adaptive controller tracks the resulting reference trajectory}.**",
+   "ref": "@@798",
+   "author_quote": "不需要“and analyzes its properties”，而且贡献引导句写的不好，参考顶会顶刊写法",
+   "author_ref": "@@799",
+   "time": "11-24T13:00"
+  },
+  "approved": {
+   "text": "> **Based on the above discussion, \\textcolor{blue}{the} main contributions of this work are summarized as follows:**",
+   "ref": "@@804",
+   "author_quote": "就这样吧，修改后提交，第一部分算是结束了是吧",
+   "author_ref": "@@805",
+   "time": "11-24T13:06"
+  },
+  "context": "引言中紧接贡献列表之前的引导句。原文是'Based on the above discussion, this paper proposes a novel ILC framework, which integrates data-driven impedance prediction, adaptive gradient optimization, and NN-based adaptive controller. The main contributions of this work are summarized as follows:'。",
+  "note": "否定稿写三个模块的分工；认可稿只保留过渡句（仿L03、TNNLS 2021）。805引用的是'第一部分算是结束了是吧'（含'就这样吧'），已核对原话。"
+ },
+ {
+  "id": "A24",
+  "position": "引言：贡献列表前的引导句",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "> **Based on the above discussion, \\textcolor{blue}{the objective of this paper is to extend the impedance ILC in \\cite{ref19} for efficient impedance learning in repetitive interaction with unknown environments}.**",
+   "ref": "@@800",
+   "author_quote": "这也不对啊，哪有你这种写法，逻辑和表达都要模仿，而你只考虑了逻辑",
+   "author_ref": "@@801",
+   "time": "11-24T13:04"
+  },
+  "approved": {
+   "text": "> **Based on the above discussion, \\textcolor{blue}{the} main contributions of this work are summarized as follows:**",
+   "ref": "@@804",
+   "author_quote": "就这样吧，修改后提交，第一部分算是结束了是吧",
+   "author_ref": "@@805",
+   "time": "11-24T13:06"
+  },
+  "context": "同B13。",
+  "note": "否定稿写'目标是扩展[18]'，逻辑上仿P05，表达是助手自拼的，作者批评'只考虑了逻辑'。"
+ },
+ {
+  "id": "A25",
+  "position": "引言：贡献列表前的引导句",
+  "lang": "en",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "> **Based on the above discussion, \\textcolor{blue}{the objective of this paper is to develop an ILC framework for robot impedance learning under unknown environments}.**",
+   "ref": "@@802",
+   "author_quote": "你这个也很扯啊，“用于未知环境下机器人阻抗学习的 ILC 框架”已经有了",
+   "author_ref": "@@803",
+   "time": "11-24T13:05"
+  },
+  "approved": {
+   "text": "> **Based on the above discussion, \\textcolor{blue}{the} main contributions of this work are summarized as follows:**",
+   "ref": "@@804",
+   "author_quote": "就这样吧，修改后提交，第一部分算是结束了是吧",
+   "author_ref": "@@805",
+   "time": "11-24T13:06"
+  },
+  "context": "同B13。",
+  "note": "否定稿逐成分仿P05，作者指出内容在摘要和引言已写过（重复）。"
+ },
+ {
+  "id": "A26",
+  "position": "Section II：输出加权矩阵S的说明",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "> Rewriting (2) in a state-space formulation: (4) with (5) where $\\mathbf S$ is an output weighting matrix that defines the relationship between the extended state and the output $\\nu(t)$. **In this work, $\\mathbf S=[W_x\\;\\;0\\;\\;W_f]$ weights the position and force-integral terms, and the velocity term is not used.**",
+   "ref": "@@845",
+   "author_quote": "修改项2不对，你的表达和内容都不对，不要写“and the velocity term is not used”，这里是需要一个短句表达出S为什么这么选",
+   "author_ref": "@@846",
+   "time": "11-25T02:53"
+  },
+  "approved": {
+   "text": "> Rewriting (2) in a state-space formulation: (4) with (5) where **$\\mathbf S=[W_x\\;\\;0\\;\\;W_f]$ is the output weighting matrix that balances trajectory tracking and force-integral tracking through the weights $W_x$ and $W_f$.**",
+   "ref": "@@849",
+   "author_quote": "这个写法可以，不过之前的ν(t)的说明为什么要去掉",
+   "author_ref": "@@850",
+   "time": "11-25T03:00"
+  },
+  "context": "第II节问题表述：式(4)(5)之后首次引入输出加权矩阵S，以及代价函数式(7)之后原有五句对S的解释。助手在做Section II修改项2，目标是仿L03，用简洁自然的一句话交代S为什么这样取，并删去代价式后的长解释。",
+  "note": "认可稿是单个where从句写全'是什么、取值、为什么这样取'（仿L03）。850说'这个写法可以'但追问ν(t)说明被删（助手在851恢复），852作者说'可以，写入并提交'，故认可针对S的这一句写法。"
+ },
+ {
+  "id": "A27",
+  "position": "Section II：输出加权矩阵S的说明",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "> Rewriting (2) in a state-space formulation: (4) with (5) where $\\mathbf S$ is an output weighting matrix that defines the relationship between the extended state and the output $\\nu(t)$. **Here, $\\mathbf S=[W_x\\;\\;0\\;\\;W_f]$ is chosen to balance trajectory tracking and force-integral tracking.**",
+   "ref": "@@847",
+   "author_quote": "一般不用here吧，你是否清楚顶会顶刊method具体如何表达？你要整体的看where $\\mathbf S$ 和 $\\mathbf S=[W_x\\;\\;0\\;\\;W_f]$ 这两句话啊",
+   "author_ref": "@@848",
+   "time": "11-25T02:55"
+  },
+  "approved": {
+   "text": "> Rewriting (2) in a state-space formulation: (4) with (5) where **$\\mathbf S=[W_x\\;\\;0\\;\\;W_f]$ is the output weighting matrix that balances trajectory tracking and force-integral tracking through the weights $W_x$ and $W_f$.**",
+   "ref": "@@849",
+   "author_quote": "这个写法可以，不过之前的ν(t)的说明为什么要去掉",
+   "author_ref": "@@850",
+   "time": "11-25T03:00"
+  },
+  "context": "第II节问题表述：式(4)(5)之后首次引入输出加权矩阵S，以及代价函数式(7)之后原有五句对S的解释。助手在做Section II修改项2，目标是仿L03，用简洁自然的一句话交代S为什么这样取，并删去代价式后的长解释。",
+  "note": "否定稿先用where定义S再另起一句'Here, S=...'补充；作者指出这两句应整体看、合成一个从句。"
+ },
+ {
+  "id": "A28",
+  "position": "III-A：前一次迭代样本块并入条件集的段落",
+  "lang": "en",
+  "kind": "overall",
+  "strength": "strong",
+  "rejected": {
+   "text": "> After each update, fast-AGP incrementally updates the posterior using a sliding window of length $T$, where recent data are weighted by a forgetting factor $\\lambda$. The window length $T$ sets the maximum number of recent data retained in the model, and the forgetting factor $\\lambda$ controls the decay speed of weights for earlier data. To preserve the impedance information propagated by the ILC recursion under recency-weighted updates, posterior inference updates the conditioning set with a phase-consistent local sample block around $t$ from iteration $j-1$. The local block has a fixed maximum size independent of the accumulated number of observations.",
+   "ref": "@@858",
+   "author_quote": "我觉得A-3原本是写的准确但是不够高级",
+   "author_ref": "@@861",
+   "time": "11-25T03:42"
+  },
+  "approved": {
+   "text": "> After each update, fast-AGP incrementally updates the posterior using a sliding window of length $T$, where recent data are weighted by a forgetting factor $\\lambda$. The window mainly retains the data of the current iteration. However, the ILC recursion updates the impedance at the same time instant across iterations. To preserve the impedance information propagated by the ILC recursion, the conditioning set is augmented with **the previous-iteration samples around the same time instant:**\n> $$\\widetilde X_t=X_t\\cup\\big\\{\\big(\\mathcal Z^{j-1}(t+i),\\,y^{j-1}(t+i)\\big):|i|\\le\\ell\\big\\}\\qquad(16)$$\n> where $X_t$ contains the samples in the sliding window, $y\\in\\{\\mathcal B_d,\\mathcal S_d\\}$, and **the second set is the phase-consistent sample block with radius $\\ell$.** The window and the block form the time and iteration dimensions of the time–iteration memory, respectively.",
+   "ref": "@@872",
+   "author_quote": "就这样吧，A-1到A-3已经确定了，下面到A-4",
+   "author_ref": "@@873",
+   "time": "11-25T04:00"
+  },
+  "context": "第III-A节fast-AGP的后验更新段：说明滑动窗口与遗忘因子之后，如何把前一次迭代的样本块并入条件集（式(16)）。作者要求这一段'准确且高级'，仿范例引入新构造的段落（局限/性质一句→构造一句→定义式→一句写作用），句型朴素。",
+  "note": "否定稿是当时稿件中的原文（此前由助手在11-23/24改写的版本），作者说准确但不够高级、显得很low（861、866）；认可稿是经三次修订后作者说'A-1到A-3已经确定'的版本，A-3的定稿。"
+ },
+ {
+  "id": "A29",
+  "position": "III-A：前一次迭代样本块并入条件集的段落",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "partial",
+  "rejected": {
+   "text": "> After each update, fast-AGP incrementally updates the posterior using a sliding window of length $T$, where recent data are weighted by a forgetting factor $\\lambda$. **Such recency weighting favors the current iteration, whereas the ILC recursion propagates the impedance learned at the same time instant across iterations. To preserve this information, the conditioning set is augmented with a phase-consistent sample block around $t$ from iteration $j-1$:**\n> $$\\widetilde X_t=X_t\\cup\\big\\{\\big(\\mathcal Z^{j-1}(t+i),\\,y^{j-1}(t+i)\\big):|i|\\le\\ell\\big\\}\\qquad(16)$$\n> **where $X_t$ contains the samples in the sliding window, $y\\in\\{\\mathcal B_d,\\mathcal S_d\\}$, and $\\ell$ is the block radius. The window and the block thus form the time and iteration dimensions of the time–iteration memory.**",
+   "ref": "@@868",
+   "author_quote": "这次内容不错，但是要关注表达，句型句式朴素，而且少用such、this",
+   "author_ref": "@@869",
+   "time": "11-25T03:50"
+  },
+  "approved": {
+   "text": "> After each update, fast-AGP incrementally updates the posterior using a sliding window of length $T$, where recent data are weighted by a forgetting factor $\\lambda$. The window mainly retains the data of the current iteration. However, the ILC recursion updates the impedance at the same time instant across iterations. To preserve the impedance information propagated by the ILC recursion, the conditioning set is augmented with **the previous-iteration samples around the same time instant:**\n> $$\\widetilde X_t=X_t\\cup\\big\\{\\big(\\mathcal Z^{j-1}(t+i),\\,y^{j-1}(t+i)\\big):|i|\\le\\ell\\big\\}\\qquad(16)$$\n> where $X_t$ contains the samples in the sliding window, $y\\in\\{\\mathcal B_d,\\mathcal S_d\\}$, and **the second set is the phase-consistent sample block with radius $\\ell$.** The window and the block form the time and iteration dimensions of the time–iteration memory, respectively.",
+   "ref": "@@872",
+   "author_quote": "就这样吧，A-1到A-3已经确定了，下面到A-4",
+   "author_ref": "@@873",
+   "time": "11-25T04:00"
+  },
+  "context": "第III-A节fast-AGP的后验更新段：说明滑动窗口与遗忘因子之后，如何把前一次迭代的样本块并入条件集（式(16)）。作者要求这一段'准确且高级'，仿范例引入新构造的段落（局限/性质一句→构造一句→定义式→一句写作用），句型朴素。",
+  "note": "作者对该稿内容说'不错'，只否定表达（such、this），所以partial；认可稿改掉such/this并把句子拆短。"
+ },
+ {
+  "id": "A30",
+  "position": "III-A：前一次迭代样本块并入条件集的段落",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "> After each update, fast-AGP incrementally updates the posterior using a sliding window of length $T$, where recent data are weighted by a forgetting factor $\\lambda$. **The window mainly retains the data of the current iteration. However, the ILC recursion updates the impedance at the same time instant across iterations. To preserve the impedance information propagated by the ILC recursion, the conditioning set is augmented with a phase-consistent sample block around $t$ from iteration $j-1$:**\n> $$\\widetilde X_t=X_t\\cup\\big\\{\\big(\\mathcal Z^{j-1}(t+i),\\,y^{j-1}(t+i)\\big):|i|\\le\\ell\\big\\}\\qquad(16)$$\n> **where $X_t$ contains the samples in the sliding window, $y\\in\\{\\mathcal B_d,\\mathcal S_d\\}$, and $\\ell$ is the block radius. The window and the block form the time and iteration dimensions of the time–iteration memory, respectively.**",
+   "ref": "@@870",
+   "author_quote": "这个表达总感觉不好：”phase-consistent sample block around $t$ from iteration $j-1$“，你明白我的意思吗，不高级",
+   "author_ref": "@@871",
+   "time": "11-25T03:57"
+  },
+  "approved": {
+   "text": "> After each update, fast-AGP incrementally updates the posterior using a sliding window of length $T$, where recent data are weighted by a forgetting factor $\\lambda$. The window mainly retains the data of the current iteration. However, the ILC recursion updates the impedance at the same time instant across iterations. To preserve the impedance information propagated by the ILC recursion, the conditioning set is augmented with **the previous-iteration samples around the same time instant:**\n> $$\\widetilde X_t=X_t\\cup\\big\\{\\big(\\mathcal Z^{j-1}(t+i),\\,y^{j-1}(t+i)\\big):|i|\\le\\ell\\big\\}\\qquad(16)$$\n> where $X_t$ contains the samples in the sliding window, $y\\in\\{\\mathcal B_d,\\mathcal S_d\\}$, and **the second set is the phase-consistent sample block with radius $\\ell$.** The window and the block form the time and iteration dimensions of the time–iteration memory, respectively.",
+   "ref": "@@872",
+   "author_quote": "就这样吧，A-1到A-3已经确定了，下面到A-4",
+   "author_ref": "@@873",
+   "time": "11-25T04:00"
+  },
+  "context": "第III-A节fast-AGP的后验更新段：说明滑动窗口与遗忘因子之后，如何把前一次迭代的样本块并入条件集（式(16)）。作者要求这一段'准确且高级'，仿范例引入新构造的段落（局限/性质一句→构造一句→定义式→一句写作用），句型朴素。",
+  "note": "否定稿的问题被作者点到：把自造术语和两个定位信息叠成一长串名词；认可稿872把定位交给公式，where从句里再命名样本块。"
+ },
+ {
+  "id": "A31",
+  "position": "III-A：诱导贡献评分的where从句",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "> To limit model growth while retaining informative samples, fast-AGP evaluates each new data point using an inducing contribution score $S_{tot}$, defined over the current sliding window as (17)\n> where **$k_{t't'}$, $k_{rt'}$, and $K_{rr}$ are the kernel terms of sample $t'$ and the inducing set $r$, and the term in parentheses is the posterior variance of sample $t'$ given $r$. A new sample is added to $r$ if $S_{tot}>S_{th,tot}$ and is discarded otherwise.",
+   "ref": "@@874",
+   "author_quote": "首先，表达不专业，如the term in parentheses；其次，是我的疑惑：不需要说明遗忘因子吗",
+   "author_ref": "@@875",
+   "time": "11-25T04:02"
+  },
+  "approved": {
+   "text": "> To limit model growth while retaining informative samples, fast-AGP evaluates each new data point using an inducing contribution score $S_{tot}$, defined over the current sliding window as\n> $$S_{tot}=\\sum_{t'=\\max(1,t-T+1)}^{t}\\lambda^{t-t'}\\big(k_{t't'}-k_{rt'}^\\top K_{rr}^{-1}k_{rt'}\\big)\\qquad(17)$$\n> **where $k_{t't'}=\\kappa(\\mathcal Z_{t'},\\mathcal Z_{t'})$, $k_{rt'}$ is the kernel vector between $\\mathcal Z_{t'}$ and the inducing set $r$, and $K_{rr}$ is the kernel matrix of $r$. The score is the sum of the posterior variances of the windowed samples given $r$, weighted by the forgetting factor.** A new sample is added to $r$ if $S_{tot}>S_{th,tot}$ and is discarded otherwise.",
+   "ref": "@@880",
+   "author_quote": "嗯，就这样吧，先把A-1到A-4的修改并提交，用codex",
+   "author_ref": "@@881",
+   "time": "11-25T04:06"
+  },
+  "context": "第III-A节稀疏化评分段：式(17)的诱导贡献评分S_tot之后的where从句，以及随后几句。作者要求表达符合顶刊method写法，公式不要为表达而改，新符号首次出现须定义。",
+  "note": "否定稿用'the term in parentheses'指着公式说话，并删去了遗忘因子的说明。"
+ },
+ {
+  "id": "A32",
+  "position": "III-A：诱导贡献评分的where从句",
+  "lang": "en",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "> To limit model growth while retaining informative samples, fast-AGP evaluates each new data point using an inducing contribution score $S_{tot}$, defined over the current sliding window as\n> $$S_{tot}=\\sum_{t'=\\max(1,t-T+1)}^{t}\\lambda^{t-t'}\\,\\sigma_{t'|r}^2\\qquad(17)$$\n> **where $\\sigma_{t'|r}^2=k_{t't'}-k_{rt'}^\\top K_{rr}^{-1}k_{rt'}$ is the posterior variance of sample $t'$ given the inducing set $r$, and $\\lambda^{t-t'}$ assigns larger weights to more recent samples.** A new sample is added to $r$ if $S_{tot}>S_{th,tot}$ and is discarded otherwise.",
+   "ref": "@@876",
+   "author_quote": "这次内容准确，但是公式别改啊，而且原本的那些符号解释需要吗？对于顶刊method写作，你是否清楚标准？",
+   "author_ref": "@@879",
+   "time": "11-25T04:04"
+  },
+  "approved": {
+   "text": "> To limit model growth while retaining informative samples, fast-AGP evaluates each new data point using an inducing contribution score $S_{tot}$, defined over the current sliding window as\n> $$S_{tot}=\\sum_{t'=\\max(1,t-T+1)}^{t}\\lambda^{t-t'}\\big(k_{t't'}-k_{rt'}^\\top K_{rr}^{-1}k_{rt'}\\big)\\qquad(17)$$\n> **where $k_{t't'}=\\kappa(\\mathcal Z_{t'},\\mathcal Z_{t'})$, $k_{rt'}$ is the kernel vector between $\\mathcal Z_{t'}$ and the inducing set $r$, and $K_{rr}$ is the kernel matrix of $r$. The score is the sum of the posterior variances of the windowed samples given $r$, weighted by the forgetting factor.** A new sample is added to $r$ if $S_{tot}>S_{th,tot}$ and is discarded otherwise.",
+   "ref": "@@880",
+   "author_quote": "嗯，就这样吧，先把A-1到A-4的修改并提交，用codex",
+   "author_ref": "@@881",
+   "time": "11-25T04:06"
+  },
+  "context": "第III-A节稀疏化评分段：式(17)的诱导贡献评分S_tot之后的where从句，以及随后几句。作者要求表达符合顶刊method写法，公式不要为表达而改，新符号首次出现须定义。",
+  "note": "否定稿引入新符号并改了式(17)，删掉了三个核项的定义；作者说内容准确但公式不该改、符号解释需要。认可稿保持式(17)不动，给出核项的精确身份并用一句说明评分含义。"
+ },
+ {
+  "id": "A33",
+  "position": "III-B 开头：固定学习率的动机句",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "**As in (12), the learning rates in (15) are fixed. Larger learning rates can accelerate learning but may produce larger impedance updates, whereas smaller ones may stabilize the updates at the cost of slower learning. To address the trade-off,** an adaptive moment-based optimization strategy inspired by AdamW [25] is designed.",
+   "ref": "@@954",
+   "author_quote": "不用为beta1和2补上取值范围，以及动机句写的不好，逻辑是对的，但不是顶刊在小节开头的表达，而且啰嗦，其余的没什么问题",
+   "author_ref": "@@955",
+   "time": "11-25T06:54"
+  },
+  "approved": {
+   "text": "> In existing ILC methods such as [18] and [6], the impedance parameters are updated with fixed learning rates. However, a fixed learning rate can hardly balance learning efficiency and update stability. In our proposed method, the update in (15) is scaled by an adaptive moment-based optimization strategy inspired by AdamW [25].",
+   "ref": "@@967",
+   "author_quote": "很好，section 3-B的修改项是否都已确定？",
+   "author_ref": "@@968",
+   "time": "11-25T07:12"
+  },
+  "context": "第III-B节（自适应梯度优化）开头。审稿人4指出本文三个模块相对[6]的价值不清；作者的想法是本节动机为'ILC如[18]和[6]采用固定学习率，难以兼顾学习效率和更新稳定性'，要求用顶刊method小节开头的表达写出动机，并仿范例找同位置同功能写法。",
+  "note": "否定稿用两句分别写学习率大、小的后果，作者说逻辑对但不是顶刊小节开头的写法且啰嗦。认可稿的逻辑和表达仿L10三句（已有做法→However不足→In our proposed method）。"
+ },
+ {
+  "id": "A34",
+  "position": "III-B 开头：固定学习率的动机句",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "**With fixed learning rates, the updates in (12) and (15) scale directly with the gradient terms and can hardly balance learning efficiency and update stability. To address the trade-off,** an adaptive moment-based optimization strategy inspired by AdamW [25] is designed.",
+   "ref": "@@956",
+   "author_quote": "这个表达不好",
+   "author_ref": "@@957",
+   "time": "11-25T06:56"
+  },
+  "approved": {
+   "text": "> In existing ILC methods such as [18] and [6], the impedance parameters are updated with fixed learning rates. However, a fixed learning rate can hardly balance learning efficiency and update stability. In our proposed method, the update in (15) is scaled by an adaptive moment-based optimization strategy inspired by AdamW [25].",
+   "ref": "@@967",
+   "author_quote": "很好，section 3-B的修改项是否都已确定？",
+   "author_ref": "@@968",
+   "time": "11-25T07:12"
+  },
+  "context": "第III-B节（自适应梯度优化）开头。审稿人4指出本文三个模块相对[6]的价值不清；作者的想法是本节动机为'ILC如[18]和[6]采用固定学习率，难以兼顾学习效率和更新稳定性'，要求用顶刊method小节开头的表达写出动机，并仿范例找同位置同功能写法。",
+  "note": "否定稿957的完整原话是'学习顶会顶刊写法，再来写啊，你为什么每次都不按要求做事？这个表达不好'，核对过。"
+ },
+ {
+  "id": "A35",
+  "position": "III-B 开头：固定学习率的动机句",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "> **In the impedance ILC of [18] and [6], fixed learning rates are used to update the impedance parameters. However, a fixed learning rate can hardly balance learning efficiency and update stability. In the proposed method,** an adaptive moment-based optimization strategy inspired by AdamW [25] is designed.",
+   "ref": "@@961",
+   "author_quote": "写的很差，你不记得要求了吗？找到合适的范例的对应位置，然后模仿啊",
+   "author_ref": "@@962",
+   "time": "11-25T07:02"
+  },
+  "approved": {
+   "text": "> In existing ILC methods such as [18] and [6], the impedance parameters are updated with fixed learning rates. However, a fixed learning rate can hardly balance learning efficiency and update stability. In our proposed method, the update in (15) is scaled by an adaptive moment-based optimization strategy inspired by AdamW [25].",
+   "ref": "@@967",
+   "author_quote": "很好，section 3-B的修改项是否都已确定？",
+   "author_ref": "@@968",
+   "time": "11-25T07:12"
+  },
+  "context": "第III-B节（自适应梯度优化）开头。审稿人4指出本文三个模块相对[6]的价值不清；作者的想法是本节动机为'ILC如[18]和[6]采用固定学习率，难以兼顾学习效率和更新稳定性'，要求用顶刊method小节开头的表达写出动机，并仿范例找同位置同功能写法。",
+  "note": "否定稿961与认可稿967逻辑、内容相近，差别在于范例依据与细节：作者批评的是没有找到合适的范例位置，且用了'In the proposed method'。认可稿在作者964的提示（'In existing ILC method such as [18] and [6]...'，'In our proposed method'）后重写。两稿区别较小，请谨慎使用此对（评审agent可能难以区分）。"
+ },
+ {
+  "id": "A36",
+  "position": "III-A：计算代价句",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "partial",
+  "rejected": {
+   "text": "**Maintaining the time–iteration memory reduces the iterations required by the ILC at the cost of a higher per-step computation than that of the SOGP in [5]. The additional computation comes from the phase-consistent sample block and the rebuilding of the windowed statistics after an inducing point is removed.**",
+   "ref": "@@997",
+   "author_quote": "不行，太啰嗦了",
+   "author_ref": "@@998",
+   "time": "11-25T14:06"
+  },
+  "approved": {
+   "text": "**Maintaining the time–iteration memory reduces the iterations required by the ILC at the cost of a higher per-step computation than that of the SOGP in [5].**",
+   "ref": "@@993",
+   "author_quote": "嗯，这次的逻辑是对的",
+   "author_ref": "@@994",
+   "time": "11-25T14:02"
+  },
+  "context": "第III-A节诱导点评分段末尾，关于fast-AGP单步计算量高于SOGP的一句。审稿人4要求第III节明确承认'迭代更少、单步计算更多'的权衡；作者认为原句给的原因不准确。",
+  "note": "认可稿只被作者说'这次的逻辑是对的'，之后作者在1000自己提出'but ... make the per-step computation higher'的句型并说已自行修改，所以认可是局部的（partial）。否定稿是认可稿加第二句点名额外计算的来源。"
+ },
+ {
+  "id": "A37",
+  "position": "III-A：计算代价句",
+  "lang": "en",
+  "kind": "logic",
+  "strength": "partial",
+  "rejected": {
+   "text": "**This computation is higher than that of SOGP [5] because of the phase-consistent sample block and the replacement of inducing points.**",
+   "ref": "@@993",
+   "author_quote": "III-A 关于\"比 SOGP 计算量高\"的原因也写得不准确",
+   "author_ref": "@@990",
+   "time": "11-25T13:55"
+  },
+  "approved": {
+   "text": "**Maintaining the time–iteration memory reduces the iterations required by the ILC at the cost of a higher per-step computation than that of the SOGP in [5].**",
+   "ref": "@@993",
+   "author_quote": "嗯，这次的逻辑是对的",
+   "author_ref": "@@994",
+   "time": "11-25T14:02"
+  },
+  "context": "第III-A节诱导点评分段末尾，关于fast-AGP单步计算量高于SOGP的一句。审稿人4要求第III节明确承认'迭代更少、单步计算更多'的权衡；作者认为原句给的原因不准确。",
+  "note": "否定稿是稿件原句（在993被助手作为原文引出），作者在990列出的要改之处之一，说原因'写得不准确'；认可稿同B26，'逻辑是对的'也是局部认可。"
+ }
+]

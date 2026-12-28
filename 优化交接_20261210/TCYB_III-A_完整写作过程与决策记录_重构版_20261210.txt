@@ -1,0 +1,406 @@
+﻿TCYB · Section III-A 方法写作的完整过程与决策记录（重构版）
+2026-12-10
+
+【记录目的】
+本文件用于复现并改进 academic writing skill 的实际执行过程，而不仅是保存论文最终措辞。重点是：在某一具体写作任务下，如何从大量顶会顶刊范文中寻找有价值的范例，阅读其连续原文和数学结构，理解本文算法与上下文，确定哪些内容应该选择性模仿，形成候选稿，接受作者反馈后迭代，最后进行审核及提交。
+
+【范围与证据】
+从作者要求按顶刊标准修改 III-A、明确目标和流程开始，到作者最后确认 “which may cause 过度更新” 及其余符号、表达、排版修改为止。最后提交及随后对越界改动的反馈仅作为验收和流程边界补记。
+原始对话依据：附件 1.txt（1865 行），本次 ChatGPT 连续讨论，仓库 notes/自主工作流程与标准.md、notes/fast-AGP改进逻辑链_定稿.md 等，四次提交的 root.tex 差异。
+范文证据：R13 的实际 PDF 第 9 页，Section IV-A、式 (34)–(40)；[26] 实际原文的诱导点维护部分；其他范例来自历史对话的原文摘录。未逐篇重开全部范文，故历史对话中宣称的扫描范围与页数、局部编译结果，不一概视为本次已独立复核。以下将原文摘录、当时的提案、作者的确认、事后整理明确区分。不是逐字转录，也不把事后归纳伪装成当时的决策。
+
+================================================================
+0. 开始任务：先确定目标、要求、材料和验收方式
+================================================================
+一、目标与要求
+
+1. 目标
+使 Section III-A（Impedance Learning with Gaussian Process）达到顶会顶刊 Method 的写作水平。在不改变已经确定的 v14 算法主线的前提下，将完整算法准确、清晰、简洁地讲清楚，突出时间–迭代记忆这一核心改进，并满足审稿人对方法定位、与 IL-SOGP [6] 的区别以及计算成本权衡的要求。
+
+2. 具体要求
+（1）先理解整个小节的算法逻辑和每段承担的功能，再决定写什么、怎么组织和怎么表达。不能只做语法修改、词句压缩或机械模仿范文句式。
+（2）对照大量顶会顶刊范文，选择功能相近的实际段落，学习其内容选择、数学组织、逻辑推进和表达。以本文原文为底稿，必要时重构段落顺序。
+（3）表达朴素、准确、简洁、自然；不重复动机，不用过多解释性语言，不为显得专业而堆砌术语或公式，也不因追求简洁而省略算法核心的数学内容。
+（4）非核心的继承模块不必详细推导；已经在附录定义的量不必重复展开。审稿人明确要求的内容以及读者理解核心算法所需的内容必须保留。
+（5）以正文、附录、最终版本代码和实验配置为依据审核；区分数学表达的正确性与论文/实验实现的一致性。发现差异可以提出建议，但是否修改由作者决定，不得擅自将所有代码细节写入正文。
+（6）符号全篇统一，允许同一字母使用不同字体表示不同量；不机械要求每个字母全篇唯一。公式引用不能失效，IEEE 双栏排版在满足规范的前提下尽量紧凑。
+（7）讨论时以具体原文及上下文为依据，按“原文—翻译—修改稿—翻译—简短理由”汇报。作者要求完整小节时提供实际完整文本，标出修改处。确认后再写入 root.tex、标蓝、审核和推送。
+
+3. 主要依据
+- notes/自主工作流程与标准.md、notes/method写法学习笔记.md、notes/method骨架_对照范例.md：既定 Method 写作原则与范文经验。
+- notes/fast-AGP改进逻辑链_定稿.md、project_records/最终方法与实验定稿.md：本文最终方法及创新逻辑。
+- 范文 R13（TRO 2023）：学习如何将一个经过设计的数据集引入 GP 推导，再给出变化后的后验表达。
+- 范文 C01（RAL 2016）：从已有性质或局限自然引出新增构造；L03（TCST 2014）：按目的、公式、符号定义推进；P10（TRO 2025）：简洁定义前次试验的数据；L09：按模型新增、删除及维持机制组织动态 RBFNN 部分。
+- [26] Adaptive Sparse Gaussian Process，IEEE TNNLS 2024，Section III-B：fast-AGP 后验预测、诱导点集整体评分、单个诱导点相关性以及新增/删除机制。
+- reviews/审稿意见-英文.txt：尤其 Reviewer 4 的方法定位与更快迭代收敛/更高每步计算成本之间的权衡要求。
+- manuscript/root.tex、真机实验/realman_ilc/learning.py、真机实验/realman_ilc/_fast_agp.py、v14 配置及正式实验 manifest.json。
+
+
+【实际应遵循的执行链】
+任务功能和要求 → 找同层级/同功能范文并给出其连续原文（包括必要公式） → 分析范文的内容、逻辑、表达和数学组织 → 核对本文算法及已确认的技术逻辑 → 判断范文与本文的相同点、不同点，选择性模仿 → 以本文原文为底稿给出带上下文的草稿 → 作者逐项反馈、确认或否决 → 必要时重新打开受影响环节 → 全文符号/逻辑/引用/排版检查 → 只落实确认的修改、标蓝、提交推送。
+这里“先确定任务功能”不等于先写好自己的段落再找范文作背书；“先读范文”也不等于不懂本文算法就把原句套过来。实际工作是先以本节任务限定检索，再让范文和本文算法相互校验。
+
+================================================================
+1. 首次失败与改进：从局部改句上升到整个 Method 小节的算法组织
+================================================================
+【触发】作者先指出此前稿件解释过多、没有加粗、输出格式不对；希望把非核心理论条件留给附录，而不是在 Method 中逐项复述。初始助手只在原有记忆段的句子中增加了累积、前向块偏差等从句，原稿仍把条件集放在学习律之后。
+原始记忆段（root.tex 的旧逻辑，见 1.txt 开头及 730899b 的删除内容）：
+After each update, fast-AGP incrementally updates the posterior using a sliding window of length $T$, where recent data are weighted by a forgetting factor $\lambda$. The window mainly retains the data of the current iteration. However, the ILC recursion updates the impedance at the same time instant across iterations. To preserve the impedance information propagated by the ILC recursion, the conditioning set is augmented with the previous-iteration samples around the same time instant:
+    \widetilde X_t=X_t\cup\{(\mathcal Z^{j-1}(t+i),y^{j-1}(t+i)):|i|\le\ell\}.
+
+当时拟改的局部内容包含：
+“The window mainly retains the data of the current iteration, whose updates at earlier time instants would accumulate along time if the prediction were conditioned on the window alone.”
+以及在目的从句增加 “and to offset the bias of the window toward earlier time instants”。
+作者后来明确不喜欢这种 whose 补丁式写法，也认为重点应当是本文设计的条件集，而不是借来的 fast-AGP 窗口本身。
+
+【作者重新界定任务】（1.txt 384–436 行）
+“先一句话讲出为什么用gp，再一句话讲出[6]的问题，所以才在[6]的基础上引入ilc-informed fast-agp……我个人对这个section的理解就是先gp建模，再用gp预测进行阻抗更新，然后用Stot更新GP，那条件集放在哪里写逻辑才能最连贯自然呢？”
+“现在要分析的是method的section的逻辑要怎么写，你光看一段干什么……我就想知道范例逻辑是什么，以及你对本文的理解，以及本文的这个section怎么写，而且带公式。”
+
+【第一次找范例及其不足】
+先查 P10（TRO 2025，迭代阻抗学习）和 P05（TNNLS 2022，composite learning），原因是两者都有学习器如何使用数据、怎样产生预测/更新的问题。最初仅抽取局部句子，作者否定，因为本轮任务是小节整体顺序，而非一句如何引出公式。
+历史对话记录的范例原文片段：
+P10: “νp−1(t) is the regression vector containing the signals recorded during the previous trial.”
+P05: “To improve the learning performance, the following auxiliary term is introduced:”
+两例公式分别涉及上次试验信号作为回归量、带指数遗忘的记忆矩阵 P。以上为历史摘录；此处不声称已重新核实两篇全文。
+
+【重新阅读层级：看整小节，而非单句】
+P10 的 II-C 历史分析：未知环境/力追踪问题 → 总结构 u=u_f+u_b → 学习器输入 u_fp(t)=g(ν_{p−1}(t))（解释数据来自上次试验）→ 学习器结构 → 更新律 Δθ_p=−η∂J/∂θ_p。为什么这样选回归量的详细理由另放 Remark，稳定性另节分析。
+P05 的 III-B 历史分析：未知非线性 f → RBFNN 模型 f≈ŴᵀS → 记忆 P=∫₀ᵗe^{−γ(t−τ)}SSᵀdτ → 预测误差 ε=Q−P Ŵ → 学习律。
+两者可学：模型、使用的数据、计算结果及更新应按真实依赖关系组织；公式后解释符号身份即可；设计理由是否放 Remark 要根据本节内容决定，不照搬。
+
+【回到本文旧稿】
+原顺序：动机 → GP 模型 → F(Z(t)) 的简略预测 → ILC 学习律 → 补述“使用时间–迭代记忆” → 窗口/条件集 → 诱导点维护。
+关键问题不是某句不漂亮，而是条件集定义晚于其决定的预测，核心创新像补丁；后验只写成 F(Z(t))，看不出新增样本如何进入计算。
+已有 ILC (12)：B_d^j(t)=B_d^{j−1}(t)−γ_B ė^j(t)(ν̇^j(t)−ν̇_d(t))ᵀ，S 通道类似。GP 预测值将成为 ILC 更新的基准；新得到的阻抗又作为模型下一次更新的标签。
+由此确定小节骨架：
+(1) 动机（三句）：GP 的价值、共享机制的局限、ILC-informed fast-AGP。
+(2) GP 建模：状态到阻抗的映射。
+(3) 时间–迭代记忆：预测所依据的数据。
+(4) GP 后验预测：如何用 (3) 得到阻抗。
+(5) ILC 阻抗更新：如何用预测值和误差获得新阻抗。
+(6) GP 模型维护：新样本进入窗口、诱导点增删、进入下一时刻。
+作者认可整体骨架，要求逐部分进行，不要未经允许直接写定稿。
+
+【可迁移决策】
+当问题是“整个 section 怎么写”，必须寻找完整小节的逻辑作为范例，不能只找句型；完成整节算法依赖图后再逐段修改。上述骨架不是 P10/P05 的照抄，而是将它们的依赖关系组织方式应用到本文。
+
+================================================================
+2. 动机段：在同功能范例中筛选写法，先把中文技术逻辑写对
+================================================================
+【任务】作者要求开头“大、准、简”，约 50–80 个英文词，先交代 GP 有何价值，再自然引出 [6] 的问题和本文做法，以满足审稿人要求在 Method 说明 beyond [6]。前向块的数学细节留后文。
+旧稿（1561816 之前）：
+In repetitive tasks, the robot states at the same time instant are similar across iterations, while the corresponding impedance parameters are updated. To learn impedance parameters from these nonstationary data, fast-AGP is developed based on the adaptive sparse GP in [26].
+问题：仅从非平稳数据引出 fast-AGP，没解释为何 GP-ILC 有价值，也没呈现时间–迭代记忆解决什么问题。
+
+【选择范文的过程及失败】
+A. 曾选 P17 的 GMM 引入段，完整摘录（1.txt 690 行附近）：
+“With this formulation, the LWR can be employed to learn the model. Nevertheless, the solution is only applicable to a single demonstration, and multiple demonstrations will be encoded as multiple independent DMP models. Thus, the features of the demonstrations of multiple specific tasks cannot be integrated into one DMP model. To solve this problem, GMM is introduced to model the intermediate data, and then GMR is employed to estimate the nonlinear function.”
+当时模仿：With the sparse online GP in [6]... / Nevertheless... / Thus... / To solve this problem...
+作者否决：范例是小节中间引入模块，不是目标位置的 Method 小节开头；机械匹配四句也不必要。教训：文章位置和段落功能比同领域术语更重要。
+B. 改查 P10、P12、P01 的节开头，采用“In this subsection... first... then...”路线图。作者仍否决：路线图没有单独讲清 GP 价值和 [6] 的不足；本节需要的是方法定位与问题，不是步骤预告。不能因为范例是节开头就照搬。
+C. 查 C01（Kronander & Billard, RA-L 2016）III-B：
+“While the selective damping in Section III-A allowed selective energy dissipation, it can not drive the robot forward.” 第二句承接驱动目标并引入控制项；历史摘录不完整，故不将其列为完整引文。
+当时模仿 While GP in [6] shares... it retrieves... so... / In order to avoid... which anchors...
+作者否决：一句中堆叠多个从句，anchor/retrieve 等词生硬；还未讲清实际累积机制。
+D. 后续历史对话报告筛选 22 篇范文的 Method 开头，归纳出已有工作+局限+新方法、从已有工作发展、目的+设计、路线图、直接定义等类型。此次未独立重扫这 22 篇，数量不作为已核实的统计结果。对本段真正有价值的是如下同功能文本（历史摘录）：
+P03 (TRO 2018), Section III:
+“Various approaches have been proposed for estimating the stiffness of robot actuators [13]–[16]. However, these approaches cannot be applied to human–robot cooperation due to ignoring the estimation of human intention.”
+Thruster (TRO 2025), Section III:
+“We introduce the existing definition of the humanoid robot's walking motions, which uses the relation between ZMP, CoM, and the support area to judge its stability. Inspired by this, we propose a new method to define the walking motions for thruster-assisted legged robots using the established force balancing model to check whether there are feasible contact forces.”
+从 P03 学习：正面陈述已有能力 → 用 However 点出直接局限和原因。从 Thruster 学习：从已有工作的构造自然引出本文方法。不是把这两篇的词语直接拼起来。
+
+【回到本文算法，先纠正技术逻辑】
+曾直接起草英文，作者批评“逻辑是什么都没搞清楚，怎么配写？”因此重新核对 12-08 已定稿的 fast-AGP 改进逻辑链。
+完整中文链（分析层，非要全部塞进 Method）：
+已有 ILC 分别在每个采样时刻跨轮学习阻抗；GP 利用局部状态相关性共享学习成果，使其效率更高。但在同一轮中，相继时刻状态相似，上一时刻修正可能被下一时刻再次继承并叠加，导致过度更新。若以抽象递推 d_t=a+ρd_{t−1} 示意，ρ 接近 1 时累积效应增强（这是机制示意，非无条件的论文证明）。本文将 ILC 的跨轮学习信息通过时间–迭代记忆引入 GP 条件预测，同时保留 GP 的轮内共享。fast-AGP 能显式组织滑动窗口与额外的历史块，作为实现手段。
+关键纠正：ILC 自身是跨迭代学习，GP 才提供轮内共享；不能说 ILC 同时沿时间和迭代学习。不能断言加入前向块后预测完全等于上一轮同相位阻抗，也不能承诺一定切断所有累积。
+
+【迭代的具体措辞与取舍】
+作者确认上述技术逻辑后，进一步要求压缩至 50–80 词，不能漏掉相邻时刻为何累积、累积造成什么后果以及本文解决的机制。
+候选 1：“which predicts the impedance from the previous iteration at the same time instant while sharing it among adjacent time instants.” 被否决：过长，不够自然，逐项列举数据来源与共享，没有概括机制；adjacent 改 successive 更贴合语境。
+候选 2：“to learn the impedance along iterations and share it along time.” 被否决：看似对仗，却没点出 SOGP 为什么累积和本文的实质。
+候选 3：从 R13 “This issue can be solved by introducing...” 句型、C01 “This fact can be exploited by augmenting...” 句型学习，引出引入上一迭代样本。原提案：“This issue can be solved by introducing the previous-iteration samples at the same time instant into the GP, as realized by the ILC-informed fast-AGP based on [26].” 作者评价“逻辑对，但是不高级，而且不简洁，还不如上一版”。这是 R13 的局部句型模仿失败，不是后来整节数学结构模仿的成功案例。
+候选 4：“which inherits the impedance from the previous iteration instead of the preceding time instant.” 作者确认前两句、否定此句：过度强调替代式继承，未点明方法本质；算法仍然保留本轮数据。
+最终从“数据来源”提升到“实现的机制”：
+“which embeds the ILC recursion into the GP prediction through a time–iteration memory.”
+原因：embeds the ILC recursion 点明 ILC-informed 的本质；through a time–iteration memory 点明实现方式，并引出后续条件集公式。另一个候选 “which conditions the GP prediction on a time–iteration memory consistent with the ILC recursion” 没被选入开头，此处后续正文再明确条件关系。
+
+【作者确认与落地】
+第一次认可的整段：
+Gaussian process methods share the impedance learned at similar robot states to improve the learning efficiency of the ILC [5], [6]. However, since successive time instants have similar states, each update is inherited by the next instant and accumulates along time, which may cause oscillation. To avoid this accumulation, an ILC-informed fast-AGP is developed based on [26], which embeds the ILC recursion into the GP prediction through a time–iteration memory.
+作者：“很好，这一版先写入正文，修改处标蓝”。提交 1561816。最后一句措辞在阶段 7 进一步修改，但三句话结构保留。
+
+================================================================
+3. 核心构造：从模仿 R13 的句型，到选择性模仿整个数学推导组织
+================================================================
+【3.1 回到小节的当前位置】
+第 1 段已承诺通过时间–迭代记忆将 ILC 递推嵌入 GP 预测。第 2 段原文已定义状态到阻抗的 GP 模型。接下来读者需要知道：究竟怎样构造记忆、它怎样进入预测、得到预测后如何执行 ILC 更新。这里是本节核心，而不是窗口/诱导点维护。
+当时明确的旧稿（730899b 的删除内容）：
+“The predicted impedance parameters are given by:”
+    \hat{\mathcal B}_d(t)=\mathcal F_{\mathcal B_d}(\mathcal Z(t)),
+    \hat{\mathcal S}_d(t)=\mathcal F_{\mathcal S_d}(\mathcal Z(t)).
+之后才有更新律，再后面单独解释：
+“Fast-AGP is employed to provide posterior-mean estimates of impedance parameters conditioned on the current state $\mathcal{Z}(t)$, using a time–iteration memory of the learned impedance. Therefore, the update in (eq:gp) starts from a locally informed impedance prediction rather than from a single previous-iteration value.”
+（上句中的公式引用以历史 LaTeX 标签 eq:gp 表示。）
+又在窗口维护段写条件集。这样核心数据构造和预测式脱节。
+
+【3.2 初期改稿仍然失败】
+先借 R13 的引入数据句和 P10 的历史数据定义句写了：
+“Unlike the SOGP in [6], which maintains its samples by novelty, fast-AGP conditions the prediction on a sliding window of the latest samples. This window is extended to a time–iteration memory by introducing the previous-iteration samples into the conditioning set:”
+接集合公式和抽象条件期望式。作者认为基本方向好，但追问：既然 fast-AGP 只是用于实现目标，是否直接写怎么使用，而不用先交代它原来的使用方式再扩展？应凸显本文的条件集设计，不是强调借来模块本身。
+后续尝试“Since the fast-AGP prediction is a posterior mean conditioned on the stored samples, the ILC recursion is embedded through the construction of the conditioning set. Because the ILC learns along iterations, a sample block ... as the iteration dimension. The sliding window ... as the time dimension...”。作者认为不够高级、不简洁。原因：在动机之后重复讲基础知识，逐个给样本贴维度标签，用解释性文字代替核心数学；有一轮甚至误写 ILC 自身沿时间、迭代两维学习，被否决并纠正。
+作者反复强调：已有范文与写作经验没有被真正使用；不能只复述创新或者反复将同一内容说一遍。先理解本文机制，再分析真正相关的范文。历史对话还曾尝试把创新写成“上一迭代同一时刻的阻抗”，作者认为该表达不自然且概括层级不合适。
+
+【3.3 为什么选择 R13（此次必须保留的关键过程）】
+R13 = Jin et al., Learning Neural Energy Function With Unique Minimum for Stable and Accurate Demonstration Learning, IEEE Transactions on Robotics, 2023。实际 PDF 第 9 页，Section IV-A “Learning GPR-Based Original ADS With the Desired Equilibrium Point”，式 (34)–(40)，随后 Proposition 6。
+选择不是因为同为 GP，也不是因为 “This issue can be solved by introducing...” 好听。它具有本文最需要的同类数学任务：基本 GP 学习器已有；为满足特定控制/学习性质，作者主动设计加入预测数据集的样本；随后必须说明改变后的数据如何改变后验计算，再得到新模型。这与本文为了体现 ILC 递推而设计时间–迭代记忆，并据此计算阻抗后验的功能相同。
+C01 的状态增广、P10 的上一次试验输入及 L03 的公式组织均提供辅助范例，但它们不能替代 R13 在“改变 GP 数据集 → 计算新后验”这一数学层面的直接参照。
+
+【3.4 R13 实际原文和公式：先读原文，再分析】
+以下保留实际论文的关键连续语句，公式以 LaTeX 转录；纸面箭头/上下标改为可在 txt 中识别的等价转录，数学内容按 PDF 第 9 页，非声称逐字符复制版面。
+
+A. Learning GPR-Based Original ADS With the Desired Equilibrium Point
+原文（建模至原始后验，完整句子及数学转录）：
+“Given the demonstration set $D=\{x_{t,n},\dot{x}_{t,n}\}_{t=1,n=1}^{t=T_n,N}$ with size $M=\sum_{n=1}^N T_n$, we assume that the observations $\dot{x}_{t,n}$ are generated from a disturbed ADS as follows:”
+    \dot x_{t,n}=g_T(x)+\phi_{t,n}.                                      (34)
+“where $\dot x=g_T(x)$ is the true ADS assumed to generate the set, and $\phi\in\mathbb R^{d_x}$ is the noise signal satisfying the Gaussian distribution $\mathcal N(0,\sigma^2_{no}I)$ with variance $\sigma^2_{no}I$. The GPR algorithm is utilized to estimate this true ADS. Since the GPR algorithm can only handle 1-D fitting problem, we use $d_x$ GPR systems to estimate the whole true ADS $\dot x=g_T(x)$, and the $i$th, $i=1,\ldots,d_x$, system is denoted as $\dot x_i=g_{T,i}(x)$. The GPR algorithm assumes that the function $g_{T,i}(x)$ follows a GP process as $g_{T,i}(x)\sim GP(m_i(x),k_i(x,x'))$ where $m_i(x)$ and $k_i(x,x')$ are mean and kernel functions, respectively. In this article, they are defined as”
+    m_i(x)=0,
+    k_i(x,x')=σ²_{ker,i} exp[-(x−x')ᵀΣ_i^{-1}(x−x')/2].                (35)
+“where $\sigma^2_{ker,i}$ and $\Sigma_i\in\mathbb R^{d_x\times d_x}_{++}$ are hyperparameters, which could be learned by maximizing the log-likelihood on the demonstration set $D$ [47]. Given a query input $x^*$, the output $\dot x_i^*=g_{T,i}(x^*)$ and outputs in the demonstration set $D$ are assumed to follow a multivariate Gaussian distribution”
+    [\dot x_i^*; \vec{\dot x}_i] ~ N([m_i^*;\vec m_i],
+         [[k_i(x*,x*), \vec k_iᵀ(x*)],
+          [\vec k_i(x*), K_i+σ²_{no}I]]).                              (36)
+“where $m_i^*=m_i(x^*)$, $\vec{\dot x}_i\in\mathbb R^M$ is a vector constructed by stacking $i$th component of demonstration outputs, $\vec k_i(x^*)\in\mathbb R^M$ is a vector of which the $j$th component is $k_i(x^*,x_j)$ and $x_j$ is the $j$th input of the demonstration set, $\vec m_i\in\mathbb R^M$ is a vector of which the $j$th component is $m_i(x_j)$, and $K_i\in\mathbb R^{M\times M}_{+}$ is a semipositive-definite matrix with $K_{i,ab}=k_i(x_a,x_b)$. Then, the posterior distribution $p_i(\dot x_i^*\mid x^*,D)$ will follow a Gaussian distribution $\mathcal N(\mu_i(x^*),\sigma_{pos,i}(x^*)^2)$ where”
+    μ_i(x*)=m_i(x*)+\vec k_iᵀ(x*)(K_i+σ²_{no}I)^{-1}(\vec{\dot x}_i−\vec m_i),
+    σ²_{pos,i}(x*)=k_i(x*,x*)−\vec k_iᵀ(x*)(K_i+σ²_{no}I)^{-1}\vec k_i(x*).  (37)
+以上公式按纸面图像转录；换行和数学符号排版做纯文本转换。本文后续只使用与数据集构造及后验均值有关的写作经验，不引入 R13 的方差公式。
+
+核心构造的连续英文原文（纸面数学转录）：
+“The estimation of the true ADS can be set as \dot{x} = μ(x) = [μ_1(x),...,μ_{d_x}(x)]^T, which can be used as the original ADS. However, we cannot ensure that the learned original ADS will have a desired equilibrium point. This issue can be solved by introducing a determined input–output pair (0, 0) into the demonstration set, and we denote the novel demonstration set as \bar D. We can then rewrite (36) as”
+    [\dot x_i^*; \vec{\dot x}_i; 0] ~ N(
+      [m_i^*; \vec m_i; 0],
+      [[k_i(x*,x*), \vec k_iᵀ(x*), k_i(x*,0)],
+       [\vec k_i(x*), K_i+σ²_{no}I, \vec k_i(0)],
+       [k_i(0,x*), \vec k_iᵀ(0), k_i(0,0)] ]).                         (38)
+“and compute the novel mean function of the posterior as”
+    μ'_i(x*)=m_i(x*)+\vec k'_iᵀ(x*)(K'_i)^{-1}(\vec{\dot x}'_i−\vec m'_i). (39)
+“where”
+    \vec k'_iᵀ(x*)=[\vec k_iᵀ(x*)  k_i(x*,0)],
+    K'_i=[[K_i+σ²_{no}I,\vec k_i(0)], [\vec k_iᵀ(0),k_i(0,0)]],
+    \vec{\dot x}'_iᵀ=[\vec{\dot x}_iᵀ 0], \vec m'_iᵀ=[\vec m_iᵀ 0].   (40)
+“We can then formulate the original ADS as \dot{x} = o(x) = [μ'_1(x),...,μ'_{d_x}(x)]^T. We will show that the original ADS has the desired equilibrium point, i.e., o(0) = 0.”
+随后 Proposition 6 给出平衡点性质并证明，不把该证明当作本文可直接继承的理论。
+
+【3.5 分析范例的每个步骤承担什么功能】
+式 (34) 确定要学习的对象及观测；式 (35) 给 GP 模型；式 (36)–(37) 给原始数据集的联合分布及后验。然后从原模型不能保证所需平衡点出发，将 (0,0) 加入数据集，命名新集合；式 (38) 明确新增数据改变了哪些数学项；式 (39) 给新后验；式 (40) 解释新核矩阵和标签。最后由新后验构造 ADS，并验证所需性质。
+范例真正值得学习的不是公式多，也不是一个 “introducing” 动词，而是用数学表达逐层兑现方法动机：读者可以从新样本构造直接追踪到后验预测的变化，再追踪到实际算法输出。
+
+【3.6 再分析本文，逐项决定借鉴与不借鉴】
+相同点：两文的 GP 均不是本文作者从零发明；新设计发生在用于预测的数据构造；创新需要用新后验表达落地，而不是只声称加入了数据。
+不同点：R13 的普通 GPR 加入一个精确平衡点约束，目的为 o(0)=0。本文的稀疏、加权、在线 GP 同时使用近期窗口和上一轮前向块，目的为保持 ILC 跨轮信息并利用 GP 局部共享。本文还需要用预测值进行 ILC 更新，之后维护持续模型。
+逐项迁移：
+  R13 的 GP 模型 (35)                 → 本文 GP 建模（已有式 (13)）。
+  R13 的扩充数据集 D̄                 → 本文时间–迭代记忆 \widetilde X_t（式 (14)）。
+  R13 的改写联合分布 (38)            → 不照搬普通 GPR 的联合分布；本文真正涉及的是诱导点、窗口和块的加权核统计量。
+  R13 的新后验均值 (39)              → 本文 fast-AGP 的具体稀疏后验式 (15)。
+  R13 的核块/标签定义 (40)           → 本文 \widetilde A_t、\widetilde b_t、\widetilde\Lambda_t（式 (16)）及 where/Here 定义。
+  R13 从新后验得到 ADS               → 本文将预测阻抗代入 ILC 更新律（式 (17)）。
+  R13 的平衡点证明                  → 不模仿其结论、假设、证明；本文另有自身理论。
+  R13 无本文这种在线诱导点维护       → 本文必须补上新样本窗口及诱导点维护（式 (18)、Algorithm 1）。
+
+具体不采用的做法：
+- 不再用一个抽象 E[F(Z)|\widetilde X_t] 就结束核心方法。它没有表明前向块的样本和权重怎样实际进入计算。
+- 不因为 R13 写了原 GP 后验、新 GP 后验就把普通 GPR 的全套公式搬进本文；本文读者需要的是修改后 fast-AGP 的计算表达。
+- 不重复讲为什么前向、为什么上一轮数据可用、两个维度各起什么作用。开头已经说明目的，公式体现构造，理论/实验承担剩余分析。
+- 不把 R13 的措辞 “This issue can be solved...” 当作必须复制的句式；开头模仿该句曾被作者否决。
+
+【3.7 形成本文的具体数学写作草稿】
+初版数学组织（时序下标后来再修正；此处保留当时版本）：
+(14) \widetilde X_t=X_t\cup\{(\mathcal Z^{j-1}(t+i),y^{j-1}(t+i)):0\le i\le\ell\}.
+(15) \widehat y_t=\sigma_n^{-2}k_{r*}^{T}(K_{rr}+\sigma_n^{-2}\widetilde A_t)^{-1}\widetilde b_t.
+(16) \widetilde A_t=K_{r\widetilde X_t}\widetilde\Lambda_t K_{\widetilde X_t r};
+     \widetilde b_t=K_{r\widetilde X_t}\widetilde\Lambda_t\widetilde{\boldsymbol y}_t;
+     \widetilde\Lambda_t=\operatorname{diag}(\Lambda_t,W_t).
+这里的技术依据来自本文原附录的稀疏加权预测式以及 [26] 的 fast-AGP 数学结构，不是从 R13 的普通 GPR 公式推演成本文的算法。R13 用于决定写作逻辑和公式的披露层次。
+以标签 y 同时表示 B_d、S_d 两个通道，避免给出两套重复后验式。将后验具体式从附录移到正文，保留附录复杂度计算。W_t 只说明是前向块的正权重对角矩阵，避免把具体超参数塞入 Method。
+完整段落的首句：
+“To preserve the impedance information propagated by the ILC recursion, we combine the recent impedance samples with a forward sample block from the previous iteration, yielding the time–iteration memory”
+接 (14)、where，随后：
+“Given $\widetilde X_t$ and an inducing set $r$, the posterior mean of fast-AGP can be computed as” 接 (15)；where 接 (16)，Here 解释核矩阵、标签和权重。
+更新律引出句：“Using the posterior means ... in the ILC law in (12), we obtain the impedance learning law with fast-AGP as follows:” 保留原 ILC 更新式 (17)。
+作者认可核心段，要求后验引出句不要重复 [26]。本文小节开头已标明方法来源，不必每个推导式重新强调继承模块。提交 730899b。实际差异包括条件集前移、显式后验及三项统计量、前向块替代对称块，以及附录块长度和复杂度同步。
+
+【3.8 这一阶段的 writing skill 学习结果】
+真正成功的不是“在段落中套用 R13 的句子”，而是选出同一数学任务的整段范例 → 展开原文及公式 → 理解范例的数学作用 → 将作用逐项映射到本文 → 明确哪些式子必须写、哪些不应照搬 → 形成本文的独立推导叙事。这就是作者希望下次能够自主复现的流程。
+
+================================================================
+4. 模型维护：再次完整执行范文→本文算法→选择性模仿→决策
+================================================================
+【4.1 先明确这一段的功能和上下文】
+式 (17) 已获得新阻抗，后面的内容承担模型维护而不是核心创新的新论证。它要说明新样本如何进入 GP、诱导点集如何维持预算、与下一步预测如何闭环，并保留审稿人要求的学习效率/每步计算量权衡。原稿误写未选为诱导点的样本 “is discarded otherwise”，且重复定义核向量。
+
+【4.2 范文原文及学习对象】
+[26] Adaptive Sparse Gaussian Process（实际 PDF 第 4–5 页）：
+“In non-stationary scenarios, it is expected that as new data arrive, their distribution changes and we also need to update the positions of the inducing points to be able to represent the support of the new distribution.”
+后文指出无需优化所有诱导点位置；当诱导点集不够有代表性时直接加入新数据，删除代表性较低的点以限制规模。其评价准则的数学形式是：
+    R_tot=Σ_{t'=1}^t λ^{t−t'}(k_{t't'}−k_{u,t'}ᵀ K_{uu}^{−1}k_{u,t'}).  (20)
+    R_m=Σ_{t'=1}^t λ^{t−t'}k_{mt'}²/k_{mm}.                              (21)
+[26] 继续说明整体评分用于新增，单点相关性用于删除，修改诱导点后更新预测分布。本文实际采用固定滑动窗口、超预算时删除最低相关性点，而不是照抄所有阈值机制及数学分解。特别是原文所写整体评分与单点评分的分解不能在一般非对角核矩阵下无条件使用，本文不借用该分解。
+L09（Neural Networks Enhanced Optimal Admittance Control of Robot–Environment Interaction Using Reinforcement Learning），II-B-2 “Dynamic RBFNN Learning Framework”，历史摘录并经先前读取确认的核心句：
+“To solve this, the developed RBFNN learning framework can automatically place new NN nodes with centers close to input trajectory and discard the NN nodes that have little responses to the activation function during the learning period, as shown in Fig. 2.”
+它的段落逻辑是：模型局部近似能力 → 远离轨迹的节点激活小 → 自动新增、移除 → 获得紧凑节点集合。可学的是按模型维护动作来叙述、说明新增与删除机制，而不是重复证明非核心机制；不能把 RBFNN 的节点准则移植为 GP 诱导点准则。
+
+【4.3 回到本文代码】
+在 root.tex 原公式之外，检查 _fast_agp.py: update(), _append_sample(), _online_update_cached_statistics(), _total_relevance(), _inducing_relevances(), _prune_inducing_points()。新样本先进入持久窗口；基于窗口计算整体评分；高于阈值且不是重复点才新增；超 L 才按相关性删除；增删后重建统计量。前向块只在 learning.py:_predict_fast() 的临时预测中出现，不进入维护窗口。
+
+【4.4 草稿及作者反馈：两次压缩都不够】
+第一次（仅建议未写入）：“After each impedance update, the GP model is incrementally updated with the new sample. To maintain a representative inducing set of bounded size, fast-AGP evaluates the representativeness of the set and the relevance of individual inducing points using the following criteria [26]:” 随后同时给 S_tot 和 R_a 的两个求和公式，又逐项定义 k_{t't'}、k_{rt'}、k_{at'}、k_{aa}。作者指出：原文可以压缩，但不是这样压缩；仍啰嗦，没从整节算法逻辑确定此段应怎么组织。
+第二次（仅建议未写入）改为：“After each impedance update, the new sample is incorporated into the sliding window, and the inducing set is updated following [26]. The input ... is added ... If |r|>L, the inducing point with the lowest relevance R_a is removed, where” 接两项矩阵式：
+    S_tot=tr[Λ_t(K_{X_tX_t}−K_{X_tr}K_{rr}^{−1}K_{rX_t})],
+    R_a=[K_{rX_t}Λ_tK_{X_tr}]_{aa}/[K_{rr}]_{aa}.
+作者进一步否决重复引用 [26]，追问 R_a 是否真正使用、是否必要写入正文；要求带上下文判断，而非简单追求字数。
+
+【4.5 决策】
+前文已经有 K_ab、Λ_t、X_t、r，直接复用；R_a 是真实的删除准则，但附录已定义，维护段只需交代“删除最不相关点”。所以只保留 S_tot 的具体式，删去第二个公式及重复定义；开头已经引用 [26]，此处不再重复。这样压缩是由算法功能和信息层次决定的，而不是删词。
+数学等价性：令 n_t=|X_t|，Λ_t=diag(λ^{n_t−1},...,1)。tr(Λ_t C)=Σ_i λ^{n_t−i}C_{ii}，取 C=K_{X_tX_t}−K_{X_tr}K_{rr}^{−1}K_{rX_t}，恰好得到原本的窗口加权条件方差和。计算时只需对角项，不因此改变复杂度。
+最终作者认可的段落（以最终正体下标记）：
+After each impedance update, the GP model is incrementally updated by incorporating the new sample $(\mathcal Z(t),y^j(t))$ into the sliding window $X_t$. To adapt the inducing set to the updated window, we define
+    S_{\mathrm{tot}}=\operatorname{tr}[\Lambda_t(K_{X_tX_t}-K_{X_tr}K_{rr}^{-1}K_{rX_t})].  (18)
+The input $\mathcal Z(t)$ is added to $r$ if $S_{\mathrm{tot}}>S_{\mathrm{th,tot}}$, and the least relevant inducing point is removed if $|r|>L$. The overall procedure is summarized in Algorithm 1, with its computational complexity analyzed in the Appendix. Compared with IL-SOGP [6], the improved learning efficiency is achieved at the expense of higher per-step computational cost.
+
+这一步的最终决定不是直接推送；作者接着要求完整 Section 与逐式代码核查，之后才确认具体写入范围。
+
+================================================================
+5. 公式/代码审核：作者逐项决定是否修改，而不是全量纠错
+================================================================
+【5.1 完整代码核查及取舍】
+
+作者要求给出完整小节并核查全部公式。读取 root.tex、learning.py、_fast_agp.py、v14 配置及正式真机 manifest.json 后，发现以下事项：
+
+A. 实际 gp_initial_mean=true：标签减去固定初始阻抗，使用零均值 GP 建模中心化标签，再将初始阻抗加回。直接对原始阻抗写零均值与实际实现不完全一致。曾提出修改式 (13)、(15)、(16)，作者本轮未选择修改，最终保留原文。不应将未采纳的中心化写法当作正文定稿。
+B. 预测与更新的窗口下标：原来 X_t 可被理解为更新前的窗口，并非必然错误。但用 X_{t-1} 表示预测前、X_t 表示吸收当前样本后，因果时序更清晰。作者专门询问“从算法角度，改下标是更合理的吗？”，了解原因后确认修改。
+C. 前向块：实际在相位末端截断，仅临时用于后验，不进入持久窗口或诱导点集；具体截断和固定中心化是实现细节，不另行扩展正文。
+D. v14 实际前向块权重为 0.5I，正文保留一般正对角矩阵 W_t；不把数值超参数写入 Method。
+E. 预测修正限幅和 AdamW：实际在使用预测值前限制其相对上一轮同相位阻抗的偏移（阻尼 0.3，刚度 8），完整方法再用 AdamW 更新。式 (17) 是该小节的 GP-ILC 学习律。作者决定此轮不改学习律和限幅表述。
+F. Algorithm 1 原文将前向块混入模型维护，代码实际上不这样做，需要修正。初始化、每轮重建、抖动正则化等其他实现细节本轮不扩展。
+
+作者明确指令：“改时间下标、并把 Stot 的没更新进 root 的更新好，以及 Algorithm 1 略作调整……其他的不改。”
+
+最终落实（提交 4186b29）：
+- 式 (14) 改为 \widetilde X_t=X_{t-1}\cup\{(\mathcal Z^{j-1}(t+i),y^{j-1}(t+i)):0\le i\le\ell\}。
+- 式 (16) 改为 \widetilde\Lambda_t=\operatorname{diag}(\Lambda_{t-1},W_t)。采用通用窗口 X_s、样本数量 n_s=|X_s| 和权重矩阵 \Lambda_s=\operatorname{diag}(\lambda^{n_s-1},\ldots,1)，供预测前及更新后统一使用。
+- 式 (18) 采用上述 trace 形式；附录 R_a 改用核矩阵元素和窗口内部索引，以免依赖已删除的核向量符号定义。
+- Algorithm 1 只承担持久 GP 模型维护：加入新样本 → 增量更新窗口统计量 → 计算 S_tot → 超阈值且输入未在 r 中时新增 → 超预算时删除最不相关诱导点 → 更新模型。删除前向块的维护步骤和无关输入 ℓ，补足预算 L 和不重复加入条件。
+- GP 均值、标签中心化、限幅、ILC 更新律、理论结论均保持原样。
+
+
+【5.2 特别记录作者对时间下标的决策过程】
+作者追问：“时间下表是什么意思？从算法角度，改下标是更合理的吗？”
+回答的实质：当前 t 的新标签尚未产生，预测须用已有窗口及上一轮前向样本；执行 ILC 后才产生 y^j(t) 并入窗口。原 X_t 若明确定义为更新前，也可成立；为了避免两个阶段用同一符号混淆，X_{t-1} 表示预测前、X_t 表示更新后更清晰，并非必须改算法。作者确认后才改。与此相反，初始均值和限幅是已经知道的实现差异，不能把审核发现等同于获得修改授权。
+
+================================================================
+6. 最后表达、符号和排版：在全文上下文中最小修正
+================================================================
+【6.1 作者提出四项精修】
+
+作者在阅读完整 III-A 后提出四个方面：动机中的“可能引起振荡”表述过尖锐；条件集是否需要点出；符号是否系统梳理；排版在满足规范的前提下更加紧凑。
+
+（1）条件集：原文仅说把近期样本和前向块合起来得到时间–迭代记忆。最终写法明确该记忆是 GP 预测所依赖的数据，用 condition the GP prediction on … 直接表达条件关系，无须另立一个术语或重复解释其用途。
+最终：To preserve the impedance information propagated by the ILC recursion, we condition the GP prediction on a time–iteration memory formed by the sliding window and a forward sample block from the previous iteration:
+翻译：为保留 ILC 递推传递的阻抗信息，将由滑动窗口和上一迭代前向样本块构成的时间–迭代记忆作为 GP 预测的条件集。
+
+（2）GP 模型：原先分别写两个 GP^j。用一个通式表达两个阻抗通道，把迭代下标放在被学习的函数上，避免 GP^j 的含混表达，缩短公式。保留原零均值设定：
+  \mathcal F_y^j\sim\mathcal{GP}(0,\kappa(\mathcal Z,\mathcal Z')),\quad y\in\{\mathcal B_d,\mathcal S_d\}。
+由于已在式 (13) 定义 y，删除式 (14) 后的重复定义。
+
+（3）符号：S_tot 与 S_th,tot 的下标是描述性的，统一使用正体 \mathrm{tot} 和 \mathrm{th,tot}，附录和实验设置同步。保留 X_{t-1}、X_t、\widetilde X_t、\Lambda_{t-1}、\Lambda_t、W_t 的各自角色；明确窗口按从旧到新排序，以使遗忘权重与标签排列对应。将 W_t 的定义独立为简短一句。作者明确允许同字母不同字体，并要求不机械检查所有字母是否唯一。
+
+（4）排版：合并式 (13)，收紧式 (14) 中的括号/间距，减少重复符号定义，Algorithm 1 的输入只列已经定义的量。不改变核心数学结构，不依靠缩小字号或违反模板规范来节省篇幅。
+
+【6.2 最后的动机措辞决策（本次记录终点）】
+
+原句：However, since successive time instants have similar states, each update is inherited by the next instant and accumulates along time, which may cause oscillation.
+
+作者希望改为“过度更新”一类表达，说明机制问题但不要过度尖锐。助手曾建议重写整句为“... leads to the accumulation of impedance corrections within each iteration, resulting in excessive impedance updates.”。作者随后明确：“第一处可以改成‘which may cause 过度更新’；其他的没什么问题。”
+
+最终采用最小修改，保留其余句型及条件性措辞：
+However, since successive time instants have similar states, each update is inherited by the next instant and accumulates along time, which may cause excessive impedance updates.
+
+中文：然而，由于相继时刻的状态相似，每次更新都被下一时刻继承并沿时间累积，可能导致阻抗过度更新。
+
+决策原因：问题的直接后果是过度更新；振荡是更强且依赖具体条件的现象。不宜将已有工作普遍描述为引起振荡，也不宜将可能出现的过度更新写成无条件发生的结果。作者最终选择保留 may，而不是将所有不确定表达机械改成断言。
+
+【6.3 提交后验收与边界】
+
+最终提交 0869dd5 完成了第 6.1–6.2 步。正文动机、建模公式、条件关系、窗口权重符号及诱导点维护机制前后衔接；式 (12) 与 (17) 的连接、III-B 对式 (17) 的引用以及附录对后验/统计量/评分公式的引用均保留。
+
+本次修改将状态向量 Z(t) 从 [f_e,x,\dot x,x_d,\dot x_d] 调整为 [x,\dot x,x_d,\dot x_d,f_e]，以与实验段“最后一项为交互力”及代码的特征排列一致。这一项是在全文审核时由助手主动修改，未先取得作者逐项确认；在本次记录终点之后，作者明确指出不得擅自改与代码不一致的内容，后表示该改动“没事，基本ok”，故保留现状。后续不应以此作为可擅自修改其他实现差异的授权。
+
+保留而未解决的事项（仅作为记录，不扩大本次修改范围）：固定初始均值/中心化与正文零均值表达的差异；GP 修正限幅及完整 AdamW 更新律；前向块末端截断和初始化等实现细节；新版理论结论与完整收敛/加速收敛证明的后续同步。这些不能被“本次符号审核通过”误解成已经解决或已完成全部方法的理论验收。
+
+已核验的证据：GitHub 相关提交与差异、root.tex 的数学环境/标签/交叉引用的静态检查、相关真机代码及正式实验配置。此前对话曾汇报 IEEEtran 局部双栏编译通过，但本次整理未取得相应的新编译日志，不能独立确认该项；整篇论文最新 PDF 和最终页数仍未核验。独立子 agent 审核亦未核实。不得将这些检查写成全部完成。
+
+
+================================================================
+7. 最终版完整算法骨架（用于与过程各稿对照）
+================================================================
+以下仅作为终稿数学与段落次序对照。完整英文以固定提交 0869dd5 的 manuscript/root.tex 为准，不另外生成一份可能与仓库不同的正文。
+
+(动机) Gaussian process methods share the impedance learned at similar robot states to improve the learning efficiency of the ILC [5], [6]. However, since successive time instants have similar states, each update is inherited by the next instant and accumulates along time, which may cause excessive impedance updates. To avoid this accumulation, an ILC-informed fast-AGP is developed based on [26], which embeds the ILC recursion into the GP prediction through a time–iteration memory.
+
+(建模) \mathcal Z(t)=[x(t),\dot x(t),x_d(t),\dot x_d(t),f_e(t)]，
+    \mathcal F_y^j\sim\mathcal{GP}(0,\kappa(\mathcal Z,\mathcal Z')),\quad y\in\{\mathcal B_d,\mathcal S_d\}. (13)
+(条件集) To preserve the impedance information propagated by the ILC recursion, we condition the GP prediction on a time–iteration memory formed by the sliding window and a forward sample block from the previous iteration:
+    \widetilde X_t=X_{t-1}\cup\{(\mathcal Z^{j-1}(t+i),y^{j-1}(t+i)):0\le i\le\ell\}. (14)
+(后验) \widehat y_t=\sigma_n^{-2}k_{r*}^T(K_{rr}+\sigma_n^{-2}\widetilde A_t)^{-1}\widetilde b_t. (15)
+(统计量) \widetilde A_t=K_{r\widetilde X_t}\widetilde\Lambda_t K_{\widetilde X_t r};
+    \widetilde b_t=K_{r\widetilde X_t}\widetilde\Lambda_t\widetilde{\boldsymbol y}_t;
+    \widetilde\Lambda_t=\operatorname{diag}(\Lambda_{t-1},W_t). (16)
+    \Lambda_s=\operatorname{diag}(\lambda^{n_s-1},...,1), n_s=|X_s|, 窗口从旧到新；W_t 为前向块正权重对角矩阵。
+(学习律) \mathcal B_d^j(t)=\hat{\mathcal B}_d(t)-\gamma_{\mathcal B}\dot e^j(t)(\dot\nu^j(t)-\dot\nu_d(t))^T;
+    \mathcal S_d^j(t)=\hat{\mathcal S}_d(t)-\gamma_{\mathcal S}e^j(t)(\dot\nu^j(t)-\dot\nu_d(t))^T. (17)
+(维护) S_{\mathrm{tot}}=\operatorname{tr}[\Lambda_t(K_{X_tX_t}-K_{X_tr}K_{rr}^{-1}K_{rX_t})]. (18)
+Algorithm 1: 新样本入 X_t → 增量更新窗口统计量 → 算 S_tot → 若超阈值且输入不在 r 则加入 → 若超 L 则删除相关性最低点 → 更新模型 → 返回。
+
+================================================================
+8. 从全过程提炼可复用的 writing skill 检查点
+================================================================
+1. 目标不是句子好看，而是正确解决某个位置的写作问题。必须先确定写作单元：整节、段落、公式引出还是符号定义。
+2. 范文不能只报论文编号或结论。应记录：为什么选择、准确位置、实际连续原文与关键公式、每个部分承担的功能；比较候选范文是否与当前任务同层级。若找错位置，换范文而不是硬套。
+3. 在本文中先确定算法本质及变量依赖，然后逐项与范文比较。要有“模仿”和“不模仿”两列；模仿结构、表达或公式披露层次的决定应有具体理由。R13 的成功是数学组织的迁移，不是模仿一个句型。
+4. 用本案例反向验收：如果读者仍然看不出条件集如何进入预测、核心公式被丢给附录、借来模块被写得比核心创新还多，说明稿件尚未达标。若出现重复动机、冗长解释性从句或不成立的技术推论，回到具体失败环节修改。
+5. 将候选稿、否决原因、作者确认和最终实施分开。未经授权，不把代码审查发现直接写进正文；即使有合理理由，也应报告作者决定。排版调整必须不改变数学含义。
+6. 记录验证证据，未进行的独立审核/编译不得冒称完成。按作者指定格式汇报，能逐项决策就不重复大段正文。推送后检查实际差异和提交范围。
+
+【下次执行时的具体产物】
+先给出“当前写作功能—候选范文及实际原文/公式—范文逻辑—本文算法逻辑—选择性迁移—修改稿—核查结果”，而不是只交最终稿及若干抽象规则。此记录可作为 Method 写作 skill 的完整正反案例，但不是已经修改了 skill 文件本身。
+
+================================================================
+9. 版本与来源索引
+================================================================
+
+仓库：yzhongjobs-dotcom/tcyb-ilc-revision
+正文：manuscript/root.tex
+
+1561816b06b073b35e226cf1b985f011f4f76957  动机段定稿（早期版本）
+https://github.com/yzhongjobs-dotcom/tcyb-ilc-revision/commit/1561816b06b073b35e226cf1b985f011f4f76957
+
+730899b12364732758de929d28a5f11517e77525  时间–迭代记忆、具体后验与统计量，及附录同步
+https://github.com/yzhongjobs-dotcom/tcyb-ilc-revision/commit/730899b12364732758de929d28a5f11517e77525
+
+4186b297786aedbab0a7358f5874999ff901c2bf  预测窗口时间下标、S_tot 维护段、Algorithm 1
+https://github.com/yzhongjobs-dotcom/tcyb-ilc-revision/commit/4186b297786aedbab0a7358f5874999ff901c2bf
+
+0869dd5f05ee727c3975405e683b9c0d8948b3d0  最终动机措辞、条件关系、符号与紧凑表达
+https://github.com/yzhongjobs-dotcom/tcyb-ilc-revision/commit/0869dd5f05ee727c3975405e683b9c0d8948b3d0
+
+最终正文（固定提交，可用于复现）：
+https://github.com/yzhongjobs-dotcom/tcyb-ilc-revision/blob/0869dd5f05ee727c3975405e683b9c0d8948b3d0/manuscript/root.tex
+
+代码：真机实验/realman_ilc/learning.py、真机实验/realman_ilc/_fast_agp.py
+正式配置：project_records/agent_runs/20261130_codex_proposed/hw_cb_v14.json
+正式真机记录：真机实验/runs/逐轮实验/20261205_100625_777304_proposed/manifest.json
+写作依据：仓库 notes 中的自主工作流程、Method 写法学习笔记、最终方法与实验定稿；此前对话文本 1.txt 和本轮对话。本文记录以提交差异、已读取的原文和实际代码为依据，未另行修改 root.tex。
+
+补充原始证据定位：1.txt 384–520（整节逻辑与范例层级）；640–1180（开头反复迭代、范文选择及定稿）；1190–1580（条件集、预测的初期方案与反馈）；1590–1650（范文原文摘录和写作经验）。R13：TRO_paper(7).pdf，PDF p.9 / 19，Section IV-A，Eqs. (34)–(40)，Proposition 6。 [26]：fast-agp_Adaptive Sparse Gaussian Process(4).pdf，pp.4–5，Eqs. (20)–(21)。末段维护和终审以本轮对话及提交差异为依据。

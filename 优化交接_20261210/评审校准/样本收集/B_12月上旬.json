@@ -1,0 +1,416 @@
+[
+ {
+  "id": "B01",
+  "position": "III-A开头段(英文)",
+  "lang": "en",
+  "kind": "overall",
+  "strength": "strong",
+  "rejected": {
+   "text": "With the GP in [6], the impedance learned at a robot state is shared with similar states. Nevertheless, the robot states at the same time instant are similar across iterations, while the impedance parameters are updated by the ILC. Thus, a prediction based on state similarity alone cannot retain the previous-iteration impedance at the same time instant. To solve this problem, an ILC-informed fast-AGP is developed based on the adaptive sparse GP in [26].",
+   "ref": "@@3037",
+   "author_quote": "极其极其的差，你根本不懂我想要什么，逻辑不是很清晰吗，这种表达明明三四行就能写完",
+   "author_ref": "@@3038",
+   "time": "12-09T10:07"
+  },
+  "approved": {
+   "text": "Gaussian process methods share the impedance learned at similar robot states to improve the learning efficiency of the ILC [5], [6]. However, since successive time instants have similar states, each update is inherited by the next instant and accumulates along time, which may cause oscillation. To avoid this accumulation, an ILC-informed fast-AGP is developed based on [26], which embeds the ILC recursion into the GP prediction through a time–iteration memory.",
+   "ref": "@@3120",
+   "author_quote": "很好，这一版先写入正文",
+   "author_ref": "@@3117",
+   "time": "12-09T11:21"
+  },
+  "context": "Section III-A (Impedance Learning with Gaussian Process) of a TCYB paper on impedance iterative learning control (ILC) for a robot in contact with its environment. This is the opening paragraph of the Method subsection, which has to say what the Gaussian process (GP) is used for, what the closest prior work [5], [6] (GP methods combined with ILC) leaves unsolved, and what the proposed ILC-informed fast-AGP (built on the adaptive sparse GP of [26]) does. Roughly 50 to 80 words; the introduction already covers the motivation, so the paragraph should not repeat it at length.",
+  "note": "Same position (first paragraph of III-A, same function: GP value, limitation of prior GP+ILC, proposed method). Approved text is the paragraph the assistant wrote into root.tex right after the author's approval (@@3120); its sentences 1-2 come from @@3114 and sentence 3 from @@3116, and the author said in @@3115 that everything except the old third sentence was ok, then @@3117 approved the version with the new third sentence. Rejected draft is the four-sentence version imitating an exemplar paragraph from the middle of a method section."
+ },
+ {
+  "id": "B02",
+  "position": "III-A开头段(英文)",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "Gaussian process (GP) methods have been incorporated into the ILC to share the learned impedance among similar robot states [5], [6]. However, these methods ignore that the ILC learns the impedance along iterations, so the updates in the current iteration are repeatedly inherited by subsequent time instants and lead to over-update. In this paper, an ILC-informed fast-AGP is developed to predict the impedance from a time–iteration memory, which preserves the iterative learning of the ILC.",
+   "ref": "@@3086",
+   "author_quote": "“which preserves the iterative learning of the ILC”这个也很差，而且“over-update”把对方批评的过头了",
+   "author_ref": "@@3087",
+   "time": "12-09T11:00"
+  },
+  "approved": {
+   "text": "Gaussian process methods share the impedance learned at similar robot states to improve the learning efficiency of the ILC [5], [6]. However, since successive time instants have similar states, each update is inherited by the next instant and accumulates along time, which may cause oscillation. To avoid this accumulation, an ILC-informed fast-AGP is developed based on [26], which embeds the ILC recursion into the GP prediction through a time–iteration memory.",
+   "ref": "@@3120",
+   "author_quote": "很好，这一版先写入正文",
+   "author_ref": "@@3117",
+   "time": "12-09T11:21"
+  },
+  "context": "Section III-A (Impedance Learning with Gaussian Process) of a TCYB paper on impedance iterative learning control (ILC) for a robot in contact with its environment. This is the opening paragraph of the Method subsection, which has to say what the Gaussian process (GP) is used for, what the closest prior work [5], [6] (GP methods combined with ILC) leaves unsolved, and what the proposed ILC-informed fast-AGP (built on the adaptive sparse GP of [26]) does. Roughly 50 to 80 words; the introduction already covers the motivation, so the paragraph should not repeat it at length.",
+  "note": "Same position (first paragraph of III-A, same function: GP value, limitation of prior GP+ILC, proposed method). Approved text is the paragraph the assistant wrote into root.tex right after the author's approval (@@3120); its sentences 1-2 come from @@3114 and sentence 3 from @@3116, and the author said in @@3115 that everything except the old third sentence was ok, then @@3117 approved the version with the new third sentence. Author's complaint here is about specific wording and over-criticising the prior work (the same message also complains about process, which is ignored)."
+ },
+ {
+  "id": "B03",
+  "position": "III-A开头段(英文)",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "strong",
+  "rejected": {
+   "text": "Gaussian process methods share the impedance learned at similar robot states to improve the learning efficiency of the ILC [5], [6]. However, the impedance updated at one time instant is shared with the next one and updated again, so the updates accumulate along time and may cause oscillation. This issue can be solved by introducing the previous-iteration samples at the same time instant into the GP, as realized by the ILC-informed fast-AGP based on [26].",
+   "ref": "@@3112",
+   "author_quote": "不行，这个逻辑对，但是不高级，而且不简洁，还不如上一版",
+   "author_ref": "@@3113",
+   "time": "12-09T11:19"
+  },
+  "approved": {
+   "text": "Gaussian process methods share the impedance learned at similar robot states to improve the learning efficiency of the ILC [5], [6]. However, since successive time instants have similar states, each update is inherited by the next instant and accumulates along time, which may cause oscillation. To avoid this accumulation, an ILC-informed fast-AGP is developed based on [26], which embeds the ILC recursion into the GP prediction through a time–iteration memory.",
+   "ref": "@@3120",
+   "author_quote": "很好，这一版先写入正文",
+   "author_ref": "@@3117",
+   "time": "12-09T11:21"
+  },
+  "context": "Section III-A (Impedance Learning with Gaussian Process) of a TCYB paper on impedance iterative learning control (ILC) for a robot in contact with its environment. This is the opening paragraph of the Method subsection, which has to say what the Gaussian process (GP) is used for, what the closest prior work [5], [6] (GP methods combined with ILC) leaves unsolved, and what the proposed ILC-informed fast-AGP (built on the adaptive sparse GP of [26]) does. Roughly 50 to 80 words; the introduction already covers the motivation, so the paragraph should not repeat it at length.",
+  "note": "Same position (first paragraph of III-A, same function: GP value, limitation of prior GP+ILC, proposed method). Approved text is the paragraph the assistant wrote into root.tex right after the author's approval (@@3120); its sentences 1-2 come from @@3114 and sentence 3 from @@3116, and the author said in @@3115 that everything except the old third sentence was ok, then @@3117 approved the version with the new third sentence. Author accepts the logic of this rejected draft but says it is not high-level and not concise (kind=expression)."
+ },
+ {
+  "id": "B04",
+  "position": "III-A开头段(中文逻辑)",
+  "lang": "zh",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "1. **优势**：高斯过程方法已被引入 ILC，利用状态相似性，在相似状态之间共享学到的阻抗，从而提高学习效率 [5], [6]。\n2. **问题**：同一次迭代中，相邻时刻的状态最相似，所以某一时刻刚更新的阻抗会被下一时刻继承，下一时刻在此基础上再更新，更新就沿时间累积起来。\n3. **本文**：为了既共享阻抗又避免这种累积，本文在 [26] 的基础上提出 ILC-informed fast-AGP，它依据时间–迭代记忆预测阻抗。时间维共享本轮相邻时刻的学习成果；迭代维以上一迭代同一时刻的阻抗为基准，抑制沿时间的累积。",
+   "ref": "@@3104",
+   "author_quote": "这个逻辑仍然没写全啊，你没有说明这种累计带来的后果，而且我也没看出来proposed如何解决此问题",
+   "author_ref": "@@3105",
+   "time": "12-09T11:12"
+  },
+  "approved": {
+   "text": "1. **优势**：高斯过程方法已被引入 ILC，在相似的机器人状态之间共享学到的阻抗，从而提高学习效率 [5], [6]。\n2. **问题**：同一次迭代中，相邻时刻的状态最相似，某一时刻刚更新的阻抗会被下一时刻继承，下一时刻在此基础上再更新，更新就沿时间累积。\n3. **后果**：累积放大了每一步的更新量（真机上约放大 5 到 11 倍），阻抗偏离 ILC 应有的更新，导致学习振荡、收敛变差。\n4. **本文如何解决**：本文在 [26] 的基础上提出 ILC-informed fast-AGP，用时间–迭代记忆预测阻抗。\n   - **迭代维**：预测以上一迭代同一时刻的阻抗为基准，每一时刻都从自己上一迭代的值出发更新，不再从相邻时刻刚更新的值出发，累积因此被切断。\n   - **时间维**：本轮相邻时刻的样本仍参与预测，保留了共享带来的效率。",
+   "ref": "@@3106",
+   "author_quote": "对啊，但这个逻辑怎么被压缩到80字以内呢",
+   "author_ref": "@@3107",
+   "time": "12-09T11:13"
+  },
+  "context": "Short Chinese logic for the three-to-four function opening paragraph of Section III-A of a TCYB paper on impedance ILC: advantage of GP methods [5], [6] used with ILC, the problem they have, and what the proposed ILC-informed fast-AGP [26] does. The author wants the logic confirmed in Chinese before any English is written.",
+  "note": "Same function (content and logic of the opening paragraph). Author says '对啊' to the second and only objects to compressing it to under 80 words, so the logic itself is accepted."
+ },
+ {
+  "id": "B05",
+  "position": "III-A整节逻辑(中文)",
+  "lang": "zh",
+  "kind": "logic",
+  "strength": "partial",
+  "rejected": {
+   "text": "**三、建议的 III-A 逻辑**\n\n1. **动机，三句。**\n   - 为什么用 GP：GP 学习状态到阻抗的映射，使某一状态学到的阻抗能共享给相似状态，从而减少 ILC 的迭代次数 [6]。\n   - [6] 的问题：[6] 只按状态相似共享，预测主要依据当前迭代更早时刻的样本，这些时刻的更新会沿时间累积。\n   - 所以本文在 [26] 的基础上提出 ILC-informed fast-AGP，以上一迭代同一时刻的阻抗为预测依据。\n2. **GP 模型：** 只保留公式。\n3. **预测（核心）：** 预测取以 $\\widetilde X_t$ 为条件的后验均值。\n   $$\\widetilde X_t=X_t\\cup\\big\\{(\\mathcal Z^{j-1}(t+i),y^{j-1}(t+i)):0\\le i\\le\\ell\\big\\}$$\n   where 从句只交代身份：$X_t$ 是当前迭代的滑动窗口样本，第二项是上一迭代的前向样本块。现稿\"Fast-AGP is employed…\"一段并入这里。\n4. **学习律 (gp)：** 不改。\n5. **维护：** 写窗口 $T$、$\\lambda$、$S_{tot}$、$L$，接 Algorithm 1，复杂度见附录。\n6. **Remark（可选）：** 过度继承，以及为什么取前向块。",
+   "ref": "@@3015",
+   "author_quote": "首先，你读范文读的根本不对，现在要分析的是method的section的逻辑要怎么写，你光看一段干什么",
+   "author_ref": "@@3023",
+   "time": "12-09T09:39"
+  },
+  "approved": {
+   "text": "**二、建议的新顺序**\n\n1. 动机\n2. GP 模型\n3. 条件集（时间维 + 迭代维）\n4. 预测（条件集上的后验均值）\n5. 更新律\n6. 维护（$S_{tot}$、$L$）\n\n这样排的逻辑是：模型说明学什么，条件集说明依据哪些样本预测，然后是预测、用预测更新阻抗，最后维护模型。第 5 段删掉，第 6 段中关于窗口的定义并入第 3 部分。",
+   "ref": "@@3155",
+   "author_quote": "非常好，就是这个逻辑",
+   "author_ref": "@@3157",
+   "time": "12-09T13:40"
+  },
+  "context": "Chinese logic outline for the whole Section III-A (Impedance Learning with Gaussian Process) of a TCYB paper on impedance ILC with a proposed ILC-informed fast-AGP: in what order the paragraphs go, what each does, and where the conditioning set of the GP (the samples the prediction is conditioned on) should be placed. Current text order before rewrite: motivation, GP model, prediction, learning law, a paragraph restating the memory, a paragraph on window and conditioning set, sparsification and complexity.",
+  "note": "Same function (section-level paragraph order). Rejection is mainly about how the exemplar was read (one paragraph instead of whole-section logic) and missing formulas/verbosity, so only partial; the approved outline is the later order with the conditioning set moved before prediction. The earlier outline (@@3015) also puts the conditioning set inside the prediction step, so the two orders are close but differ in the separate conditioning-set step and in whether to keep a Remark."
+ },
+ {
+  "id": "B06",
+  "position": "III-A条件集段(中文逻辑)",
+  "lang": "zh",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "**逻辑（共四句，前一句推出后一句）**\n\n1. ILC 更新第 $j$ 次迭代 $t$ 时刻的阻抗时，以上一迭代同一时刻的阻抗为起点。\n2. 所以，GP 预测所依据的样本，除了 fast-AGP 滑动窗口里本轮最近的样本，还要加入上一迭代从 $t$ 开始的样本：\n   $$\\widetilde X_t=X_t\\cup\\big\\{\\big(\\mathcal Z^{j-1}(t+i),\\,y^{j-1}(t+i)\\big):0\\le i\\le\\ell\\big\\}$$\n3. 窗口对应时间维，样本块对应迭代维，两者合起来就是时间–迭代记忆。\n4. 阻抗预测取以这些样本为条件的后验均值：\n   $$\\hat{\\mathcal B}_d(t)=\\mathbb E\\big[\\mathcal F_{\\mathcal B_d}(\\mathcal Z(t))\\mid\\widetilde X_t\\big]$$\n\n接下来就是更新律 (eq:gp)。",
+   "ref": "@@3164",
+   "author_quote": "创新性没写出来，这个section的逻辑到底是什么啊",
+   "author_ref": "@@3165",
+   "time": "12-09T14:10"
+  },
+  "approved": {
+   "text": "1. GP 的阻抗预测是以条件集为条件的后验均值，因此，要把 ILC 递推嵌入预测，就落在构造条件集上。\n2. ILC 沿迭代学习，所以条件集中加入上一迭代的样本块，构成迭代维；GP 在相似状态之间共享阻抗，这部分由 fast-AGP 滑动窗口中本轮最近的样本提供，构成时间维。两者合起来就是时间–迭代记忆 $\\widetilde X_t$。\n3. 以 $\\widetilde X_t$ 为条件得到阻抗预测，ILC 从这个预测出发更新阻抗。",
+   "ref": "@@3174",
+   "author_quote": "这个逻辑基本正确，你把第1和2段带上，往后写",
+   "author_ref": "@@3175",
+   "time": "12-09T14:17"
+  },
+  "context": "Chinese logic of the paragraph in Section III-A that defines what the GP prediction is conditioned on. The opening paragraph (already settled) ends by saying the ILC-informed fast-AGP embeds the ILC recursion into the GP prediction through a time-iteration memory, and the GP model has just been stated. The paragraph has to explain why and how the conditioning set is built from a sliding window of the current iteration (time dimension) and a block of previous-iteration samples (iteration dimension), then give the prediction, after which the ILC impedance update follows.",
+  "note": "Same paragraph and function. Approved outline is the corrected three-sentence version; author says the logic is basically correct and asks to continue (the author's later dissatisfaction is about English expression, not this logic). Rejected: four-sentence version that starts from the ILC update and ends with the memory; author says the innovation is not shown."
+ },
+ {
+  "id": "B07",
+  "position": "III-A条件集段(中文逻辑)",
+  "lang": "zh",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "GP 能把相似状态下学到的阻抗共享给当前时刻，从而提高 ILC 的学习效率。但是，相邻时刻的状态也相似，所以本轮的每次更新都会被下一时刻继承，更新就沿时间累积。为了避免这种累积，本文提出 ILC-informed fast-AGP，把 ILC 递推嵌入 GP 预测中（第 1 段）。\n\n具体做法是：先用 GP 建立从机器人状态到阻抗的映射（第 2 段）。由于 ILC 递推以上一迭代同一时刻的阻抗为起点，本文让 GP 的条件集同时包含两部分：fast-AGP 滑动窗口中本轮最近的样本，以及上一迭代从时刻 $t$ 开始的样本块，\n\n$$\\widetilde X_t=X_t\\cup\\big\\{\\big(\\mathcal Z^{j-1}(t+i),\\,y^{j-1}(t+i)\\big):0\\le i\\le\\ell\\big\\}.$$\n\n前者构成时间维，后者构成迭代维，合起来称为时间–迭代记忆。样本块的状态与当前状态最接近，所以 GP 的预测以上一迭代同一时刻的阻抗为基础，相似状态之间的共享就在这个基础上进行，ILC 递推因此成为 GP 预测的一部分（第 3 段，创新所在）。\n\n于是，阻抗预测取为以 $\\widetilde X_t$ 为条件的后验均值，\n\n$$\\hat{\\mathcal B}_d(t)=\\mathbb E\\big[\\mathcal F_{\\mathcal B_d}(\\mathcal Z(t))\\mid\\widetilde X_t\\big],$$\n\nILC 再从这个预测出发更新阻抗，见 (eq:gp)（第 4 段）。最后，为使计算量不随样本数增长，fast-AGP 用 $S_{tot}$ 和上限 $L$ 维护诱导点，复杂度分析放在附录（第 5 段）。",
+   "ref": "@@3168",
+   "author_quote": "这个写的还不如之前，首先，我非常讨厌这个词“上一迭代同一时刻的阻抗”；其次，你这写的毫无创新性，也看不出逻辑",
+   "author_ref": "@@3169",
+   "time": "12-09T14:15"
+  },
+  "approved": {
+   "text": "1. GP 的阻抗预测是以条件集为条件的后验均值，因此，要把 ILC 递推嵌入预测，就落在构造条件集上。\n2. ILC 沿迭代学习，所以条件集中加入上一迭代的样本块，构成迭代维；GP 在相似状态之间共享阻抗，这部分由 fast-AGP 滑动窗口中本轮最近的样本提供，构成时间维。两者合起来就是时间–迭代记忆 $\\widetilde X_t$。\n3. 以 $\\widetilde X_t$ 为条件得到阻抗预测，ILC 从这个预测出发更新阻抗。",
+   "ref": "@@3174",
+   "author_quote": "这个逻辑基本正确，你把第1和2段带上，往后写",
+   "author_ref": "@@3175",
+   "time": "12-09T14:17"
+  },
+  "context": "Chinese logic of the paragraph in Section III-A that defines what the GP prediction is conditioned on. The opening paragraph (already settled) ends by saying the ILC-informed fast-AGP embeds the ILC recursion into the GP prediction through a time-iteration memory, and the GP model has just been stated. The paragraph has to explain why and how the conditioning set is built from a sliding window of the current iteration (time dimension) and a block of previous-iteration samples (iteration dimension), then give the prediction, after which the ILC impedance update follows.",
+  "note": "Same paragraph and function. Approved outline is the corrected three-sentence version; author says the logic is basically correct and asks to continue (the author's later dissatisfaction is about English expression, not this logic). Rejected: connected-prose version."
+ },
+ {
+  "id": "B08",
+  "position": "III-A条件集段(中文逻辑)",
+  "lang": "zh",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "1. GP 的阻抗预测是以条件集为条件的后验均值，所以要把 ILC 递推嵌入预测，就要按 ILC 的学习方式构造条件集。\n2. ILC 的学习沿时间和迭代两个维度进行，所以条件集由两部分组成：fast-AGP 滑动窗口中本轮最近的样本（时间维），以及上一迭代的样本块（迭代维）。这两部分合起来就是时间–迭代记忆 $\\widetilde X_t$。\n3. 以 $\\widetilde X_t$ 为条件得到阻抗预测 $\\hat{\\mathcal B}_d(t)=\\mathbb E[\\mathcal F_{\\mathcal B_d}(\\mathcal Z(t))\\mid\\widetilde X_t]$，ILC 从这个预测出发更新阻抗。",
+   "ref": "@@3172",
+   "author_quote": "狗屁不通，根本不对",
+   "author_ref": "@@3173",
+   "time": "12-09T14:16"
+  },
+  "approved": {
+   "text": "1. GP 的阻抗预测是以条件集为条件的后验均值，因此，要把 ILC 递推嵌入预测，就落在构造条件集上。\n2. ILC 沿迭代学习，所以条件集中加入上一迭代的样本块，构成迭代维；GP 在相似状态之间共享阻抗，这部分由 fast-AGP 滑动窗口中本轮最近的样本提供，构成时间维。两者合起来就是时间–迭代记忆 $\\widetilde X_t$。\n3. 以 $\\widetilde X_t$ 为条件得到阻抗预测，ILC 从这个预测出发更新阻抗。",
+   "ref": "@@3174",
+   "author_quote": "这个逻辑基本正确，你把第1和2段带上，往后写",
+   "author_ref": "@@3175",
+   "time": "12-09T14:17"
+  },
+  "context": "Chinese logic of the paragraph in Section III-A that defines what the GP prediction is conditioned on. The opening paragraph (already settled) ends by saying the ILC-informed fast-AGP embeds the ILC recursion into the GP prediction through a time-iteration memory, and the GP model has just been stated. The paragraph has to explain why and how the conditioning set is built from a sliding window of the current iteration (time dimension) and a block of previous-iteration samples (iteration dimension), then give the prediction, after which the ILC impedance update follows.",
+  "note": "Same paragraph and function. Approved outline is the corrected three-sentence version; author says the logic is basically correct and asks to continue (the author's later dissatisfaction is about English expression, not this logic). Rejected: three-sentence version whose second sentence says ILC learns along both time and iteration; the approved version corrects exactly that sentence. Author calls it 根本不对."
+ },
+ {
+  "id": "B09",
+  "position": "III-A条件集段(英文)",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "partial",
+  "rejected": {
+   "text": "After each update, fast-AGP incrementally updates the posterior using a sliding window of length $T$, where recent data are weighted by a forgetting factor $\\lambda$. The window mainly retains the data of the current iteration**, whose updates at earlier time instants would accumulate along time if the prediction were conditioned on the window alone**. However, the ILC recursion updates the impedance at the same time instant across iterations. To preserve the impedance information propagated by the ILC recursion **and to offset the bias of the window toward earlier time instants**, the conditioning set is augmented with the previous-iteration samples **at and after** the same time instant:\n$$\\widetilde X_t=X_t\\cup\\big\\{(\\mathcal Z^{j-1}(t+i),\\,y^{j-1}(t+i)):\\boldsymbol{0\\le i\\le\\ell}\\big\\}$$\nwhere $X_t$ contains the samples in the sliding window, $y\\in\\{\\mathcal B_d,\\mathcal S_d\\}$, and the second set is the **forward** sample block **of length** $\\ell$. The window and the block form the time and iteration dimensions of the time–iteration memory, respectively.",
+   "ref": "@@2926",
+   "author_quote": "你写的很啰嗦，表达也不好，如“whose”",
+   "author_ref": "@@3007",
+   "time": "12-09T09:12"
+  },
+  "approved": {
+   "text": "Unlike the SOGP in [6], which maintains its samples by novelty, fast-AGP conditions the prediction on a sliding window of the latest samples. This window is extended to a time–iteration memory by introducing the previous-iteration samples into the conditioning set:\n\n$$\\widetilde X_t=X_t\\cup\\big\\{\\big(\\mathcal Z^{j-1}(t+i),\\,y^{j-1}(t+i)\\big):0\\le i\\le\\ell\\big\\}$$\n\nwhere $X_t$ contains the latest $T$ samples of the current iteration weighted by the forgetting factor $\\lambda$, $y\\in\\{\\mathcal B_d,\\mathcal S_d\\}$, and the second set is the sample block of the previous iteration starting at $t$. The window and the block form the time and iteration dimensions of the memory, respectively. The impedance parameters are then predicted as the posterior means conditioned on $\\widetilde X_t$:\n\n$$\\hat{\\mathcal B}_d(t)=\\mathbb E\\big[\\mathcal F_{\\mathcal B_d}(\\mathcal Z(t))\\mid\\widetilde X_t\\big],\\quad \\hat{\\mathcal S}_d(t)=\\mathbb E\\big[\\mathcal F_{\\mathcal S_d}(\\mathcal Z(t))\\mid\\widetilde X_t\\big]$$",
+   "ref": "@@3158",
+   "author_quote": "写的很好，我只是略微有点疑问",
+   "author_ref": "@@3159",
+   "time": "12-09T14:04"
+  },
+  "context": "Section III-A of a TCYB paper on impedance ILC, paragraph after the GP model that defines the conditioning set of the GP prediction (the proposed time-iteration memory) and gives the prediction. Facts: the fast-AGP sliding window X_t holds the latest T samples of the current iteration weighted by a forgetting factor; the block holds samples of the previous iteration from time t to t+l (forward block); the prediction is the posterior mean given the union. The opening paragraph has already said that sharing impedance between successive time instants makes updates accumulate along time, and that fast-AGP embeds the ILC recursion into the GP prediction through a time-iteration memory. The ILC learning law follows this paragraph.",
+  "note": "Same paragraph and function. Approved draft: author said '写的很好' but immediately raised a doubt (whether to describe how fast-AGP is normally used first) and the paragraph was later reworked, hence partial. Rejected draft is the minimal-edit version (with bold marking of changes retained as in the record) that adds a 'whose ...' clause to the old paragraph; author says it is wordy, poorly expressed and the paragraph should be restructured around the conditioning set."
+ },
+ {
+  "id": "B10",
+  "position": "III-A条件集段(英文)",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "partial",
+  "rejected": {
+   "text": "Since the fast-AGP prediction is a posterior mean conditioned on the stored samples, the ILC recursion is embedded through the construction of the conditioning set. Because the ILC learns along iterations, a sample block of the previous iteration is introduced into the conditioning set as the iteration dimension. The sliding window of fast-AGP retains the latest samples of the current iteration as the time dimension, through which the impedance is shared among similar states. The resulting time–iteration memory is denoted as\n\n$$\\widetilde X_t=X_t\\cup\\big\\{\\big(\\mathcal Z^{j-1}(t+i),\\,y^{j-1}(t+i)\\big):0\\le i\\le\\ell\\big\\}$$\n\nwhere $X_t$ contains the $T$ samples in the window weighted by the forgetting factor $\\lambda$, $y\\in\\{\\mathcal B_d,\\mathcal S_d\\}$, and $\\ell$ is the block length. The impedance parameters are then predicted as the posterior means conditioned on $\\widetilde X_t$, whose sparse form is given in the Appendix:\n\n$$\\hat{\\mathcal B}_d(t)=\\mathbb E\\big[\\mathcal F_{\\mathcal B_d}(\\mathcal Z(t))\\mid\\widetilde X_t\\big],\\quad \\hat{\\mathcal S}_d(t)=\\mathbb E\\big[\\mathcal F_{\\mathcal S_d}(\\mathcal Z(t))\\mid\\widetilde X_t\\big]$$",
+   "ref": "@@3176",
+   "author_quote": "我觉得不够高级，你觉得呢？先讨论一下",
+   "author_ref": "@@3177",
+   "time": "12-09T14:19"
+  },
+  "approved": {
+   "text": "Unlike the SOGP in [6], which maintains its samples by novelty, fast-AGP conditions the prediction on a sliding window of the latest samples. This window is extended to a time–iteration memory by introducing the previous-iteration samples into the conditioning set:\n\n$$\\widetilde X_t=X_t\\cup\\big\\{\\big(\\mathcal Z^{j-1}(t+i),\\,y^{j-1}(t+i)\\big):0\\le i\\le\\ell\\big\\}$$\n\nwhere $X_t$ contains the latest $T$ samples of the current iteration weighted by the forgetting factor $\\lambda$, $y\\in\\{\\mathcal B_d,\\mathcal S_d\\}$, and the second set is the sample block of the previous iteration starting at $t$. The window and the block form the time and iteration dimensions of the memory, respectively. The impedance parameters are then predicted as the posterior means conditioned on $\\widetilde X_t$:\n\n$$\\hat{\\mathcal B}_d(t)=\\mathbb E\\big[\\mathcal F_{\\mathcal B_d}(\\mathcal Z(t))\\mid\\widetilde X_t\\big],\\quad \\hat{\\mathcal S}_d(t)=\\mathbb E\\big[\\mathcal F_{\\mathcal S_d}(\\mathcal Z(t))\\mid\\widetilde X_t\\big]$$",
+   "ref": "@@3158",
+   "author_quote": "写的很好，我只是略微有点疑问",
+   "author_ref": "@@3159",
+   "time": "12-09T14:04"
+  },
+  "context": "Section III-A of a TCYB paper on impedance ILC, paragraph after the GP model that defines the conditioning set of the GP prediction (the proposed time-iteration memory) and gives the prediction. Facts: the fast-AGP sliding window X_t holds the latest T samples of the current iteration weighted by a forgetting factor; the block holds samples of the previous iteration from time t to t+l (forward block); the prediction is the posterior mean given the union. The opening paragraph has already said that sharing impedance between successive time instants makes updates accumulate along time, and that fast-AGP embeds the ILC recursion into the GP prediction through a time-iteration memory. The ILC learning law follows this paragraph.",
+  "note": "Same paragraph and function. Approved draft: author said '写的很好' but immediately raised a doubt (whether to describe how fast-AGP is normally used first) and the paragraph was later reworked, hence partial. Rejected draft: 'Since the prediction is a posterior mean ... ' structure with each component given its own sentence and a trailing 'through which' clause; author says it is not high-level."
+ },
+ {
+  "id": "B11",
+  "position": "III-A条件集段(英文)",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "partial",
+  "rejected": {
+   "text": "The time–iteration memory serves as the conditioning set of fast-AGP. Its time dimension consists of the current-iteration samples before $t$, which fast-AGP maintains in a sliding window of length $T$ with a forgetting factor $\\lambda$ weighting the recent samples. Conditioned on the window alone, the prediction inherits the updates at earlier time instants, and these updates accumulate along time. Its iteration dimension therefore consists of the previous-iteration samples, which carry the impedance updated by the ILC recursion at the same time instants. Since all samples in the window precede $t$, these samples are taken at and after $t$ to balance the prediction around $t$:\n\n$$\\widetilde X_t=X_t\\cup\\big\\{\\big(\\mathcal{Z}^{j-1}(t+i),\\,y^{j-1}(t+i)\\big):0\\le i\\le\\ell\\big\\}$$\n\nwhere $X_t$ is the set of samples in the sliding window, $y\\in\\{\\mathcal{B}_d,\\mathcal{S}_d\\}$, and $\\ell$ is the length of the forward sample block. After each update in (\\ref{eq:gp}), the new sample enters the window, and the posterior is updated incrementally.",
+   "ref": "@@3008",
+   "author_quote": "还是太啰嗦",
+   "author_ref": "@@3009",
+   "time": "12-09T09:15"
+  },
+  "approved": {
+   "text": "Unlike the SOGP in [6], which maintains its samples by novelty, fast-AGP conditions the prediction on a sliding window of the latest samples. This window is extended to a time–iteration memory by introducing the previous-iteration samples into the conditioning set:\n\n$$\\widetilde X_t=X_t\\cup\\big\\{\\big(\\mathcal Z^{j-1}(t+i),\\,y^{j-1}(t+i)\\big):0\\le i\\le\\ell\\big\\}$$\n\nwhere $X_t$ contains the latest $T$ samples of the current iteration weighted by the forgetting factor $\\lambda$, $y\\in\\{\\mathcal B_d,\\mathcal S_d\\}$, and the second set is the sample block of the previous iteration starting at $t$. The window and the block form the time and iteration dimensions of the memory, respectively. The impedance parameters are then predicted as the posterior means conditioned on $\\widetilde X_t$:\n\n$$\\hat{\\mathcal B}_d(t)=\\mathbb E\\big[\\mathcal F_{\\mathcal B_d}(\\mathcal Z(t))\\mid\\widetilde X_t\\big],\\quad \\hat{\\mathcal S}_d(t)=\\mathbb E\\big[\\mathcal F_{\\mathcal S_d}(\\mathcal Z(t))\\mid\\widetilde X_t\\big]$$",
+   "ref": "@@3158",
+   "author_quote": "写的很好，我只是略微有点疑问",
+   "author_ref": "@@3159",
+   "time": "12-09T14:04"
+  },
+  "context": "Section III-A of a TCYB paper on impedance ILC, paragraph after the GP model that defines the conditioning set of the GP prediction (the proposed time-iteration memory) and gives the prediction. Facts: the fast-AGP sliding window X_t holds the latest T samples of the current iteration weighted by a forgetting factor; the block holds samples of the previous iteration from time t to t+l (forward block); the prediction is the posterior mean given the union. The opening paragraph has already said that sharing impedance between successive time instants makes updates accumulate along time, and that fast-AGP embeds the ILC recursion into the GP prediction through a time-iteration memory. The ILC learning law follows this paragraph.",
+  "note": "Same paragraph and function. Approved draft: author said '写的很好' but immediately raised a doubt (whether to describe how fast-AGP is normally used first) and the paragraph was later reworked, hence partial. Rejected draft: full rewrite whose first sentence introduces the memory as the conditioning set and then explains each dimension; author says still too wordy (the same message also complains about output format, ignored)."
+ },
+ {
+  "id": "B12",
+  "position": "fast-AGP改进逻辑链(中文)",
+  "lang": "zh",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "1. **问题：** IL-SOGP 按状态相似性检索记忆，状态相似的不同时刻会共享阻抗，各时刻的学习因此相互耦合。后面的时刻会过度继承前面时刻刚学到的结果，引起振荡和回升。\n2. **改进一：** fast-AGP 改用时间–迭代记忆，以上一迭代同一时刻的阻抗为基准，状态相似性只在该时刻附近起作用。这样保留了知识共享，又避免了过度继承。\n3. **改进二：** 时间窗口只包含当前时刻之前的样本，会带来相位滞后。所以样本块取上一迭代当前时刻及之后的样本，也就是前向样本块，用来抵消这部分滞后。",
+   "ref": "@@2815",
+   "author_quote": "还是过于啰嗦，我看到这么一大段文字就头疼",
+   "author_ref": "@@2816",
+   "time": "12-08T15:26"
+  },
+  "approved": {
+   "text": "IL-SOGP 假设局部状态具有相似性。它在 ILC 的基础上引入 SOGP 建模，使不同采样时刻的学习成果能够适当共享，从而提高学习效率。但**它只按状态相似性检索记忆，缺少时间与迭代之间的对应。本轮先更新的时刻，其调整量会沿时间方向逐时刻累积，导致阻抗更新在单轮迭代内过度累积，即过度继承**。\n\n为了解决这一问题，Proposed 以 ILC 的跨轮学习为基础，利用局部状态相关性实现轮内知识共享，使学习成果既能沿迭代方向传递，也能沿时间方向传递。这种时间–迭代记忆（同相位记忆）既能充分利用邻近时刻的学习成果，又能抑制轮内的过度累积，保持稳定。\n\n这种算法要求能够指定参与预测的样本，即指定条件集。**SOGP 的记忆按状态新颖度维护，上一轮同一时刻的样本会被判为冗余，无法被指定，所以采用 fast-AGP。**\n\nILC-informed 的条件集中，时间窗口只包含 t 之前的样本，预测会偏向前面时刻的阻抗。所以进一步在条件集中采用前向样本块：上一轮的样本只取 t 及之后的时刻，与窗口一前一后，偏差相互抵消。\n\n总结：两者是主从关系。ILC-informed 的条件集解决过度继承，是主改进；前向样本块修正这个条件集带出的单侧偏差，是其中的一个设计细节。",
+   "ref": "@@2862",
+   "author_quote": "很好，fast-agp我大致理解了",
+   "author_ref": "@@2863",
+   "time": "12-08T16:01"
+  },
+  "context": "Chinese statement of the improvement logic of the proposed fast-AGP module over the closest prior method IL-SOGP [6] (a sparse online GP combined with ILC) in a TCYB paper on impedance ILC: what problem the prior method has and why, and how the proposed method solves it. This logic is to be reused for the introduction, contributions and Method of the paper; the author reads it as a plain Chinese explanation and wants it short, logical and with a formula or example when needed. Known facts: over-update (called over-inheritance) arises when impedance updated at earlier time instants of one iteration is inherited by later instants; the proposed method conditions the prediction on previous-iteration samples at the same time instant plus a sliding window of the current iteration; the window holds only samples before t, which biases the prediction, and a forward block of previous-iteration samples at and after t offsets this.",
+  "note": "Same function (the confirmed logic chain of the fast-AGP improvement). The approved version rewrites the chain in the author's own wording (@@2858) with the corrected cause of over-inheritance and the reason fast-AGP is needed instead of SOGP. Rejected: three-point version; author says too long (also earlier asked to drop items not used in the paper)."
+ },
+ {
+  "id": "B13",
+  "position": "fast-AGP改进逻辑链(中文)",
+  "lang": "zh",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "- **问题：** IL-SOGP 按状态检索记忆，不同时刻之间会过度继承，引起振荡。\n- **改进：** fast-AGP 以上一迭代同一时刻为基准，前向样本块抵消窗口的相位滞后。\n- **验证：** IL-SOGP 的 J 中途回升，Proposed 单调下降。",
+   "ref": "@@2817",
+   "author_quote": "这个表达不好，不够顶会顶刊化",
+   "author_ref": "@@2818",
+   "time": "12-08T15:31"
+  },
+  "approved": {
+   "text": "IL-SOGP 假设局部状态具有相似性。它在 ILC 的基础上引入 SOGP 建模，使不同采样时刻的学习成果能够适当共享，从而提高学习效率。但**它只按状态相似性检索记忆，缺少时间与迭代之间的对应。本轮先更新的时刻，其调整量会沿时间方向逐时刻累积，导致阻抗更新在单轮迭代内过度累积，即过度继承**。\n\n为了解决这一问题，Proposed 以 ILC 的跨轮学习为基础，利用局部状态相关性实现轮内知识共享，使学习成果既能沿迭代方向传递，也能沿时间方向传递。这种时间–迭代记忆（同相位记忆）既能充分利用邻近时刻的学习成果，又能抑制轮内的过度累积，保持稳定。\n\n这种算法要求能够指定参与预测的样本，即指定条件集。**SOGP 的记忆按状态新颖度维护，上一轮同一时刻的样本会被判为冗余，无法被指定，所以采用 fast-AGP。**\n\nILC-informed 的条件集中，时间窗口只包含 t 之前的样本，预测会偏向前面时刻的阻抗。所以进一步在条件集中采用前向样本块：上一轮的样本只取 t 及之后的时刻，与窗口一前一后，偏差相互抵消。\n\n总结：两者是主从关系。ILC-informed 的条件集解决过度继承，是主改进；前向样本块修正这个条件集带出的单侧偏差，是其中的一个设计细节。",
+   "ref": "@@2862",
+   "author_quote": "很好，fast-agp我大致理解了",
+   "author_ref": "@@2863",
+   "time": "12-08T16:01"
+  },
+  "context": "Chinese statement of the improvement logic of the proposed fast-AGP module over the closest prior method IL-SOGP [6] (a sparse online GP combined with ILC) in a TCYB paper on impedance ILC: what problem the prior method has and why, and how the proposed method solves it. This logic is to be reused for the introduction, contributions and Method of the paper; the author reads it as a plain Chinese explanation and wants it short, logical and with a formula or example when needed. Known facts: over-update (called over-inheritance) arises when impedance updated at earlier time instants of one iteration is inherited by later instants; the proposed method conditions the prediction on previous-iteration samples at the same time instant plus a sliding window of the current iteration; the window holds only samples before t, which biases the prediction, and a forward block of previous-iteration samples at and after t offsets this.",
+  "note": "Same function (the confirmed logic chain of the fast-AGP improvement). The approved version rewrites the chain in the author's own wording (@@2858) with the corrected cause of over-inheritance and the reason fast-AGP is needed instead of SOGP. Rejected: three-bullet short version; author says the expression is not top-venue style and the logic is not worked out (why fast-AGP rather than SOGP is not explained, how over-inheritance is solved is poorly written). The message also asks to drop the validation item."
+ },
+ {
+  "id": "B14",
+  "position": "fast-AGP改进逻辑链(中文)",
+  "lang": "zh",
+  "kind": "logic",
+  "strength": "strong",
+  "rejected": {
+   "text": "- **问题：** IL-SOGP 会过度继承，阻抗在一轮内调过头，学习随之振荡。\n- **原因：** 它只按状态相似性检索记忆，所以 t 时刻会继承本轮 t 之前刚调过的阻抗。前面时刻往同一方向调时，调整量逐时刻累积（例如本该调 1，实际调到 5）。\n- **解决：** Proposed 预测 t 时刻时，主要参考上一轮同一时刻的阻抗，本轮前面时刻的影响变小，调整量不再累积。另外用前向样本块补上 t 之后的时刻，抵消只看 t 之前带来的偏差。",
+   "ref": "@@2848",
+   "author_quote": "那这还是没说出为什么需要fast-agp啊",
+   "author_ref": "@@2849",
+   "time": "12-08T15:45"
+  },
+  "approved": {
+   "text": "IL-SOGP 假设局部状态具有相似性。它在 ILC 的基础上引入 SOGP 建模，使不同采样时刻的学习成果能够适当共享，从而提高学习效率。但**它只按状态相似性检索记忆，缺少时间与迭代之间的对应。本轮先更新的时刻，其调整量会沿时间方向逐时刻累积，导致阻抗更新在单轮迭代内过度累积，即过度继承**。\n\n为了解决这一问题，Proposed 以 ILC 的跨轮学习为基础，利用局部状态相关性实现轮内知识共享，使学习成果既能沿迭代方向传递，也能沿时间方向传递。这种时间–迭代记忆（同相位记忆）既能充分利用邻近时刻的学习成果，又能抑制轮内的过度累积，保持稳定。\n\n这种算法要求能够指定参与预测的样本，即指定条件集。**SOGP 的记忆按状态新颖度维护，上一轮同一时刻的样本会被判为冗余，无法被指定，所以采用 fast-AGP。**\n\nILC-informed 的条件集中，时间窗口只包含 t 之前的样本，预测会偏向前面时刻的阻抗。所以进一步在条件集中采用前向样本块：上一轮的样本只取 t 及之后的时刻，与窗口一前一后，偏差相互抵消。\n\n总结：两者是主从关系。ILC-informed 的条件集解决过度继承，是主改进；前向样本块修正这个条件集带出的单侧偏差，是其中的一个设计细节。",
+   "ref": "@@2862",
+   "author_quote": "很好，fast-agp我大致理解了",
+   "author_ref": "@@2863",
+   "time": "12-08T16:01"
+  },
+  "context": "Chinese statement of the improvement logic of the proposed fast-AGP module over the closest prior method IL-SOGP [6] (a sparse online GP combined with ILC) in a TCYB paper on impedance ILC: what problem the prior method has and why, and how the proposed method solves it. This logic is to be reused for the introduction, contributions and Method of the paper; the author reads it as a plain Chinese explanation and wants it short, logical and with a formula or example when needed. Known facts: over-update (called over-inheritance) arises when impedance updated at earlier time instants of one iteration is inherited by later instants; the proposed method conditions the prediction on previous-iteration samples at the same time instant plus a sliding window of the current iteration; the window holds only samples before t, which biases the prediction, and a forward block of previous-iteration samples at and after t offsets this.",
+  "note": "Same function (the confirmed logic chain of the fast-AGP improvement). The approved version rewrites the chain in the author's own wording (@@2858) with the corrected cause of over-inheritance and the reason fast-AGP is needed instead of SOGP. Rejected: problem/cause/solution version; author points out it still does not say why fast-AGP (rather than SOGP) is needed."
+ },
+ {
+  "id": "B15",
+  "position": "III-B末尾收敛性说明(英文)",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "partial",
+  "rejected": {
+   "text": "The convergence of the outer loop in (adamw) is analyzed in the Appendix. If the effective gain ratio is bounded and the tracking errors keep their signs on the contact intervals, the output error converges to a neighborhood whose radius is proportional to the residual with which fast-AGP reproduces the previous-iteration impedance, and it converges to zero when this residual vanishes. The convergence of the impedance parameters themselves is not guaranteed, since each time instant has two parameters but a single output error.",
+   "ref": "@@2923",
+   "author_quote": "若有效增益比有界，且接触区间内跟踪误差保持符号不变，则输出误差收敛到一个邻域，邻域半径与 fast-AGP 复现上一迭代阻抗的残差成正比；残差为零时，输出误差收敛到零。阻抗参数本身的收敛性不能保证，因为每个时刻有两个参数，却只有一个输出误差",
+   "author_ref": "@@2924",
+   "time": "12-08T17:05"
+  },
+  "approved": {
+   "text": "**The convergence of the outer loop with this update law is analyzed in the Appendix.**",
+   "ref": "@@2926",
+   "author_quote": "这次我扫了一眼，有小瑕疵，不过还行",
+   "author_ref": "@@2927",
+   "time": "12-08T17:09"
+  },
+  "context": "Last paragraph of Section III-B (adaptive gain optimization inspired by AdamW) in a TCYB paper on impedance ILC with an ILC-informed fast-AGP. It follows the final outer-loop impedance update law, and has to tell the reader what is guaranteed about the outer loop and where the proof is. The proof itself is in the Appendix; the guarantee holds when the effective gain ratio is bounded and the tracking error keeps its sign on the contact intervals.",
+  "note": "Same position and function (how the main text points to the outer-loop convergence analysis). Rejection is explicit and specific (author quotes the passage in Chinese and calls it filler, wording is from the Chinese translation of the same paragraph; the English passage is taken here). Approval is only 'a small flaw, but acceptable' for the whole revision, and the author planned to discuss each change again the next day, so partial."
+ },
+ {
+  "id": "B16",
+  "position": "III-A开头段(英文)",
+  "lang": "en",
+  "kind": "overall",
+  "strength": "partial",
+  "rejected": {
+   "text": "In repetitive tasks, a GP has been incorporated into the ILC in [6] to share the impedance learned at different time instants based on the similarity of local robot states, which improves the learning efficiency. However, the updates at earlier time instants in this approach accumulate along time within one iteration due to ignoring the correspondence between time instants and iterations. Inspired by [6], we propose an ILC-informed fast-AGP to predict the impedance using the previous-iteration impedance at the same time instant as the reference.",
+   "ref": "@@3064",
+   "author_quote": "首先，太啰嗦；其次，我们不是受[6]启发；还有，GP写成高斯过程方法；还有，范例真的会在method开头这么明显的提到某一篇文献吗",
+   "author_ref": "@@3066",
+   "time": "12-09T10:34"
+  },
+  "approved": {
+   "text": "Gaussian process methods have been incorporated into the ILC to share the impedance learned at similar robot states and improve the learning efficiency [5], [6]. However, these methods cannot avoid the accumulation of updates along time due to ignoring the correspondence between time instants and iterations. In this paper, an ILC-informed fast-AGP is developed to predict the impedance from the previous-iteration impedance at the same time instant.",
+   "ref": "@@3067",
+   "author_quote": "我觉得这次写的很好，但是仍然有点难懂",
+   "author_ref": "@@3069",
+   "time": "12-09T10:42"
+  },
+  "context": "Section III-A (Impedance Learning with Gaussian Process) of a TCYB paper on impedance iterative learning control (ILC) for a robot in contact with its environment. This is the opening paragraph of the Method subsection, which has to say what the Gaussian process (GP) is used for, what the closest prior work [5], [6] (GP methods combined with ILC) leaves unsolved, and what the proposed ILC-informed fast-AGP (built on the adaptive sparse GP of [26]) does. Roughly 50 to 80 words; the introduction already covers the motivation, so the paragraph should not repeat it at length.",
+  "note": "Same position (opening paragraph of III-A). The approved draft is the first one the author called good ('写的很好', and 'still a bit hard to understand' / too wordy); its second sentence is later used by the author as the benchmark ('原本的 However, these methods cannot avoid the accumulation ...'). Partial because the author kept asking for rewrites. Rejected: names [6] as an inspiration and singles out one reference; author also objects to wordiness and to writing GP abbreviation."
+ },
+ {
+  "id": "B17",
+  "position": "III-A开头段(英文)",
+  "lang": "en",
+  "kind": "expression",
+  "strength": "partial",
+  "rejected": {
+   "text": "Gaussian process methods share the impedance learned at similar robot states across time instants, which improves the learning efficiency of the ILC [5], [6]. However, these methods ignore that the ILC updates the impedance at each time instant along iterations, so the updates at earlier time instants are repeatedly inherited by later ones and the impedance is over-updated. In this paper, an ILC-informed fast-AGP is developed to predict the impedance at each time instant from its value in the previous iteration.",
+   "ref": "@@3070",
+   "author_quote": "写的不好，还不如原本的",
+   "author_ref": "@@3073",
+   "time": "12-09T10:46"
+  },
+  "approved": {
+   "text": "Gaussian process methods have been incorporated into the ILC to share the impedance learned at similar robot states and improve the learning efficiency [5], [6]. However, these methods cannot avoid the accumulation of updates along time due to ignoring the correspondence between time instants and iterations. In this paper, an ILC-informed fast-AGP is developed to predict the impedance from the previous-iteration impedance at the same time instant.",
+   "ref": "@@3067",
+   "author_quote": "我觉得这次写的很好，但是仍然有点难懂",
+   "author_ref": "@@3069",
+   "time": "12-09T10:42"
+  },
+  "context": "Section III-A (Impedance Learning with Gaussian Process) of a TCYB paper on impedance iterative learning control (ILC) for a robot in contact with its environment. This is the opening paragraph of the Method subsection, which has to say what the Gaussian process (GP) is used for, what the closest prior work [5], [6] (GP methods combined with ILC) leaves unsolved, and what the proposed ILC-informed fast-AGP (built on the adaptive sparse GP of [26]) does. Roughly 50 to 80 words; the introduction already covers the motivation, so the paragraph should not repeat it at length.",
+  "note": "Same position (opening paragraph of III-A). The approved draft is the first one the author called good ('写的很好', and 'still a bit hard to understand' / too wordy); its second sentence is later used by the author as the benchmark ('原本的 However, these methods cannot avoid the accumulation ...'). Partial because the author kept asking for rewrites. Rejected: version saying these methods ignore that the ILC updates the impedance at each time instant along iterations, so updates are repeatedly inherited and the impedance is over-updated; author says it is worse than the earlier version and names its problems (no explicit over-update in the earlier one, abstract wording)."
+ },
+ {
+  "id": "B18",
+  "position": "III-A开头段(英文)",
+  "lang": "en",
+  "kind": "logic",
+  "strength": "partial",
+  "rejected": {
+   "text": "Gaussian process (GP) methods have been incorporated into ILC to share the learned impedance among similar robot states [5], [6]. However, these methods share the impedance by state similarity alone, so the impedance updated at earlier time instants of the current iteration is inherited by later ones. In this paper, an ILC-informed fast-AGP is developed based on the adaptive sparse GP in [26], which predicts the impedance from a time–iteration memory.",
+   "ref": "@@3097",
+   "author_quote": "这真的是我们找到的根因吗？我觉得写的还不如",
+   "author_ref": "@@3099",
+   "time": "12-09T11:09"
+  },
+  "approved": {
+   "text": "Gaussian process methods have been incorporated into the ILC to share the impedance learned at similar robot states and improve the learning efficiency [5], [6]. However, these methods cannot avoid the accumulation of updates along time due to ignoring the correspondence between time instants and iterations. In this paper, an ILC-informed fast-AGP is developed to predict the impedance from the previous-iteration impedance at the same time instant.",
+   "ref": "@@3067",
+   "author_quote": "我觉得这次写的很好，但是仍然有点难懂",
+   "author_ref": "@@3069",
+   "time": "12-09T10:42"
+  },
+  "context": "Section III-A (Impedance Learning with Gaussian Process) of a TCYB paper on impedance iterative learning control (ILC) for a robot in contact with its environment. This is the opening paragraph of the Method subsection, which has to say what the Gaussian process (GP) is used for, what the closest prior work [5], [6] (GP methods combined with ILC) leaves unsolved, and what the proposed ILC-informed fast-AGP (built on the adaptive sparse GP of [26]) does. Roughly 50 to 80 words; the introduction already covers the motivation, so the paragraph should not repeat it at length.",
+  "note": "Same position (opening paragraph of III-A). The approved draft is the first one the author called good ('写的很好', and 'still a bit hard to understand' / too wordy); its second sentence is later used by the author as the benchmark ('原本的 However, these methods cannot avoid the accumulation ...'). Partial because the author kept asking for rewrites. Rejected: version whose second sentence says the prior methods share impedance by state similarity alone; author doubts this is the root cause found in the hardware study and prefers the earlier wording."
+ }
+]

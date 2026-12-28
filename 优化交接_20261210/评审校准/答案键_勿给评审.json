@@ -1,0 +1,412 @@
+{
+"T1-1-r1": {
+"id": "A01",
+"good": "A",
+"type": "pair"
+},
+"T1-2-r1": {
+"id": "B06",
+"good": "B",
+"type": "pair"
+},
+"T1-3-r1": {
+"id": "A12",
+"good": "B",
+"type": "pair"
+},
+"T1-4-r1": {
+"id": "A21",
+"good": "B",
+"type": "pair"
+},
+"T1-1-r2": {
+"id": "A01",
+"good": "B",
+"type": "pair"
+},
+"T1-2-r2": {
+"id": "B06",
+"good": "A",
+"type": "pair"
+},
+"T1-3-r2": {
+"id": "A12",
+"good": "A",
+"type": "pair"
+},
+"T1-4-r2": {
+"id": "A21",
+"good": "A",
+"type": "pair"
+},
+"T2-1-r1": {
+"id": "A13",
+"good": "A",
+"type": "pair"
+},
+"T2-2-r1": {
+"id": "B07",
+"good": "A",
+"type": "pair"
+},
+"T2-3-r1": {
+"id": "C12",
+"good": "B",
+"type": "pair"
+},
+"T2-4-r1": {
+"id": "A02",
+"good": "A",
+"type": "pair"
+},
+"T2-1-r2": {
+"id": "A13",
+"good": "B",
+"type": "pair"
+},
+"T2-2-r2": {
+"id": "B07",
+"good": "B",
+"type": "pair"
+},
+"T2-3-r2": {
+"id": "C12",
+"good": "A",
+"type": "pair"
+},
+"T2-4-r2": {
+"id": "A02",
+"good": "B",
+"type": "pair"
+},
+"T3-1-r1": {
+"id": "A28",
+"good": "B",
+"type": "pair"
+},
+"T3-2-r1": {
+"id": "A04",
+"good": "B",
+"type": "pair"
+},
+"T3-3-r1": {
+"id": "A15",
+"good": "A",
+"type": "pair"
+},
+"T3-4-r1": {
+"id": "B08",
+"good": "B",
+"type": "pair"
+},
+"T3-1-r2": {
+"id": "A28",
+"good": "A",
+"type": "pair"
+},
+"T3-2-r2": {
+"id": "A04",
+"good": "A",
+"type": "pair"
+},
+"T3-3-r2": {
+"id": "A15",
+"good": "B",
+"type": "pair"
+},
+"T3-4-r2": {
+"id": "B08",
+"good": "A",
+"type": "pair"
+},
+"T4-1-r1": {
+"id": "K3",
+"good": "A",
+"type": "pair"
+},
+"T4-2-r1": {
+"id": "A03",
+"good": "B",
+"type": "pair"
+},
+"T4-3-r1": {
+"id": "K1",
+"good": "B",
+"type": "pair"
+},
+"T4-4-r1": {
+"id": "K2",
+"good": "B",
+"type": "para"
+},
+"T4-1-r2": {
+"id": "K3",
+"good": "B",
+"type": "pair"
+},
+"T4-2-r2": {
+"id": "A03",
+"good": "A",
+"type": "pair"
+},
+"T4-3-r2": {
+"id": "K1",
+"good": "A",
+"type": "pair"
+},
+"T4-4-r2": {
+"id": "K2",
+"good": "A",
+"type": "para"
+},
+"T5-1-r1": {
+"id": "K8",
+"good": "A",
+"type": "para"
+},
+"T5-2-r1": {
+"id": "A22",
+"good": "B",
+"type": "pair"
+},
+"T5-3-r1": {
+"id": "A26",
+"good": "A",
+"type": "pair"
+},
+"T5-4-r1": {
+"id": "K5",
+"good": "A",
+"type": "para"
+},
+"T5-5-r1": {
+"id": "K7",
+"good": "A",
+"type": "pair"
+},
+"T5-6-r1": {
+"id": "A31",
+"good": "B",
+"type": "pair"
+},
+"T5-7-r1": {
+"id": "K4",
+"good": "B",
+"type": "pair"
+},
+"T5-8-r1": {
+"id": "K6",
+"good": "A",
+"type": "para"
+},
+"T5-1-r2": {
+"id": "K8",
+"good": "B",
+"type": "para"
+},
+"T5-2-r2": {
+"id": "A22",
+"good": "A",
+"type": "pair"
+},
+"T5-3-r2": {
+"id": "A26",
+"good": "B",
+"type": "pair"
+},
+"T5-4-r2": {
+"id": "K5",
+"good": "B",
+"type": "para"
+},
+"T5-5-r2": {
+"id": "K7",
+"good": "B",
+"type": "pair"
+},
+"T5-6-r2": {
+"id": "A31",
+"good": "A",
+"type": "pair"
+},
+"T5-7-r2": {
+"id": "K4",
+"good": "A",
+"type": "pair"
+},
+"T5-8-r2": {
+"id": "K6",
+"good": "B",
+"type": "para"
+},
+"E1-1-r1": {
+"id": "C04",
+"good": "A",
+"type": "pair"
+},
+"E1-2-r1": {
+"id": "A19",
+"good": "A",
+"type": "pair"
+},
+"E1-3-r1": {
+"id": "B13",
+"good": "B",
+"type": "pair"
+},
+"E1-4-r1": {
+"id": "A08",
+"good": "A",
+"type": "pair"
+},
+"E1-1-r2": {
+"id": "C04",
+"good": "B",
+"type": "pair"
+},
+"E1-2-r2": {
+"id": "A19",
+"good": "B",
+"type": "pair"
+},
+"E1-3-r2": {
+"id": "B13",
+"good": "A",
+"type": "pair"
+},
+"E1-4-r2": {
+"id": "A08",
+"good": "B",
+"type": "pair"
+},
+"E2-1-r1": {
+"id": "C05",
+"good": "A",
+"type": "pair"
+},
+"E2-2-r1": {
+"id": "A09",
+"good": "A",
+"type": "pair"
+},
+"E2-3-r1": {
+"id": "A25",
+"good": "A",
+"type": "pair"
+},
+"E2-4-r1": {
+"id": "C08",
+"good": "A",
+"type": "pair"
+},
+"E2-5-r1": {
+"id": "B14",
+"good": "A",
+"type": "pair"
+},
+"E2-1-r2": {
+"id": "C05",
+"good": "B",
+"type": "pair"
+},
+"E2-2-r2": {
+"id": "A09",
+"good": "B",
+"type": "pair"
+},
+"E2-3-r2": {
+"id": "A25",
+"good": "B",
+"type": "pair"
+},
+"E2-4-r2": {
+"id": "C08",
+"good": "B",
+"type": "pair"
+},
+"E2-5-r2": {
+"id": "B14",
+"good": "B",
+"type": "pair"
+},
+"E3-1-r1": {
+"id": "B04",
+"good": "A",
+"type": "pair"
+},
+"E3-2-r1": {
+"id": "A20",
+"good": "B",
+"type": "pair"
+},
+"E3-3-r1": {
+"id": "C07",
+"good": "A",
+"type": "pair"
+},
+"E3-4-r1": {
+"id": "A33",
+"good": "A",
+"type": "pair"
+},
+"E3-1-r2": {
+"id": "B04",
+"good": "B",
+"type": "pair"
+},
+"E3-2-r2": {
+"id": "A20",
+"good": "A",
+"type": "pair"
+},
+"E3-3-r2": {
+"id": "C07",
+"good": "B",
+"type": "pair"
+},
+"E3-4-r2": {
+"id": "A33",
+"good": "B",
+"type": "pair"
+},
+"E4-1-r1": {
+"id": "A05",
+"good": "B",
+"type": "pair"
+},
+"E4-2-r1": {
+"id": "B01",
+"good": "A",
+"type": "pair"
+},
+"E4-3-r1": {
+"id": "C01",
+"good": "A",
+"type": "pair"
+},
+"E4-4-r1": {
+"id": "A23",
+"good": "A",
+"type": "pair"
+},
+"E4-1-r2": {
+"id": "A05",
+"good": "A",
+"type": "pair"
+},
+"E4-2-r2": {
+"id": "B01",
+"good": "B",
+"type": "pair"
+},
+"E4-3-r2": {
+"id": "C01",
+"good": "B",
+"type": "pair"
+},
+"E4-4-r2": {
+"id": "A23",
+"good": "B",
+"type": "pair"
+}
+}
