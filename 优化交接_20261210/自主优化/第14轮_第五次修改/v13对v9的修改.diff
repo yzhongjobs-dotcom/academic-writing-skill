@@ -1,0 +1,128 @@
+diff --git a/skill-candidate/robotics-paper-writing/sections/abstract.md b/skill-candidate/robotics-paper-writing/sections/abstract.md
+index e181d64..eb757b7 100644
+--- a/skill-candidate/robotics-paper-writing/sections/abstract.md
++++ b/skill-candidate/robotics-paper-writing/sections/abstract.md
+@@ -18,7 +18,7 @@ English for each sentence comes from `../examples/abstract.md`.
+ |---|---|---|
+ | Opening | The method, for which object and task, under which difficulty; or first the problem that calls for it | 27 open with the method; 33 open with the problem, and 30 of these reach the method after one to three sentences |
+ | Difference | The difference that the core design makes: what in the existing way of working causes the difficulty, and what this method does instead | Always present. After a method opening it is a sentence of its own in 6 of 27; in the other 21 the opening already names the difficulty that the core design answers |
+-| Method | The core design with its key idea and what it brings; each other design the claim depends on, with the need it answers | One sentence for each design the claim depends on; 44 of the 60 need at most three |
++| Method | The core design: what it does, why that works and what it brings; each other design the claim depends on, with the need it answers | One sentence for each design the claim depends on; 44 of the 60 need at most three |
+ | Guarantee | The name of the property that is proved | One sentence (16 papers), a clause of a design sentence, or nothing when the theory is not a contribution |
+ | Evidence | Platform or task, and the one conclusion that supports the core claim | One sentence in 44 papers, two in 10; the closing evidence sentence of the 37 has a median of 19 words |
+ 
+@@ -61,15 +61,19 @@ Depth follows importance:
+ - A design of the paper is told down to the **property** it brings, one that the
+   theory or the experiments can confirm (Fuzzy2023, "such that the tracking
+   errors will not violate the prescribed output constraints").
+-- The core design, usually one, also gives its **key idea** and **what it
+-  brings**: which information it uses, or what it changes in the structure of
+-  the problem, and therefore which limitation is removed or which property is
+-  gained (P05, "an integration of the historic data of NN regression such that
+-  information of the estimate error can be utilized to improve the
+-  convergence"). Of the 25 abstracts that state a key idea, 21 also state an
+-  advantage; of the 11 that stop at roles, 5 do. A sentence that says only how
+-  the core design is formulated reads as a description; the reader accepts the
+-  novelty when the sentence also says what the formulation makes possible.
++- The core design, usually one, is told as a short argument: **what it does**
++  (the information it uses, or what it changes in the structure of the problem),
++  **why that works**, and **what it therefore brings** (the limitation removed or
++  the property gained). Why it works is a relation in the problem itself, in
++  physical quantities, that an expert accepts as soon as it is read. It usually
++  takes half a sentence: a unique minimum "is essential for" the energy function
++  "to be a cogent stability certificate" (R13); the force is projected "into the
++  redundant space of the visual task rather than the surface's normal space", so
++  the geometry of the surface is not required (hybrid vision-force control); the
++  historic data are integrated "such that information of the estimate error can
++  be utilized to improve the convergence" (P05). Of the 25 abstracts that state a
++  key idea, 21 state what it brings and 16 why it works. Without the reason, the
++  reader has a design and a claim, and takes the step between them on trust.
+ - Each part is told in the words of the reader of the abstract: the physical
+   quantity, the information or the structure it acts on (P05, "information of
+   the estimate error"; P09, "adapting the impedance and force"), not the names
+@@ -80,13 +84,14 @@ Depth follows importance:
+   by its name ("semiglobally uniformly ultimately bounded", "practical fixed-time
+   convergence"), the experiments by what they establish about the core claim.
+ 
+-Equations, update steps, the inputs of an update law, solvers, derivations,
+-parameters, the assumptions of a theorem and the details of the trials stay in
+-the later sections; a condition enters when relaxing it is itself the advance
+-(G01, "under interval excitation that is much weaker than persistent
+-excitation"). Detailed comparisons with particular papers and secondary
+-technical benefits stay in the contribution list: Fuzzy2023 leaves the relaxed
+-assumption on the weight estimates there, and L03 the absence of a regressor.
++Why a design works belongs to the abstract; how it is derived and computed
++belongs to the later sections: equations, update steps, the inputs of an update
++law, solvers, parameters, the assumptions of a theorem and the details of the
++trials. A condition enters when relaxing it is itself the advance (G01, "under
++interval excitation that is much weaker than persistent excitation"). Detailed
++comparisons with particular papers and secondary technical benefits stay in the
++contribution list, where Fuzzy2023 gives the relaxed assumption on its weight
++estimates.
+ 
+ ## The advantage
+ 
+@@ -120,11 +125,11 @@ the object handed over links two sentences more clearly than a connective.
+ 
+ The amount of content is decided here, before any English. Write it in Chinese.
+ 
+-1. State the core claim in one sentence: the difficulty, what is proposed, its
+-   key idea and its main advantage. Difficulty and key idea fit each other as
+-   question and answer.
++1. State the core claim in one sentence: the difficulty, what the core design
++   does, why that works, and its main advantage. Difficulty and design fit each
++   other as question and answer.
+ 2. Mark each part of the method as borrowed, own or core, which sets its depth.
+-3. Lay out the sentences: the opening; the reason, as a sentence of its own
++3. Lay out the sentences: the opening; the reason for the method, as a sentence of its own
+    unless the opening already states the cause that the core design answers
+    (naming the difficulty alone does not give the cause); the core design in one
+    or two; each other design the claim depends on in one, which opens from the
+@@ -132,17 +137,21 @@ The amount of content is decided here, before any English. Write it in Chinese.
+    problem); the guarantee; the evidence. A sentence that states why the next
+    design is needed is part of the argument, not redundancy: without it the
+    designs read as a list.
+-4. Each sentence carries one design or one step of the argument. When the
+-   material asks for more than about 200 words, remove what the reader of the
+-   abstract does not need, in this order: the names and internals of borrowed
+-   tools (an optimizer, a solver, a filter), how a design is formulated or
+-   solved, phrases that only announce a method of proof or a structure
+-   ("Through Lyapunov's theory", "In the outer loop" when the order already
+-   shows it), then secondary findings. Do not merge sentences to save words:
+-   two plain sentences read faster than one dense one.
+-5. For each sentence, give its function, the need or object it takes up, the
+-   evidence behind it, and the A09 sentence with the same function that it will
+-   follow.
++4. Each sentence carries one design or one step of the argument. At any length
++   the abstract keeps the difficulty with its cause, the core design with why it
++   works, and the evidence for the main advantage under the condition that the
++   method was designed for. When the material asks for more than about 200 words,
++   the rest gives way, in this order: the names and internals of borrowed tools
++   (an optimizer, a solver, a filter), how a design is formulated or solved,
++   phrases that only announce a method of proof or a structure ("Through
++   Lyapunov's theory", "In the outer loop" when the order already shows it),
++   secondary findings, then designs and theoretical results on which the core
++   claim does not depend. Do not merge sentences to save words: two plain
++   sentences read faster than one dense one.
++5. For each sentence, give its function, the need or object it takes up, for a
++   design why it meets that need, the evidence behind it, and the A09 sentence
++   with the same function that it will follow. The need and the why are written
++   as the English will say them.
+ 
+ Most of the 60 abstracts have 135–174 words (median 154); 200 words, or the
+ journal's limit, is the upper bound. The length follows from what the outline
+@@ -191,9 +200,11 @@ fresh context that receives only the draft, the author material and this file.
+    find its support and compare the category, action, object, scope and
+    strength; narrow an overstated one by choosing the exact name or the narrower
+    verb.
+-2. **Against the core claim.** Confirm that the difficulty, the core design
+-   with its key idea and what it brings, and the decisive evidence are all on
+-   the page and linked. Ask of each remaining sentence what the reader would
++2. **Against the core claim.** Read the English alone. Confirm that the
++   difficulty, the core design and the decisive evidence are on the page and
++   linked, and complete from its words "this design brings its advantage because
++   …"; missing words are written into the core design, with the room taken from
++   a supporting sentence. Ask of each remaining sentence what the reader would
+    lose without it; content whose loss changes nothing returns to the later
+    sections.
+ 3. **Against the exemplars.** Compare the draft with the one or two complete
