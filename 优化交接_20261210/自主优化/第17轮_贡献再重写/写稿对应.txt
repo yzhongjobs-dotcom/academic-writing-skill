@@ -1,0 +1,8 @@
+w1 old 第1次 D1 X2 S01
+w2 old 第1次 S07 D3
+w3 new 第1次 D1 X2 S01
+w4 new 第1次 S07 D3
+w5 old 第2次 D1 X2 S01
+w6 old 第2次 S07 D3
+w7 new 第2次 D1 X2 S01
+w8 new 第2次 S07 D3

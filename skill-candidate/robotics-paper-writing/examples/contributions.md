@@ -1,51 +1,34 @@
-# Robotics contribution examples: contribution block, single items and wording
+# Robotics contribution examples: whole lists, single items and wording
 
-Read this file when a robotics or control paper writes or revises its
-contribution statements, either as a numbered list at the end of the
-Introduction or as a contribution paragraph. It is used with
-[../sections/contributions.md](../sections/contributions.md); the author
-requirements in [../SKILL.md](../SKILL.md) stay in force, in particular the
-concept name and the level of a concept in each position (step 1).
+These cards are read while a contribution statement is being written, for the
+item or list at hand. What a contribution says, where the comparison goes and
+how the items are ordered are decided first, with
+[../sections/contributions.md](../sections/contributions.md); the cards then
+show how exemplars said it. Each quotes complete original sentences, gives
+their function and logic, and states what transfers. A card
+teaches what its sentences do and how they are worded; how much an item has to
+say follows from what the reader already knows, as the guide describes. The
+scientific content never transfers. Quotations only join layout line breaks and repair
+hyphenation; PDF pages count from the first page of the file.
 
-The cards are organized in three layers, as for the Introduction: the whole
-contribution block (K01–K03), a single contribution (K04–K08) and sentence and
-word choices (K09). Each card quotes complete original sentences, gives its
-logic skeleton (see ../sections/contributions.md), the function of
-each sentence and states what transfers. The scientific content of
-an exemplar never transfers; the author's own design, comparison and evidence
-replace it. Quotations only join layout line breaks and repair hyphenation.
-PDF pages count from the first page of the file.
+| Need | Card |
+|---|---|
+| A whole list: framework, core design, the condition that completes it | K01 (P05), with the comparison made just before the list |
+| A whole list: designs and the property they give together, one item naming earlier work | K02 (Fuzzy2023) |
+| A whole list: each design answers what the one before leaves open | K10 (FVIC) |
+| A whole list: by the structure of the system | K11 (L03) |
+| A contribution paragraph | K03 (P17); B03 in [body.md](body.md) |
+| An item set against the closest work | K04 (C01), K07 (Dyck) |
+| An item that says what earlier methods need, how this design avoids it and what follows | K12 (NAAC) |
+| A problem formulated anew | K05 (T01) |
+| An item built on an existing method or idea | K06 (T03), K08 (Wij); G10 in K09 |
+| A sentence for one kind of change | K09 |
 
-How to use the cards:
-1. Settle in Chinese what the contribution is: the design, the closest work
-   and the principle in which they differ, and the evidence for the effect,
-   as [the contributions guide](../sections/contributions.md)
-   describes; the author confirms the core contribution before English is
-   written. Every step of the outline appears in the draft, in its order, and
-   the draft adds no claim the outline does not hold.
-   Each step is carried by what it says, not by a sentence of its own: a step
-   that explains why a construct works is usually carried by the verb of the
-   construction sentence and by its equation, as C01 s7 and the approved
-   realizations in M13 and K04 do.
-2. Pick the card whose type of advance matches (new design, improvement of an
-   existing method, borrowed tool used in a new way, relaxed condition, new
-   formulation) by what its sentences do, not by their sentence patterns, and
-   imitate its logic, sentence count and wording together. An item that names
-   the closest work follows K04.
-   When no card has a paragraph at the same position with the same function,
-   settle the logic first and write it with the expression the cards teach
-   (the sentence table in K09, each card's What transfers); do not stitch
-   sentences from several cards together. A part without a whole exemplar is
-   not a weaker draft for that reason.
-3. When a card matches, each sentence of the draft follows one main card
-   sentence. Compare the draft
-   with that sentence at the same level of detail: length, where the
-   comparison sits, which verb carries the effect, and whether the feature
-   that defines the card (for K04, the contrast clause that holds only the
-   closest work's principle) is kept.
-
-Main anchors: P05 (K01) and Fuzzy2023 (K02) for the numbered list and its
-lead-in; C01 (K04) for a contribution positioned against the closest work.
+Choose a card by what its sentences do and imitate its logic, level of detail
+and wording together. A step of the outline may be carried by a verb or a
+clause; it does not need a sentence of its own. When no card has the same
+function, write the item with the expression of K09 instead of joining
+sentences from several cards.
 
 ## Layer 1. The contribution block
 
@@ -83,9 +66,10 @@ Remark 2 (../sections/contributions.md).
 
 **What transfers.** Comparisons with the closest works can sit in the
 paragraph before the list, so that each item states only the design and its
-effect. Each item is one sentence of 20 to 30 words with the design as subject,
-a passive "is developed / designed / introduced", and a such that clause
-carrying the effect. Borrowed parts are introduced, new parts are designed.
+effect. Without such a paragraph the comparison goes into the item (K04, K12). Each
+item has the design as subject, a passive "is developed / designed /
+introduced", and a such that clause carrying the effect. Borrowed parts are
+introduced, new parts are designed.
 
 **Boundaries.** "To the best of our knowledge, few studies" is optional and
 needs real support. "Novel" is the source's habit, not required.
@@ -149,6 +133,56 @@ the author prefers a paragraph to a numbered list.
 B03 in body.md (P11) is a second contribution paragraph:
 it turns from works that handle one interaction to the paper's joint setting,
 gives the reason a simple combination fails and the idea that resolves it.
+
+### K10｜Each item answers what the one before leaves open (FVIC)
+
+**Source.** *Force-Dependent Variable Impedance Controller for Contact-Rich
+Tasks Under Reference Trajectory Uncertainty*, IEEE Control Systems Letters 9,
+2025 (FVIC), §I, end of the Introduction.
+
+> The main contributions of this letter are as follows.
+> • Proposing a force-based adaptation strategy for robotic stiffness to reduce contact force in the presence of reference uncertainty while maintaining high stiffness when the reference is certain.
+> • Introducing damping variation based on contact force rate to reduce oscillations due to sudden stiffness changes.
+> • Developing stability conditions for implementing the above strategy so that the desired impedance performance is not compromised, in contrast to available stability implementation methods such as virtual energy tank.
+
+| Position | Function | Link to the next |
+|---|---|---|
+| Item 1 | The core design, told by the information it uses ("force-based"), and the two behaviours it brings in the two conditions | the stiffness now changes, and can change suddenly |
+| Item 2 | The second design, again by its information ("contact force rate"), and the problem of item 1 that it removes | both gains now vary, so stability has to be shown |
+| Item 3 | The conditions for using "the above strategy", what they preserve, and the class of methods that does not preserve it | closes the list |
+
+**Logic skeleton.** The Introduction has said that learning methods give "high
+contact forces at the beginning phases of the learning process" while the
+reference is still uncertain. Item 1 answers this; item 2 answers what item 1
+causes; item 3 makes both usable. The comparison appears once, in the item
+where the difference from earlier work lies.
+
+**What transfers.** The design is told by what it depends on, so one phrase
+gives both the design and its principle. The purpose clause of an item can name
+what the previous item has caused, which joins the two without a connective.
+
+### K11｜A list that follows the structure of the system (L03)
+
+**Source.** *Impedance Learning for Robots Interacting With Unknown
+Environments* (L03), §I, last paragraphs of the Introduction.
+
+> With the above discussion, we highlight the contributions of this paper as follows. 1) Physical robot–environment interaction is investigated, where the environment is described as a time-varying system in the state-space form. 2) Impedance learning is proposed to iteratively adjust the impedance parameters of the robot arm, such that the desired impedance model is obtained despite unknown environments. 3) Adaptive control is developed for the position control in the two-loop control framework, and trajectory tracking is achieved without using the regressor.
+
+| Position | Function | Link to the next |
+|---|---|---|
+| Item 1 | The problem setting: the form in which the environment is described | the system on which the learning acts |
+| Item 2 | The core design: what is adjusted and how, then what it obtains and under which difficulty | gives the target of the inner loop |
+| Item 3 | The inner-loop design and the requirement it removes | |
+
+**Logic skeleton.** Environment → impedance learned for it → position control
+that realizes the result. The Introduction has just discussed adaptive control
+that needs the regressor and learning approaches used to avoid it, so "without
+using the regressor" is understood at once and needs no comparison in the item.
+
+**What transfers.** When each design serves one part of the system, the
+position in the system orders the list. The items are short because the
+paragraphs above have already set each design against earlier work. The requirement removed can stand in
+the words the Introduction used for it.
 
 ## Layer 2. A single contribution
 
@@ -282,25 +316,60 @@ the borrowed idea.
 follows at once with "but employ a different way for". Use "inspired by" only
 when the design actually derives from the cited works.
 
+### K12｜What earlier methods need, how it is avoided, what follows (NAAC)
+
+**Source.** *Neural Adaptive Admittance Control With Guaranteed Performance for
+Physical Human–Robot Interaction*, TASE 23, 2026 (NAAC), §I, PDF pp.2–3, end of
+the Introduction.
+
+> 1) In the high-level interaction strategy, the damping term of the admittance model is dynamically regulated according to interaction force feedback. Meanwhile, an adaptive NN is employed to approximate the uncertainties induced by time-varying human intentions, thereby generating a compliant reference trajectory that satisfies the requirements of human-robot coordinated motion. Compared with existing HMI-estimation-based interaction methods [4], [13], [29], [40], the proposed strategy does not require an explicit human intention prediction model. Instead, the unknown HMI-related effects are formulated as a coupled uncertainty and compensated for online within the admittance framework, thereby improving adaptability to operator-dependent variations while maintaining interaction compliance.
+
+> Unlike existing PPC methods [39], [44], [45], [47] that predominantly focus on individual performance indices, the resulting formulation permits the upper and lower bounds to be specified independently and enforces error convergence within a user-defined time.
+
+| Position | Function |
+|---|---|
+| Item 1 s1–s2 | The design and what each part takes as its input or target |
+| Item 1 s3 | "Compared with" a class named by its principle, the requirement that is no longer needed |
+| Item 1 s4 | "Instead," how the design treats the same difficulty, then what is gained |
+| Second quotation (item 2, s2) | A class named by what it covers, then what the new formulation permits |
+
+**Logic skeleton.** The design → what the closest methods require → how this
+design handles the same difficulty without it → the gain. The sentence opened by
+"Instead" is the reason; it turns "does not require" from a claim into something
+the reader can follow.
+
+**What transfers.** The sequence of s3 and s4. The known network is presented
+through the difficulty it handles in this problem, so the item is about the
+treatment of the unknown intention and not about the network.
+
+**Boundaries.** Item 1 opens with two sentences of components; an item can open
+with the comparison (K04) and keep the same sequence.
+
 ## Layer 3. Sentences and words
 
-### K09｜Verbs, connectives and effects used by the exemplars
+### K09｜Sentences by the change they state
 
-In the table, "..." marks the slot for the author's own content.
+Complete items or clauses, quoted. Keep the construction and replace the
+science.
 
-| Purpose | Exemplar wording | Source |
+| Change | Exemplar | Source |
 |---|---|---|
-| New design | "is developed for ... to perform ..."; "is designed for ... such that ..."; "we propose a control structure which is based on ..." | P05, C01 |
-| Improvement of an existing method | "can be seen as an elaborated version of ..., leveraging ... instead of ..., while also retaining the advantage of ..." | T03 |
-| Borrowed tool or condition | "is introduced for ... such that ..."; "inspired by works from ..., but employ a different way for ..." | P05, Wij |
-| Positioning against the closest work | "In contrast to [12] and [13] which are based on ..."; "different from the work in [46]"; "In comparison to the method in [45]" | C01, P05 |
-| Effect | "this allows to ... while ensuring ..."; "the requirement of ... can be greatly relaxed"; "can be guaranteed"; "This design enables the robot to ..." | C01, P05, Fuzzy2023, P17 |
-| Lead-in | "The main contributions of this article can be summarized as follows."; "The major contributions of our work can be listed as follows." | P05, Fuzzy2023 |
+| A requirement or assumption removed | "A partial persistent condition is introduced for the adaptation of NN weights such that the requirement of conventional PE condition can be greatly relaxed." | P05 |
+| | "Then, the assumption that the weight estimation is bounded in recent fixed-time control research [23]–[25] can be relaxed." | Fuzzy2023 |
+| | "designing a novel parameters adaptation framework by applying a set of auxiliary filtered matrices, such that the parameter estimation errors could be appropriately expressed without using the robot joint accelerations" | Finite-time fuzzy control of a dual-arm robot |
+| A property gained | "A proper BLF has been integrated into the NN controller design such that the prescribed transient performance can be guaranteed and the tracking errors will not violate the output constraints." | Fixed-Time Neural Control |
+| | "The tracking performance of the robot system can achieve practical fixed-time convergence regardless of the initial conditions." | Fuzzy2023 |
+| A new ability | "Unlike existing ADS learning approaches, we show that the learned ADS can handle position constraints due to the special properties of the neural energy function." | R13 |
+| | "This design enables the robot to perform the learned motions steadily and more robustly in the real world." | P17 |
+| Better performance, with what produces it | "A novel composite learning algorithm is designed for NN weights adaptation such that information of the estimate errors could be appropriately integrated into the adaptation law to improve the estimation performance." | P05 |
+| Effect with its guarantee | "As we shall see, this allows to easily tune the mechanical impedance while ensuring passivity." | C01 |
 
-**Length.** In P05 and Fuzzy2023 an item is one or two sentences of about 20
-to 40 words, and all items of a list have the same level of detail. An item
-that also carries the K04 contrast with the closest work runs to two sentences
-of about 45 to 60 words (C01 s2–s3 are 56 words); it may be longer than
-the other items of the list, which are kept as they are (../SKILL.md, working with the author). The effect
-verb matches the evidence: "proved" and "guaranteed" follow a proof, measured
-improvements follow experiments.
+| Function | Exemplar | Source |
+|---|---|---|
+| Lead-in | "The main contributions of this article can be summarized as follows." | P05 |
+| Core design with what makes it work | "Specifically, we present a polarlike space analysis approach to derive the neural-parameter constraints, which ensure the unique-minimum, positive-definite, and continuously differentiable properties of the neural energy function." | R13 |
+| | "A simple constraint is introduced into the GMM optimization step to make the resulted GMR system be consistent with the impedance system, and hence we can skip the complicated works to obtain the ground-truth information of human impedance parameters." | G10 |
+| A method carried further | "To ensure the stability of the learned impedance system, we extend the Lyapunov function-based method presented in [22] for the first-order system to the second-order system" | G10 |
+| Closest work, by its principle | "In contrast to [12] and [13] which are based on redistribution of kinetic energy along the desired direction of motion, we propose a control structure which is based on selective dissipation of energy in directions that are irrelevant to the task." | C01 |
+| A borrowed tool with its purpose | "Integrate an adaptive disturbance observer to compensate for the external disturbances caused by measurement noises, external forces and frictions." | Multi-hierarchy interaction control |
+| Validation outside the list | "The proposed method is validated by various experiments conducted on the 7-DOF Franka Panda robot." | G10 |
