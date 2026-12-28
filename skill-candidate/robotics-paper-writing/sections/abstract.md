@@ -1,7 +1,8 @@
 # Abstract
 
-Many readers see only the abstract. The proposed method is its subject: the
-reader learns what is proposed, why it is needed, which idea makes it work, what
+Many readers see only the abstract, and it is written for every reader of the
+field, not only for specialists of the method. The proposed method is its
+subject: the reader learns what is proposed, why it is needed, which idea makes it work, what
 it therefore achieves, and what shows this. A good abstract lets an expert say
 "it achieves this by that" after one reading, and makes the expert want to see
 how.
@@ -17,7 +18,7 @@ English for each sentence comes from `../examples/abstract.md`.
 |---|---|---|
 | Opening | The method, for which object and task, under which difficulty; or first the problem that calls for it | 27 open with the method; 33 open with the problem, and 30 of these reach the method after one to three sentences |
 | Difference | The difference that the core design makes: what in the existing way of working causes the difficulty, and what this method does instead | Always present. After a method opening it is a sentence of its own in 6 of 27; in the other 21 the opening already names the difficulty that the core design answers |
-| Method | The core design with its key idea and what it brings; the other designs the claim depends on | About three sentences: at most three in 44 of the 60 |
+| Method | The core design with its key idea and what it brings; each other design the claim depends on, with the need it answers | One sentence for each design the claim depends on; 44 of the 60 need at most three |
 | Guarantee | The name of the property that is proved | One sentence (16 papers), a clause of a design sentence, or nothing when the theory is not a contribution |
 | Evidence | Platform or task, and the one conclusion that supports the core claim | One sentence in 44 papers, two in 10; the closing evidence sentence of the 37 has a median of 19 words |
 
@@ -44,12 +45,11 @@ uses the difference its core design makes.
 
 The reason is complete when a reader who knows the other routes sees why they
 do not serve. It covers each choice that an expert would question at first
-reading: why this class of method (a feedforward input rather than feedback,
-learning rather than a model), and why this design within the class. Every weakness named on the page is answered on the page: a
+reading: why this class of method, and why this design within the class. Every weakness named on the page is answered on the page: a
 weakness that the method does not address, or that the evidence does not test,
 is left to the Introduction. When the design follows from a property of the
-problem (two unknowns that cannot be learned together, a period that varies),
-the sentence that introduces the design says that property, so that the design
+problem (G08, a motion speed that cannot be kept fixed in each iteration), the
+sentence that introduces the design says that property, so that the design
 reads as its consequence.
 
 ## How deep each part goes
@@ -70,6 +70,12 @@ Depth follows importance:
   advantage; of the 11 that stop at roles, 5 do. A sentence that says only how
   the core design is formulated reads as a description; the reader accepts the
   novelty when the sentence also says what the formulation makes possible.
+- Each part is told in the words of the reader of the abstract: the physical
+  quantity, the information or the structure it acts on (P05, "information of
+  the estimate error"; P09, "adapting the impedance and force"), not the names
+  of the formulation (a regressor matrix, the constraint of an optimization
+  program, an index on the system structure), which the Method introduces. One concept, once
+  named, is carried through the abstract under the same name.
 - The **guarantee** and the **evidence** are told as conclusions: the property
   by its name ("semiglobally uniformly ultimately bounded", "practical fixed-time
   convergence"), the experiments by what they establish about the core claim.
@@ -118,26 +124,29 @@ The amount of content is decided here, before any English. Write it in Chinese.
    key idea and its main advantage. Difficulty and key idea fit each other as
    question and answer.
 2. Mark each part of the method as borrowed, own or core, which sets its depth.
-3. Lay out about seven sentences: the opening; the reason; the method in about
-   three, of which the core design takes one or two and all other designs
-   together take the rest; the guarantee; the evidence. The reason is a sentence
-   of its own unless the opening already states the cause that the core design
-   answers; naming the difficulty alone does not give the cause. A supporting
-   design never takes more sentences than the core design, and a borrowed tool
-   is a clause.
-4. When the material asks for more than this, cut in a fixed order: first the
-   details of borrowed tools, then the separate sentences of supporting designs
-   (merge them into one, or leave them to the contribution list), then
-   secondary findings. What the core claim stands on stays: the reason, the
-   key idea of the core design and what it brings, and the decisive evidence.
+3. Lay out the sentences: the opening; the reason, as a sentence of its own
+   unless the opening already states the cause that the core design answers
+   (naming the difficulty alone does not give the cause); the core design in one
+   or two; each other design the claim depends on in one, which opens from the
+   need it answers (what the previous sentence leaves open, or a property of the
+   problem); the guarantee; the evidence. A sentence that states why the next
+   design is needed is part of the argument, not redundancy: without it the
+   designs read as a list.
+4. Each sentence carries one design or one step of the argument. When the
+   material asks for more than about 200 words, remove what the reader of the
+   abstract does not need, in this order: the names and internals of borrowed
+   tools (an optimizer, a solver, a filter), how a design is formulated or
+   solved, phrases that only announce a method of proof or a structure
+   ("Through Lyapunov's theory", "In the outer loop" when the order already
+   shows it), then secondary findings. Do not merge sentences to save words:
+   two plain sentences read faster than one dense one.
 5. For each sentence, give its function, the need or object it takes up, the
    evidence behind it, and the A09 sentence with the same function that it will
    follow.
 
-Seven sentences of ordinary length give 150–180 words, where most of the 60
-abstracts lie (median 154, middle half 135–174); 200 words, or the journal's
-limit, is the upper bound. A draft near the upper bound carries content the core
-claim does not depend on.
+Most of the 60 abstracts have 135–174 words (median 154); 200 words, or the
+journal's limit, is the upper bound. The length follows from what the outline
+keeps; a draft over the bound is cut in the order of step 4.
 
 **Variant.** A paper whose contribution is a condition or an analysis spends
 most of the abstract on the problem chain and gives the method in one sentence
@@ -192,9 +201,16 @@ fresh context that receives only the draft, the author material and this file.
    sentences, how deep each design goes, and whether the novelty and the
    advantage are as concrete. A draft that goes one level finer than the
    exemplars is merged back to their level.
-4. **The language.** Run the check of `../expression.md`.
+4. **The language**, as a separate polishing pass after the three checks
+   above: reread the draft beside A06 and A07 sentence by sentence and run the
+   check of `../expression.md`. For the abstract in particular: every term can
+   be understood by a reader who has not seen the Method; one sentence holds
+   one design or one step; the comparison is between like objects (a method
+   with a class of methods, not with a device); the evidence sentence carries
+   the one finding that confirms the main advantage and is not the longest
+   sentence of the paragraph.
 
-Repair what the check finds with the consecutive sentences of a matching
+Repair what the checks find with the consecutive sentences of a matching
 reference. Report outside the abstract only a scientific question the material
 cannot settle.
 

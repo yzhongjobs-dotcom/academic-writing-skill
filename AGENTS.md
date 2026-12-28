@@ -14,7 +14,7 @@
 
 # 机器人与控制论文写作 skill 的位置
 
-- `skill-candidate/` 中是新结构：`robotics-paper-writing/`（入口 `SKILL.md`，各部分指导在 `sections/`，范例在 `examples/`），`nature-writing`、`nature-polishing`、`nature-shared` 是不含机器人内容的通用基座。新结构尚未通过比较；本机 `~/.claude/skills/` 安装的仍是上一个通过的版本 v6（提交 5b60634）。新结构通过比较后，四个文件夹一起安装，安装后两处须一致。
+- `skill-candidate/` 中是新结构：`robotics-paper-writing/`（入口 `SKILL.md`，各部分指导在 `sections/`，范例在 `examples/`），`nature-writing`、`nature-polishing`、`nature-shared` 是不含机器人内容的通用基座。新结构的摘要 v9 已通过比较，四个文件夹已安装到本机 `~/.claude/skills/`；以后每次通过比较后四个文件夹一起安装，安装后两处须一致。上一个通过的旧结构版本是 v6（提交 5b60634）。
 - 继续优化时，先读 `云端协作/` 中的四个文件，再读 `优化交接_20261210/自主优化闭环.md`。
 
 # Project synchronization

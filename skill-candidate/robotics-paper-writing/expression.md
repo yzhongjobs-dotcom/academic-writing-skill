@@ -45,7 +45,14 @@ said.
   definition structure.
 - Split a sentence that carries several independent claims or purposes, keeping
   each condition with the guarantee it limits. Length diagnoses load; there is no
-  length target.
+  length target. The last sentence of a paragraph often becomes the longest and
+  weakest; check it explicitly.
+- A term the reader of this part has not yet been given is replaced by the
+  quantity or concept it stands for, or introduced first. Once a concept is
+  named, the same name is kept.
+- Remove phrases that only announce a tool, a method of proof or a structure
+  ("By using …", "Through … theory", "In the first stage") when the sentence
+  or the order already says it.
 - Omit signposting ("Here we", "It is worth noting"). A participial lead-in is
   used where it carries a clear relation before an equation ("Given …, we
   present", R13; "Using … in (12), we obtain").
@@ -77,6 +84,8 @@ paragraph's purpose:
 - Articles, number, agreement, tense, prepositions, parallelism, punctuation and
   natural action–object collocations; technical actions are not synonyms
   (observe, estimate and apply are different operations).
+- Comparisons between like objects: a method with a method or a class of
+  methods, a result with a result.
 - Whether the paragraph keeps its opening promise, each qualifier stays next to
   the claim it bounds, and no restatement remains that adds no argument.
 

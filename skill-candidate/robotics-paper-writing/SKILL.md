@@ -98,7 +98,11 @@ its order, and the draft adds no claim the outline does not hold.
    the same part: how much is said, how deep each design goes, how concrete the
    novelty and the advantage are. Correct what goes finer or coarser than they
    do.
-4. *Expression.* [expression.md](expression.md).
+4. *Expression*, as a separate polishing pass once 1–3 pass: reread the draft
+   beside the main exemplar of the part, sentence by sentence, as a reader who
+   knows only what the draft has said so far, and repair it with
+   [expression.md](expression.md). Drafting fixes what is said; this pass fixes
+   how it reads, and it does not add content.
 
 When the environment allows, run the check in a fresh context that receives the
 draft, the author material and the guide, not the drafter's own assessment.
