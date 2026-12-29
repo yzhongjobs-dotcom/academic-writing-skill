@@ -338,12 +338,15 @@ design handles the same difficulty without it → the gain. The sentence opened 
 "Instead" is the reason; it turns "does not require" from a claim into something
 the reader can follow.
 
-**What transfers.** The sequence of s3 and s4. The known network is presented
-through the difficulty it handles in this problem, so the item is about the
-treatment of the unknown intention and not about the network.
+**What transfers.** The relation between s3 and s4, usually as two clauses of
+one sentence: what the closest methods require, and how the same difficulty is
+treated here. The known network is presented through the difficulty it handles
+in this problem, so the item is about the treatment of the unknown intention
+and not about the network.
 
-**Boundaries.** Item 1 opens with two sentences of components; an item can open
-with the comparison (K04) and keep the same sequence.
+**Boundaries.** This is the longest item among the exemplars: s1 and s2 list
+components and the last clause adds a second gain. Take the relation, and keep
+the form and extent of K04.
 
 ## Layer 3. Sentences and words
 

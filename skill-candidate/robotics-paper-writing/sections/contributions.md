@@ -13,36 +13,44 @@ record is in `../../../优化交接_20261210/范文精读/贡献/`). The English
 
 ## What an item tells the reader
 
+An item is a claim of novelty that a peer reads in a few seconds. Its natural
+form is the one of C01 and of the realization the author approved (K04): one
+sentence sets the design against the closest work, and a second gives what
+follows. The Introduction before it has explained the limitations and the
+Method after it will explain the construction, so each of the three things
+below is told by the one fact that settles it.
+
 **1. What is new, against the closest work.** Novelty is a difference, so the
-reader needs both sides: what the closest methods assume, require, use or
-cannot handle, and what this design does in that place. Both are stated as
-facts about the principle. C01 sets "redistribution of kinetic energy along the
-desired direction of motion" against "selective dissipation of energy in
-directions that are irrelevant to the task"; Fuzzy2023 names the assumption
-made in "recent fixed-time control research [23]–[25]" and relaxes it. The
-closest work is the one that shares the most with the design, since the
-difference from it is the real contribution; when the difference is from a
-whole class, the class is named by its principle (FVIC, "available stability
-implementation methods such as virtual energy tank").
+reader needs both sides: what the closest methods assume, require or are based
+on, and what this design does in that place. A clause holds the other side: "In
+contrast to [12] and [13] which are based on redistribution of kinetic energy
+along the desired direction of motion" (C01); "the assumption that the weight
+estimation is bounded in recent fixed-time control research [23]–[25]"
+(Fuzzy2023). It recalls the limitation in the Introduction's words and does not
+explain it again. The closest work is the one that shares the most with the
+design; when the difference is from a whole class, the class is named by its
+principle (FVIC, "available stability implementation methods such as virtual
+energy tank"). One comparison, the one that carries the novelty, is enough for
+an item.
 
 The item itself carries this comparison. The exemplars that leave it out have
 just made it, design by design, in the paragraph above the list: P05 compares
-with [45] and [46] there, and its items can then state only the design and its
+with [45] and [46] there, and its items then state only the design and its
 effect. When the Introduction has reported what earlier methods do but has not
-set this design against them, the reader has not yet met the difference, and
-the item is where it appears.
+set this design against them, the item is where the difference appears.
 
-**2. Why the design achieves it.** The design is named by its concept and told
-by what makes it work: the information it uses, what it changes in the problem,
-or the property of its structure. FVIC gives "damping variation based on
-contact force rate"; G10, "a simple constraint is introduced into the GMM
-optimization step to make the resulted GMR system be consistent with the
-impedance system"; NAAC says that the unknown effects of human intention "are
-formulated as a coupled uncertainty and compensated for online within the
-admittance framework", which is why no intention model is needed. With this
-step the gain follows from the design; without it the item is a list of
-components or a claim to be taken on trust. The equations, solvers, network
-sizes and steps of the computation belong to the Method.
+**2. Why the design achieves it.** The key fact of the design is usually part of
+how the design is named or described: the information it uses, what is learned
+or estimated, or what it changes in the problem. FVIC gives "damping variation
+based on contact force rate"; G10, "a simple constraint is introduced into the
+GMM optimization step to make the resulted GMR system be consistent with the
+impedance system"; the approved item, "to predict the impedance parameters for
+the ILC in [18] from a time–iteration memory". A peer who has this fact can see
+why the gain follows. To find it, ask which single fact, if removed, would
+leave the gain unexplained. The other facts about the design (how it is
+derived, parameterized, solved, filtered or tuned, and in what order it is
+computed) are true and useful in the Method; in an item they stand between the
+design and its gain and hide the novelty.
 
 **3. What is gained.** The gain is what holds now and did not hold before:
 
@@ -53,15 +61,12 @@ sizes and steps of the computation belong to the Method.
 | A new ability | R13, "the learned ADS can handle position constraints" |
 | Better performance | G07, "to enhance the force-tracking accuracy of the robot" |
 
-The first three are definite in themselves. Better performance convinces when
-the item says what it is better than and what produces the improvement. A gain
-shown by the experiments is part of the contribution and is stated in words, with
-what it was compared to; the numbers and the description of the trials stay in
-the Experiments.
-
-An item is as long as these three things need. Each may take a sentence, a
-clause or a single modifier. What can go is what serves none of them:
-construction details, praise, a second statement of the same gain.
+An item states the gain that best shows its novelty, once. The first three
+kinds are definite in themselves; better performance is chosen when it is what
+the design is for, and says in a few words what it is better than. A requirement
+removed, the ability this gives and the improvement in the experiments are
+often three views of one gain, and the strongest of them stands for the others.
+How the method was tested is told once for the whole list, if at all.
 
 ## An item built on existing tools
 
@@ -132,18 +137,21 @@ design and its name, and neither repeats the other's sentences.
 4. **Choose the card** of `../examples/contributions.md` that matches each
    item's type of advance and imitate its logic, level of detail and wording
    together, with the author's design, comparison and evidence in place of its
-   content. K04 is the main model for an item set against earlier work, K12 for
-   an item that also explains how a requirement is avoided; K01, K02, K10 and
-   K11 show whole lists; K09 gives sentences by the kind of gain. In an
+   content. K04, with its approved realization, is the main model for an item;
+   K12 shows the clause that says how a requirement is avoided; K01, K02, K10
+   and K11 show whole lists; K09 gives sentences by the kind of gain. In an
    Introduction, the lead-in and the items also follow
    [introduction.md](introduction.md) and E25 and E26 in
    `../examples/introduction-expression.md`.
-5. **Write each item as a short argument**: the difference, the design with its
-   reason, then the gain, in the order that reads most naturally. A sentence
-   carries one step; a gain that follows from the whole item can take its own
-   short sentence ("This allows X to …"). The items share one grammatical form
-   and one design keeps one name. The comparison is worded afresh in each item,
-   since what is compared differs.
+5. **Write each item in the form of K04**: the design set against the closest
+   work and told by its key fact, then the gain in a sentence of its own ("This
+   allows X to …") or in the same one when it fits. A fact that the reader needs
+   for the gain and that does not fit there may take one more sentence. Then
+   read the item without each clause in turn: one whose loss leaves the
+   novelty, its reason and its gain intact goes to the Introduction, the Method
+   or the Experiments. The items share one grammatical form and one design keeps
+   one name; the comparison is worded afresh in each item, since what is
+   compared differs.
 
 **As a paragraph.** A letter, or a paper with one central contribution, can
 state it in a paragraph: what the closest work does and what is shared with it,
@@ -162,5 +170,8 @@ why the task is more than a combination of two known methods (B03 in
 3. **Against the material.** Every comparison, "such that" and "thus" holds;
    every gain is supported in kind, object and scope; nothing borrowed reads as
    new.
-4. **Against the exemplars.** Set each item beside its card at the same level
-   of detail, then polish the English with [../expression.md](../expression.md).
+4. **Against the exemplars.** Set the whole list beside a complete list (K01,
+   K02, K10, K11) and each item beside its card. A list that takes noticeably
+   longer to read than these is carrying the Introduction or the Method; return
+   to the reading of step 5. Then polish the English with
+   [../expression.md](../expression.md).
