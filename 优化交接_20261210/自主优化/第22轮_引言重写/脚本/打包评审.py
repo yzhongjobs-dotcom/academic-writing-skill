@@ -1,4 +1,4 @@
-"""第22轮新旧比较与逐层对齐打包。用法（仓库根目录）：python 打包评审.py <输出目录>。key.json 不交给评审。
+"""第22轮新旧比较与逐层对齐打包。用法（仓库根目录）：python 打包评审.py <输出目录> [种子]（第1稿 2227，第2稿 2229）。key.json 不交给评审。
 每名评审 4 篇（对），每篇论文只出现一次；比较中 j1、j2 看同样的稿子，A、B 互换。"""
 import json, os, random, re, shutil, statistics, sys
 A = '优化交接_20261210/自主优化/'; R = A + '第22轮_引言重写/'; O = A + '第21轮_引言现状/'; out = sys.argv[1]
@@ -9,7 +9,7 @@ strip = lambda t: re.sub(r'\A(#[^\n]*\n+)+', '', t.strip()).strip()
 def body(v, r, p):
     t = re.split(r'## Introduction\s*\n', rd(f'{R}稿子/{v}/第{r}次/{p}.md'))[1].split('\n## ')[0].strip()
     return re.sub(r'\[(\d+)\]', r'[Ref-\1]', t)
-P = ['D3', 'S01', 'S03', 'S07']; rng = random.Random(2227); key = {}
+P = ['D3', 'S01', 'S03', 'S07']; rng = random.Random(int(sys.argv[2]) if len(sys.argv) > 2 else 2227); key = {}
 for v in ('旧版', '新版'):
     n = {f'{p}{r}': len(body(v, r, p).split()) for p in P for r in (1, 2)}; print(v, n, '中位数', statistics.median(n.values()))
 ex = '# 三篇范文的引言\n\n' + ''.join(f'## 范文 {i}\n\n{strip(rd(f"{O}检验/材料/{e}_原文.md"))}\n\n' for i, e in enumerate(('P05', 'G10', 'L03'), 1))
