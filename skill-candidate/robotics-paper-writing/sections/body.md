@@ -51,18 +51,14 @@ optional lookup. PDF page numbers count from the first PDF page.
 
 ## Introduction and Related Work
 
-- For Introduction, read the dedicated `../examples/introduction.md`
-  index directly. Its section, paragraph and expression material realizes the
-  author's scientific line, field-value opening, literature capabilities,
-  design reasons and effects, and conceptual content selection. Drafting and
-  Polishing use the same material within their existing workflows.
-- Choose a comparison axis that matters to the present decision: measured
-  signal, controlled object, interaction partner, contact or terrain condition,
-  guarantee, or generalization regime. A **group of paragraphs** performing
-  one comparison task should collectively establish prior capability, its
-  conditions, the remaining gap, and why that gap motivates the study. Each
-  paragraph supplies only the part its own function requires. Do not force a
-  gap or transition at every paragraph end.
+- The Introduction is written by [introduction.md](introduction.md); what it says
+  about finding the difference from the closest work also holds for an
+  independent Related Work section.
+- In Related Work, choose a comparison axis that matters to the present decision:
+  measured signal, controlled object, interaction partner, contact or terrain
+  condition, guarantee, or generalization regime. A group of paragraphs with
+  one comparison task establishes prior capability, its conditions and what
+  remains open for this study; each paragraph supplies its own part.
 - P11 pp.2–3 §I.A–C treats human–robot and robot–environment control in
   separate paragraph groups, then shows why their goals conflict when both
   interactions occur. P12 pp.1–3 §I distinguishes time-driven N-ADS from
@@ -70,16 +66,10 @@ optional lookup. PDF page numbers count from the first PDF page.
   pp.1–4 §I.A–B groups models and criteria by assumptions before explaining
   why a leg-and-thruster robot needs a different test. P01 pp.1–2 §I moves
   from motion-only teaching to stiffness transfer and then generalization.
-- For Introduction, the contribution should answer the particular unresolved
-  condition and say what design addresses it and what supported role or guarantee
-  follows. For independent Related Work, retain the connection to what design
-  and evaluation address the unresolved condition. A continuous closing paragraph
-  and a contribution list are both possible for independent Related Work; choose
-  by the paper and venue. Introduction uses the dedicated index's contribution
-  lead, numbered items and information selection. Do not
-  turn an author's missing method into the gap or dismiss prior methods without
-  their actual scope. A separate Related Work section is optional: P19 §II
-  uses one, whereas P11 places two literature lines inside §I.
+- Related Work closes by connecting the open condition to the design and
+  evaluation that address it, as a paragraph or a list by the paper and venue.
+  A separate Related Work section is optional: P19 §II uses one, whereas P11
+  places two literature lines inside §I.
 
 ## Paragraphs and consecutive sentences
 
