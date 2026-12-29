@@ -1,7 +1,8 @@
 import os,sys,shutil,random,json
 D=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); M=D+'/检验/材料/'; O=sys.argv[1]
-G=[['AUV','EXO','DMPV'],['CTS','UVF','COOP'],['NNT','BIM','FDV'],['ALI','HQP','TOUCH']]
-BAD={'EXO','HQP','COOP','BIM','UVF','TOUCH'}; r=random.Random(2301); key={}
+次=sys.argv[2] if len(sys.argv)>2 else '1'
+G=[['TELE','RRL','SWE'],['FTN','ILCW','VPI'],['MHI','FTD','SILC'],['THR','IRLA','FCS']] if 次=='2' else [['AUV','EXO','DMPV'],['CTS','UVF','COOP'],['NNT','BIM','FDV'],['ALI','HQP','TOUCH']]
+BAD={'FTD','RRL','ILCW','IRLA','SILC','VPI'} if 次=='2' else {'EXO','HQP','COOP','BIM','UVF','TOUCH'}; r=random.Random(2300+int(次)); key={}
 fan='\n\n---\n\n'.join(f'# 范文 {i+1}\n\n'+open(M+c+'_原文.md').read() for i,c in enumerate(['P11','K16','AER']))
 for j in '甲乙':
   for n,g in enumerate(G,1):
