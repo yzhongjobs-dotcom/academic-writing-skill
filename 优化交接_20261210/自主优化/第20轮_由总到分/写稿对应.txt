@@ -1,0 +1,8 @@
+w1 old 第1次 S03 S04 X1
+w2 old 第1次 X3
+w3 old 第2次 S03 S04 X1
+w4 old 第2次 X3
+w5 new 第1次 S03 S04 X1
+w6 new 第1次 X3 D3
+w7 new 第2次 S03 S04 X1
+w8 new 第2次 X3 D3
