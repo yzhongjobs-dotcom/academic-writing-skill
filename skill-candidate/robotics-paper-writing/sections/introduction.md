@@ -38,60 +38,75 @@ sentence that says "we develop".
 
 ## Finding what the closest work leaves open
 
-The strongest sentence of an Introduction names a fact about earlier work that
-its own authors would accept, and shows that the present problem does not allow
-it. To find that fact, describe each of the closest works by what the material
-says of it, and set it beside the requirement:
+**Which work is closest.** It is the one of which a reviewer would say "this has
+been done": it shares with the design the task and the quantity that is learned,
+estimated or controlled, or its structure. It may be the author's own earlier
+paper. It gets the fullest description, and the need is stated against it by
+name; the contribution that meets this need compares with it again. If it
+appears only in passing, the reader meets a problem called open just after a
+work that seems to solve it.
 
-| Fact about the earlier work | How exemplars state the difference |
+**What to look at.** Describe each of the closest works by what the material
+says of it, and set it beside what the problem requires. The first fact on which
+the two part is the difference:
+
+| Fact about the earlier work | How exemplars state it |
 |---|---|
 | What it assumes about the task or object | "were developed under the assumption that the object is firmly held by the robotic arms" (P05); "derived for the first-order system and can not be directly used for some second-order systems" (G10) |
 | What it must know, measure or collect | "the assumption that the robot dynamics are fully available" (P05); "required considerable demonstration data for training" (P17) |
 | What it learns, adjusts or gives out | "have only utilized the DMPs model to encode movement trajectories" (P01) |
 | Which part of the situation it covers | "do not consider a human operator" (P11) |
 | What it establishes | "only uniformly ultimate boundedness of the tracking errors was proved and the convergence of the estimated weights was not guaranteed" (P02) |
-| How it is run | "generate impedance trajectories in an offline manner, which is suitable for structured tasks" (G10); a learning period fixed in time (G02) |
+| How it is run | "generate impedance trajectories in an offline manner, which is suitable for structured tasks" (G10); "study trajectory learning based on a time period" (G02) |
 
-Then say why this fact matters here. One property of the task is enough, and a
-scene makes it visible: G02 lets a robot and a person carry an object together,
-and the reader sees that nobody repeats a motion with the same speed, so
-learning over a fixed period cannot hold.
+**Report the work, then argue from the task.** Two kinds of sentences carry the
+difference, and exemplars keep them apart. A sentence about earlier work reports
+what it does, assumes or establishes, and its authors would accept every word.
+A sentence about the task says what this problem requires and why, from the
+way the task itself works. G02 reports that "most of the existing works study
+trajectory learning based on a time period", and then turns to its own task: a
+robot and a person carry an object together, the person cannot repeat the motion
+at the same speed, but the path stays the same. The reader draws the conclusion,
+and the design that learns along the path is already wanted. Nothing had to be
+said about what the earlier works cannot do.
 
-**When the material reports only what a work achieved.** Many sources describe
-earlier work without naming a limit. The difference is then derived from the
-reported facts: the setting, the inputs, what is adjusted, what is proved, the
-conditions of its tests. Write the fact and let the requirement show what it
-leaves open: a law that updates over a fixed period, a task whose trials differ
-in duration. Three limits keep this honest:
+This is also the way when the material reports only what a work achieved and
+names no limit. Among the reported facts (setting, inputs, what is adjusted, what
+is proved, test conditions), choose the one on which the requirement turns.
+Report it plainly, and let the next sentence start from the task. Three habits
+keep the account true:
 
-- Silence is not a deficiency. If the material does not say whether a work
-  handles something, the draft does not say that it does not. The point goes
-  to the author as a question.
-- The sentence passes the test of the original authors: they would recognize
-  it as a description of their paper.
-- A judgment such as "complicated", "conservative" or "conventional" is
-  replaced by the fact behind it: what has to be computed, tuned, known or
-  repeated. When the material holds no such fact, choose another difference
-  that it does hold.
+- A consequence derived by the author ("is hard to obtain here", "cannot be
+  guaranteed") belongs to the sentence about the task. Attached to a
+  citation, by "as in [n]" or by a general statement that directly follows the
+  cited works, it reads as their limitation and needs a source that says so.
+- What the material does not say of a work is unknown, and stays out of the text.
+  If the comparison with the closest work turns on it, the author is asked.
+- A judgment such as "complicated" or "conservative" is replaced by the fact
+  behind it: what has to be computed, tuned, known or repeated. When the material
+  holds no such fact, another difference is chosen that it does hold.
 
-**When a close work already meets the requirement**, it is a foundation, and
-saying so makes the paper more credible. The difference is then in how it is
-done: "Different from the above works of reinforcement learning, the environment
-dynamics are described explicitly in this paper so that it is possible to obtain
-the gradient of the defined cost function" (L03). The sentence gives the other
-principle and what it makes possible, and claims no failure.
+**When the closest work already does what is required**, or the material shows no
+fact on which it falls short, it is a foundation, and saying so makes the paper
+more credible. Say what is taken from it and give the paper's own principle with
+what this makes possible: "Different from the above works of reinforcement
+learning, the environment dynamics are described explicitly in this paper so
+that it is possible to obtain the gradient of the defined cost function" (L03).
+For the author's own earlier method, say how far it goes and what stopped it
+(G03: "can adapt to various environments", but an obstacle "can lead the force to
+increase").
 
 **When each of several works holds one piece of the answer**, say what each
 provides, then why this problem needs them together and what stands in the way of
 simply joining them. P11 names the obstacle, a conflict between the two aims
 ("contact stability is guaranteed at the expense of the maneuverability, or
 vice versa"); P17 names the match, stable motion representation on one side and
-features of several demonstrations on the other. Without this step the design
-reads as an assembly of known parts.
+features of several demonstrations on the other. A work that has already joined
+them is the closest work and is treated as such.
 
-A sentence about a group must be true of every work it cites. When a limit or
-an ability belongs to some of them, cite those. A reference whose subject does
-not support the statement is left out and reported to the author.
+A sentence about a group is true of every work it cites, in its praise as in its
+limit. A reference whose subject does not support the statement is left out and
+reported to the author.
 
 ## What the parts do
 
@@ -161,11 +176,12 @@ design is told once.
 
 ## Writing
 
-1. **Settle the facts, in Chinese.** Write what the problem requires. For each
-   of the closest works write its setting, inputs, what it adjusts or gives
-   out, what it establishes and how it is run, with the place in the material;
-   leave a blank where the material is silent. Mark where each parts from the
-   requirement. Write the core design and the fact that makes it work.
+1. **Settle the facts, in Chinese.** Write what the problem requires and why.
+   Name the closest work for each main design. For each of the closest works
+   write its setting, inputs, what it adjusts or gives out, what it establishes
+   and how it is run, with the place in the material; leave a blank where the
+   material is silent. Mark where each parts from the requirement. Write the
+   core design and the fact that makes it work.
 2. **Fix the line.** State the main need by the four facts above, then each
    other need. Check that the missing fact and the design meet at the same
    point. If they do not, the comparison is the wrong one or the design
@@ -182,14 +198,17 @@ design is told once.
 
 1. **As a peer who has only the page.** Say what the paper solves, what the
    closest work lacks for it and why the design is needed. Point to the sentence
-   for each. For every one of the closest works, answer "why is it not enough
-   here, or what does this paper take from it?"
+   for each. For every one of the closest works, find where the text answers
+   "why is it not enough here, or what does this paper take from it?", and see
+   that the contributions agree.
 2. **Reading only the first and last sentence of each paragraph**, the line of
    argument is still there, and each paragraph takes up something the earlier
    ones left. Every limit that is stressed is met by a design.
-3. **Against the material.** Each statement about earlier work is a fact the
-   material holds, true of every work cited with it, and one its authors would
-   accept. Each ability claimed for the design has its evidence.
+3. **Against the material.** Take the statements about earlier work one by one,
+   with the general statements that follow them, and point to the words of the
+   material that hold each, for every work cited. What cannot be pointed to is
+   rewritten as a fact about the task or removed. Each ability claimed for the
+   design has its evidence.
 4. **Against the exemplars.** Set the draft beside P17 (N01–N08): how long it
    stays with each need, how concretely limits are named, how briefly designs
    are told. Then polish the English with [../expression.md](../expression.md).

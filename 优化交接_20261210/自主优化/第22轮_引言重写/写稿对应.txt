@@ -4,3 +4,7 @@ w3 new 第2次 D3 S07
 w4 new 第2次 S01 S03
 w5 old 第1次 S03 S07
 w6 old 第2次 S03 S07
+w7 第2稿 new 第1次 D3 S07
+w8 第2稿 new 第1次 S01 S03
+w9 第2稿 new 第2次 D3 S01
+w10 第2稿 new 第2次 S03 S07

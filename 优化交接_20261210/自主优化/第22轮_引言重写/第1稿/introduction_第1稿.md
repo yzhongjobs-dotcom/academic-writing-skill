@@ -1,0 +1,195 @@
+# Introduction
+
+The Introduction makes a peer want this paper's design before it appears. A
+reader who finishes it can say why the problem matters, how far the closest
+work goes and what this problem still needs from it, and why the design of this
+paper is what supplies it. The contribution list then reads as the answer to
+needs the reader already has.
+
+This guide comes from a close reading of about 25 published introductions.
+P17 is the main model for organization and expression; P05, Fuzzy2023 and
+ESO2017 supplement it. Their complete paragraphs are in
+`../examples/introduction.md` (cards N01–N18) and are read while writing.
+
+## The line of argument
+
+Every need the paper answers is told by four facts that fit each other:
+
+1. **What the problem requires.** A property of the task, stated concretely.
+2. **How far the closest work goes** toward it: its method and what this
+   achieves.
+3. **What is still missing**: the condition, the information or the result on
+   which the closest work and the requirement part.
+4. **What the design does in that place**, and the fact that lets it work.
+
+P05 shows the line over a whole Introduction. Surface operations need the arms
+to slide along the object; earlier coordination methods regulate force and
+position "under the assumption that the object is firmly held", so relative
+motion becomes the subject. The methods that treat relative motion assume that
+the dynamics "are fully available", so approximation becomes the subject. The
+approximators learn from tracking errors and need strong excitation, so the
+composite law and its relaxed condition arrive as the answer. Each paragraph
+starts from what the one before left missing.
+
+One need is the main one: the need that the core design answers. It gets the
+most space and the clearest statement. The reader should be able to point to
+the sentence that says what the closest work lacks for it, before the first
+sentence that says "we develop".
+
+## Finding what the closest work leaves open
+
+The strongest sentence of an Introduction names a fact about earlier work that
+its own authors would accept, and shows that the present problem does not allow
+it. To find that fact, describe each of the closest works by what the material
+says of it, and set it beside the requirement:
+
+| Fact about the earlier work | How exemplars state the difference |
+|---|---|
+| What it assumes about the task or object | "were developed under the assumption that the object is firmly held by the robotic arms" (P05); "derived for the first-order system and can not be directly used for some second-order systems" (G10) |
+| What it must know, measure or collect | "the assumption that the robot dynamics are fully available" (P05); "required considerable demonstration data for training" (P17) |
+| What it learns, adjusts or gives out | "have only utilized the DMPs model to encode movement trajectories" (P01) |
+| Which part of the situation it covers | "do not consider a human operator" (P11) |
+| What it establishes | "only uniformly ultimate boundedness of the tracking errors was proved and the convergence of the estimated weights was not guaranteed" (P02) |
+| How it is run | "generate impedance trajectories in an offline manner, which is suitable for structured tasks" (G10); a learning period fixed in time (G02) |
+
+Then say why this fact matters here. One property of the task is enough, and a
+scene makes it visible: G02 lets a robot and a person carry an object together,
+and the reader sees that nobody repeats a motion with the same speed, so
+learning over a fixed period cannot hold.
+
+**When the material reports only what a work achieved.** Many sources describe
+earlier work without naming a limit. The difference is then derived from the
+reported facts: the setting, the inputs, what is adjusted, what is proved, the
+conditions of its tests. Write the fact and let the requirement show what it
+leaves open: a law that updates over a fixed period, a task whose trials differ
+in duration. Three limits keep this honest:
+
+- Silence is not a deficiency. If the material does not say whether a work
+  handles something, the draft does not say that it does not. The point goes
+  to the author as a question.
+- The sentence passes the test of the original authors: they would recognize
+  it as a description of their paper.
+- A judgment such as "complicated", "conservative" or "conventional" is
+  replaced by the fact behind it: what has to be computed, tuned, known or
+  repeated. When the material holds no such fact, choose another difference
+  that it does hold.
+
+**When a close work already meets the requirement**, it is a foundation, and
+saying so makes the paper more credible. The difference is then in how it is
+done: "Different from the above works of reinforcement learning, the environment
+dynamics are described explicitly in this paper so that it is possible to obtain
+the gradient of the defined cost function" (L03). The sentence gives the other
+principle and what it makes possible, and claims no failure.
+
+**When each of several works holds one piece of the answer**, say what each
+provides, then why this problem needs them together and what stands in the way of
+simply joining them. P11 names the obstacle, a conflict between the two aims
+("contact stability is guaranteed at the expense of the maneuverability, or
+vice versa"); P17 names the match, stable motion representation on one side and
+features of several demonstrations on the other. Without this step the design
+reads as an assembly of known parts.
+
+A sentence about a group must be true of every work it cites. When a limit or
+an ability belongs to some of them, cite those. A reference whose subject does
+not support the statement is left out and reported to the author.
+
+## What the parts do
+
+**Opening.** From the value of the field to the specific problem in one or two
+paragraphs. Each step narrows by a reason: P17 goes from manufacturing to
+products that change quickly, to robots that must adapt, to learning from
+demonstration, to motion modeling. The object the paper really studies, with the
+condition that makes it hard, is in view by the second paragraph.
+
+**Earlier work.** Each paragraph treats one class of methods, one difficulty or
+one requirement, named in its first sentence. The works in it are chosen because
+together they show one thing: an ability the design will use, or a limit it
+will remove. The ones closest to the design get their mechanism; the others
+share a sentence or a citation bracket. A paragraph need not end in a gap: P17
+I04 ends with the abilities of two classes of methods, and the design that
+combines them follows.
+
+**The order of the needs** follows the problem. When one need arises from the
+answer to another, they form a chain (P05). When a complete answer needs two
+abilities, each has its own paragraph and they meet in the objective
+(Fuzzy2023). When the second part of a system works on the output of the first,
+the passage between them says so ("The imitation performance of robots also
+depends on the accuracy of the trajectory tracking controller", P17).
+
+**The design** appears as soon as its reason is complete, either at the end of
+the passage that built the reason or in a paragraph after all of them. It is
+told in one to three sentences: what it does, on which object, and the fact
+that makes it work. P17: "the nonlinear function of DMP is modeled with GMM and
+its estimate is retrieved through GMR", which "enables the robot to extract more
+features of the motions from multiple demonstrations". Algorithm steps, control
+laws, network details and parameters stay in the Method.
+
+- *A single coupled design*, whose parts cannot be motivated one by one, needs
+  its difficulty explained before its solution: what depends on what, and which
+  available quantity breaks the dependence. The tools then enter by the role
+  they have in that solution.
+- *A system of many modules* is not told module by module. Group the modules by
+  the need they answer; two or three needs carry the Introduction. A module
+  with no need of its own is mentioned with the design it serves or left to the
+  Method.
+- Survey, limit, formulation and solver in one paragraph hide each other. Give
+  the limit and the design separate paragraphs when each needs more than a few
+  sentences.
+
+**Closing.** One sentence states the objective, a lead-in follows, and numbered
+items `1)`, `2)` … state the contributions, written by
+[contributions.md](contributions.md). The paragraphs before the list explain
+each limit and its cause; the item recalls it in a clause and states what is new
+and what is gained. When the paragraph before the list has already set the
+design against the closest work by name, as in P05, the items state the design
+and its effect only.
+
+**This study's experiments stay out**: tasks, benchmarks, comparisons,
+observations and results, also as motivation (a requirement of the author). What
+earlier work achieved is reported with its conditions. A benefit whose only
+support is an experiment is told by what the design does.
+
+## How much
+
+Published introductions of this kind take 600 to 1300 words before the list, in
+four to eight paragraphs. The space goes where persuasion is needed. In P17 the
+opening has about 90 words, motion representation and learning from several
+demonstrations about 410, the first design 130, the control need 190, its
+controller and the link between the two parts 115, the framework 100. What
+earlier work can do and under which condition is told fully; the role of a
+design is told once.
+
+## Writing
+
+1. **Settle the facts, in Chinese.** Write what the problem requires. For each
+   of the closest works write its setting, inputs, what it adjusts or gives
+   out, what it establishes and how it is run, with the place in the material;
+   leave a blank where the material is silent. Mark where each parts from the
+   requirement. Write the core design and the fact that makes it work.
+2. **Fix the line.** State the main need by the four facts above, then each
+   other need. Check that the missing fact and the design meet at the same
+   point. If they do not, the comparison is the wrong one or the design
+   answers another need. A need the material does not support goes to the author.
+3. **Outline the paragraphs**: for each, its one subject, what it takes from
+   the one before, what the reader knows after it, and the exemplar card of the
+   same function. The author confirms the outline; when the author is not
+   available, go on and list the choices made.
+4. **Write paragraph by paragraph** from the English of the chosen card,
+   keeping its constructions and replacing all of its science
+   ([../SKILL.md](../SKILL.md), step 3).
+
+## Check before delivery
+
+1. **As a peer who has only the page.** Say what the paper solves, what the
+   closest work lacks for it and why the design is needed. Point to the sentence
+   for each. For every one of the closest works, answer "why is it not enough
+   here, or what does this paper take from it?"
+2. **Reading only the first and last sentence of each paragraph**, the line of
+   argument is still there, and each paragraph takes up something the earlier
+   ones left. Every limit that is stressed is met by a design.
+3. **Against the material.** Each statement about earlier work is a fact the
+   material holds, true of every work cited with it, and one its authors would
+   accept. Each ability claimed for the design has its evidence.
+4. **Against the exemplars.** Set the draft beside P17 (N01–N08): how long it
+   stays with each need, how concretely limits are named, how briefly designs
+   are told. Then polish the English with [../expression.md](../expression.md).
