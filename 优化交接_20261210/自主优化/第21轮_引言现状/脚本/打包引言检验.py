@@ -1,13 +1,15 @@
-"""引言评审说明的区分力检验。用法（仓库根目录）：python 打包引言检验.py <输出目录>。key.json 不交给评审。"""
+"""引言评审说明的区分力检验。用法（仓库根目录）：python 打包引言检验.py <输出目录> <第几次>。key.json 不交给评审。"""
 import json, os, random, re, shutil, sys
 R = '优化交接_20261210/自主优化/第21轮_引言现状/'; out = sys.argv[1]
+SETS = {'1': (['HQP', 'MULTI', 'ETANIC', 'KINE', 'NAAC', 'G02'], ['FNN', 'ELM', 'TRAJ', 'DIFF', 'TELE', 'AERO']),
+        '2': (['DMP', 'APE', 'FTF', 'MH', 'ADC', 'VP'], ['HG', 'FIT', 'NB', 'IMP', 'RLI', 'MOD'])}
 rd = lambda f: open(f, encoding='utf-8').read()
 def w(p, s):
     os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf-8').write(s)
 strip = lambda t: re.sub(r'\A(#[^\n]*\n+)+', '', t.strip()).strip()
-O = ['HQP', 'MULTI', 'ETANIC', 'KINE', 'NAAC', 'G02']; B = ['FNN', 'ELM', 'TRAJ', 'DIFF', 'TELE', 'AERO']
+O, B = SETS[sys.argv[2]]
 ex = '# 三篇范文的引言\n\n' + ''.join(f'## 范文 {i}\n\n{strip(rd(f"{R}检验/材料/{e}_原文.md"))}\n\n' for i, e in enumerate(('P05', 'G10', 'L03'), 1))
-rng = random.Random(2121); key = {}
+rng = random.Random(2121 + int(sys.argv[2])); key = {}
 for j in (1, 2):
     o, b = O[:], B[:]; rng.shuffle(o); rng.shuffle(b)
     for g in (0, 1):
