@@ -27,12 +27,11 @@ contrast to [12] and [13] which are based on redistribution of kinetic energy
 along the desired direction of motion" (C01); "the assumption that the weight
 estimation is bounded in recent fixed-time control research [23]–[25]"
 (Fuzzy2023). It recalls the limitation in the Introduction's words and does not
-explain it again. The work to compare with is the one whose limitation this
-item resolves, as the Introduction has told it; when several share it, they are
-named together or as a class by their principle (FVIC, "available stability
-implementation methods such as virtual energy tank"). An item that resolves the
-limitations of two works can let its gain name the second, as Fuzzy2023 does
-with the assumption it relaxes.
+explain it again. The closest work is the one that shares the most with the
+design; when the difference is from a whole class, the class is named by its
+principle (FVIC, "available stability implementation methods such as virtual
+energy tank"). One comparison, the one that carries the novelty, is enough for
+an item.
 
 The item itself carries this comparison. The exemplars that leave it out have
 just made it, design by design, in the paragraph above the list: P05 compares
@@ -86,12 +85,9 @@ problem, join it with the design it serves, or leave it to the Method.
 
 ## The items form one method
 
-Together the items answer the needs the Introduction has raised, in recognizable
-words. The reader arrives with these needs in mind, the main one first, and
-judges the list by whether each is met: the main need is met by the core
-contribution, and what the lead-in promises (a sensing modality, a condition, a
-guarantee) is delivered in an item. A class of methods that no item answers is
-background in the Introduction.
+The items answer the needs the Introduction has raised, in recognizable words,
+and each need the paper claims to resolve has its answer. A class of methods
+that no item answers is background in the Introduction.
 
 Their order follows the relation that really holds among the designs: from the
 framework or core design to what completes it (P05); by the structure of the
@@ -130,18 +126,13 @@ design and its name, and neither repeats the other's sentences.
 ## Writing the statement
 
 1. **Read the Introduction before the list**, or the author's account of
-   earlier work when it is not yet written, and list the needs it leaves with
-   the reader: each limitation, the methods it concerns and its cause. Mark the
-   ones this paper resolves, with the evidence, and the main one among them.
-2. **Settle in Chinese, starting from this list.** Assign every marked need to
-   the item that resolves it; needs resolved by the same design go to the same
-   item, and the main need goes to the core contribution. Then fix for each
-   item: the comparison, which is with the methods the need concerns; the
-   design and its key fact; the gain, which is the need met; the evidence; what
-   is own and what is borrowed. A need the material does not show to be
-   resolved is put to the author. Say in one sentence what the core
-   contribution is and how the other items serve it. The author confirms this
-   before the English is written.
+   earlier work when it is not yet written. List each limitation or need, the
+   methods it concerns and its cause, and mark the ones this paper resolves.
+2. **Settle in Chinese, for each item:** the closest work and its principle;
+   the design and what makes it work; the gain; the evidence. Mark what is own
+   and what is borrowed. Say in one sentence what the core contribution is and
+   how the other items serve it. The author confirms this before the English
+   is written.
 3. **Order the items** and note what each takes from the one before.
 4. **Choose the card** of `../examples/contributions.md` that matches each
    item's type of advance and imitate its logic, level of detail and wording
@@ -157,7 +148,7 @@ design and its name, and neither repeats the other's sentences.
    allows X to …") or in the same one when it fits. A fact that the reader needs
    for the gain and that does not fit there may take one more sentence. Then
    read the item without each clause in turn: one whose loss leaves the
-   need answered, with its reason, goes to the Introduction, the Method
+   novelty, its reason and its gain intact goes to the Introduction, the Method
    or the Experiments. The items share one grammatical form and one design keeps
    one name; the comparison is worded afresh in each item, since what is
    compared differs.
@@ -174,10 +165,8 @@ why the task is more than a combination of two known methods (B03 in
    from the page alone: what does it do that the closest work does not, why
    does the design achieve it, what is gained? An answer that has to be
    supplied from the material is written into the item.
-2. **Against the Introduction.** Take the needs marked in step 1 one by one and
-   point to the words of the list that meet each; then take the lead-in and do
-   the same for what it promises. Say in one sentence what the paper
-   contributes and how the items serve it, and compare with step 2.
+2. **As a whole.** Say in one sentence what the paper contributes and how the
+   items serve it, and compare with step 2.
 3. **Against the material.** Every comparison, "such that" and "thus" holds;
    every gain is supported in kind, object and scope; nothing borrowed reads as
    new.
