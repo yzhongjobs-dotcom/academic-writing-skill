@@ -170,8 +170,8 @@ design and its name, and neither repeats the other's sentences.
    K12 shows the clause that says how a requirement is avoided; K01, K02, K10
    and K11 show whole lists; K09 gives sentences by the kind of gain. In an
    Introduction, the lead-in and the items also follow
-   [introduction.md](introduction.md), and N09 and N11 of
-   `../examples/introduction.md` show them in place.
+   [introduction.md](introduction.md) and E25 and E26 in
+   `../examples/introduction-expression.md`.
 5. **Write each item in the form of K04**: the design set against the closest
    work and told by its key fact, then the gain in a sentence of its own ("This
    allows X to …") or in the same one when it fits. A fact that the reader needs

@@ -101,7 +101,7 @@ object of the change (an assumption that is relaxed, a requirement that is
 removed), described by what it assumes, not by a judgment. A second sentence
 opened by "Then," adds the consequence of the first.
 
-**Boundaries.** N11 in introduction.md gives an adapted
+**Boundaries.** E26 in introduction-expression.md gives an adapted
 version of these items; this card quotes the original. The source joins
 design and guarantee with a semicolon in item 1; write the guarantee as its own sentence or a such that clause instead.
 
