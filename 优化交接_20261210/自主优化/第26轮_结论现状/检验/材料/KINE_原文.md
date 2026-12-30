@@ -1,0 +1,3 @@
+V. CONCLUSION
+
+In this paper, kinesthetic teaching of a robot was used for learning a therapist’s behavior from recorded demonstrations. GMMs were used as the basis for learning the movements necessary for completing an activity of daily living task, and an assistive force was reproduced by the robot based on estimations of the therapist’s impedance-based behavior in the therapist’s absence. We show that the system is able to properly reproduce the therapist’s behaviors to assist a patient in completing the task. Future work will aim to incorporate improved learning algorithms that better generalize across demonstrations. We will also incorporate assistance-as-needed (AAN) features, in which the robot delivers assistance depending on the patient’s performance.

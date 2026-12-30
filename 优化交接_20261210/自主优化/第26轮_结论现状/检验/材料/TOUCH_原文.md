@@ -1,0 +1,5 @@
+VI. CONCLUSION
+
+In this paper, a strategy has been presented to train an artificial neural network, which aims to reconstruct the three-dimensional contact force distribution applied to the soft surface of a vision-based tactile sensor. The generation of a fully synthetic dataset enables the training of the network in simulation, exhibiting accurate sim-to-real transfer when evaluated on real-world data. Additionally, the convolutional structure of the network facilitates generalization to a variety of contact conditions.
+
+The remaining errors can mainly be explained by two factors: the discrepancies between real and synthetic optical flow features; and the fact that the elastic deformation noise injected during training and found to be essential for the sim-to-real transfer may excessively deteriorate the information relating to shear forces, which are rather small in the vertical indentation setup. Future work will focus on both these issues, by investigating appropriate noise characteristics that aim to emulate the imperfections of the real optical flow, and by augmenting the dataset with contact conditions that exhibit higher shear forces.
