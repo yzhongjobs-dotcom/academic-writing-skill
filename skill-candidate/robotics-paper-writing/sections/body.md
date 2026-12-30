@@ -21,33 +21,58 @@ observed and need not be opened while writing.
   should state the scientific problem, design, evidence, and supported scope.
   Retain necessary technical conditions and local evidence/citation placeholders.
 
-## Whole manuscript and adjacent sections
+## Whole manuscript
 
-- Map the task and operating assumptions to the claimed capability or
-  guarantee, the design or proof that supports it, the comparison or experiment
-  that tests it, and the boundary. Let a later section use or test something
-  established earlier. A proof, simulation, and physical trial need not occur
-  in one fixed order; state what each actually establishes. P15 pp.2–8
-  §§II–IV aligns tracking, boundedness, and force goals with control and Baxter
-  tests; P08 pp.2–8 §§II–V aligns output constraints with simulation and robot
-  tests; P09 pp.4–8 places simulation before proof.
-- For a multi-component system, state the function and failure risk of each
-  component, then identify the evidence that separates its contribution when
-  such evidence exists. Do not demand one experiment per module. P17 p.7 §V
-  explicitly separates tests of its controller and motion model; P06 p.12
-  §IV uses an ablation while holding the nominal trajectory fixed.
-- A following subsection may arise from a named limitation of its predecessor.
-  P18 p.8 §IV Remark 5 to §V moves from a conservative vertical-thrust test
-  to a 6-D test. This is a **cross-section** link, not an adjacent-sentence
-  example. Close by returning to the opening promise and distinguishing proof,
-  observed performance, and extrapolation; P19 pp.11–12 §§VIII–IX explicitly
-  bounds generalization from the tested robot and task.
-- Apply the existing claim-repetition audit also to operating boundaries across
-  sections, including Introduction and independent Related Work. Retain a
-  repeated condition when it bounds a new guarantee, comparison, or inference;
-  compress or delete a restatement that adds no reasoning. Keep each necessary
-  qualifier attached to its claim rather than appending the same limitation
-  inventory to every section.
+A reader meets the core of the paper several times. In good papers every meeting
+says the same thing at a different depth: the Introduction gives the difficulty
+and its consequence, the Method the mechanism that answers it, the theorem the
+exact condition, the experiment the phenomenon this mechanism predicts, and the
+Conclusion the ability gained. In P06, too much stiffness makes the robot jam and
+a uniform reduction makes it stop before an obstacle; the Method adapts the
+stiffness by direction for this reason, and the ablation without it stops at the
+first obstacle. The gap, the contributions, the Method subsections and the
+experiments also follow the same order of tasks (P11, CL-VIC, AFTAC).
+
+Parts written one at a time lose this correspondence, although each reads well
+alone. The pass below restores it on the complete text. It replaces the drafting
+steps of `SKILL.md`: it changes what breaks the correspondence and leaves a
+passage that is right as it stands.
+
+**1. Read from the Abstract to the Conclusion without editing.** Write one
+sentence on what the core design is, what it gives and what shows it, first from
+the Abstract and Conclusion alone, then from the Method and Experiments alone.
+The two sentences should be the same. If they differ, settle which core the
+design and the evidence support before touching any detail.
+
+**2. Lay the paper out in five lists.** Each entry has its position in the text
+and its source, which is an equation, a theorem, a table or the raw data, never
+another sentence of the paper: sentences that agree with one another can all be
+wider than the data.
+
+| List | What to collect | When it holds |
+|---|---|---|
+| Claims | Every claim of the Abstract, the contributions and the Conclusion, with the design that realizes it and the theorem, figure or table that shows it | No cell is empty, and the evidence tests this claim. A claim without evidence is supplied from the author's material, stated as a property of the design, or removed. The effect of one component is claimed from a comparison that changes only this component (P05, P17 and CL-VIC each include one); when two were changed together, the effect belongs to both |
+| Numbers | Every value and every "smaller", "faster" or "more accurate", above all in the Abstract, the section summaries and the Conclusion | Recomputed from the table: value, metric, phase or time interval, task and subjects, comparator, simulation or robot. The sentence names the scope over which the number was computed. AFTAC gives its force error with the interval, the surfaces, the metric and the compared controller |
+| Conditions | Every guarantee, with what converges, to what, and under which conditions | One standard statement is taken from the theorem. Other places may shorten it, and none is stronger. A condition without which the reader would misjudge the claim stays with it, in half a clause. An experiment agrees with a guarantee; it does not prove one |
+| Names | The core design, its modules, the compared variants and the main quantities, in the title, text, headings, captions, legends and tables; symbols and abbreviations | One object has one name. A second name is replaced, or explained where it first appears |
+| Repetition | Whatever is told in more than one part | Each occurrence does its own work. The motivation belongs to the Introduction and is taken up by a clause in the Method. Results are reported in the Experiments, whose summary answers the questions the section set out; the Conclusion keeps the one or two that carry the claim. A limitation is explained where it arises, and the Conclusion takes those that matter to a user of the method and lets the future work grow from them |
+
+**3. Correct toward the source.** The equation, the theorem and the table decide,
+and the text follows them in all its positions at once. An equation keeps its
+content; a symbol that stands for two things is renamed everywhere. When the
+source itself looks doubtful, or evidence is missing, the author is asked
+outside the manuscript.
+
+**4. Read again from the beginning, as a reader who has not seen the lists.**
+A section takes up what the previous one established or left open: P18 names the
+conservatism of its vertical-thrust test and builds the next section on it. The
+order of proof, simulation and robot experiment is free as long as each says what
+it establishes; P09 places the simulation before the proof. The pass ends when
+the five lists hold and this reading raises nothing new. The paper is then about
+as long as before, since what is added to be exact is paid for by what was
+repeated.
+
+Report the changes grouped by list, with position, original and revision.
 
 ## Introduction and Related Work
 
@@ -137,12 +162,14 @@ The IDs cited above stand for these papers:
 - P01: A DMPs-Based Framework for Robot Learning and Generalization of Humanlike Variable Impedance Skills
 - P02: Adaptive Parameter Estimation and Control Design for Robot Manipulators With Finite-Time Convergence
 - P04: Complementary Stability and Loop Shaping for Improved Human–Robot Interaction
+- P05: Composite-Learning-Based Adaptive Neural Control for Dual-Arm Robots With Relative Motion
 - P06: Diffusion-Based Impedance Learning for Contact-Rich Manipulation Tasks
 - P08: Fixed-Time Neural Control of Robot Manipulator With Global Stability and Guaranteed Transient Performance
 - P09: Human-Like Adaptation of Force and Impedance in Stable and Unstable Interactions
 - P11: Impedance Learning for Human-Guided Robots in Contact With Unknown Environments
 - P12: Learning a Flexible Neural Energy Function With a Unique Minimum for Globally Stable and Accurate Demonstration Learning
-- P15: Neural Control of Bimanual Robots With Guaranteed Global Stability and Motion Precision
 - P17: Robot Learning System Based on Adaptive Neural Control and Dynamic Movement Primitives
 - P18: Stability Criterion and Stability Enhancement for a Thruster-Assisted Underwater Hexapod Robot
 - P19: Variable Impedance Control of Redundant Manipulators for Intuitive Human–Robot Physical Interaction
+- CL-VIC: Composite Learning Variable Impedance Robot Control With Stability and Passivity Guarantees
+- AFTAC: Neural Learning-Based Adaptive Force Tracking Control for Robots With Finite-Time Prescribed Performance Under Varying Environments
