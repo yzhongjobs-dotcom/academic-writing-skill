@@ -5,8 +5,8 @@ Method, Experiments, Related Work, conclusion) and for whole-manuscript
 reasoning. The examples below show decisions under particular technical
 conditions; none is a required sentence pattern. Concrete English comes from
 `../examples/body.md`, and for the Introduction from `../examples/introduction.md`.
-The [19-paper evidence report](../../../机器人论文正文写作证据分析.md) is an
-optional lookup. PDF page numbers count from the first PDF page.
+PDF page numbers count from the first PDF page; they record where a point was
+observed and need not be opened while writing.
 
 ## Evidence and manuscript prose
 
@@ -132,16 +132,17 @@ optional lookup. PDF page numbers count from the first PDF page.
 
 ## Source anchors
 
-The cited pages and sections are located in these user-provided PDFs:
-[P01](../../../文献资料/A_DMPs-Based_Framework_for_Robot_Learning_and_Generalization_of_Humanlike_Variable_Impedance_Skills.pdf),
-[P02](../../../文献资料/Adaptive_Parameter_Estimation_and_Control_Design_for_Robot_Manipulators_With_Finite-Time_Convergence.pdf),
-[P04](../../../effect-test/E01-abstract-first-drafting-2026-10-02/materials/文献资料/Complementary_Stability_and_Loop_Shaping_for_Improved_HumanRobot_Interaction.pdf),
-[P06](<../../../effect-test/E01-abstract-first-drafting-2026-10-02/materials/文献资料/Diffusion-Based Impedance Learning for Contact-Rich Manipulation Tasks.pdf>),
-[P08](../../../文献资料/Fixed-Time_Neural_Control_of_Robot_Manipulator_With_Global_Stability_and_Guaranteed_Transient_Performance.pdf),
-[P09](../../../文献资料/Human-Like_Adaptation_of_Force_and_Impedance_in_Stable_and_Unstable_Interactions.pdf),
-[P11](../../../文献资料/Impedance_Learning_for_Human-Guided_Robots_in_Contact_With_Unknown_Environments.pdf),
-[P12](../../../文献资料/Learning_a_Flexible_Neural_Energy_Function_With_a_Unique_Minimum_for_Globally_Stable_and_Accurate_Demonstration_Learning.pdf),
-[P15](../../../文献资料/Neural_Control_of_Bimanual_Robots_With_Guaranteed_Global_Stability_and_Motion_Precision.pdf),
-[P17](../../../文献资料/Robot_Learning_System_Based_on_Adaptive_Neural_Control_and_Dynamic_Movement_Primitives.pdf),
-[P18](../../../文献资料/Stability_Criterion_and_Stability_Enhancement_for_a_Thruster-Assisted_Underwater_Hexapod_Robot.pdf),
-[P19](../../../effect-test/E01-abstract-first-drafting-2026-10-02/materials/文献资料/Variable_Impedance_Control_of_Redundant_Manipulators_for_Intuitive_HumanRobot_Physical_Interaction.pdf).
+The IDs cited above stand for these papers:
+
+- P01: A DMPs-Based Framework for Robot Learning and Generalization of Humanlike Variable Impedance Skills
+- P02: Adaptive Parameter Estimation and Control Design for Robot Manipulators With Finite-Time Convergence
+- P04: Complementary Stability and Loop Shaping for Improved Human–Robot Interaction
+- P06: Diffusion-Based Impedance Learning for Contact-Rich Manipulation Tasks
+- P08: Fixed-Time Neural Control of Robot Manipulator With Global Stability and Guaranteed Transient Performance
+- P09: Human-Like Adaptation of Force and Impedance in Stable and Unstable Interactions
+- P11: Impedance Learning for Human-Guided Robots in Contact With Unknown Environments
+- P12: Learning a Flexible Neural Energy Function With a Unique Minimum for Globally Stable and Accurate Demonstration Learning
+- P15: Neural Control of Bimanual Robots With Guaranteed Global Stability and Motion Precision
+- P17: Robot Learning System Based on Adaptive Neural Control and Dynamic Movement Primitives
+- P18: Stability Criterion and Stability Enhancement for a Thruster-Assisted Underwater Hexapod Robot
+- P19: Variable Impedance Control of Redundant Manipulators for Intuitive Human–Robot Physical Interaction

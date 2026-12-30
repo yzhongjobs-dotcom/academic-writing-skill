@@ -13,7 +13,7 @@ Used with the section file of the current task. Each card quotes original consec
 | Comparison results | B10, B12; B14 for explaining a role |
 | Discussion and conclusion | B11 |
 
-**Sources.** A cards use the author's current abstract selections and retained local illustrations. B cards in this file retain the earlier body evidence and source IDs; task-linked Introduction learning identifies original selections and explicitly marked adaptations separately. PDF pages count from the first file page; cards give sections, paragraph opening words, and ranges. Source links identify current PDFs or an unchanged archived PDF where a retained source has left the active corpus; an archive link does not make that paper a current main abstract reference. Existing extracted texts are optional under `../../../analysis/reading/Pxx.txt`; named additions are located by their PDF links. For A cards and body cards in this file, quotations only join layout line breaks and repair end-of-line hyphenation and ligatures. An ellipsis marks an omission; text on either side is not evidence of consecutive-sentence progression. Source grammar and evidence-strength issues remain in selection notes. Abstracts, body, captions, equations, and cross-section links are distinguished.
+**Sources.** A cards use the author's current abstract selections and retained local illustrations. B cards in this file retain the earlier body evidence and source IDs; task-linked Introduction learning identifies original selections and explicitly marked adaptations separately. PDF pages count from the first file page; cards give sections, paragraph opening words, and ranges. For A cards and body cards in this file, quotations only join layout line breaks and repair end-of-line hyphenation and ligatures. An ellipsis marks an omission; text on either side is not evidence of consecutive-sentence progression. Source grammar and evidence-strength issues remain in selection notes. Abstracts, body, captions, equations, and cross-section links are distinguished.
 
 ## 正文：全文与章节组织
 
@@ -245,18 +245,20 @@ p.7 §V.A 首两句：
 
 本组22张任务卡保留多类正文实现，摘要以作者认可的五篇为主要参考并按需补充局部写法；不对整篇论文作统一优劣评分，也不把某卡片视为最佳答案。部分原文有宽泛自评、长信息串或术语问题，卡片已明确取舍。理论和实验内容仅为写作关系定位，未复算公式、统计或推广性能；“可回查、能指导表达”仍不等于实际 Drafting／Polishing 已提高能力。没有适配作者当前任务的卡片时，保留成熟通用规则，说明证据不足，不硬套相似词句。
 
-[P01]: <../../../文献资料/A_DMPs-Based_Framework_for_Robot_Learning_and_Generalization_of_Humanlike_Variable_Impedance_Skills.pdf>
-[P05]: <../../../文献资料/Composite-Learning-Based_Adaptive_Neural_Control_for_Dual-Arm_Robots_With_Relative_Motion.pdf>
-[P04]: <../../../effect-test/E01-abstract-first-drafting-2026-10-02/materials/文献资料/Complementary_Stability_and_Loop_Shaping_for_Improved_HumanRobot_Interaction.pdf>
-[P06]: <../../../effect-test/E01-abstract-first-drafting-2026-10-02/materials/文献资料/Diffusion-Based Impedance Learning for Contact-Rich Manipulation Tasks.pdf>
-[P08]: <../../../文献资料/Fixed-Time_Neural_Control_of_Robot_Manipulator_With_Global_Stability_and_Guaranteed_Transient_Performance.pdf>
-[P09]: <../../../文献资料/Human-Like_Adaptation_of_Force_and_Impedance_in_Stable_and_Unstable_Interactions.pdf>
-[P11]: <../../../文献资料/Impedance_Learning_for_Human-Guided_Robots_in_Contact_With_Unknown_Environments.pdf>
-[P12]: <../../../文献资料/Learning_a_Flexible_Neural_Energy_Function_With_a_Unique_Minimum_for_Globally_Stable_and_Accurate_Demonstration_Learning.pdf>
-[P16]: <../../../文献资料/Physical_HumanRobot_Interaction_of_a_Robotic_Exoskeleton_By_Admittance_Control.pdf>
-[P17]: <../../../文献资料/Robot_Learning_System_Based_on_Adaptive_Neural_Control_and_Dynamic_Movement_Primitives.pdf>
-[P18]: <../../../文献资料/Stability_Criterion_and_Stability_Enhancement_for_a_Thruster-Assisted_Underwater_Hexapod_Robot.pdf>
-[P19]: <../../../effect-test/E01-abstract-first-drafting-2026-10-02/materials/文献资料/Variable_Impedance_Control_of_Redundant_Manipulators_for_Intuitive_HumanRobot_Physical_Interaction.pdf>
-[Fuzzy2023]: <../../../文献资料/Fixed-Time_Fuzzy_Control_of_Uncertain_Robots_With_Guaranteed_Transient_Performance.pdf>
-[ESO2017]: <../../../文献资料/Extended_State_Observer-Based_Integral_Sliding_Mode_Control_for_an_Underwater_Robot_With_Unknown_Disturbances_and_Uncertain_Nonlinearities.pdf>
-[RRL2019]: <../../../文献资料/Residual_Reinforcement_Learning_for_Robot_Control.pdf>
+**论文编号。** 写作时不必打开原文。
+
+- P01：A DMPs-Based Framework for Robot Learning and Generalization of Humanlike Variable Impedance Skills
+- P05：Composite-Learning-Based Adaptive Neural Control for Dual-Arm Robots With Relative Motion
+- P04：Complementary Stability and Loop Shaping for Improved Human–Robot Interaction
+- P06：Diffusion-Based Impedance Learning for Contact-Rich Manipulation Tasks
+- P08：Fixed-Time Neural Control of Robot Manipulator With Global Stability and Guaranteed Transient Performance
+- P09：Human-Like Adaptation of Force and Impedance in Stable and Unstable Interactions
+- P11：Impedance Learning for Human-Guided Robots in Contact With Unknown Environments
+- P12：Learning a Flexible Neural Energy Function With a Unique Minimum for Globally Stable and Accurate Demonstration Learning
+- P16：Physical Human–Robot Interaction of a Robotic Exoskeleton By Admittance Control
+- P17：Robot Learning System Based on Adaptive Neural Control and Dynamic Movement Primitives
+- P18：Stability Criterion and Stability Enhancement for a Thruster-Assisted Underwater Hexapod Robot
+- P19：Variable Impedance Control of Redundant Manipulators for Intuitive Human–Robot Physical Interaction
+- Fuzzy2023：Fixed-Time Fuzzy Control of Uncertain Robots With Guaranteed Transient Performance
+- ESO2017：Extended State Observer-Based Integral Sliding Mode Control for an Underwater Robot With Unknown Disturbances and Uncertain Nonlinearities
+- RRL2019：Residual Reinforcement Learning for Robot Control

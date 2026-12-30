@@ -7,9 +7,8 @@ not, why the design achieves it, and what is gained. A reader who finishes the
 list can also say how the items form one method. The statement does its work
 when a peer both understands the novelty and accepts it.
 
-This guide comes from a reading of 60 papers (34 lists, 26 paragraphs; the
-record is in `../../../优化交接_20261210/范文精读/贡献/`). The English comes from
-`../examples/contributions.md`.
+This guide comes from a reading of 60 papers (34 lists, 26 paragraphs). The
+English comes from `../examples/contributions.md`.
 
 ## What an item tells the reader
 

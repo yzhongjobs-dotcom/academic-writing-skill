@@ -9,7 +9,6 @@ how.
 
 This guide comes from a sentence-by-sentence reading of 60 abstracts: 37
 co-authored by Yiming Jiang, Chenguang Yang or Yanan Li, and 23 by others. The
-record and the counts are in `../../../优化交接_20261210/范文精读/摘要/`. The
 English for each sentence comes from `../examples/abstract.md`.
 
 ## Parts, in order

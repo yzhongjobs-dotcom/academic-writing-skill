@@ -1,7 +1,7 @@
 # 机器人论文实验部分：案例层
 
 配合 [../sections/experiments.md](../sections/experiments.md)（经验层）使用。按功能查原句，学句型和逻辑，不照搬内容。
-引文均逐字摘自原文实验部分，已用脚本对照 PDF 提取文本核实；页码为 PDF 页码。逐篇完整分析（段落功能表、全部摘句、图表清单、值得学与不宜学）在 `analysis/experiments_20261215/cases/E*.md`，原文提取在同目录 `text/`。
+引文均逐字摘自原文实验部分，已用脚本对照 PDF 提取文本核实；页码为 PDF 页码。前八节按功能给出单句，第 9 节给出完整段落。
 
 ## 论文清单
 | 编号 | 期刊、年份 | 论文 | 实验结构一句话 |
@@ -111,3 +111,26 @@
 - “This result suggests the potential for RL to address practical issues in automation such as sensor drift.”（E11 p6）—— 外推用 suggests the potential。
 
 **不宜学的小结**：“Therefore, the proposed controller demonstrates better control performance than the other two controllers.”（E08 p9）、“So the superiority of the proposed control scheme has been shown in the aspect of the transient performance.”（E18 p7）、“In summary, from these results we can see that our proposed control approach is effective …”（E10 p8）—— 没有数值和条件，读者从句子本身得不到新信息。
+
+## 9. 完整段落
+前八节是单句，这里给出完整的段落，看一段怎样由头写到尾。[body.md](body.md) 的 B10（区分指标与显著性）、B12（消融前先交代保持不变的因素）、B14（比较后解释原因）也是完整片段。
+
+**节首与设置**（E03 p6，两段；第一段其余的伦理和受试者信息略）：先说要检验控制器的哪两项能力，再写平台；最后一句说明这样设置保证了什么。
+
+> To test the ability of the proposed impedance controller to identify the environmental disturbances and stably compensate for it, an experiment was implemented on a planar H-MAN robot with a virtual, software designed disturbance.
+>
+> The experimental setup with the planar H-MAN robot is shown in Fig. 3. A graphical user interface (GUI) is designed to display the target trajectory and the cursor indicating the handle's position. In the experiment, the human operator holds the handle and guides the robot to track the target trajectory with the cursor on the GUI. The H-MAN robot is equipped with an ATI Mini 40 force/torque sensor at the handle. Since the virtual disturbance is introduced in software as a part of the control input of the robot (instead of stemming from interaction with a physical environment), the force measured by the load cell is only from the human.
+
+**对比结果**（E03 p6–p7）：参照 → 不控制时的影响 → 已有方法改善到哪里、缺什么 → 所提方法 → 原因，并用另一幅子图作证据。
+
+> Fig. 4(a) shows the trajectories of a representative subject in one trial. In Fig. 4(a), the dashed black line, corresponding to the subject guiding the robot without control and without disturbance, serves as a reference for best possible guidance. This reference trajectory slightly deviates from the 10 cm radius circle, due to the H-MAN sensing error from cable deformation and to the variability of exerted force. We see in Fig. 4(a) that in the control off condition the disturbance largely affects the tracking error performance so that an effective control strategy is necessary to mitigate this negative effect. Although the velocity-based impedance adaptation improves the tracking performance, there is still tracking error with this method which does not model the environment interaction. Fig. 4(c) and (d) suggests that the proposed impedance learning controller yields a better tracking performance while decreasing the effort to drive the robot for tracking the moving target. This arises as this controller accurately identifies the virtual environment. Fig. 4(b) indeed shows that the disturbance $d$ is well identified.
+
+**条件逐级改变**（E03 p9，相邻两段）：先写没有优势的条件，再写优势随条件怎样变化，最后说明为何不再改善。
+
+> Fig. 6 shows the average percentage index $P_E$ and $P_F$ of five trials in different tasks. As we see in Fig. 6(a) and (b), impedance learning does not offer an obvious advantage over the velocity-based method to reduce the tracking error for an environmental disturbance of small amplitude. However, in both the nonrepetitive and repetitive tasks, the tracking performance benefits increase with the disturbance level, exhibiting less tracking error at higher levels. Due to the limited capability of controllers in improving trajectory tracking performance and the limitation of the robot platform, no further improvement over $L = 3$ is observed in Fig. 6(b).
+>
+> Fig. 6 shows that the effort reduction with both the velocity-based and impedance learning control increases with the disturbance level in the nonrepetitive and repetitive tasks. However the benefits of the impedance learning approach are larger compared to the velocity-based approach.
+
+**多个工况的机理**（E12 p7）：先写两者相同的工况，再写不利的误差和它换来的好处，每个现象后面紧跟原因。
+
+> Experimental results by the two controllers are demonstrated in Figs. 7 and 8, in which the parameter estimate norm $\|\hat W\|$ converges to a certain constant under the IE condition before performing the interaction tasks, and it remains unchanged even during the execution of the interaction tasks [see Fig. 7(a)]. The usage of the weights $\omega_s = 0$ and $\omega_d = 1$ during the free motion (S1) [see Fig. 7(c), (d)] results in almost the same tracking errors $e$ for the CL-VIC and CL-CIC [see Fig. 7(e)], which is consistent with the analysis of the robot-dominant mode in Section III-C. As the CL-VIC has low stiffness and damping (due to a large $\omega_s$ and a small $\omega_d$) during contact [see Fig. 7(c), (d) and 8(c), (d)], it shows a larger $e$ in the contact tasks (S3-S5) [see Figs. 7(f) and 8(b)], which is advantageous to keep the contact torque $\tau_e$ small in both the stiff and damping contact environments, avoiding damage to equipment [see Figs. 7(b) and 8(a)]. Besides, the robot transitions into the human-dominant mode when the human intervenes, as $\omega_s$ rapidly increases to 1 [see Fig. 7(c)]. Hence, the human can freely operate the robot with a safe $\tau_e$ [see Fig. 7(b), (c)]. Moreover, $\omega_d$ decreases as the robot velocity $\dot q$ increases [see Fig. 7(d)], which makes the robot respond faster to human instruction in the human-dominant mode.
