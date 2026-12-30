@@ -94,7 +94,7 @@ control, BLF constraints, finite or fixed time), each ending with what this
 paper does on that line; the three items answer them in order. The comparison
 with prior work sits at the level of an assumption ("they assume it, we prove
 it"), and its evidence is the proof, discussed again in Remark 2 after it
-(../sections/contributions.md; LS08 in ../sections/method.md).
+(../sections/contributions.md; Theory in ../sections/method.md).
 
 **What transfers.** When an item must name prior work, the cited work is the
 object of the change (an assumption that is relaxed, a requirement that is
