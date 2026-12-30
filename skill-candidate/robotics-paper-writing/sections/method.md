@@ -45,10 +45,7 @@ one to three sentences before it and one to three after it:
 | Why this form and not the obvious one? | The cost of the alternative, through its mechanism: lumping the uncertainty with the disturbance needs a bounded derivative, and that derivative contains accelerations that the switching control makes large (ESO Remark 2, M10) |
 | How far does it go? | The condition, the approximation or the price, next to the claim: "the error range must be determined in advance, which requires a higher control performance" (HQP p.5) |
 
-One sentence often answers two of them. A borrowed or routine part needs only
-its purpose and the identity of its symbols, and a derivation needs only the
-sentence that says what it leads to; this is where the space for the key designs
-comes from.
+One sentence often answers two of them, and each answer is given once.
 
 ### The equation decides the wording
 
@@ -78,7 +75,8 @@ material goes further than the equation:
 - *The result holds under a condition or in a weaker form.* State that condition
   and that form, as an assumption or in the theorem, and use the weaker verb
   everywhere: "The PE condition is necessary to ensure the convergence of the
-  estimated X; the matching condition "is assumed to be existed that facilitates
+  estimated parameters. However, this condition is not easy to guarantee" (APE
+  p.4); the matching condition "is assumed to be existed that facilitates
   subsequent stability proof" (ESO p.4).
 - *A quantity in the formula is not available as written.* Say what stands for it:
   a model "not used in the following robot controller design, but only for
@@ -91,10 +89,34 @@ material goes further than the equation:
   it is stated without a role.
 
 In each case the prose stays that of a finished paper: it says what holds and
-from what. What the author must supply or decide (a missing step of the
-computation, an equation that may contain an error, a contribution worded more
-strongly than the result) goes at the head of the notes to the author, with the
-equation and the wording it affects.
+from what. What the author must supply or decide (an equation that may contain
+an error, a contribution worded more strongly than the result) goes at the head
+of the notes to the author, with the equation and the wording it affects. A
+missing step without which the computation cannot be followed is asked for there
+too, and marked in the text at its place, as [../SKILL.md](../SKILL.md)
+describes.
+
+## Where the words go
+
+The median Method among 27 published ones has about 1850 words, equations and
+proofs not counted, and half of them lie between 1300 and 2400. The space for the
+key designs comes from the rest, which exemplars keep short:
+
+| Kept short | How exemplars do it |
+|---|---|
+| The rigid-body model, its properties, a standard geometric relation | The equation, the symbols, a citation: about 65 words in K16, 120 in AER. The derivation of a known relation is left out |
+| Motivation already given in the Introduction | One clause that names the obstacle at this step; the survey of methods and its citations stay there. The full opening on a new construct is used once or twice in a paper |
+| A borrowed algorithm, approximator or network | What it takes and gives, its citation, and one reason: about 70 words for the network and PPO in AER |
+| Algebra | "Substituting (11) into (1) yields" and the final form (P11). The steps between go to the proof |
+| Terms of a standard feedback law, filter or cost | The where clause. A sentence on the action is kept for the one term that is new |
+| Variants that are not used, tuning effects, implementation | Left out, or one sentence in the experiments or a remark |
+
+The role of a design is told at its equation and nowhere else at length: the
+overview before it names what each part is responsible for, and the comment after
+the theorem speaks of the result. The scope of the results stands in one place,
+after the theorem or at the end of the design, in two to four sentences
+(P11: 75 words after Theorem 1); the text before the equations carries only the
+condition itself.
 
 ## Problem formulation
 
@@ -214,15 +236,14 @@ it; each step opens with why the previous one cannot yet be used (G10, K16, R13)
    computation from the measured signals to the command, with every missing link.
 2. **Section outline.** The subsections in order; for each the question it
    answers, what it produces, what it takes from earlier ones, and whether its
-   construct is new or borrowed. The author confirms it; when the author is not
+   construct is new or borrowed. Settle which one to three designs are explained
+   and which parts are only stated. The author confirms it; when the author is not
    available, go on and list the choices made.
 3. **Subsection and paragraph outline.** The opening, the steps to the law or the
    result, the equations in order with what is said before and after each. A
    paragraph makes one point.
 4. **Write** paragraph by paragraph from the card of the same function
-   ([../SKILL.md](../SKILL.md), step 3). Published Methods of this kind mostly take
-   1300 to 2400 words, equations and proofs not counted; the key designs get the
-   space.
+   ([../SKILL.md](../SKILL.md), step 3).
 
 ## Check before delivery
 
@@ -236,7 +257,10 @@ it; each step opens with why the previous one cannot yet be used (G10, K16, R13)
    and in the contributions agree.
 3. **Conditions.** Every assumption used by the theorem is stated, and none of
    them removes what the design was introduced to handle.
-4. **Against the exemplars.** Set the draft beside the closest card: how deep each
+4. **Length.** Count the words. When the draft is well above the median, look for
+   what the table above keeps short, for a role told twice and for scope repeated in
+   several places, and remove those first; the answers to the four questions stay.
+5. **Against the exemplars.** Set the draft beside the closest card: how deep each
    design goes, how the need arises, how much is said between equations. Then
    polish with [../expression.md](../expression.md).
 
