@@ -1,4 +1,4 @@
-# Body examples B01–B14: whole manuscript, paragraphs, guarantees, results and ending
+# Body examples B01–B15: whole manuscript, paragraphs, guarantees, results and ending
 
 Used with the section file of the current task. Each card quotes original consecutive sentences with their analysis and transfer conditions; the science of an exemplar never transfers.
 
@@ -11,7 +11,7 @@ Used with the section file of the current task. Each card quotes original consec
 | Reason for a scientific decision | B05 |
 | Guarantees and criteria | B08, B09 |
 | Comparison results | B10, B12; B14 for explaining a role |
-| Discussion and conclusion | B11 |
+| Discussion and conclusion | B11; B15 for complete conclusions |
 
 **Sources.** A cards use the author's current abstract selections and retained local illustrations. B cards in this file retain the earlier body evidence and source IDs; task-linked Introduction learning identifies original selections and explicitly marked adaptations separately. PDF pages count from the first file page; cards give sections, paragraph opening words, and ranges. For A cards and body cards in this file, quotations only join layout line breaks and repair end-of-line hyphenation and ligatures. An ellipsis marks an omission; text on either side is not evidence of consecutive-sentence progression. Source grammar and evidence-strength issues remain in selection notes. Abstracts, body, captions, equations, and cross-section links are distinguished.
 
@@ -241,9 +241,33 @@ p.7 §V.A 首两句：
 
 **可迁移实现与范围。** 作者确有耦合设计时，可借 `Since …`、`Through …, whereby …`或拆开的成熟用途句法，明确什么相互作用决定了哪项设计、该设计保留了什么优势。比较有支持的作用解释时，可沿用这组三句的比较对象—结果—作用关系；把变量、图号、任务、指标及原因全部换成作者事实。原文 `less samples`的可数名词搭配在新文用 `fewer samples`；`in simulation and real-world`及重复的两类平台表述也按准确、自然的当前句意整理，原引文保留。只有实测结果才用 `shows`，结构作用不能由普通相关性推成唯一因果；不迁入本文的指数稳定条件、千步数量或未经保证的安全性。读者已经知道比较设置时可省开头，条件较多时可拆句，不要求复刻原句长。
 
+### B15｜完整的结论
+
+三篇结论的原文，按篇幅由短到长。写结论时与 B11 一起参照。
+
+**一段写完。** [CL-VIC] §V 全部：做成了什么和条件，两个设计各自带来的能力，由此得到的整体作用，实验平台和结果，后续工作及其原因。
+
+> This letter has proposed a novel CL-VIC strategy for robots to achieve variable target impedance under parametric uncertainty. The proposed control scheme ensures smooth transitions between the robot-dominant and human-dominant modes, and the composite learning mechanism ensures the exact estimation of the robot dynamics under the much weaker IE condition. Thus, the proposed method does not depend on dynamic model information and achieves safety and efficacy during interaction. Experimental results have validated that the 7-DoF collaborative robot with the proposed method transitions stably and smoothly between different modes and interacts safely with environments under different stiffness values. In the future, we would extend the proposed CL-VIC to FJRs that explicitly consider underactuated phenomena, which requires some adaptations due to the underactuated feature of FJRs.
+
+**局限接后续工作。** [VIC-GMR] §V 全部两段。第一段按最优性和稳定性两项承诺回收设计；第二段先说明所用函数的来历，再说它为什么不是最优、有什么影响，最后由这一点接出后续工作。
+
+> In this paper, we presented a novel approach to design an optimal and stable VIC algorithm, where the optimality and stability were achieved by using the GMM/GMR-based demonstration learning algorithm and Lyapunov function-based method, respectively. In the demonstration learning, the special formulation of the GMR result was utilized to fit the human-impedance functions without using the ground-truth information. To ensure the stability, we introduced a complementary input into the learned second-order impedance system and designed it by solving a convex optimization problem with Lyapunov function-related constraints. We gave the criterion and method to design the Lyapunov function to ensure the feasibility of the optimization problem, and derived an analytical solution. Finally, the effectiveness of the proposed approach was validated by two practical experiments.
+>
+> In this paper, a typical quadratic Lyapunov candidate function that satisfies the feasibility criterion given in Proposition 1 was presented, and function parameters were determined by trial-and-errors in simulations. However, both the function formulation and function parameters are not optimal for the demonstration data set, which may decrease the reproduction accuracy of the proposed demonstration learning approach. Thus, determining an optimal Lyapunov candidate function satisfying the feasibility criterion by using learning or optimization approaches will be considered in our future works.
+
+**多段。** [P06] §VI 全部四段：核心设计使什么成为可能；证据和适用的场景；超出本文结果的意义；后续工作。
+
+> This work introduced Diffusion-Based Impedance Learning, a framework that unifies generative trajectory models in the information domain with adaptive impedance regulation in the energy domain. By reconstructing simulated Zero-Force Trajectories (sZFTs) from contact-perturbed displacements and external wrench signals, the method enables real-time impedance adaptation for contact-rich manipulation.
+>
+> The framework consistently outperformed fixed and heuristic strategies in experiments on a KUKA LBR iiwa. It enabled smooth traversal of obstacle-rich parkour environments where conventional impedance control failed, and achieved 30/30 success rates in cylindrical, square, and star peg-in-hole insertions without any task-specific demonstrations in the training data. The experiments in this work intentionally withhold geometric information from the controller, targeting scenarios in which such knowledge is unavailable or unreliable due to unstructured environments. Diffusion-Based Impedance Learning should therefore be understood as a general, interaction-driven alternative rather than a replacement for highly engineered solutions in fully structured assembly lines.
+>
+> Beyond these results, Diffusion-Based Impedance Learning establishes a general interface between learning and model-based control. It extends the role of generative models from visuomotor trajectory planning to physical interaction, demonstrating that contact-rich manipulation can be learned from relatively small datasets while maintaining real-time control performance.
+>
+> Looking ahead, we aim to extend this framework from single-arm to dual-arm setups. While this work focuses on impedance learning and used a fixed ZFT, Diffusion-Based Impedance Learning can naturally be embedded in hierarchical architectures that couple high-level visuomotor motion policies with low-level impedance regulation.
+
 ## 选择范例时的边界
 
-本组22张任务卡保留多类正文实现，摘要以作者认可的五篇为主要参考并按需补充局部写法；不对整篇论文作统一优劣评分，也不把某卡片视为最佳答案。部分原文有宽泛自评、长信息串或术语问题，卡片已明确取舍。理论和实验内容仅为写作关系定位，未复算公式、统计或推广性能；“可回查、能指导表达”仍不等于实际 Drafting／Polishing 已提高能力。没有适配作者当前任务的卡片时，保留成熟通用规则，说明证据不足，不硬套相似词句。
+本组任务卡保留多类正文实现，摘要以作者认可的五篇为主要参考并按需补充局部写法；不对整篇论文作统一优劣评分，也不把某卡片视为最佳答案。部分原文有宽泛自评、长信息串或术语问题，卡片已明确取舍。理论和实验内容仅为写作关系定位，未复算公式、统计或推广性能；“可回查、能指导表达”仍不等于实际 Drafting／Polishing 已提高能力。没有适配作者当前任务的卡片时，保留成熟通用规则，说明证据不足，不硬套相似词句。
 
 **论文编号。** 写作时不必打开原文。
 
@@ -262,3 +286,5 @@ p.7 §V.A 首两句：
 - Fuzzy2023：Fixed-Time Fuzzy Control of Uncertain Robots With Guaranteed Transient Performance
 - ESO2017：Extended State Observer-Based Integral Sliding Mode Control for an Underwater Robot With Unknown Disturbances and Uncertain Nonlinearities
 - RRL2019：Residual Reinforcement Learning for Robot Control
+- CL-VIC：Composite Learning Variable Impedance Robot Control With Stability and Passivity Guarantees
+- VIC-GMR：An Optimal Variable Impedance Control With Consideration of the Stability

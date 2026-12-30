@@ -44,7 +44,8 @@ hand.
 | Introduction | [sections/introduction.md](sections/introduction.md) | [examples/introduction.md](examples/introduction.md) N01–N18: P17 and P05 complete, then single paragraphs by function |
 | Method | [sections/method.md](sections/method.md) | [examples/method.md](examples/method.md) M01–M15; B04–B09 in [examples/body.md](examples/body.md) |
 | Experiments | [sections/experiments.md](sections/experiments.md) | [examples/experiments.md](examples/experiments.md) |
-| Whole manuscript, Related Work, conclusion, other body paragraphs | [sections/body.md](sections/body.md) | [examples/body.md](examples/body.md) |
+| Conclusion | [sections/body.md](sections/body.md) | B15 and B11 in [examples/body.md](examples/body.md); the table of positions at the end of A07 in [examples/abstract.md](examples/abstract.md) |
+| Whole manuscript, Related Work, other body paragraphs | [sections/body.md](sections/body.md) | [examples/body.md](examples/body.md) |
 
 Every body part (Introduction, Method, Experiments, Related Work, conclusion)
 also reads [sections/body.md](sections/body.md) once. Every part uses
