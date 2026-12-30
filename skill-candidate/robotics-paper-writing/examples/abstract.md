@@ -156,7 +156,7 @@ not already say, and a guarantee names the property obtained, not only the tool.
 
 **贡献与内容选择。** §I（PDF p.2／778）、§III.A–B（pp.3–5／779–781）和 §VI（p.10／786）支持两条设计及其系统整合：用 GMM 编码多示教数据、GMR 估计同一个 DMP 的非线性函数，使本文所比较的原始单示教方法无法整合的特征进入一个运动模型；为生成轨迹配备 RBFNN 自适应跟踪控制，补偿不确定动力学（正文以未知负载为例），使学习运动能够实际执行。DMP、GMM／GMR 和 RBFNN 是已有工具；多示教学习增强及生成—跟踪整合才是这里的贡献，时空缩放是所用表示的能力，不另算新算法。
 
-**Logic skeleton.** The system and its two duties → the borrowed representation and why it is chosen → the improvement and what it enables → the capability of the learned model → the controller and the role of its learning part → experiments. The order is the order of the Method sections; borrowed tools get their role only, and no proof sentence appears because the stability analysis is reused from [24] (../sections/abstract.md; LS08 in ../sections/method.md).
+**Logic skeleton.** The system and its two duties → the borrowed representation and why it is chosen → the improvement and what it enables → the capability of the learned model → the controller and the role of its learning part → experiments. The order is the order of the Method sections; borrowed tools get their role only, and no proof sentence appears because the stability analysis is reused from [24] (../sections/abstract.md; Theory in ../sections/method.md).
 
 **组织与句法。** 首句的 `considering both motion generation and trajectory tracking`提出系统的两项职责。接着 `DMPs are used to model …`先建立表示对象，`Each DMP`说明趋向目标的稳定运动基础；这为使用 DMP 提供理由，并为 `are integrated to improve the learning performance of the DMP, such that …`交代改进对象。该句把 GMM／GMR 的组合设计接到多示教特征利用，保留足以解释优势的信息，不展开密度估计与回归步骤。`The motion generated from the learned model can be scaled …`承接学习输出的能力，随后 `is designed … to track the trajectories generated from the motion model`把同一输出交给控制器；`Besides`的科学联系在这次交接。`In this controller`再把 RBFNN 的 `is used to compensate for …`定位到刚命名的控制器，说明它为何能处理实际执行中的动力学影响。明确的对象重复和普通用途句法维持连续论述；`During`定位示教阶段，不用模糊代词替代不同方法对象。
 
@@ -205,7 +205,7 @@ different level in each position, under one concept name:
 |---|---|---|
 | Abstract | Role and a descriptive phrase with modifiers | "serves as a recency-weighted time–iteration memory of the learned impedance" |
 | Contribution | Concept name and principle-level contrast with the closest work | "In contrast to the SOGP in [5], [6], which retains data by their novelty in the kernel space, an ILC-informed fast-AGP is developed to predict the impedance parameters for the ILC in [18] from a time–iteration memory." |
-| Method opening | Insight and construction | "To avoid this accumulation, an ILC-informed fast-AGP is developed based on [26], which embeds the ILC recursion into the GP prediction through a time–iteration memory." (M03 in method.md) |
+| Method opening | Insight and construction | "To avoid this accumulation, an ILC-informed fast-AGP is developed based on [26], which embeds the ILC recursion into the GP prediction through a time–iteration memory." (M05 in method.md) |
 | Conclusion | Capability | "fast-AGP serves as a time–iteration memory of the learned impedance and provides real-time impedance prediction" |
 
 ### A08｜互补方法：从已有能力与难点到任务分工和信号组合

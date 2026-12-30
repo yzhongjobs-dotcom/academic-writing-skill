@@ -34,7 +34,7 @@ said.
   process methods").
 - A sentence names the object it refers to. "This" opens a sentence when it takes
   up the whole fact of the previous sentence ("This allows X to", K04; "This fact
-  can be exploited by", M05). A role or a term goes into the sentence where it
+  can be exploited by", M07). A role or a term goes into the sentence where it
   belongs, not into a clause appended at the end.
 - A sentence reads as high-level when it states the insight behind the
   mechanism: the subject is the method or concept, and the verb says what it

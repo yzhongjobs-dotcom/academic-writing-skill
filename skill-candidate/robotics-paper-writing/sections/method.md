@@ -1,225 +1,280 @@
 # Method
 
-The Method presents the algorithm and its theory. This guide rests on the whole
-Method of 20 papers: P03, P05, P17, T02, R13, L03, C01, K16, Fuzzy2023
-(confirmed exemplars) and G01–G11 (sources at the end). A count ("7 papers",
-"10/20") is of the papers that show the pattern; a pattern seen in one paper only
-is not a pattern. The complete skeletons with page-verified quotations are in
-`../../../优化交接_20261210/逻辑骨架/<code>_*.md`.
+The Method lets a peer see what each part of the design computes, why it has to
+be built that way, and what is then guaranteed. A reader who finishes it could
+rebuild the algorithm, explain each key choice without the authors, and say
+where the result stops.
 
-## What the Method holds
+This guide comes from a close reading of the whole Method of about 30 published
+papers. A page number is given with a quotation; the codes are listed at the
+end. Complete passages are in [../examples/method.md](../examples/method.md)
+(cards M01–M15) and are read while writing.
 
-- The algorithm and its theory. Engineering measures such as clipping, mirror
-  descent or prior-mean settings go to the experimental setup when they are
-  needed at all.
-- The core construct is carried to the formulas that compute with it (for a
-  learner fed with designed data, its posterior and the statistics the new data
-  enter, as in M13), not stopped at an abstract conditional expectation. An
-  inherited, non-core module gets only its maintenance action and the formula
-  the text needs; quantities defined in the appendix are not expanded again.
-- Propositions and lemmas carry core guarantees. A special-case relation, a
-  property of a design detail or a known property of a borrowed module takes at
-  most one sentence.
+## The line of the Method
 
-## Three outlines
+The design is reached step by step from what the task requires:
 
-Write three outlines in Chinese, from the section down to the paragraph. The
-author confirms the section outline; the subsection and paragraph outlines are
-self-reviewed and carried through to English.
+1. **The requirement.** What is given and measured, what is unknown, what has to
+   be achieved.
+2. **The simplest answer**: the model with only known compensation, the usual
+   controller, the ideal law with everything known.
+3. **What stops it**: the term it cannot handle, the quantity that is not
+   available, the property that is lost.
+4. **The construct** that acts at this place, down to the formulas that compute
+   with it.
+5. **What it achieves**, and under which condition.
 
-1. **Section outline.** The subsections in order; for each, the one question
-   it answers, the quantity it produces and which earlier quantity it needs
-   (LS04). Mark each construct as new or borrowed, and state where the theorem,
-   the proofs and the remarks go (LS08).
-2. **Subsection outline.** For each subsection: how it opens (LS10, M03,
-   M12), the steps from what is given to the update law or result,
-   the equations in order, and for each equation what is said before it and
-   after it (LS06, LS07).
-3. **Paragraph outline.** For each paragraph: the core point the reader should
-   accept after reading it, then its sentences in order, each with what it adds
-   toward that point and what it takes up from the sentence before; the level it
-   goes down to, and the equations it contains.
+P11 shows the line whole. Without disturbance the robot follows the human (3).
+With the disturbance the system "could become unstable [...] because of the
+undesired terms" (8)–(9). If the disturbance were measurable, one law would
+cancel it (10); it "is hard to be accurately estimated", so the impedance is
+learned (11)–(12). The closed loop with the learned terms is set beside the
+ideal one (14)–(17), the theorem states stability, and the text says what this
+means for the user. Every equation answers a question left by the one before.
 
-Each paragraph's sentences are carried by what they say, not by a sentence of
-their own per step: a step that explains why a construct works is usually
-carried by the verb of the construction sentence and by its equation (C01 s7,
-M13, K04).
+## What is said about a key design
 
-## LS04｜Order of the Method section
+The few designs on which the contribution rests are explained; the others are
+stated. Around the equation of a key design the reader finds four things, in
+one to three sentences before it and one to three after it:
 
-**Common logic.** Subsections follow the algorithm's dependency: a
-quantity is defined before the subsection that uses it. The usual chain is
-model → the data or inputs the method uses → what is computed from them → the
-update or control law → maintenance of a persistent model → analysis (T02,
-P05, P17, R13, G02, G03, G08, C01, P03, G04). M14 shows this chain inside one
-learning subsection.
+| The reader asks | How exemplars answer |
+|---|---|
+| What is it for? | The obstacle just met, or a purpose clause: "This motivates the search for a less conservative Lyapunov candidate function than (5)" (K16 p.3) |
+| How does the formula do it? | The term that acts, and which way the quantity moves: "When the current velocity increases, the learning speed will correspondingly decrease due to the decrease of Λ" (P11 p.5); a steady state or scalar case that makes it visible: "F⊥ is thus proportional to k⊥(z). This is the intuition of why we adapt the stiffness gain" (AER p.4) |
+| Why this form and not the obvious one? | The cost of the alternative, through its mechanism: lumping the uncertainty with the disturbance needs a bounded derivative, and that derivative contains accelerations that the switching control makes large (ESO Remark 2, M10) |
+| How far does it go? | The condition, the approximation or the price, next to the claim: "the error range must be determined in advance, which requires a higher control performance" (HQP p.5) |
 
-**Variants, each with its reason:**
-- **Premise order instead of signal order:** an analysis that assumes the
-  inner loop tracks well writes the inner loop first even though the outer
-  loop produces its command (G07, G09).
-- **Architecture order:** outer loop, whose output is the inner loop's
-  reference, then the inner loop (L03, P03: reference generation before the
-  dynamics it does not need).
-- **Baseline then modification:** the continuous or ideal law and its closed
-  loop, then the new law written as a replacement (G05 ANIC → ETANIC, G06
-  model-based → fuzzy NN, P03).
-- **Weak case then strong case:** the second subsection states what it shares
-  with the first and develops only the increment (G06 output → full-state
-  constraints).
-- **Control law before estimator:** adaptive control may use the estimate in
-  the control law before its update law is given; a roadmap sentence at the
-  head of the section then announces the order (G01, G08 placeholders).
-- **A shared tool first:** an operator used by two later subsections is
-  defined once, in the first subsection (G04 fDTW, G08 space transformation).
+One sentence often answers two of them, and each answer is given once.
 
-**Borrowed material is separated by position.** Borrowed models,
-approximators, lemmas and analysis tools go to a preliminaries subsection or
-to the problem formulation, so the Method holds what is new (P05 II-C,
-Fuzzy2023 II-B, G04 II-A, G05 II-B, G06 II-C; L03 opens each section with a
-"Preliminary" subsection). A borrowed module still appears down to the
-formula the method computes with when the method or the theorem depends on
-it (G08 RLS, G07 DOB, P05 command filter).
+### The equation decides the wording
 
-## LS05｜Problem formulation that fixes the skeleton
+What the text says a design does is read off the equation and the proof, not
+off the name of the design or the plan it started from. Before writing about a
+key equation, answer on paper:
 
-**Common logic (7 papers).** The last part of the problem formulation states
-what the Method must deliver, so each Method subsection answers one stated
-requirement and none of them needs its own motivation paragraph:
-- the properties the controller must satisfy (C01: passive, moves along f,
-  tunable impedance; G08: three requirements matching the three
-  contributions);
-- the open part of a borrowed framework (G10: feasibility of the CLF-based
-  optimization);
-- the time schedule of the method (G09: learn the model in the first trial,
-  identify from the second);
-- a design choice derived from a short analysis (G07: steady-state error →
-  k = 0, which exposes the unknown the outer loop must compensate);
-- the controller skeleton with the estimates as placeholders (G08);
-- the key insight from which every later construct takes its reason (R13:
-  "different energy functions V(x) will lead to totally different qualities of
-  the learned ADS", p.4; T02: the force-tracking problem restated as learning
-  an impedance policy).
+- From which measured, stored or computed quantities is each term obtained at
+  run time, and in which order?
+- In which direction does the quantity move when the error grows, shrinks and
+  vanishes, and from which initial value?
+- What changes in the error dynamics, in the proof or in the result when this
+  term is removed?
 
-## LS06｜How a new construct is introduced
+The verb follows from the answers. *Compensates*, *estimates*, *identifies*,
+*converges to*, *bounds* and *minimizes* are different facts, and exemplars
+keep them apart. G03 proves that the force and the trajectory converge, then
+writes: "However, note that the analysis of Appendix A does not show that F,
+K_S, and K_D converge to the respective values", gives the reason from its own
+equation (the sum can vanish while the parts do not) and names the condition
+under which they do (p.4). The controller is presented as one that compensates
+the interaction, which is what it does, and nothing is lost.
 
-**Common logic (all 20).** The need for a construct appears in the derivation
-just before it, not in a separate paragraph of advantages. Five routes occur;
-choose the one that matches how the need actually arises in the author's
-derivation:
+The same reading settles what to write when the name, a claim or a proof in the
+material goes further than the equation:
+
+- *The result holds under a condition or in a weaker form.* State that condition
+  and that form, as an assumption or in the theorem, and use the weaker verb
+  everywhere: "The PE condition is necessary to ensure the convergence of the
+  estimated parameters. However, this condition is not easy to guarantee" (APE
+  p.4); the matching condition "is assumed to be existed that facilitates
+  subsequent stability proof" (ESO p.4).
+- *A quantity in the formula is not available as written.* Say what stands for it:
+  a model "not used in the following robot controller design, but only for
+  analysis purpose" (P11 p.3), "the approximation of the gradient" (ILCW), a
+  filtered signal that replaces a velocity (APE).
+- *A term does less than its name says.* Describe what it does, and rest the
+  reason for the design on that. The purpose sentence before the equation, the
+  name of the term, the comment after the theorem and the comparison with the
+  simpler law then tell one story. If nothing true is left to say for the term,
+  it is stated without a role.
+
+In each case the prose stays that of a finished paper: it says what holds and
+from what. What the author must supply or decide (an equation that may contain
+an error, a contribution worded more strongly than the result) goes at the head
+of the notes to the author, with the equation and the wording it affects. A
+missing step without which the computation cannot be followed is asked for there
+too, and marked in the text at its place, as [../SKILL.md](../SKILL.md)
+describes.
+
+## Where the words go
+
+The median Method among 27 published ones has about 1850 words, equations and
+proofs not counted, and half of them lie between 1300 and 2400. The space for the
+key designs comes from the rest, which exemplars keep short:
+
+| Kept short | How exemplars do it |
+|---|---|
+| The rigid-body model, its properties, a standard geometric relation | The equation, the symbols, a citation: about 65 words in K16, 120 in AER. The derivation of a known relation is left out |
+| Motivation already given in the Introduction | One clause that names the obstacle at this step; the survey of methods and its citations stay there. The full opening on a new construct is used once or twice in a paper |
+| A borrowed algorithm, approximator or network | What it takes and gives, its citation, and one reason: about 70 words for the network and PPO in AER |
+| Algebra | "Substituting (11) into (1) yields" and the final form (P11). The steps between go to the proof |
+| Terms of a standard feedback law, filter or cost | The where clause. A sentence on the action is kept for the one term that is new |
+| Variants that are not used, tuning effects, implementation | Left out, or one sentence in the experiments or a remark |
+
+The role of a design is told at its equation and nowhere else at length: the
+overview before it names what each part is responsible for, and the comment after
+the theorem speaks of the result. The scope of the results stands in one place,
+after the theorem or at the end of the design, in two to four sentences
+(P11: 75 words after Theorem 1); the text before the equations carries only the
+condition itself.
+
+## Problem formulation
+
+It fixes what the Method must deliver, so later subsections answer a stated
+requirement and need no motivation of their own. It gives the model, what is
+measured and what is unknown, and ends with the open part:
+
+- criteria the design has to satisfy, taken up one by one later (AER: three
+  criteria that return in the reward; C01: passive, moves along f, tunable
+  impedance; G08);
+- the unknown that remains once the simple controller is written (G07, P11);
+- the open part of a borrowed framework (G10), or the controller with its
+  estimates as placeholders (G08);
+- the insight from which later constructs take their reason (R13 p.4;
+  T02: force tracking restated as learning an impedance policy).
+
+Borrowed models, approximators, lemmas and analysis tools are placed here or in
+preliminaries, so that the design sections hold what is new.
+
+## Order of the parts
+
+Parts follow the dependency of the algorithm: a quantity is defined before the
+part that uses it. The usual chain is model → data or inputs → what is computed
+from them → update or control law → maintenance of what persists → analysis
+(M03 shows it inside one subsection). Other orders have their reasons:
+
+- the inner loop first when the analysis of the outer loop assumes it (G07,
+  G09); the outer loop first when its output is the reference (L03, P03);
+- the baseline and its closed loop, then the new law as a change of it (G05, G06,
+  P11, AER);
+- the weaker case, then only what the stronger case changes: the second use of a
+  tool is written by its difference (G06, APE, P11 Section IV);
+- the control law before the law of its estimate, with a sentence that announces
+  it (G01, G08); a tool shared by two parts once, in the first (G04).
+
+**A method of several parts** opens with a short overview: what each part is
+responsible for, what it hands to the next, and how they meet the requirement
+together (HQP p.4, M04; EIS: one part generates subgoals, one keeps them
+feasible, one selects the best). Each part then opens from its responsibility.
+In a learning framework, the state, the action and each reward or loss term are
+explained by the requirement they serve; a network or a known algorithm is
+named with its citation, its input and output, and the reason it suits the
+task. Training or filtering steps without which the method does not run belong
+to the Method; sizes and values go to the experiments.
+
+## Introducing a construct
+
+The need appears in the derivation just before the construct. Choose the route
+by which the need really arises:
 
 | Route | Steps | Papers |
 |---|---|---|
-| (a) Exposed term | Write the existing analysis or model in the paper's own notation and point at the term it cannot handle; the construct removes or uses that term. | K16 (stiffness-derivative term), G11 (coupling term), C01 III-C (the term that must cancel), R13 II |
-| (b) Baseline → obstacle → replacement | Give the simplest, continuous or ideal version; one sentence on why it is not enough or not realizable; the new version written as a change of the baseline. | G05, G06, P03, G01, G04 (simple law → force reliability → weighted law), C01 III-A–B |
-| (c) Unavailable quantity | A quantity the design needs is unmeasurable or unknown; a tool or an idea from another setting produces it. | L03 (environment gradient → betterment), G07 (unknown term → DOB), G08 (acceleration → spatial filtering), P05 III-B, P17 III-A |
-| (d) Isolate, then learn | Design the structure so that the error depends on one unknown; if it were known the task is solved; it is unknown but has a property (periodic, invariant); learn it through that property. | G02, G03, L03 IV-B ("we need to find something inherently invariant", p.5) |
-| (e) Insight → augmentation | A property wider than expected (a margin, a free direction) is stated; the construct exploits it. | C01 ("This dissipated energy provides in a sense a passivity margin"; M05), G03 II-C (human experiments) |
+| Exposed term | Write the existing analysis in the paper's notation and point at the term it cannot handle; the construct removes or uses it | K16, G11, C01, R13 |
+| Baseline → obstacle → replacement | The simplest or ideal version; why it is not enough or cannot be realized; the new version as a change of it | G05, G06, P03, G04, AER, C01 |
+| Unavailable quantity | A quantity the design needs cannot be measured; a tool or an idea produces it | L03, G07, G08, ESO, P05, P17 |
+| Isolate, then learn | The structure leaves the error to depend on one unknown; known, the task is solved; unknown, it has a property through which it is learned | P11, G02, G03, L03 |
+| Insight → augmentation | A margin or a free direction is found; the construct exploits it | C01 (M07), G03 |
 
-In every route the construct is then described by what it is and does, and
-the reason is the sentence right before its equation. A construct that is
-new relative to the paper's own baseline, rather than to the literature,
-takes route (b) inside the subsection (G05, G06).
+**How a subsection opens** (settled with the author from 20 papers):
 
-## LS07｜Before and after an equation; how far down each part goes
+| Kind of subsection | Opening |
+|---|---|
+| Introduces a core construct that is new relative to existing methods | Existing method class → its limit as a mechanism → purpose → design, at the start (P03, K16, L03, G04, G08, G10, R13) or right before the construct after a baseline (G05, G06, G01, P17). Shorter: an unknown left over → its remedy; an observation → purpose → design. Once or twice in a paper |
+| Continues a derivation or adds the next construct | From the previous result, or from what the previous construct leaves undone (K16 III-B, C01 III-B; M06) |
+| Presents a borrowed module, model or preliminaries | A definition, with at most one sentence on why it is chosen, never its limits |
+| States or analyses a theorem | The theorem, or the result it builds on (M13) |
 
-**Before a key equation:** one sentence of purpose, or the baseline
-being modified, or the obstacle that forces it. Nothing else.
+A paper may also keep all motivation in the Introduction and open every
+subsection with a definition or a roadmap (Fuzzy2023, G02, G09).
 
-**After it:** the identity of each new symbol, the condition on its
-parameters, and at most one design reason, kept next to the equation (G01,
-G02, G04 "the engineering meaning of the new parameter"). A reason that needs
-more than one sentence, a comparison with an assumption, or an implementation
-note becomes a Remark next to the equation (G02 Remarks 1–4, P05 Remarks 3–5,
-T02 Remark 1, M14).
+## Equations and level of detail
 
-**Level of detail:**
-- The core construct is written down to the formula the code computes: the
-  data it uses, the prediction or error formed from them, and the update
-  (P05 (44)–(48), T02 (13)–(22), G01 (11)–(17), R13 propositions). An
-  abstract form alone is too shallow.
-- A borrowed module is written to the formula the method uses, with its
-  citation and one sentence on why it was chosen (G04 "the DTW-based GMM
-  method [20] is introduced", p.3; G09 "According to [11], let us define",
-  p.7), never with an account of its own limitations.
-- A non-core maintenance step (pruning, window, threshold) gets the action
-  and its formula, without the reasoning that led to it.
-- Left out of the Method: parameter values (to the experiments), gain-tuning
-  rules (to a Remark or the experiments: Fuzzy2023 Remark 3), detection and
-  numerical-solution details, and derivations needed only by the proof (to
-  the appendix; G08 places a secondary weight law in the appendix with a
-  forward reference).
-- When an estimate feeds a later design, the Method says where it goes, by its
-  symbol in the later equation or by a forward reference at the point of use
-  (G08 placeholders, G09 "They both will be designed latter").
+- **The core construct** is written to the formula the algorithm computes: the
+  data it uses, the error or prediction formed from them, the update (P05
+  (44)–(48), T02 (13)–(22), R13 (38)–(40)). An abstract conditional expectation
+  or "is learned by" is too shallow.
+- **A borrowed module** is written to the formula the method or the theorem uses,
+  with its citation. A secondary maintenance step gets its action and formula.
+- **After an equation**, the where clause gives the identity of each new symbol
+  and the condition on it. An explanation of how the formula acts follows only
+  for a key design; repeating the formula in words adds nothing.
+- **A reason longer than two or three sentences**, a comparison with the closest
+  work at the level of an assumption or a mechanism, and an implementation note
+  become a Remark next to the equation (ESO Remark 2, P05 Remark 4, G02).
+- **An estimate used later** is followed to its use by its symbol or by a forward
+  reference.
+- **Outside the Method**: parameter values, numerical-solution details, tuning
+  history, engineering safeguards that the result does not need, and
+  derivations that only the proof uses (appendix).
 
-## LS08｜Theory, properties and remarks
+## Theory
 
-**Placement.** The theorem comes right after the construct it covers:
-either one theorem after the last update law (P05, G01, G02, G03, G08, T02) or
-one per design subsection (G06, P03, C01). A long proof goes to the appendix
-(K16, L03, G03, G07, G08, P03); a short one stays (P05, G01, G02, R13).
-Analysis tools and borrowed lemmas are stated before the design, in the
-preliminaries, in general notation, so that they use no quantity the design
-defines later (L03 III-A); a lemma about the design's own quantities follows
-their definition.
+A new law or condition gets a theorem or proposition right after the construct
+it covers, one after the last update law or one per design. A system that
+integrates known modules reuses the cited proof and states the result in prose
+(P17, G04). A known property or a special case takes one sentence. The theorem
+states system, conditions, laws and conclusion with the exact kind of guarantee.
+A long proof goes to the appendix; a borrowed theorem is not proved again.
 
-**After a theorem:** one sentence or a short subsection on what the result
-means, special cases, and what it does not guarantee (K16 scalar examples,
-G03 III "parameters converge only under PE", G01 III-C per mode).
+**After the theorem** say in a few sentences what the result means for the use of
+the method, and where it stops when a reader could take it for more: a special
+case that makes a condition readable (K16, two scalar examples), what the user
+gains (P11 p.5), what is not shown (G03 p.4). When there is no proof, say so once
+at the end of the design, with the measures that act in its place: "This is
+left as future work. Instead we discuss here practical measures" (AER p.5). The
+scope of a result stands here, next to it; open problems of the whole approach
+belong to the discussion or conclusion.
 
-**Remarks** carry design reasons, assumption comparisons and implementation
-notes (P05, G02, T02, R13). The principle-level comparison with the closest
-work sits either next to the assumption it concerns (G02 Remark 2) or after
-the proof, because its evidence is a term of the proof (P05 Remark 6,
-Fuzzy2023 Remark 2). Limitations go to the discussion or conclusion (K16,
-G10, G04).
+**When the core is a condition**, it is written as a chain: condition → a
+construction that satisfies it → the computable formula obtained by inserting
+it; each step opens with why the previous one cannot yet be used (G10, K16, R13).
 
-**Strength matches contribution type.** A new learning law or condition gets
-a formal theorem or proposition; a system that integrates known modules
-reuses the cited proof and states the result in prose (P17 "We follow the
-stability analysis in [24]", p.6; G04).
+## Writing
 
-## LS09｜A theoretical condition written as a chain
+1. **Read the equations** as above, in Chinese: for each key design its purpose,
+   how the formula acts, why this form, how far it goes; the run-time
+   computation from the measured signals to the command, with every missing link.
+2. **Section outline.** The subsections in order; for each the question it
+   answers, what it produces, what it takes from earlier ones, and whether its
+   construct is new or borrowed. Settle which one to three designs are explained
+   and which parts are only stated. The author confirms it; when the author is not
+   available, go on and list the choices made.
+3. **Subsection and paragraph outline.** The opening, the steps to the law or the
+   result, the equations in order with what is said before and after each. A
+   paragraph makes one point.
+4. **Write** paragraph by paragraph from the card of the same function
+   ([../SKILL.md](../SKILL.md), step 3).
 
-For a paper whose core is a condition: condition → a construction that
-satisfies it → the computable formula obtained by plugging it in. Each step
-opens with why the previous one is not yet usable (G10 Proposition 1 →
-Proposition 2 → Theorem 1; K16 Theorem 1 → choice of α that satisfies part of
-it → an offline eigenvalue check; R13 Propositions 1–7 assembled by a theorem
-whose proof is one line). A borrowed theorem is not re-proved: the system is
-brought into its form, and its premises become the sub-goals of the design
-(G11 Tikhonov theorem → fast and slow controllers).
+## Check before delivery
 
-## LS10｜How a Method subsection opens
+1. **As a peer who has only the page.** For each key design say what it is for,
+   how the formula does it, why this form and how far it goes, and point to the
+   sentence for each. Follow the computation once from the measured signals to
+   the command.
+2. **Words against equations.** Take every sentence that says what a term, law or
+   theorem does, and find the equation or proof step that shows it. Sentences
+   about the same design in the opening, after the equation, after the theorem
+   and in the contributions agree.
+3. **Conditions.** Every assumption used by the theorem is stated, and none of
+   them removes what the design was introduced to handle.
+4. **Length.** Count the words. When the draft is well above the median, look for
+   what the table above keeps short, for a role told twice and for scope repeated in
+   several places, and remove those first; the answers to the four questions stay.
+5. **Against the exemplars.** Set the draft beside the closest card: how deep each
+   design goes, how the need arises, how much is said between equations. Then
+   polish with [../expression.md](../expression.md).
 
-Decided with the author on 2026-12-10 from the 20 papers (the author's requirement on subsection openings):
+## Sources
 
-| Kind of subsection | Opening | Papers |
-|---|---|---|
-| Introduces a core construct that is new relative to existing methods | Existing method class → limit as a mechanism → purpose → design. At the subsection's start in 7 papers (P03 III, K16 III, L03 IV-B, G04 III-C, G08 III-B, G10 II, R13 II); right before the construct, after a baseline, in 4 (G05, G06, G01, P17). Shorter routes: an unknown left over → its remedy (P05 III-B, G07, T02); a task need or observation → purpose → design (P17 IV, G03 II-C, K16 III-A). | 11/20 use the full chain, always at this kind of subsection, once or twice per paper (G08 and L03 twice, one for each new design) |
-| Continues a derivation, adds the next construct, rewrites a model | From the previous result or its dependency (K16 III-B, G08 III-C, G02 III-B, C01 III-D); a shortfall of the previous construct leads to the next one (C01 III-B, M07) | all 20 |
-| Presents a borrowed module, model or preliminaries | A definition, with at most one sentence on why the module is chosen, never its limits (G04 II-A, Fuzzy2023, G09 IV-B) | all 20 |
-| States or analyses a theorem | The theorem directly, or from the result it builds on (M12); the principle-level comparison with the closest work may follow the proof (P05 Remark 6, Fuzzy2023 Remark 2) | all 20 |
-
-Three papers (Fuzzy2023, G02, G09) keep all motivation in the Introduction and
-open every Method subsection with a definition or roadmap.
-
-## Sources of the logic study
-
-| Code | Paper | Venue |
-|---|---|---|
-| G01 | Composite Learning Variable Impedance Robot Control With Stability and Passivity Guarantees | RA-L 2024 |
-| G02 | Spatial Iterative Learning Control for Robotic Path Learning (Yang et al.) | TCYB 52(7), 2022 |
-| G03 | Force, Impedance, and Trajectory Learning for Contact Tooling and Haptic Identification | T-RO 34, 2018 |
-| G04 | Human–Robot Interactive Skill Learning and Correction for Polishing Based on DTW-ILC | TCST 2024 |
-| G05 | Event-Triggered Adaptive Neural Impedance Control of Robotic Systems | TNNLS 2024 |
-| G06 | Adaptive Fuzzy Neural Network Control for a Constrained Robot Using Impedance Learning | TNNLS 2018 |
-| G07 | Neural Learning-Based Adaptive Force Tracking Control for Robots With Finite-Time Prescribed Performance Under Varying Environments | TIE 2024 |
-| G08 | Force Observer-Based Motion Adaptation and Adaptive Neural Control for Robots in Contact With Unknown Environments | TCYB 2025 |
-| G09 | Haptic Identification by ELM-Controlled Uncertain Manipulator | TSMC 2017 |
-| G10 | An Optimal Variable Impedance Control With Consideration of the Stability | RA-L 2022 |
-| G11 | Modern Compliant Robot Control: Exploring Benefits From Singular Perturbation Synthesis | TIE 2025 |
-
-The confirmed exemplars (P03, P05, P17, T02, R13, L03, C01, K16, Fuzzy2023)
-are cited as in the Method, contribution and abstract card files.
+Confirmed exemplars P03, P05, P17, T02, R13, L03, C01, K16, Fuzzy2023, P11 are
+cited in the cards. Others: G01 composite learning impedance control (RA-L 2024);
+G02 spatial iterative learning (TCYB 2022); G03 force, impedance and trajectory
+learning (T-RO 2018); G04 DTW-ILC polishing (TCST 2024); G05 event-triggered
+neural impedance control (TNNLS 2024); G06 fuzzy neural control with impedance
+learning (TNNLS 2018); G07 finite-time force tracking (TIE 2024); G08 force
+observer and motion adaptation (TCYB 2025); G09 haptic identification (TSMC
+2017); G10 optimal variable impedance (RA-L 2022); G11 singular perturbation
+synthesis (TIE 2025); AER aerial sliding (RA-L 2022); APE finite-time parameter
+estimation (TIE 2018); EIS subgoal planning (TASE 2025); ESO extended state
+observer (TIE 2017); HQP obstacle avoidance of mobile manipulators; ILCW
+whole-arm manipulation.
