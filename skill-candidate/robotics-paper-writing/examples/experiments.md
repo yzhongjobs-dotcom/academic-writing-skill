@@ -1,7 +1,7 @@
 # 机器人论文实验部分：案例层
 
 配合 [../sections/experiments.md](../sections/experiments.md)（经验层）使用。按功能查原句，学句型和逻辑，不照搬内容。
-引文均逐字摘自原文实验部分，已用脚本对照 PDF 提取文本核实；页码为 PDF 页码。前八节按功能给出单句，第 9 节给出完整段落。
+页码为 PDF 页码。E17 仅采用 JAS 2025 年期刊版第 2223 页可由实验原文提取稿连续核实的句子。前八节按功能给出单句，第 9 节给出完整段落。
 
 ## 论文清单
 | 编号 | 期刊、年份 | 论文 | 实验结构一句话 |
@@ -22,12 +22,11 @@
 | E14 | TCST 2022 | Impedance Learning-Based Adaptive Control for Human–Robot Interaction | 弹簧环境 → 真人；每节“设置与调参 → 轨迹与误差 → 内部变量” |
 | E15 | TSMC 2025 | Human-Inspired Adaptive Optimal Control Framework for Robot–Environment Interaction | 三个模块分别仿真（含消融）→ 真机集成，工况逐级加难 |
 | E16 | TRO 2018 | Force, Impedance, and Trajectory Learning for Contact Tooling and Haptic Identification | 仿真机理 → 真机分项（周期、切割、钻孔、触觉探索）→ 讨论边界 |
-| E17 | JAS 2025 | Robot Impedance Iterative Learning With Sparse Online Gaussian Process | 平台与图例约定 → 收敛 → 泛化 → 鲁棒，后节复用前节设置只改一个条件 |
+| E17 | JAS 2025 | Robot Impedance Iterative Learning With Sparse Online Gaussian Process | 仿真中按收敛、泛化与鲁棒性组织。依据期刊版 §IV，非 CAI 2024 会议版 |
 | E18 | TIE 2023 | Fixed-Time Neural Control of Robot Manipulator With Global Stability and Guaranteed Transient Performance | 仿真与真机镜像：设置（含公平性）→ 结果 → Remark 交代局限 |
 
 
 ## 1. 段落骨架范例
-- **后节复用前节、只改一个条件**（E17 p7）：“To demonstrate the robustness of the proposed IL-SOGP, we choose the same cases and parameters as those in Section IV-B, except that the centripetal-Coriolis and friction compensation terms in the inner loop torque controller are ignored.” —— 先说本节检验什么，再说与哪一节相同、只改了什么。
 - **外部表现之后接内部变量**（E06 p8）：先给有无 NN 学习的跟踪误差，再指出重力项受负载影响最大，专门展示其权值范数。
 - **汇总表接编号小结**（E12 p7）：“These data quantitatively validate the following key merits of the proposed CL-VIC: 1) …” —— 表中每类指标对应一条优势。
 - **先列研究问题，后续小节逐一回应**（E11 p3–p6）。
@@ -65,7 +64,6 @@
 - “The oscillations seen in the closed-loop system’s response were due to the tracking of repetitive trajectories of the motion and fluctuation of the error around zero, and not because of the chattering phenomenon.”（E14 p11）—— 主动排除审稿人可能的另一种解释。
 
 ## 4. 不利结果、代价与局限
-- “Also, the IL-SOGP exhibits more sharp changes of [Bd] and [Kd], which is caused by the low frequency of the admittance control part …”（E17 p5），随后用 But 说明这些变化幅值小、不在力和位置上引起突变 —— 承认 → 原因 → 影响范围。
 - “However, the human joint cost did not improve the vibration suppression as significantly as the disturbance cost as seen in Table 3.”（E13 p10）
 - “This was typically accompanied by infeasible optimization problems (i.e., no solution meeting constraints could be found).”（E13 p9）
 - “When the velocity-dependent interaction force Fv is introduced, we see that the tracking performance worsens (observe the few periods starting from the 60th).”（E02 p7）
@@ -105,7 +103,6 @@
 - “The proposed adaptation algorithm runs on top of a low-level controller with 1-kHz rate [34]–[36] and directly commands the desired feedforward torque and impedance to it.”（E02 p9）
 
 ## 8. 小结句
-- “In summary, compared to the classical IL, the proposed IL-SOGP has better position tracking and faster iterations in Case 1 and has a smaller interaction force …”（E17 p6）—— 对照对象 + 分工况结论。
 - “The simulation results show that the performance of the hand-engineered controller decreases as the block rotation angle increases, whereas our control method maintains a constant average performance.”（E11 p5）—— 用趋势对比作结论。
 - “Thus, as a conclusion, using fewer demonstration trajectories may improve the reproduction accuracy due to the reduced disturbances.”（E07 p15）—— 结论带原因和情态限定。
 - “This result suggests the potential for RL to address practical issues in automation such as sensor drift.”（E11 p6）—— 外推用 suggests the potential。
