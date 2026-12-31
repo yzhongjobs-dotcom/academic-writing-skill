@@ -1,7 +1,7 @@
 # 机器人论文实验部分：段落逻辑、表达与放图（经验层）
 
 写、改或审机器人控制/学习/交互论文的实验（仿真）部分时读本文件；需要原句参照时读 [../examples/experiments.md](../examples/experiments.md)（案例层）。
-本文件只写多篇论文共有、或作者明确提出的做法。来源标注：E01–E18 为案例层编号的 18 篇论文（2026-12-15 逐篇精读实验部分，引文已对照原文核实）；**[作者]** 为作者的要求或经验；**[前调研]** 为 2026-12-14 对 30 篇论文版面的调研（看过版面，未逐篇留档）。
+本文件只写多篇论文共有、或作者明确提出的做法。来源标注：E01–E18 为案例层编号的 18 篇论文（2026-12-15 逐篇精读实验部分，E17 指期刊版 §IV，以案例层条目为准）；**[作者]** 为作者的要求或经验；**[前调研]** 为 2026-12-14 对 30 篇论文版面的调研（看过版面，未逐篇留档）。
 重点是逻辑和表达，放图其次。单篇论文的特殊写法留在案例层，不上升为规则；某篇论文的具体决定（如某稿的括号写法）放在该项目里，不写进这里。
 
 ## 1. 总原则
@@ -19,7 +19,7 @@
 - 先给外部表现（轨迹、误差、力），再给内部变量（阻抗、权值、估计值、增益）解释外部表现为何如此：E06、E08、E09、E12、E14。
 
 ### 2.2 结果段内部
-- 一个现象一个单元：引图 → 现象 → 数值 → 原因，必要时接一句它意味着什么。E12、E14、E17 的结果段都是这一结构。
+- 一个现象一个单元：引图 → 现象 → 数值 → 原因，必要时接一句它意味着什么。E12、E14 的结果段体现了这一结构。
 - 原因紧跟现象，不集中到段末；原因指向具体机制或前文公式（E10 回指式 (14)(15)，E14 回指 Section IV 的稳定性分析），而不是“由于方法更好”。
 - 对比句把基线和所提方法放在同一句或相邻句，指标相同、条件相同（E15 p9、E14 p8）。
 - 段末或节末一句小结，只概括本小节已经给出证据的结论（E17 “In summary, compared to …”）。
@@ -39,7 +39,7 @@
 - 对比方法各自公平调参，不强求相同学习率；调参依据和更大参数下的结果要披露，不能只报好看的那组。**[作者]**
 
 ### 2.5 不利结果
-- 直接写出，再写原因，再界定影响范围。E17：所提方法阻抗突变更多，原因是导纳部分频率低，但这些低频变化幅值小，不会在接触力和位置上引起突变。E12：接触时跟踪误差更大，原因是低刚度低阻尼，换来更小的接触力矩。
+- 直接写出，再写原因，再界定影响范围。E12：接触时跟踪误差更大，原因是低刚度低阻尼，换来更小的接触力矩。
 - 难工况下的局部退化如实标出并归因（E14 三角轨迹拐角处的误差峰值和增益尖峰，用黑圈标在图上）。
 - 承认基线还有调优空间（E18 “In fact, better control performance can be obtained with more proper designed parameters …”），复现结果可能与原文略有差异（E07 p14）。
 - 方法前提与失效边界放在实验末尾或讨论里写一两句（E16 p10，E01 p9）。
@@ -54,7 +54,7 @@
 - 引图：主语是结果或物理量，图号放句尾或方括号里。“The experimental results are depicted in Figs. 5–9.”（E05）；“… [see Fig. 7(e)]”（E12）。同类多图合并引用（E08 “Figs. 11–15 show that …”），不逐图写套话。
 - 数值对比：数值紧跟比较对象和参照。“… nearly 70% lower than the case of the NNLC controller.”（E08）；“… only 19.19% higher than that of LQR, whereas the other two methods show increases of 72.44% and 51.70%”（E15）；“This was five times larger than …”（E14）。
 - 归因：现象在前，原因用 because / due to / owing to / attributed to / which is caused by 接具体机制（E12 “attributed to the decreasing damping”，E14 “due to the lack of consideration of …”）。
-- 不利结果：However / Although 起句，承认后接原因或影响范围（E17、E13、E16）。
+- 不利结果：However / Although 起句，承认后接原因或影响范围（E13、E16）。
 - 公平性：To be fair / For fair comparisons / The same … as … （E18、E07、E14）。
 - 消融：without X / by simply setting … / only … is adapted（E09、E12、E02）。
 - 小结：In summary, compared to [A], the proposed … （E17）；These results indicate/validate that …；只概括已有证据。
@@ -62,7 +62,7 @@
 ### 3.2 用词
 - 常用动词：show、indicate、demonstrate、validate、confirm、is attributed to、results in。demonstrate/validate 用于有数值支撑的结论，indicate/suggest 用于推断。
 - 限定词：approximately、about、nearly、slightly、less than；配数值用，不单独当结论。
-- 少用：very well、good、excellent、superior、satisfactory、effectively 等不带数值的评价词。多数论文的通病是“更好”没有数值（E04、E07、E09、E10、E17、E18 的“不宜学”都指向这一点）；写的时候每个“更好”都给出数值。
+- 少用：very well、good、excellent、superior、satisfactory、effectively 等不带数值的评价词。多数论文的通病是“更好”没有数值（E04、E07、E09、E10、E18 的“不宜学”都指向这一点）；写的时候每个“更好”都给出数值。
 - 避免 Notely、This maybe because、well-turned 一类笔误（E04、E08）。
 
 ## 4. 放图与表
@@ -71,7 +71,7 @@
 - 曲线图给趋势，表格给定量汇总；重要对比配一张汇总表（E12 Table I、E15 Table IV）。
 - 通栏图子图铺满整行（1×3、1×4、2×3、2×4）；计时单独给出时都很小（单栏小表或单栏小图），也可作为对比图的最后一格；实物照片可单独成单栏图，也可作为子图 (a)。**[前调研]**
 - 信号曲线可只画滤波后的结果；正文引用的数值要与图上画的一致（哪次运行、哪次迭代、滤波与否）。**[作者]**
-- 图注说明子图内容和取数方式；正文引用的子图编号要与图注一致（E17、E13 有错位，是反例）。
+- 图注说明子图内容和取数方式；正文引用的子图编号要与图注一致（E13 有错位，是反例）。
 
 ## 5. 自查
 - 每个“更好”有数值，每个数值有原因或说明。
