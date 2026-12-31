@@ -18,7 +18,7 @@ $$
 
 两个位置均采用附录 A 的坐标表示。前方名义路径已知，各位置实际达到的位移则取决于工具对参考的跟踪情况。
 
-在某一网格中学得的修正量 [Xia23] 无法给出相邻位置的力随位移变化的关系。因此，我们学习力响应与位置、位移的函数关系。每得到一条完整接触观测，就更新响应场。控制器利用更新后的场评价沿名义路径的候选位移，并在同一轮内修订尚未提交的参考修正量。
+网格迭代学习控制（MILC）[Xia23] 分别为每个网格单元更新刚度估计和参考位置。一个单元内的接触因而不会改变相邻单元的参考位置。为了利用这次接触规划后续扫描，我们预测前方各位置在不同轴向位移下的力。每条新观测都用于更新空间响应模型，控制器据此在同一轮扫描内修订尚未提交的参考。
 
 以 $F$ 和 $F^m$ 分别表示实际接触力和测量接触力。设测量噪声为 $\nu_F$，则相应的力误差为
 
@@ -42,9 +42,7 @@ z^\ast(\mathbf x)=-\frac{a(\mathbf x)}{k(\mathbf x)}.
 \tag{3}
 $$
 
-一次测力无法确定（3）中的两个系数，但能约束它们在实测位移下的线性组合。
-
-以 $k_0$ 表示名义刚度。从第 $i$ 条接触观测的实测误差中减去 $k_0z_i$，得到线性观测模型
+一次接触只能约束 $a$ 和 $k$ 的一个线性组合。以 $k_0$ 表示名义刚度，从第 $i$ 条观测的实测力误差中减去 $k_0z_i$，得到
 
 $$
 \begin{aligned}
@@ -62,13 +60,13 @@ r_i&=F_i^{m}-F^\ast-k_0z_i\\
 \tag{4}
 $$
 
-（4）中每行观测对应连续 $B$ 个采样点，仿真中 $B=8$。按（A1）将实测平面位置的均值变换为 $\mathbf x_i$，对同一组轴向位移和力分别取均值得到 $z_i$ 和 $F_i^m$。等效误差 $\varepsilon_i$ 包含测量噪声及用单个位置的响应近似整组响应所产生的误差。
+（4）的每一行汇总连续 $B$ 个采样点，仿真中 $B=8$。按（A1）对实测平面位置的均值作坐标变换，并对同一时段的位移和力分别取均值。误差 $\varepsilon_i$ 包括测量噪声和用一个位置代表该时段产生的误差。
 
-实测位移决定观测场所用的行向量 $\mathbf h_i^{\mathsf T}$。我们借鉴利用间接观测对场进行条件推断的思想 [Gu23]，用（4）中的接触关系作为观测算子。
+当 $z_i=0$ 时，除噪声和聚合误差外，（4）测得的是截距。位移非零时，信号还包含按该位移加权的刚度偏差。相同位置和位移下的重复接触只能约束 $\boldsymbol\theta$ 的一个投影。仅凭该处数据分离两个系数，需要取得不同位移下的观测。
 
 ## B. 接触响应的空间表示
 
-为利用一处的观测预测另一处的响应，对（4）中的系数赋予双输出高斯过程（GP）先验，
+为比较前方某位置的候选位移，我们计算力误差的平方期望。由（2）可知，这需要求 $a^2$、$ak$ 和 $k^2$ 的期望。我们对截距和刚度偏差建立联合高斯过程（GP）先验，
 
 $$
 \boldsymbol{\theta}(\mathbf{x})
@@ -79,13 +77,15 @@ $$
 \tag{5}
 $$
 
-其中，$\kappa$ 为归一化空间核，$\mathbf P\succ0$ 为截距和刚度偏差的 $2\times2$ 先验协方差矩阵。我们给定 $\kappa$，利用仿真测力数据离线估计 $\mathbf P$（附录 A）。二者在扫描过程中保持不变。
+其中，归一化核 $\kappa$ 描述位置之间的相关性，$\mathbf P\succ0$ 为同一位置处截距与刚度偏差的 $2\times2$ 协方差矩阵。我们给定 $\kappa$，用仿真测力数据离线估计 $\mathbf P$（附录 A）。二者在扫描过程中均固定。
 
-直接用全部观测对（5）进行条件推断需要一个随观测数量增长的稠密协方差矩阵。若对各小区域独立建模，信息无法跨区共享。因此，我们通过一组公共锚点在整个表面共享信息，并在各区域内保留残差的相关性。
+借鉴利用间接观测对场进行条件推断的思想 [Gu23]，我们用（4）中的接触关系更新响应场。给定位置和位移，假设误差 $\varepsilon_i\sim\mathcal N(0,R)$ 相互独立，且与响应场独立，其中 $R>0$。于是，线性观测与查询位置的系数联合服从高斯分布。每条新观测都可用于更新该处系数的均值和协方差。即使局部数据不足以分别辨识两个系数，这些矩也足以计算力误差的平方期望。
+
+直接条件推断通过不断增大的稠密协方差矩阵关联全部历史观测。各区域独立拟合又会丢弃查询区域外的接触信息。因此，我们通过固定空间锚点共享信息，在局部保留其余相关性。
 
 ### 1）共享空间响应与局部条件残差
 
-空间过程可分解为粗尺度预测及其残差 [Katzfuss17]。我们采用部分条件独立（PIC）近似 [Snelson07] 描述残差间的依赖关系。
+我们将响应场分解为根据锚点得到的预测和残差 [Katzfuss17]，采用部分条件独立（PIC）近似 [Snelson07]，将不同块的残差视为相互独立。
 
 设 $\mathbf U=\{\mathbf u_1,\ldots,\mathbf u_M\}$ 为固定空间锚点集，$\mathbf f\in\mathbb R^{2M}$ 按锚点依次排列每个锚点的两个响应系数。对于位置集合 $\mathbf X,\mathbf Y$，用 $\mathbf K_{XY}$ 表示两两位置间的核值矩阵。锚点响应满足
 
@@ -153,7 +153,7 @@ $$
 
 核矩阵中的下标 $g$ 表示 $\mathbf X_g$。矩阵 $\mathbf B_g\in\mathbb R^{n_g\times2M}$ 将锚点响应映射为观测的条件均值。
 
-给定位置和位移，假设各 $\varepsilon_i$ 为彼此独立且与场独立的零均值高斯误差，方差为 $R>0$。将（8）代入（4）得
+将（8）代入（4），得到块内观测的似然
 
 $$
 \begin{aligned}
@@ -169,7 +169,7 @@ $$
 
 其中 $\odot$ 表示 Hadamard 积。对于观测 $i$ 和 $j$，残差协方差 $c(\mathbf x_i,\mathbf x_j)\mathbf P$ 经观测方向 $\mathbf h_i$ 和 $\mathbf h_j$ 投影后进入（11）。
 
-在给定的观测位置和方向下，由（9）得到所有分块中观测 $\mathcal D$ 的似然，
+给定观测位置和位移，由（9）可将全部数据 $\mathcal D$ 的似然按块分解为
 
 $$
 p(\mathcal D\mid\mathbf f)
@@ -181,24 +181,15 @@ $$
 
 ### 1）更新共享响应
 
-将（12）中的分块似然与（6）中的先验结合，得到锚点响应的后验信息矩阵和信息向量，
+（12）中各块对锚点响应的信息矩阵 $\mathbf J$ 和信息向量 $\mathbf b_f$ 的贡献可以相加。由（6）得到初值
 
 $$
-\begin{aligned}
-\mathbf J
-&=\mathbf J_0+
-\sum_g\mathbf B_g^{\mathsf T}
-\mathbf S_g^{-1}\mathbf B_g,\\
-\mathbf b_f
-&=\sum_g\mathbf B_g^{\mathsf T}
-\mathbf S_g^{-1}\mathbf r_g,\\
-\mathbf J_0
-&=\mathbf K_{UU}^{-1}\otimes\mathbf P^{-1}.
-\end{aligned}
+\mathbf J=\mathbf J_0=\mathbf K_{UU}^{-1}\otimes\mathbf P^{-1},
+\qquad \mathbf b_f=\mathbf0.
 \tag{13}
 $$
 
-锚点响应的后验协方差和均值为
+每次更新后，锚点响应的协方差和均值由下式给出
 
 $$
 \mathbf V_f=\mathbf J^{-1},
@@ -207,7 +198,7 @@ $$
 \tag{14}
 $$
 
-尽管各块在给定锚点响应后相互独立，同一块内的连续观测仍共享一个残差过程。为计及这种相关性，我们进行分解 $\mathbf S_g=\mathbf L_g\mathbf L_g^{\mathsf T}$，保存下三角 Cholesky 因子 $\mathbf L_g$ 和白化后的各行
+同一块内的连续观测共享一个残差过程。为计及其相关性，我们保存 $\mathbf S_g=\mathbf L_g\mathbf L_g^{\mathsf T}$ 的下三角 Cholesky 因子 $\mathbf L_g$ 和白化后的各行
 
 $$
 \mathbf A_g
@@ -216,7 +207,7 @@ $$
 \tag{15}
 $$
 
-向块中追加观测时，（15）的已有各行保持不变（附录 B）。以 $[\,\mathbf E_n\ \mathbf y_n\,]$ 表示新增行。以 $(\mathbf J_0,\mathbf0)$ 为初值，按下式更新（13）
+追加观测不会改变（15）的已有行（附录 B）。更新时只需加入新增行 $[\,\mathbf E_n\ \mathbf y_n\,]$ 的贡献，
 
 $$
 \begin{aligned}
@@ -226,13 +217,13 @@ $$
 \tag{16}
 $$
 
-控制器跨轮保留锚点信息，以及各块的位置、观测方向、插值权重和分解所得的矩阵。
+我们跨轮保留锚点信息及各块的位置、观测方向、插值权重和分解结果。共享矩阵的维度保持为 $2M\times2M$，各局部因子的规模随所在块的观测数增长。
 
-固定锚点、协方差参数、分块归属及观测行时，（16）给出 PIC 模型下（13）–（14）的批量后验。锚点信息矩阵的维度为 $2M\times2M$。各局部因子的规模随所在块的观测数量增长。
+当锚点、协方差参数、分块归属和观测行固定时，（16）得到的后验与 PIC 模型下的批量条件推断一致（附录 B）。
 
 ### 2）局部修正预测响应
 
-（14）的锚点后验给出查询位置 $\mathbf x_\ast$ 的共享预测。为恢复局部变化，我们利用所在块 $g=g(\mathbf x_\ast)$ 的测量对 $\mathbf x_\ast$ 的残差进行条件推断。
+在块 $g$ 内的查询位置 $\mathbf x_\ast$，我们用块内测量与锚点预测之间的偏差估计（8）的残差。
 
 令 $\boldsymbol\theta_\ast=\boldsymbol\theta(\mathbf x_\ast)$、$\mathbf D_0=\mathbf D_0(\mathbf x_\ast)$、$\mathbf S_{\ast0}=c(\mathbf x_\ast,\mathbf x_\ast)\mathbf P$。给定 $\mathbf f$，$\mathbf r_g$ 与 $\boldsymbol\theta_\ast$ 的交叉协方差为
 
@@ -245,34 +236,32 @@ $$
 \tag{17}
 $$
 
-再以该块的观测为条件，得
+令 $\mathbf G_\ast=\mathbf C_{g\ast}^{\mathsf T}\mathbf S_g^{-1}$，则条件均值为
 
 $$
 \begin{aligned}
 \mathbb E[\boldsymbol{\theta}_\ast\mid\mathbf f,\mathbf r_g]
 ={}&\mathbf D_0\mathbf f\\
-&+\mathbf C_{g\ast}^{\mathsf T}\mathbf S_g^{-1}
+&+\mathbf G_\ast
 (\mathbf r_g-\mathbf B_g\mathbf f).
 \end{aligned}
 \tag{18}
 $$
 
-只有差值 $\mathbf r_g-\mathbf B_g\mathbf f$ 进入局部修正项。为分离对 $\mathbf f$ 的依赖，定义
+（18）的均值是 $\mathbf f$ 的仿射函数。其系数和条件协方差分别为
 
 $$
 \begin{aligned}
 \mathbf D_\ast&=\mathbf D_0-
-\mathbf C_{g\ast}^{\mathsf T}\mathbf S_g^{-1}\mathbf B_g,\\
-\mathbf c_\ast&=\mathbf C_{g\ast}^{\mathsf T}
-\mathbf S_g^{-1}\mathbf r_g,\\
+\mathbf G_\ast\mathbf B_g,\\
+\mathbf c_\ast&=\mathbf G_\ast\mathbf r_g,\\
 \mathbf S_\ast&=\mathbf S_{\ast0}-
-\mathbf C_{g\ast}^{\mathsf T}
-\mathbf S_g^{-1}\mathbf C_{g\ast}.
+\mathbf G_\ast\mathbf C_{g\ast}.
 \end{aligned}
 \tag{19}
 $$
 
-（18）的条件均值为 $\mathbf D_\ast\mathbf f+\mathbf c_\ast$，相应的条件协方差为 $\mathbf S_\ast$。对（14）的锚点后验积分，得到 $\boldsymbol\theta_\ast$ 的后验均值和协方差，
+按（14）对 $\mathbf D_\ast\mathbf f+\mathbf c_\ast$ 取期望，并计入 $\mathbf f$ 的不确定性，得到
 
 $$
 \boxed{
@@ -286,13 +275,11 @@ $$
 \tag{20}
 $$
 
-在尚未访问的块中，$\mathbf D_\ast=\mathbf D_0$、$\mathbf c_\ast=\mathbf0$、$\mathbf S_\ast=\mathbf S_{\ast0}$。其他位置的观测仍可通过 $\mathbf m_f$ 和 $\mathbf V_f$ 改变预测。该块获得观测后，（18）还在给定同一组锚点响应的条件下修正局部残差。
+未访问的块满足 $\mathbf D_\ast=\mathbf D_0$、$\mathbf c_\ast=\mathbf0$、$\mathbf S_\ast=\mathbf S_{\ast0}$。其他块中的接触仍可通过锚点响应的均值和协方差影响（20）。
 
 ### 3）新增接触对预测不确定性的影响
 
-新观测对力预测的影响取决于评价预测时所取的位移。
-
-考虑（4）–（12）给出的固定高斯模型，且 $R>0$。给定观测位置和方向，以 $\boldsymbol\Sigma_\ast^-$ 和 $\boldsymbol\Sigma_\ast^+$ 表示在加入一组新观测 $\mathbf r_n$ 前后，$\mathbf x_\ast$ 处的后验协方差。给定已有数据，记 $\mathbf S_{n\mid o}$ 为 $\mathbf r_n$ 的预测协方差，$\mathbf C_{\ast n\mid o}$ 为 $\boldsymbol\theta_\ast$ 与 $\mathbf r_n$ 的交叉协方差。由高斯条件分布得
+固定（4）–（12）的模型及观测位置与位移。用 $\boldsymbol\Sigma_\ast^-$ 和 $\boldsymbol\Sigma_\ast^+$ 表示加入新观测 $\mathbf r_n$ 前后（20）的协方差。给定已有数据，记 $\mathbf r_n$ 的条件协方差为 $\mathbf S_{n\mid o}$，$\boldsymbol\theta_\ast$ 与 $\mathbf r_n$ 的条件交叉协方差为 $\mathbf C_{\ast n\mid o}$。由高斯条件分布得到
 
 $$
 \boldsymbol\Sigma_\ast^+
@@ -305,7 +292,7 @@ $$
 \tag{21}
 $$
 
-对候选轴向位移 $z$，令 $\mathbf h=[1,z]^{\mathsf T}$。由于 $\mathbf S_{n\mid o}\succ0$，模型力误差的后验方差缩减量为
+对候选位移 $z$，令 $\mathbf h=[1,z]^{\mathsf T}$。由于 $R>0$ 可得 $\mathbf S_{n\mid o}\succ0$，模型力误差的后验方差减少量为
 
 $$
 \begin{aligned}
@@ -323,13 +310,11 @@ $$
 
 当且仅当 $\mathbf C_{\ast n\mid o}^{\mathsf T}\mathbf h\ne\mathbf0$ 时，方差严格减小。特别地，另一块中的接触可通过共享锚点降低力预测的不确定性。
 
-上述结果针对未经调整的后验。在相同位置、相同位移下重复测量只能约束（4）中的一个线性组合。仅凭该位置的测量分别估计两个系数，需要改变轴向位移。
-
 ## D. 由响应后验矩生成滚动时域参考
 
 ### 1）给定位移下的力误差风险
 
-对于候选位移 $z$，（22）所考察的方差与力误差后验均值的平方共同决定期望平方力误差。在各计划位置，由（2）和（20）得
+在计划位置，由（2）和未经调整的后验（20）得到力误差的平方期望
 
 $$
 \begin{aligned}
@@ -342,7 +327,7 @@ $$
 \tag{23}
 $$
 
-二次项系数包含刚度方差，$2z$ 的系数包含截距与刚度的协方差。因此，二者都可能影响位移的选择。
+刚度方差进入二次项，截距与刚度的协方差进入一次项。截距方差只影响常数项。
 
 为生成参考，将预测刚度均值限制在给定的正值区间内。令 $\boldsymbol\mu=[\mu_a,\mu_{\delta k}]^{\mathsf T}$，用 $\sigma_{aa},\sigma_{ak},\sigma_{kk}$ 表示（20）中 $\boldsymbol\Sigma$ 的元素。调整后的均值为
 
@@ -409,7 +394,7 @@ $$
 
 ### 3）候选参考下的预测位移
 
-运动预测以最近一次采样的位移为初值，$t>0$ 时令 $\zeta_0=z_{t-1}$，每轮开始时令 $\zeta_0=0$。（4）中的组均值 $z_i$ 用于估计响应场。为计及预测中假定的两个采样周期延迟，先用最近两次已施加的修正量（若有）传播 $\zeta_0$，再用已提交且待执行的两个修正量继续传播。对于有序队列
+预测初值取最近一次采样的位移，$t>0$ 时令 $\zeta_0=z_{t-1}$，每轮开始时取零。为计及假定的 $\delta=2$ 个采样周期延迟，在两条已提交但尚未执行的修正量之前，再计入至多两条已施加的修正量。对于有序队列
 
 $$
 \mathcal Q_t=
@@ -426,9 +411,9 @@ d=\exp(-T_s/\tau),
 \tag{29}
 $$
 
-其中 $T_s$ 为名义采样周期，$\tau$ 为假定时间常数。以 $\zeta_t^q$ 表示处理完该队列后得到的位移。
+其中 $T_s$ 为名义采样周期，$\tau$ 为假定时间常数。递推到最后一个已提交的修正量为止，所得位移记为 $\zeta_t^q$。
 
-对于各候选修正量，经 $\delta$ 个采样点延迟后的位移近似为
+在整个窗口内固定 $\zeta_t^q$。对于 $[\mathbf u]_j$，用下列有效位移评价 $\delta$ 个采样周期后对应位置的力误差风险，
 
 $$
 \widehat z_{j+\delta\mid t}
@@ -437,9 +422,11 @@ $$
 \tag{30}
 $$
 
-取 $\delta=2$、$\alpha=0.5$。（29）的递推在最后一个已提交的修正量处结束，因此（30）的每个预测均使用同一个 $\zeta_t^q$。该近似描述相对名义轨迹的运动，忽略 $s_0(\mathbf x^p)$ 变化引起的跟踪误差。
+我们用启发式取值 $\alpha=1/2$ 表示部分响应。该比例是规划中使用的固定增益，与（29）的单步增益 $1-d$ 无关。这个近似忽略了 $s_0(\mathbf x^p)$ 变化引起的跟踪误差。响应比例和延迟均未经实机轴向驱动系统标定。
 
-将（28）代入（30）得
+考虑不受约束的单个修正量 $u$，暂不考虑插值和光滑惩罚。在延迟后对应的位置最小化（25），得到 $(\zeta_t^q+u)/2=z^{\mathrm{stat}}$，即 $u^\ast=2z^{\mathrm{stat}}-\zeta_t^q$。因此，静态目标恰好位于 $\zeta_t^q$ 与指令的中点。为补偿所假定的部分响应，指令相对 $\zeta_t^q$ 的变化量加倍，可能触发执行限幅。
+
+在完整窗口内，各修正量通过结点相互耦合。将（28）代入（30），得
 
 $$
 \begin{aligned}
@@ -451,7 +438,7 @@ $$
 \tag{31}
 $$
 
-其中 $(r)$ 表示选取前 $n_t-\delta$ 行。将这些行与窗口内第 $\delta+1,\ldots,n_t$ 个位置的风险配对。根据（30），新指令不影响最前面的 $\delta$ 个位移，最后 $\delta$ 个指令的影响在窗口外出现。
+其中 $(r)$ 表示选取前 $n_t-\delta$ 行，与窗口内第 $\delta+1,\ldots,n_t$ 个位置的风险配对。规划时前 $\delta$ 项风险已不受新指令影响，最后 $\delta$ 个修正量在该窗口内没有直接对应的风险项。
 
 ### 4）参考优化与执行
 
@@ -798,7 +785,22 @@ $$
 \tag{B5}
 $$
 
-两个等式中的第一项均已计入信息矩阵或信息向量。分别加上第二项即得到（16）的递推更新。
+由（6）和（12）得到 PIC 模型下批量计算的信息矩阵和向量，
+
+$$
+\begin{aligned}
+\mathbf J
+&=\mathbf J_0+
+\sum_g\mathbf B_g^{\mathsf T}
+\mathbf S_g^{-1}\mathbf B_g,\\
+\mathbf b_f
+&=\sum_g\mathbf B_g^{\mathsf T}
+\mathbf S_g^{-1}\mathbf r_g.
+\end{aligned}
+\tag{B6}
+$$
+
+（B5）两个等式中的第一项已计入先前数据对应的（B6）。因此，仅加入各自的第二项即得到（16），再按（14）计算所得后验矩与批量计算一致。
 
 ---
 
