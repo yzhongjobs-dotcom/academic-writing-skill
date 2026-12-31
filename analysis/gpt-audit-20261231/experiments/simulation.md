@@ -97,7 +97,7 @@ Across all 156,080 samples, the proposed controller reduced the pooled force RMS
 
 **Fig. 3.** Force RMSE for each pass under condition A over the entire path, near the material interface, and away from the interface. The regional metrics use the actual planar position of the probe center.
 
-The proposed controller had a lower RMSE on all ten passes both near and away from the interface (Fig. 3). Its overall RMSE increased from 0.3587 N on pass 4 to 0.4405 N on pass 5 and reached 0.4523 N on pass 10. Thus, the advantage over MILC persisted even though the error did not decrease monotonically.
+The proposed controller had a lower RMSE on all ten passes both near and away from the interface (Fig. 3). The error did not decrease monotonically. From pass 9 to pass 10, the proposed controller's RMSE increased from 0.2998 to 0.5778 N near the interface but changed only from 0.4311 to 0.4302 N elsewhere. Equation (22) concerns the posterior variance of the modeled force error at a fixed position and displacement. It does not imply a decrease in the tracking error along successive paths.
 
 The proposed controller also had a lower RMSE than MILC on both passes under condition B (Table II). Both conditions used the same surface, and successive passes shared the accumulated learning history. The two passes under condition A were part of the ten-pass sequence. These comparisons describe the tested paths and disturbances on one surface.
 
@@ -107,7 +107,7 @@ The proposed controller also had a lower RMSE than MILC on both passes under con
 
 The two controllers differed in their prior information, response models and reference updates. The comparison in Section III-B therefore measures their overall performance and does not isolate the effect of the prior. To examine the effect of observation timing, we kept the eight-sample replanning interval and deferred field updates until the end of each cell visit. In this variant, the controller could still revise the reference during a visit, but the field used for replanning contained only data from completed visits.
 
-Incorporating observations during each visit reduced the first-pass RMSE from 1.1096 to 0.5472 N under condition A and from 1.0227 to 0.5815 N under condition B (Table II). On pass 2, the RMSE was again lower with within-visit updates under condition A (0.4150 versus 0.8236 N). The ordering reversed under condition B (0.4421 versus 0.3892 N).
+Incorporating observations during each visit reduced the first-pass RMSE from 1.1096 to 0.5472 N under condition A and from 1.0227 to 0.5815 N under condition B (Table II). On pass 2, the RMSE was again lower with within-visit updates under condition A (0.4150 versus 0.8236 N). The decrease was larger away from the interface (0.8841 to 0.4380 N) than near it (0.2536 to 0.2363 N). Under condition B, the ordering reversed on pass 2. Within-visit updates yielded a higher RMSE in both regions and an overall RMSE of 0.4421 N, compared with 0.3892 N for delayed updates.
 
 **TABLE II**  
 **FORCE RMSE UNDER TWO PATH AND DISTURBANCE CONDITIONS (N)**
@@ -131,7 +131,7 @@ Entry yielded a pooled ten-pass RMSE of 0.9269 N under condition A. Since Entry 
 
 ### 2) Sensitivity to the correction limit and servo response
 
-We used the seeds of condition A for both sensitivity tests. Tightening the correction magnitude limit from $\pm3$ to $\pm2$ mm increased the proposed method's first- and second-pass RMSE to 0.6770 and 0.5551 N, respectively. The correction magnitude and rate limits were activated at 3,923 and 4,337 samples over the two passes. MILC requested no corrections beyond the tighter magnitude limit in either pass, and its RMSE remained unchanged.
+We used the seeds of condition A for both sensitivity tests. Tightening the correction magnitude limit from $\pm3$ to $\pm2$ mm increased the proposed method's first- and second-pass RMSE to 0.6770 and 0.5551 N, respectively. The correction magnitude and rate limits were activated at 3,923 and 4,337 samples over the two passes. MILC requested no corrections beyond the tighter magnitude limit in either pass, and its RMSE remained unchanged. With this tighter limit, averaging the risk coefficients reduced the RMSE on pass 1 (0.6490 versus 0.6770 N) but increased it on pass 2 (0.5621 versus 0.5551 N).
 
 In a separate test, we increased the time constant by 20% to 0.4842 s in both the servo model and the proposed controller’s state propagation. The two controllers received matching exogenous inputs in this test. These inputs differed from those in the nominal runs. The proposed controller yielded RMSEs of 0.5280 and 0.4123 N on the two passes, compared with 1.2688 and 0.9318 N for Entry. This comparison does not isolate the effect of changing the axial time constant or assess prediction under model mismatch.
 
