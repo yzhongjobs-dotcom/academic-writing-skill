@@ -105,7 +105,7 @@ The proposed controller also had a lower RMSE than MILC on both passes under con
 
 ### 1) Controller variants
 
-The two controllers differed in their prior information, response models and reference updates. The comparison in Section III-B therefore measures their overall performance and does not isolate the effect of the prior. To examine the effect of observation timing, we kept the eight-sample replanning interval and deferred field updates until the end of each cell visit. In this variant, the controller could still revise the reference during a visit, but the field used for replanning contained only data from completed visits.
+The two controllers differed in their prior information, response models and reference updates. The comparison in Section III-B therefore measures their overall performance and does not isolate the effect of the prior. To examine the effect of observation timing, we kept the eight-sample replanning interval and deferred field updates until the end of each cell visit. The controller still propagated the latest available displacement in (29) when replanning during a visit. Only observations from completed visits entered the field.
 
 Incorporating observations during each visit reduced the first-pass RMSE from 1.1096 to 0.5472 N under condition A and from 1.0227 to 0.5815 N under condition B (Table II). On pass 2, the RMSE was again lower with within-visit updates under condition A (0.4150 versus 0.8236 N). The decrease was larger away from the interface (0.8841 to 0.4380 N) than near it (0.2536 to 0.2363 N). Under condition B, the ordering reversed on pass 2. Within-visit updates yielded a higher RMSE in both regions and an overall RMSE of 0.4421 N, compared with 0.3892 N for delayed updates.
 
