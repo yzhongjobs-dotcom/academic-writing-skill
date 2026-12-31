@@ -1,0 +1,2 @@
+max PIC moment error 1.2989609388114332e-14 min covariance decrement eigenvalue -4.336808689942018e-17
+windows checked 14 max command error 1.1102230246251565e-15
