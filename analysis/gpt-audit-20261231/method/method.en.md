@@ -62,7 +62,7 @@ r_i&=F_i^{m}-F^\ast-k_0z_i\\
 \tag{4}
 $$
 
-The location $\mathbf x_i$, displacement $z_i$, and force $F_i^m$ are obtained from the same $B$ samples as specified in (A1). The effective error $\varepsilon_i$ accounts for measurement noise and the approximation of the contact response over the sampling interval.
+Each row in (4) represents one group of $B$ consecutive samples ($B=8$ in simulation). As in (A1), we transform the mean measured planar position to obtain $\mathbf x_i$ and average the axial displacements and forces over the same group to obtain $z_i$ and $F_i^m$. The effective error $\varepsilon_i$ accounts for measurement noise and the approximation of the response over the group by its value at a single location.
 
 The measured displacement determines the row $\mathbf h_i^{\mathsf T}$ through which the field is observed. We use the idea of conditioning a field on indirect observations [Gu23] with the contact relation in (4) as the observation operator.
 
@@ -383,7 +383,7 @@ In the absence of uncertainty and with the projection inactive, (26) reduces to 
 
 Setting $u=z^{\mathrm{stat}}$ does not generally produce the displacement in (26). The tool responds to the reference with a delay, and the next few commands have already been committed. We therefore optimize the corrections that can still be revised over a rolling horizon.
 
-The controller retains the learned field across passes and clears the correction buffer at the start of each pass. In simulation, the axial servo proxy also starts each pass at zero displacement. For a pass of $N$ samples, the controller updates the buffer at $t=0,B,\ldots,N-B$ using only observations completed before $t$. Let $L_p$ denote the committed prefix length and $N_h$ the maximum horizon. The first revisable index and the number of planned samples are
+The controller retains the field across passes and clears the correction buffer at the start of each pass. The simulated axial servo starts each pass at zero displacement. Each pass comprises $N$ samples in complete groups of $B$. At $t=0,B,\ldots,N-B$, the controller uses only observations completed before $t$. Given a committed prefix of $L_p$ samples and a maximum horizon of $N_h$ samples, the first revisable index and the window length are
 
 $$
 a_t=t+L_p,\qquad
@@ -409,7 +409,7 @@ where $j=1,\ldots,n_t$ and $\ell=0,\ldots,K_t$. The $j$th entry of $\mathbf u$ i
 
 ### 3) Predicted displacement under a candidate reference
 
-To evaluate (25), we first propagate the latest displacement through the known commands. Let $\zeta_0=z_{t-1}$ for $t>0$ and $\zeta_0=0$ for $t=0$. In the buffer, entries before $t$ contain the corrections applied after limiting. The committed entries from $t$ to $a_t-1$ still await execution. For the ordered queue
+We initialize the motion prediction with the most recent displacement sample, $\zeta_0=z_{t-1}$ for $t>0$, and set $\zeta_0=0$ at the start of a pass. The group mean $z_i$ in (4) is used for field estimation. To account for the assumed two-sample delay, we propagate $\zeta_0$ through the last two applied corrections, when available, followed by the two committed corrections awaiting execution. For the ordered queue
 
 $$
 \mathcal Q_t=
@@ -437,7 +437,7 @@ $$
 \tag{30}
 $$
 
-With $\alpha=0.5$ and $\delta=2$, each prediction lies halfway between the same propagated displacement and the corresponding candidate correction. The recursion in (29) stops at the end of the known queue. This approximation concerns motion relative to the nominal trajectory and omits tracking errors due to variations in $s_0(\mathbf x^p)$.
+We set $\delta=2$ and $\alpha=0.5$. Equation (29) ends at the last committed correction, so every prediction in (30) uses the same $\zeta_t^q$. This approximation describes motion relative to the nominal trajectory and omits tracking errors due to variations in $s_0(\mathbf x^p)$.
 
 Substitution of (28) into (30) gives
 
@@ -508,7 +508,9 @@ $$
 \tag{35}
 $$
 
-The controller writes (35) to buffer entries $a_t,\ldots,a_t+n_t-1$. For samples $t,\ldots,t+B-1$, the execution layer limits the magnitude and rate of the buffered corrections. Only these corrections drive the simulated servo. The $B$ position and force measurements yield one observation through (A1) and (4). After updating the field by (16), the controller can revise the part of the previous plan that overlaps the next uncommitted window.
+The controller writes (35) to buffer entries $a_t,\ldots,a_t+n_t-1$. At each sample from $t$ to $t+B-1$, the execution layer clips the buffered correction to the intersection of the magnitude and rate limits. The maximum change from the previous applied correction (initially zero) is the rate limit times the actual sampling interval. The applied value replaces the buffered value and drives the simulated servo.
+
+The $B$ position and force measurements yield one observation through (A1) and (4). After updating the field by (16), the controller can revise the part of the previous plan that overlaps the next uncommitted window.
 
 The variance reduction in (22) holds for the unadjusted Gaussian posterior. The uniqueness result in (34) applies to a single optimization before the execution limits are imposed. Neither result establishes convergence of the closed-loop force error.
 
