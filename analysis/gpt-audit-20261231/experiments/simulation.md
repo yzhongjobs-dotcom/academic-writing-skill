@@ -42,7 +42,9 @@ The servo proxy acted only on the correction $u$. The nominal geometry entered t
 
 MILC [Xia23] maintains an individual reference correction and stiffness estimate for each cell. After each visit, it updates the correction using the mean force error and updates the stiffness estimate when the change in mean axial displacement permits a difference quotient. We retained the MILC parameters of the existing implementation without retuning them for these scans. The initial correction was zero, the initial stiffness estimate was 2 N/mm, and its initial variance was $0.4^2$ (N/mm)$^2$. The reference gain was one, $\beta=10$, and the stiffness estimate was restricted to $[1.2,2.8]$ N/mm.
 
-The proposed method used 40 anchors and the prior covariance estimated offline from simulated contacts (Appendix A). We used an observation noise variance of $0.055^2$ N$^2$ in the field model. At each update, the controller retained the two committed commands and optimized the subsequent corrections over at most 48 samples, with knots spaced eight samples apart. We used the half-response approximation and a penalty coefficient of 4 N$^2$/mm$^2$ on successive knot increments. For comparison, an earlier implementation (Entry) generated a single correction upon entering each cell and incorporated the observations at the end of the visit.
+The proposed controller used 40 anchors. We estimated the prior covariance in (A10) from pairs of simulated force measurements at axial displacements of 0 and 0.8 mm. We generated the contact response fields for this offline calculation separately from the saddle surface in Fig. 1. The covariance estimate used no measurements from the test scans. We held this covariance fixed during the evaluation. MILC used its own initial stiffness and variance and received no information from these offline measurements. The assumed observation noise variance in the field model was $0.055^2$ N$^2$.
+
+At each update, the proposed controller retained the two committed commands and optimized the subsequent corrections over at most 48 samples, with knots spaced eight samples apart. We used the half-response approximation and a penalty coefficient of 4 N$^2$/mm$^2$ on successive knot increments. For comparison, an earlier implementation (Entry) generated a single correction upon entering each cell and incorporated the observations at the end of the visit.
 
 All controllers retained their learning states across passes. At the beginning of each pass, the axial servo proxy was reinitialized at zero displacement from the nominal position, and the command buffer was reset. Motion between successive scanning paths was excluded from the evaluation.
 
@@ -58,11 +60,11 @@ E_{\mathcal I}
 \tag{37}
 $$
 
-where $\mathcal I$ denotes the samples under consideration. Let $p_{x,i}^{m}$ denote the physical $x$-coordinate of the probe center at sample $i$, expressed in millimeters in the workpiece frame. We evaluated the force RMSE separately for $|p_{x,i}^{m}|\leq25$ mm and $|p_{x,i}^{m}|>25$ mm. The threshold corresponds to half the probe length along the $x$-axis. We also recorded the force extrema, weak-contact samples ($F_i\leq0.2$ N), loss-of-contact samples ($F_i\leq0$ N), and correction-limit activations.
+where $\mathcal I$ denotes the samples under consideration. Let $p_{x,i}^{m}$ denote the physical $x$-coordinate of the probe center at sample $i$, expressed in millimeters in the workpiece frame. We evaluated the force RMSE separately for $|p_{x,i}^{m}|\leq25$ mm and $|p_{x,i}^{m}|>25$ mm. The threshold corresponds to half the probe length along the $x$-axis. We also recorded the force extrema and correction-limit activations. For the simulated contact model, we counted weak-contact samples ($F_i\leq0.2$ N) and loss-of-contact samples ($F_i\leq0$ N).
 
 ## B. Force Tracking Across Changing Scanning Paths
 
-Figure 2 compares the contact force, reference correction $u$, and resulting displacement $z$ on passes 1 and 10 under condition A. On the first pass, each cell was visited only once. MILC therefore applied its initial zero correction throughout the pass, even though it updated each cell's stored correction on departure. The proposed controller generated its first correction from the prior. In (25), the cross-covariance in (A10) gives a nonzero linear coefficient $b$ even before the first observation. After each group of eight samples, the controller updated the field to revise the remaining uncommitted corrections. The first-pass force RMSE was 0.5472 N with the proposed controller and 2.3077 N with MILC.
+Figure 2 compares the contact force, reference correction $u$, and resulting displacement $z$ on passes 1 and 10 under condition A. On the first pass, each cell was visited only once. MILC therefore applied its initial zero correction throughout the pass, even though it updated each cell's stored correction on departure. The proposed controller generated its first correction from the prior. Before any measurements were available, the prior cross-covariance in (A10) made the linear coefficient $b$ in (25) nonzero. After each group of eight samples, the controller updated the field to revise the remaining uncommitted corrections. The first-pass force RMSE was 0.5472 N with the proposed controller and 2.3077 N with MILC.
 
 MILC first applied the learned cell corrections on pass 2. Its RMSE fell to 0.8825 N, compared with 0.4150 N for the proposed controller. By pass 10, both controllers had collected measurements from every cell on nine previous passes. The proposed controller still had a lower RMSE (0.4523 versus 0.8085 N, a reduction of 44.05%).
 
@@ -103,7 +105,7 @@ The proposed controller also had a lower RMSE than MILC on both passes under con
 
 ### 1) Controller variants
 
-The comparison with MILC changes both the response model and the way reference corrections are generated. To examine the effect of observation timing, we kept the eight-sample replanning interval and deferred field updates until the end of each cell visit. In this variant, the controller could still revise the reference during a visit, but the field used for replanning contained only data from completed visits.
+The two controllers differed in their prior information, response models and reference updates. The comparison in Section III-B therefore measures their overall performance and does not isolate the effect of the prior. To examine the effect of observation timing, we kept the eight-sample replanning interval and deferred field updates until the end of each cell visit. In this variant, the controller could still revise the reference during a visit, but the field used for replanning contained only data from completed visits.
 
 Incorporating observations during each visit reduced the first-pass RMSE from 1.1096 to 0.5472 N under condition A and from 1.0227 to 0.5815 N under condition B (Table II). On pass 2, the RMSE was again lower with within-visit updates under condition A (0.4150 versus 0.8236 N). The ordering reversed under condition B (0.4421 versus 0.3892 N).
 
@@ -123,7 +125,7 @@ The three variants between Entry and the proposed controller retain the rolling 
 
 To examine the effect of spatial variation within the prediction window, we replaced the position-dependent quadratic and linear risk coefficients, $q$ and $b$, with their respective window averages. The resulting controller retained the same piecewise-linear correction parameterization and replanning schedule. Its RMSE was slightly lower in all four comparisons. These results provide no separate evidence that retaining the spatial variation of the risk coefficients within each window improves tracking.
 
-We also replaced the half-response approximation with a recursive first-order prediction of the axial displacement. The latter yielded higher RMSE in three of the four comparisons and the lowest RMSE on the second pass under condition B. The relative performance of the two approximations therefore depended on the operating condition.
+We also replaced the half-response approximation with a recursive first-order prediction of the axial displacement. The latter yielded higher RMSE in three of the four comparisons and the lowest RMSE on the second pass under condition B. The relative performance of the two approximations therefore depended on the pass and the test condition.
 
 Entry yielded a pooled ten-pass RMSE of 0.9269 N under condition A. Since Entry differs from the proposed method in both the timing of field updates and reference generation, this comparison characterizes the overall change in implementation. The present variants do not isolate the contributions of the shared spatial model and the local conditional residuals to response reconstruction or the effect of including posterior covariances in (25).
 
@@ -135,7 +137,7 @@ In a separate test, increasing the time constant by 20% to 0.4842 s yielded RMSE
 
 ## D. Computation Time and Delayed Reference Updates
 
-For each reference request, we measured the time spent on the current query and reference calculation and added the processing time of the preceding observation update. The proposed controller requested a new reference every eight samples, but the first uncommitted sample was only two sampling intervals ahead. We therefore counted a missed deadline when this sum exceeded the duration of those two intervals (nominally 40 ms), as determined from the simulated timestamps. The force results in Sections III-B and III-C assume that all corrections were available on time.
+For each reference request, we measured the time spent on the current query and reference calculation and added the processing time of the preceding observation update. The proposed controller requested a new reference every eight samples, but the first uncommitted sample was only two sampling intervals ahead. We therefore counted a missed deadline when this sum exceeded the duration of those two intervals (nominally 40 ms), as determined from the simulated timestamps. The tracking results in Sections III-B and III-C assume that all corrections were available on time.
 
 **TABLE III**  
 **COMPUTATION TIME AND REFERENCE RELEASE DEADLINES OVER TEN PASSES**
@@ -148,11 +150,11 @@ For each reference request, we measured the time spent on the current query and 
 
 The paired run evaluated Entry and the proposed controller in the same process. Both methods used the same two-sample release deadline. Entry requested one correction per cell visit. The isolated run evaluated the proposed controller in a separate process.
 
-The proposed controller missed 4 of 19,510 deadlines in the paired run and 3 of 19,510 in the isolated run (Table III). In the paired run, the 95th percentile of its computation time increased from 3.21 ms on pass 1 to 12.66 ms on pass 10. The longest request took 55.70 ms on pass 7.
+The proposed controller missed 4 of 19,510 deadlines in the paired run and 3 of 19,510 in the isolated run (Table III). In the paired run, the 95th percentile of its computation time increased from 3.21 ms on pass 1 to 12.66 ms on pass 10. The maximum over all ten passes was 55.70 ms, recorded on pass 7.
 
 To assess the consequences of late updates, we conducted a discrete-event replay of the first two passes under condition A. A serial worker processed reference requests using observations available at the request time. The simulated controller accepted a new correction sequence only if it arrived by its release deadline and preserved the committed prefix. When an update arrived late, the controller continued executing the previously accepted sequence until its cached samples were exhausted.
 
-We first replayed the sequence of computation times recorded on pass 10 of the paired run. The longest request in this sequence took 27.73 ms. All 3,902 updates met their deadlines, and the force, displacement, and correction sequences matched those of the zero-delay replay. We then increased the delays at four predetermined requests per pass to at least 40, 64, 120, and 200 ms, respectively. Late requests continued to occupy the serial worker. Nine updates missed their deadlines across the two passes, and the controller used the cached reference for 72 samples. The resulting RMSEs were 0.5472 and 0.4149 N.
+For each of the two passes, we replayed the computation times of the proposed controller recorded on pass 10 of the paired run. The longest computation in this sequence took 27.73 ms. All 3,902 updates met their deadlines, and the force, displacement, and correction sequences matched those of the zero-delay replay. We then increased the service times at four predetermined requests per pass to at least 40, 64, 120, and 200 ms, respectively. Late requests continued to occupy the serial worker. Nine updates missed their deadlines across the two passes, and the controller used the cached reference for 72 samples. The resulting RMSEs were 0.5472 and 0.4149 N.
 
 A separate 1,200 ms interruption exhausted the cached trajectory and stopped the simulation after 8,842 of the 15,608 samples in the first pass.
 

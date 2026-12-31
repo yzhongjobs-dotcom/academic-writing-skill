@@ -1,0 +1,19 @@
+# 原始依据与信息差异
+
+## 先验拟合与评价数据
+
+分别在 [61ad2e4 冻结代码](https://github.com/yzhongjobs-dotcom/silc-gp/tree/61ad2e44fa9dddc3e03fe0a3ab37898478a6e5ca/independent-field-ilc) 和 [d4460b1 稿件版本](https://github.com/yzhongjobs-dotcom/silc-gp/tree/d4460b19c4bf333003236094d922a0f3911eca40/independent-field-ilc) 读取以下九项，文件文本一致。链条由实际使用位置反查。
+
+1. sweep218.py 的 Sweep.__init__ 以 whitening() 乘其转置得到 P。stream11.py 通过 exact11.py 从 inverse10.py 引入 whitening。该函数取 results/axis.json 的 a2、ab、b2 做 Cholesky 分解。
+2. 结果分别为 0.9479228791016492、0.30348552868118195、0.1719820094446117，与 (A10) 显示精度相符。axis10.py 的 fit_axis() 读 train7.py 的 train_a，即 0–5 与 15–20 共 12 批。每批整理为 48 组，截取前 108 个位置，力误差的两次探测距离为 0.8 mm，按 (A9) 修正二阶矩中的测量噪声。没有在本轮另行重训。
+3. targets.py 的 readings() 对前 6 批调用 collect.py 中的 simulated()，另 6 批调用 regions()。两路均由合成场及材料变化产生 q、k，取 0 和 0.8 mm 处模拟接触读数。工件种子基数分别为 1240000 和 2022000。该函数使用旧模拟观测包的位置和索引；未见它从鞍面仿真读取 FZU 或调用其接触积分。评价面则由 nonuniform_static.py 的 asymmetric_saddle 分支和 DistributedContact 生成，经配对路径执行。可说“先验来自另行生成的模拟响应场，不用本次扫描读数拟合”。没有证据说明两种生成分布统计独立、整个设计过程从未参考测试表现或等同真实外推。没有逐项重建旧 obs 档案。
+4. 估计 P 在测试期间固定，更新的是观测条件下的响应场。XiaMILC 初始刚度、方差、β 及截断范围见原脚本。它未获上述先验，双方共享的是几何和外源输入，接触历史随闭环动作不同。非零初始 b 是判定第一条修正如何产生的依据。先验带来了多少误差改善未经单独检验。
+5. 0.2 N 与 0 N 是 rolling.metrics 对仿真力执行的阈值。真机判据、实际 z 轴辨识、整轨迹执行、硬时限均未建立。
+
+## 更正 E17 的出处判断
+
+第 1 轮正确发现仓库文件与期刊卡不是同一篇，但“尚不能核验原句”现可缩小。固定写作基准中，文献资料/学习组/IL-SOGP.pdf 共 4 页，首页为 Pan 等的 *Gaussian Process-Enhanced Impedance Iterative Learning for Robot Interaction Control*，IEEE CAI 2024，627–630，DOI 10.1109/CAI59869.2024.00121。它不是 E17。
+
+[历史清单](../../../../analysis/experiments_20261215/papers.json) E17 指向名为 Robot_Impedance_Iterative_Learning_with_Sparse_Online_Gaussian_Process.pdf 的期刊参考文献。[原文提取稿](../../../../analysis/experiments_20261215/text/E17.txt) 页眉为 IEEE/CAA Journal of Automatica Sinica 12(11), November 2025，印刷页 2222–2225，短题名及作者标识与旧卡一致。第 5–8 页为 §IV Numerical Verification，内容为仿真。第 6 页 Tables I–II 附近关于 3 次和 10 次的连续句在原提取稿中可逐字核实。第 5 页有变量错行，第 6 页小结含丢失符号，第 7 页句尾被表格打断。候选只保留连续且可核实的句子，移除另外三条。新归纳不依赖缺失的期刊 PDF，不把会议文献冒充期刊版。
+
+建议负责人在资料索引区分两篇，并给期刊版补对应文件标识。暂不修改分组、公共说明或旧记录。
