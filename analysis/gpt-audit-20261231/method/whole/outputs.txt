@@ -1,0 +1,8 @@
+check_kernel.py (in-memory inputs)
+max kernel error 8.881784197001252e-16
+max PIC moment error 1.3655743202889425e-14 min covariance decrement eigenvalue -5.551115123125783e-17
+
+check_timing.py (in-memory inputs, synthetic scheduling only)
+half True 1 n/a n/a
+half True 2 n/a n/a
+groups 3902 ticks 31216 max applied or displacement difference 4.440892098500626e-16
