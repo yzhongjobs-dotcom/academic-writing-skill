@@ -1,6 +1,8 @@
 # 方法与预备知识审阅
 
-**统稿请用第二轮** [英文](method.en.md) 与 [中文](method.zh.md)。[整节双评审、五处时序精修和 R6 复核](whole/round2.md) 及 [整节新旧试写与交换顺序评审](whole/result.md) 已完成。保留现行 Skill，两题四对都可见上级检测方向，不计自主验收。下文是第一轮存档，对应 05b9adba，核参数与原先的核验限度以第二轮为准。
+**第三轮统稿候选** [英文全节](method.en.md) · [中文对照](method.zh.md) · [修订依据、逐行差异和检查结果](round3/README.md)。针对主对话整节评审补明投影观测、联合矩、分块近似和半响应的选择依据。批量信息式转到 (B6)，标准递推与执行接口保留。尚待负责人重新独立评审，未改 Skill。
+
+**第二轮记录** [当时的稿件与结果](https://github.com/yzhongjobs-dotcom/academic-writing-skill/tree/5216abd42551c9ab97557756f72e60c6c5c58ab3/analysis/gpt-audit-20261231/method)。[整节双评审、五处时序精修和 R6 复核](whole/round2.md) 及 [整节新旧试写与交换顺序评审](whole/result.md) 已完成。保留现行 Skill，两题四对都可见上级检测方向，不计自主验收。下文是第一轮存档，对应 05b9adba，核参数与原先的核验限度以第二轮为准。
 
 ## 方法与预备知识第一轮审计
 

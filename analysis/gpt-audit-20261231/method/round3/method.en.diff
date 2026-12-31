@@ -1,0 +1,299 @@
+diff --git a/analysis/gpt-audit-20261231/method/method.en.md b/analysis/gpt-audit-20261231/method/method.en.md
+--- a/analysis/gpt-audit-20261231/method/method.en.md
++++ b/analysis/gpt-audit-20261231/method/method.en.md
+@@ -18,7 +18,7 @@ $$
+ 
+ Both locations are expressed in the coordinates of Appendix A. The nominal path ahead is known, but the displacement attained at each location depends on how the tool follows the reference.
+ 
+-A correction learned for one grid cell [Xia23] does not specify how the force varies with displacement at a neighboring location. We therefore learn the force response as a function of both location and displacement. Each completed contact observation updates the response field. The controller uses the updated field to evaluate candidate displacements along the nominal path and revise the uncommitted corrections within the same pass.
++Mesh iterative learning control (MILC) [Xia23] updates the stiffness estimate and reference position separately for each grid cell. A contact in one cell thus leaves the reference in a neighboring cell unchanged. To use this contact in planning the next part of the scan, we predict the force at upcoming locations for different axial displacements. Each new observation updates the spatial response model used to revise the uncommitted references within the same pass.
+ 
+ Let $F$ and $F^m$ denote the actual and measured contact forces, respectively. With measurement noise $\nu_F$, the corresponding force errors are
+ 
+@@ -42,9 +42,7 @@ z^\ast(\mathbf x)=-\frac{a(\mathbf x)}{k(\mathbf x)}.
+ \tag{3}
+ $$
+ 
+-A single force measurement cannot determine both coefficients in (3). It does constrain their linear combination at the measured displacement.
+-
+-Let $k_0$ denote the nominal stiffness. Subtracting $k_0z_i$ from the measured error at the $i$th contact observation gives the linear observation model
++A single contact constrains only one linear combination of $a$ and $k$. With nominal stiffness $k_0$, subtracting $k_0z_i$ from the measured force error at observation $i$ gives
+ 
+ $$
+ \begin{aligned}
+@@ -62,13 +60,13 @@ r_i&=F_i^{m}-F^\ast-k_0z_i\\
+ \tag{4}
+ $$
+ 
+-Each row in (4) represents one group of $B$ consecutive samples ($B=8$ in simulation). As in (A1), we transform the mean measured planar position to obtain $\mathbf x_i$ and average the axial displacements and forces over the same group to obtain $z_i$ and $F_i^m$. The effective error $\varepsilon_i$ accounts for measurement noise and the approximation of the response over the group by its value at a single location.
++Each row of (4) aggregates $B$ consecutive samples ($B=8$ in simulation). We transform the mean measured planar position and average the displacements and forces over the same interval (A1). The error $\varepsilon_i$ includes measurement noise and the error of representing this interval by one location.
+ 
+-The measured displacement determines the row $\mathbf h_i^{\mathsf T}$ through which the field is observed. We use the idea of conditioning a field on indirect observations [Gu23] with the contact relation in (4) as the observation operator.
++At $z_i=0$, (4) measures the intercept up to noise and aggregation error. A nonzero displacement also weights the stiffness deviation. Repeated contacts at the same location and displacement constrain only one projection of $\boldsymbol\theta$. Separating the coefficients from data at that location alone requires distinct displacements.
+ 
+ ## B. Spatial Representation of the Contact Response
+ 
+-To use observations at one location to predict the response at another, we place a two-output Gaussian process (GP) prior on the coefficients in (4),
++To compare candidate displacements at an upcoming location, we evaluate the expected squared force error. By (2), this requires the expectations of $a^2$, $ak$, and $k^2$. We model the intercept and stiffness deviation jointly with a Gaussian process (GP) prior,
+ 
+ $$
+ \boldsymbol{\theta}(\mathbf{x})
+@@ -79,13 +77,15 @@ $$
+ \tag{5}
+ $$
+ 
+-where $\kappa$ is a normalized spatial kernel and $\mathbf P\succ0$ is the $2\times2$ prior covariance of the intercept and stiffness deviation. We prescribe $\kappa$ and estimate $\mathbf P$ offline from simulated force measurements (Appendix A). Both remain fixed during scanning.
++where the normalized kernel $\kappa$ relates locations and $\mathbf P\succ0$ is the $2\times2$ covariance of the intercept and stiffness deviation at a location. We prescribe $\kappa$ and estimate $\mathbf P$ offline from simulated force measurements (Appendix A). Both remain fixed during scanning.
++
++We condition the field on indirect observations [Gu23] through (4). For given locations and displacements, we assume mutually independent errors $\varepsilon_i\sim\mathcal N(0,R)$ with $R>0$, independent of the field. The linear observations and the coefficients at a query location are then jointly Gaussian. Each new observation can update the mean and covariance of the coefficients there. These moments suffice to evaluate the expected squared force error even when the local data do not identify the coefficients separately.
+ 
+-Conditioning (5) directly on all observations requires a dense covariance matrix that grows with each observation. Fitting independent models to smaller regions would preclude sharing information across regions. We use a common set of anchors to share information across the surface and retain the residual correlations within each region.
++Direct conditioning couples all past observations through a growing dense covariance matrix. Independent local fits would discard contacts outside the query region. We instead share information through fixed spatial anchors and retain the remaining correlations locally.
+ 
+ ### 1) Shared spatial response and local conditional residuals
+ 
+-A spatial process can be decomposed into a coarse prediction and its residual [Katzfuss17]. We use the partially independent conditional (PIC) approximation [Snelson07] for the residual dependence.
++We decompose the field into its prediction from the anchors and a residual [Katzfuss17]. The partially independent conditional (PIC) approximation [Snelson07] treats residuals in different blocks as independent.
+ 
+ Let $\mathbf U=\{\mathbf u_1,\ldots,\mathbf u_M\}$ be a fixed set of spatial anchors and let $\mathbf f\in\mathbb R^{2M}$ collect the two response coefficients at each anchor. For two sets of locations $\mathbf X$ and $\mathbf Y$, denote the matrix of pairwise kernel values by $\mathbf K_{XY}$. The anchor responses satisfy
+ 
+@@ -153,7 +153,7 @@ $$
+ 
+ where the subscript $g$ denotes $\mathbf X_g$ in kernel matrices. The matrix $\mathbf B_g\in\mathbb R^{n_g\times2M}$ maps the anchor responses to the conditional observation means.
+ 
+-For given locations and displacements, we model $\varepsilon_i$ as independent zero-mean Gaussian errors of variance $R>0$, independent of the field. Substituting (8) into (4) yields
++Substituting (8) into (4) gives the block likelihood
+ 
+ $$
+ \begin{aligned}
+@@ -169,7 +169,7 @@ $$
+ 
+ where $\odot$ denotes the Hadamard product. For observations $i$ and $j$, the residual covariance $c(\mathbf x_i,\mathbf x_j)\mathbf P$ enters (11) through its projection onto $\mathbf h_i$ and $\mathbf h_j$.
+ 
+-For the given observation design, (9) yields the likelihood of the observations $\mathcal D$ in all blocks,
++Given the observation locations and displacements, (9) yields the following factorization over blocks for the data $\mathcal D$,
+ 
+ $$
+ p(\mathcal D\mid\mathbf f)
+@@ -181,24 +181,15 @@ $$
+ 
+ ### 1) Update of the shared response
+ 
+-Combining the block likelihoods in (12) with the prior in (6) gives the posterior information matrix and vector of the anchor responses,
++The blocks in (12) contribute additively to the information matrix $\mathbf J$ and vector $\mathbf b_f$ of the anchor responses. We initialize them from (6),
+ 
+ $$
+-\begin{aligned}
+-\mathbf J
+-&=\mathbf J_0+
+-\sum_g\mathbf B_g^{\mathsf T}
+-\mathbf S_g^{-1}\mathbf B_g,\\
+-\mathbf b_f
+-&=\sum_g\mathbf B_g^{\mathsf T}
+-\mathbf S_g^{-1}\mathbf r_g,\\
+-\mathbf J_0
+-&=\mathbf K_{UU}^{-1}\otimes\mathbf P^{-1}.
+-\end{aligned}
++\mathbf J=\mathbf J_0=\mathbf K_{UU}^{-1}\otimes\mathbf P^{-1},
++\qquad \mathbf b_f=\mathbf0.
+ \tag{13}
+ $$
+ 
+-The posterior covariance and mean of the anchor responses are given by
++At each update, the anchor covariance and mean follow from
+ 
+ $$
+ \mathbf V_f=\mathbf J^{-1},
+@@ -207,7 +198,7 @@ $$
+ \tag{14}
+ $$
+ 
+-Although the blocks are conditionally independent, successive observations in the same block share a residual process. To account for their correlation, we factor $\mathbf S_g=\mathbf L_g\mathbf L_g^{\mathsf T}$ and store the lower triangular Cholesky factor $\mathbf L_g$ and the whitened rows
++Successive observations in a block share a residual process. To account for their correlation, we store the Cholesky factor $\mathbf L_g$ of $\mathbf S_g=\mathbf L_g\mathbf L_g^{\mathsf T}$ and the whitened rows
+ 
+ $$
+ \mathbf A_g
+@@ -216,7 +207,7 @@ $$
+ \tag{15}
+ $$
+ 
+-Appending observations to the block leaves the old rows of (15) unchanged (Appendix B). Let $[\,\mathbf E_n\ \mathbf y_n\,]$ denote the appended rows. Starting from $(\mathbf J_0,\mathbf0)$, we update (13) by
++Appending observations leaves the existing rows of (15) unchanged (Appendix B). Only the new rows $[\,\mathbf E_n\ \mathbf y_n\,]$ enter the update,
+ 
+ $$
+ \begin{aligned}
+@@ -226,13 +217,13 @@ $$
+ \tag{16}
+ $$
+ 
+-The controller retains the anchor information and each block’s locations, observation directions, interpolation weights, and factors across passes.
++We retain the anchor information and each block’s locations, observation directions, interpolation weights, and factors across passes. The shared matrix remains $2M\times2M$, whereas each local factor grows with the number of observations in its block.
+ 
+-For fixed anchors, covariance parameters, block assignments, and observation rows, (16) gives the batch posterior in (13)–(14) under the PIC model. The anchor information matrix has dimension $2M\times2M$. Each local factor grows with the number of observations in its block.
++For fixed anchors, covariance parameters, block assignments, and observation rows, (16) gives the same posterior as batch conditioning under PIC (Appendix B).
+ 
+ ### 2) Local correction of the predicted response
+ 
+-The anchor posterior in (14) provides the shared prediction at a query location $\mathbf x_\ast$. To recover the local variation in the response, we condition the residual at $\mathbf x_\ast$ on the measurements in its block $g=g(\mathbf x_\ast)$.
++At a query location $\mathbf x_\ast$ in block $g$, we use the discrepancy between the local measurements and their prediction from the anchors to estimate the residual in (8).
+ 
+ Let $\boldsymbol\theta_\ast=\boldsymbol\theta(\mathbf x_\ast)$, $\mathbf D_0=\mathbf D_0(\mathbf x_\ast)$, and $\mathbf S_{\ast0}=c(\mathbf x_\ast,\mathbf x_\ast)\mathbf P$. Given $\mathbf f$, the cross-covariance of $\mathbf r_g$ and $\boldsymbol\theta_\ast$ is
+ 
+@@ -245,34 +236,32 @@ $$
+ \tag{17}
+ $$
+ 
+-Conditioning on the block observations gives
++With $\mathbf G_\ast=\mathbf C_{g\ast}^{\mathsf T}\mathbf S_g^{-1}$, the conditional mean is
+ 
+ $$
+ \begin{aligned}
+ \mathbb E[\boldsymbol{\theta}_\ast\mid\mathbf f,\mathbf r_g]
+ ={}&\mathbf D_0\mathbf f\\
+-&+\mathbf C_{g\ast}^{\mathsf T}\mathbf S_g^{-1}
++&+\mathbf G_\ast
+ (\mathbf r_g-\mathbf B_g\mathbf f).
+ \end{aligned}
+ \tag{18}
+ $$
+ 
+-Only the discrepancy $\mathbf r_g-\mathbf B_g\mathbf f$ contributes to the local correction. To separate the dependence on $\mathbf f$, define
++The mean in (18) is affine in $\mathbf f$. Its coefficients and the conditional covariance are
+ 
+ $$
+ \begin{aligned}
+ \mathbf D_\ast&=\mathbf D_0-
+-\mathbf C_{g\ast}^{\mathsf T}\mathbf S_g^{-1}\mathbf B_g,\\
+-\mathbf c_\ast&=\mathbf C_{g\ast}^{\mathsf T}
+-\mathbf S_g^{-1}\mathbf r_g,\\
++\mathbf G_\ast\mathbf B_g,\\
++\mathbf c_\ast&=\mathbf G_\ast\mathbf r_g,\\
+ \mathbf S_\ast&=\mathbf S_{\ast0}-
+-\mathbf C_{g\ast}^{\mathsf T}
+-\mathbf S_g^{-1}\mathbf C_{g\ast}.
++\mathbf G_\ast\mathbf C_{g\ast}.
+ \end{aligned}
+ \tag{19}
+ $$
+ 
+-The conditional mean in (18) is $\mathbf D_\ast\mathbf f+\mathbf c_\ast$, with conditional covariance $\mathbf S_\ast$. Averaging over the anchor posterior in (14) gives the posterior mean and covariance of $\boldsymbol\theta_\ast$,
++Averaging $\mathbf D_\ast\mathbf f+\mathbf c_\ast$ over (14) and accounting for the uncertainty in $\mathbf f$ gives
+ 
+ $$
+ \boxed{
+@@ -286,13 +275,11 @@ $$
+ \tag{20}
+ $$
+ 
+-In an unvisited block, $\mathbf D_\ast=\mathbf D_0$, $\mathbf c_\ast=\mathbf0$, and $\mathbf S_\ast=\mathbf S_{\ast0}$. Observations elsewhere can still change the prediction through $\mathbf m_f$ and $\mathbf V_f$. Once the block is visited, (18) also corrects the local residual conditional on the same anchors.
++In an unvisited block, $\mathbf D_\ast=\mathbf D_0$, $\mathbf c_\ast=\mathbf0$, and $\mathbf S_\ast=\mathbf S_{\ast0}$. Contacts elsewhere still affect (20) through the anchor moments.
+ 
+ ### 3) Effect of additional contacts on prediction uncertainty
+ 
+-The effect of a new observation on a force prediction depends on the displacement at which the prediction is evaluated.
+-
+-Consider the fixed Gaussian model in (4)–(12) with $R>0$. For given observation locations and directions, let $\boldsymbol\Sigma_\ast^-$ and $\boldsymbol\Sigma_\ast^+$ denote the posterior covariances at $\mathbf x_\ast$ before and after incorporating an additional group of observations $\mathbf r_n$. Given the preceding data, let $\mathbf S_{n\mid o}$ be the predictive covariance of $\mathbf r_n$ and $\mathbf C_{\ast n\mid o}$ the cross-covariance between $\boldsymbol\theta_\ast$ and $\mathbf r_n$. Gaussian conditioning yields
++Under the fixed model (4)–(12) with given observation locations and displacements, let $\boldsymbol\Sigma_\ast^-$ and $\boldsymbol\Sigma_\ast^+$ denote the covariances in (20) before and after adding observations $\mathbf r_n$. Conditional on the preceding data, let $\mathbf S_{n\mid o}$ denote the covariance of $\mathbf r_n$ and $\mathbf C_{\ast n\mid o}$ the cross-covariance of $\boldsymbol\theta_\ast$ and $\mathbf r_n$. Gaussian conditioning gives
+ 
+ $$
+ \boldsymbol\Sigma_\ast^+
+@@ -305,7 +292,7 @@ $$
+ \tag{21}
+ $$
+ 
+-For a candidate axial displacement $z$, let $\mathbf h=[1,z]^{\mathsf T}$. Since $\mathbf S_{n\mid o}\succ0$, the reduction in the posterior variance of the modeled force error is
++For a candidate displacement $z$, let $\mathbf h=[1,z]^{\mathsf T}$. Since $R>0$ implies $\mathbf S_{n\mid o}\succ0$, the reduction in the posterior variance of the modeled force error is
+ 
+ $$
+ \begin{aligned}
+@@ -323,13 +310,11 @@ $$
+ 
+ The variance decreases strictly if and only if $\mathbf C_{\ast n\mid o}^{\mathsf T}\mathbf h\ne\mathbf0$. In particular, a contact in another block can reduce the uncertainty of a force prediction through the shared anchors.
+ 
+-This result concerns the unadjusted posterior. Repeated measurements at the same location and displacement constrain only one linear combination in (4). Estimating both coefficients from measurements at that location alone requires variation in the axial displacement.
+-
+ ## D. Rolling-Horizon Reference Generation From Posterior Response Moments
+ 
+ ### 1) Force-error risk at a given displacement
+ 
+-For a candidate displacement $z$, the variance in (22) contributes to the expected squared force error along with the squared posterior mean. At each planned location, (2) and (20) give
++At a planned location, (2) and the unadjusted posterior (20) give the expected squared force error
+ 
+ $$
+ \begin{aligned}
+@@ -342,7 +327,7 @@ $$
+ \tag{23}
+ $$
+ 
+-The coefficient of $z^2$ includes the stiffness variance, and the coefficient of $2z$ includes the covariance between the intercept and stiffness. Both can therefore affect the choice of displacement.
++The stiffness variance contributes to the quadratic term and the intercept–stiffness covariance to the linear term. The intercept variance affects only the constant term.
+ 
+ For reference generation, we restrict the predicted mean stiffness to a prescribed positive interval. Let $\boldsymbol\mu=[\mu_a,\mu_{\delta k}]^{\mathsf T}$ and denote the entries of $\boldsymbol\Sigma$ in (20) by $\sigma_{aa},\sigma_{ak},\sigma_{kk}$. The adjusted means are
+ 
+@@ -409,7 +394,7 @@ where $j=1,\ldots,n_t$ and $\ell=0,\ldots,K_t$. The $j$th entry of $\mathbf u$ i
+ 
+ ### 3) Predicted displacement under a candidate reference
+ 
+-We initialize the motion prediction with the most recent displacement sample, $\zeta_0=z_{t-1}$ for $t>0$, and set $\zeta_0=0$ at the start of a pass. The group mean $z_i$ in (4) is used for field estimation. To account for the assumed two-sample delay, we propagate $\zeta_0$ through the last two applied corrections, when available, followed by the two committed corrections awaiting execution. For the ordered queue
++We initialize the prediction with the latest displacement sample $\zeta_0=z_{t-1}$ for $t>0$ and with zero at the start of a pass. To account for an assumed delay of $\delta=2$ samples, we include up to two previously applied corrections ahead of the two committed corrections awaiting execution. For the ordered queue
+ 
+ $$
+ \mathcal Q_t=
+@@ -426,9 +411,9 @@ d=\exp(-T_s/\tau),
+ \tag{29}
+ $$
+ 
+-where $T_s$ is the nominal sampling period and $\tau$ is the assumed time constant. Denote the displacement obtained after processing the queue by $\zeta_t^q$.
++where $T_s$ is the nominal sampling period and $\tau$ is the assumed time constant. The recursion stops at the last committed correction. Let $\zeta_t^q$ denote the resulting displacement.
+ 
+-For each candidate correction, we approximate the displacement after a delay of $\delta$ samples by
++We hold $\zeta_t^q$ fixed throughout the window. To evaluate the force risk for $[\mathbf u]_j$ at the location $\delta$ samples ahead, we use the effective displacement
+ 
+ $$
+ \widehat z_{j+\delta\mid t}
+@@ -437,9 +422,11 @@ $$
+ \tag{30}
+ $$
+ 
+-We set $\delta=2$ and $\alpha=0.5$. Equation (29) ends at the last committed correction, so every prediction in (30) uses the same $\zeta_t^q$. This approximation describes motion relative to the nominal trajectory and omits tracking errors due to variations in $s_0(\mathbf x^p)$.
++We choose $\alpha=1/2$ heuristically to represent a partial response. It serves as a fixed gain for planning and is independent of the one-step gain $1-d$ in (29). The approximation omits tracking errors due to variations in $s_0(\mathbf x^p)$. Neither the response fraction nor the delay has been calibrated on the physical axial drive.
++
++Consider a single unconstrained correction $u$ without interpolation or smoothing. Minimizing (25) at the delayed location gives $(\zeta_t^q+u)/2=z^{\mathrm{stat}}$, or $u^\ast=2z^{\mathrm{stat}}-\zeta_t^q$. The static target is thus midway between $\zeta_t^q$ and the command. Compensating for the assumed partial response doubles the requested change from $\zeta_t^q$ and may activate the execution limits.
+ 
+-Substitution of (28) into (30) gives
++Over the full window, the knots couple the corrections. Substituting (28) into (30) gives
+ 
+ $$
+ \begin{aligned}
+@@ -451,7 +438,7 @@ $$
+ \tag{31}
+ $$
+ 
+-where $(r)$ selects the first $n_t-\delta$ rows. We pair these rows with the risks at indices $\delta+1,\ldots,n_t$ in the window. Under (30), the first $\delta$ displacements are unaffected by the new commands, and the last $\delta$ commands take effect beyond the window.
++where $(r)$ selects the first $n_t-\delta$ rows. We pair these rows with the risks at indices $\delta+1,\ldots,n_t$. The first $\delta$ risks are fixed at planning time. The last $\delta$ corrections have no direct risk term in this window.
+ 
+ ### 4) Reference optimization and execution
+ 
+@@ -798,7 +785,22 @@ $$
+ \tag{B5}
+ $$
+ 
+-The first term in each expression has already been incorporated into the information system. Adding the second terms gives precisely the recursive update in (16).
++Combining (6) and (12) gives the batch information matrix and vector under PIC,
++
++$$
++\begin{aligned}
++\mathbf J
++&=\mathbf J_0+
++\sum_g\mathbf B_g^{\mathsf T}
++\mathbf S_g^{-1}\mathbf B_g,\\
++\mathbf b_f
++&=\sum_g\mathbf B_g^{\mathsf T}
++\mathbf S_g^{-1}\mathbf r_g.
++\end{aligned}
++\tag{B6}
++$$
++
++In (B5), the first term of each sum is already included in (B6) for the previous data. Adding only the second terms therefore gives (16), with the same posterior moments (14) as the batch calculation.
+ 
+ ---
