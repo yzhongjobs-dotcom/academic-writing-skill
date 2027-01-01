@@ -6,12 +6,16 @@ said.
 
 ## Writing from exemplars
 
+The Abstract guide explains how to use complete abstracts and individual
+examples during drafting. The expression requirements and checks below apply
+to every part.
+
 - Choose a few main reference papers whose actual passages are clear, concise
   and plain and fit the author's content; keep them across the parts of the
   manuscript, so that openings, subjects, object handoffs and ordinary
   collocations stay consistent. Use another paper where it offers a better local
   realization, adjusted to the manuscript's terms, person and tense.
-- Start from the reference's actual English: its paragraph progression,
+- For the other parts, start from the reference's actual English: its paragraph progression,
   first-sentence function, consecutive-sentence relations, subject–verb
   constructions, information order and collocations. Map the author's
   relations onto them and replace all source science with the author's objects,

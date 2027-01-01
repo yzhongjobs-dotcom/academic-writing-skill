@@ -39,7 +39,7 @@ hand.
 
 | Part | Guide | Examples |
 |---|---|---|
-| Abstract | [sections/abstract.md](sections/abstract.md) | [examples/abstract.md](examples/abstract.md): A09 by function, A01–A08 complete |
+| Abstract | [sections/abstract.md](sections/abstract.md) | [examples/abstract.md](examples/abstract.md): A01–A08 complete, A09 by function |
 | Contributions | [sections/contributions.md](sections/contributions.md) | [examples/contributions.md](examples/contributions.md) K01–K12; B03 in [examples/body.md](examples/body.md) |
 | Introduction | [sections/introduction.md](sections/introduction.md) | [examples/introduction.md](examples/introduction.md) N01–N18: P17 and P05 complete, then single paragraphs by function |
 | Method | [sections/method.md](sections/method.md) | [examples/method.md](examples/method.md) M01–M15; B04–B09 in [examples/body.md](examples/body.md) |
@@ -62,6 +62,8 @@ principle-level contrast with the closest work, the Method gives the insight
 and the construction, and the Conclusion gives the capability. The core
 construct carries one concept name throughout, which states the essence of the
 method; what it shares with the closest work is separated by a modifier.
+
+For the Abstract, its guide supplies the outlining and drafting steps.
 
 **2. The logic outline, in Chinese, before any English.** The outline states
 content, not wording: for each sentence or step, what it says, what it takes
