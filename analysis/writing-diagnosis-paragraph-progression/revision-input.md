@@ -49,7 +49,7 @@ For a given stiffness, a Kalman filter can estimate the momentum and deformation
 - 刚度可辨识性：Fisher 信息矩阵满秩，$\mathrm{rank}\,I(\theta)=n_d$，则 $\theta$ 局部可辨识；$I(\theta)=\sum_{k=1}^NE[\omega_k\omega_k^T]\otimes\Sigma_{vc,k}^{-1}$（$\Sigma_{vc,k}$ 原文未另作定义）。含义：变形数据对刚度提供了足够的信息。
 - 没有证明 EM 迭代收敛，没有力或刚度估计误差的界，也没有稳定性定理。
 
-The reference passage is [Xing et al., IEEE Transactions on Robotics, Section III, the passage around (11)–(13)](https://uwe-repository.worktribe.com/OutputFile/10888943#page=4).
+The primary reference passage is [Park and Khatib, The International Journal of Robotics Research, Section 1, print p. 577, from “Local force control” through the paragraph beginning “To deal with uncertainties”](https://manips.stanford.edu/publications/pdfs/Park_2006_IJRR.pdf#page=3). [Xing et al., IEEE Transactions on Robotics, Section III, the passage around (11)–(13)](https://uwe-repository.worktribe.com/OutputFile/10888943#page=4) is a supplementary example of explaining relations among quantities.
 
 ## Task 2. Method excerpt
 
