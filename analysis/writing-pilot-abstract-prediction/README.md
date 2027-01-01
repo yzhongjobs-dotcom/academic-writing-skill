@@ -1,6 +1,6 @@
 # 摘要试验登记｜从预测量到控制决策
 
-## 已核证的差距
+## 已核对的文本差距
 
 采用现行 `0af9f4506aca2fdbe87ceb2c09186ecdb344efdc`。SILC 英中整稿固定于 `9a0b3c37cf18fa87f3f0cfc29c73cd73f8d5929a`。本试验在 Academic Writing Skill 的独立分支运行。
 
@@ -14,7 +14,7 @@ Mann 与 Thompson 的 [RST 原文 §2.1、§7](https://www.cs-135.org/wp-content
 
 - [Yang 等，TNNLS，摘要原文第 777 页](https://ieeexplore.ieee.org/ielx7/5962385/8645834/08421037.pdf#page=1) 区分学习生成的轨迹与控制器对该轨迹的跟踪。两步对接时，点明同一个轨迹的下一步用途就够。
 - [Jin 等，T-RO，原文摘要](https://repository.essex.ac.uk/36406/) 区分学到的神经能量函数与随后构建的动态系统。函数作为稳定性证书先建立用途，后文简述构建，不展开细节。
-- [Han 等，T-RO，原文摘要](https://ieeexplore.ieee.org/document/9896872/) 将模型预测控制所得的目标内部轨迹作为逆动力学控制的跟踪目标，并另交代由 GP 取得的建模不确定性用于鲁棒性。输出角色和使用方式均有明确指向。
+- [Chen、Yi 与 Song，T-RO，原文摘要](https://www.researchwithrutgers.org/en/publications/gaussian-process-based-control-of-underactuated-balance-robots-wi/) 将模型预测控制所得的目标内部轨迹作为逆动力学控制的跟踪目标，并另交代由 GP 取得的建模不确定性用于鲁棒性。输出角色和使用方式均有明确指向。
 
 这些段落支持按实际量的关系选择交接方式；它们不能证明对 SILC 摘要加一层映射一定更好。
 
