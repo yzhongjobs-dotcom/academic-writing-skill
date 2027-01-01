@@ -195,9 +195,11 @@ subsection with a definition or a roadmap (Fuzzy2023, G02, G09).
   or "is learned by" is too shallow.
 - **A borrowed module** is written to the formula the method or the theorem uses,
   with its citation. A secondary maintenance step gets its action and formula.
-- **After an equation**, the where clause gives the identity of each new symbol
-  and the condition on it. An explanation of how the formula acts follows only
-  for a key design; repeating the formula in words adds nothing.
+- **Around an equation**, lead with the action it computes and attach any
+  prerequisite to that action. If a later step also runs when the prerequisite
+  fails, start that step with its own scope. Use the where clause to identify
+  new symbols and their conditions. Explain how the formula acts for a key
+  design without repeating the formula in words.
 - **A reason longer than two or three sentences**, a comparison with the closest
   work at the level of an assumption or a mechanism, and an implementation note
   become a Remark next to the equation (ESO Remark 2, P05 Remark 4, G02).
