@@ -117,10 +117,8 @@ difficulty, or what the previous design leaves open (G10, "To ensure the
 stability, a minimal complementary input is designed"; P17, the controller tracks
 the trajectories that the motion model generates). The core design comes as
 early as it can be understood (P05, P09), and the other designs follow the order
-in which each uses the result of the one before (P17, G10). Name the output in
-its next role if it passes directly to the next step. When the next step uses
-a related but different quantity, state the shortest relation needed to tell
-how the output enters that step. Keep the calculation in the Method.
+in which each uses the result of the one before (P17, G10). Repeating the name of
+the object handed over links two sentences more clearly than a connective.
 
 ## The outline decides the content
 
