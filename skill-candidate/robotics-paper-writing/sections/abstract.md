@@ -9,7 +9,7 @@ how.
 
 This guide comes from a sentence-by-sentence reading of 60 abstracts: 37
 co-authored by Yiming Jiang, Chenguang Yang or Yanan Li, and 23 by others. The
-published English is in `../examples/abstract.md`.
+English for each sentence comes from `../examples/abstract.md`.
 
 ## Parts, in order
 
@@ -128,19 +128,29 @@ The amount of content is decided here, before any English. Write it in Chinese.
    does, why that works, and its main advantage. Difficulty and design fit each
    other as question and answer.
 2. Mark each part of the method as borrowed, own or core, which sets its depth.
-3. Trace the argument from the opening through the cause of the difficulty,
-   the core design that addresses it, and any supporting design the claim
-   needs. Show which property of the problem or which result of a previous
-   design makes the next step possible. End with the applicable guarantee and
-   the evidence. Name the supporting source for each claim and decide which
-   details belong in later sections.
-4. Keep the cause of the difficulty, why the core design works, and the
-   evidence for its main advantage under the relevant conditions. When the
-   material asks for more than about 200 words, give space back in this order:
-   names and internals of borrowed tools, how a design is formulated or
-   solved, announcements of proof or method structure, secondary findings,
-   then designs and theoretical results on which the core claim does not
-   depend. Set the English sentence boundaries when drafting the passage.
+3. Lay out the sentences: the opening; the reason for the method, as a sentence of its own
+   unless the opening already states the cause that the core design answers
+   (naming the difficulty alone does not give the cause); the core design in one
+   or two; each other design the claim depends on in one, which opens from the
+   need it answers (what the previous sentence leaves open, or a property of the
+   problem); the guarantee; the evidence. A sentence that states why the next
+   design is needed is part of the argument, not redundancy: without it the
+   designs read as a list.
+4. Each sentence carries one design or one step of the argument. At any length
+   the abstract keeps the difficulty with its cause, the core design with why it
+   works, and the evidence for the main advantage under the condition that the
+   method was designed for. When the material asks for more than about 200 words,
+   the rest gives way, in this order: the names and internals of borrowed tools
+   (an optimizer, a solver, a filter), how a design is formulated or solved,
+   phrases that only announce a method of proof or a structure ("Through
+   Lyapunov's theory", "In the outer loop" when the order already shows it),
+   secondary findings, then designs and theoretical results on which the core
+   claim does not depend. Do not merge sentences to save words: two plain
+   sentences read faster than one dense one.
+5. For each sentence, give its function, the need or object it takes up, for a
+   design why it meets that need, the evidence behind it, and the A09 sentence
+   with the same function that it will follow. The need and the why are written
+   as the English will say them.
 
 Most of the 60 abstracts have 135–174 words (median 154); 200 words, or the
 journal's limit, is the upper bound. The length follows from what the outline
@@ -153,28 +163,24 @@ with its distinguishing property (K16: five problem sentences, one
 follows `precise problem or gap -> answer-enabling design -> main discovery ->
 decisive support or boundary -> implication`.
 
-## Drafting the abstract
+## Writing the sentences
 
-Read the closest complete abstract or abstracts in `../examples/abstract.md`.
-Look at the actual English across the passage where the argument does the
-same work. Notice what each sentence puts in view, where it states the key
-relation, and what the next sentence takes up. A06 is the default anchor for the
-language of the paragraph, with A07, A02, A04 and A05 as further main references.
+Write each sentence from an actual sentence with the same function in A09 of
+`../examples/abstract.md`, with all scientific content replaced by the author's.
+A06 is the default anchor for the language of the whole paragraph, with A07,
+A02, A04 and A05 as further main references.
 
-Draft the author's argument as a continuous passage. Use the exemplars'
-constructions and collocations where they express the author's relations
-directly. Let the handoff between the author's scientific objects determine
-where a sentence ends and the next begins. A09 supplies original English for
-individual functions where a local construction is useful. A method opening
-can use `This paper proposes …` (A06) or `This article presents …` (A07),
-adapted to the author's method, object, task and conditions.
+A method contribution opens with the reference's actual form, `This paper
+proposes …` (A06) or `This article presents …` (A07), adapted to the author's
+method, object, task and conditions. Name each later scientific object directly.
 
 The evidence sentence names the platform or task and the one finding that
 confirms the main advantage; findings that support the same claim become one
 statement, and a second finding is given when the core claim has a second part
 that needs it. A number is given when it is itself the main claim or the reader
-cannot judge the finding without it. Use the published evidence sentences for language that identifies the test
-and the comparison. A study purpose (`Experimental studies
+cannot judge the finding without it. Choose the realization from the evidence
+sentences of A09 that fits the evidence: simulation results, experiments, or
+both, and a comparison when one was made. A study purpose (`Experimental studies
 are also carried out to …`, A04) is not a demonstrated result.
 
 A theoretical guarantee is given by the name of the property and the object that
@@ -214,10 +220,9 @@ fresh context that receives only the draft, the author material and this file.
    the one finding that confirms the main advantage and is not the longest
    sentence of the paragraph.
 
-If a check finds a weak handoff, reread the affected passage and its matching
-reference together. Revise the affected sentences together when their division
-of work is the problem. Report outside the abstract only a scientific question
-the material cannot settle.
+Repair what the checks find with the consecutive sentences of a matching
+reference. Report outside the abstract only a scientific question the material
+cannot settle.
 
 If the user asks to discuss the abstract first, give a short Chinese main line
 with the intended emphasis and the major inclusions and omissions. For a direct

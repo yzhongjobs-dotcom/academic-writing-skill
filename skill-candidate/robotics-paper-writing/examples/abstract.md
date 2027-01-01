@@ -1,6 +1,6 @@
 # Abstract examples: sentences by function and complete abstracts
 
-Used with `../sections/abstract.md`, which decides the content, the depth of each part and the length. A01–A08 are complete abstracts with analysis. Read the closest in type to see how the English carries the argument across sentences, and use them for comparison before delivery. A09 supplies original sentences for individual functions. Example facts, guarantees and evidence strength never transfer.
+Used with `../sections/abstract.md`, which decides the content, the depth of each part and the length. Read A09 first: for each sentence of the outline, take an original sentence with the same function and replace all of its science with the author's. A01–A08 are complete abstracts with analysis; read the one or two closest in type when the progression or the language of the whole paragraph needs checking, and use them for the comparison with exemplars before delivery. Example facts, guarantees and evidence strength never transfer.
 
 **Selection.** 以 A06（*Robot Learning System Based on Adaptive Neural Control and Dynamic Movement Primitives*）作为默认摘要语言风格锚点：借鉴明确的主语—动作—对象、普通学术搭配和连续句的对象交接，不要求当前研究也有两个组件。A07（*Composite-Learning-Based Adaptive Neural Control for Dual-Arm Robots With Relative Motion*）新增为核心模仿对象，提供反复命名科学对象、设计—作用推进、分析及验证的实际英文。A02（*Fixed-Time Fuzzy Control of Uncertain Robots With Guaranteed Transient Performance*）、A04（*Extended State Observer-Based Integral Sliding Mode Control for an Underwater Robot With Unknown Disturbances and Uncertain Nonlinearities*）和 A05（*Human-Like Adaptation of Force and Impedance in Stable and Unstable Interactions*）仍是主要参考。根据当前科学内容选择、组合，并与 A06 的主要语言习惯协调；不需要每次读完五篇或复刻一个全段。A01、A03 按需补充合适的局部英文，不作为默认整体语言模型。
 
@@ -10,12 +10,12 @@ A08（*Residual Reinforcement Learning for Robot Control*）按需补充已有�
 
 **Sources.** A cards use the author's current abstract selections and retained local illustrations. B cards in this file retain the earlier body evidence and source IDs; task-linked Introduction learning identifies original selections and explicitly marked adaptations separately. PDF pages count from the first file page; cards give sections, paragraph opening words, and ranges. Source links identify current PDFs or an unchanged archived PDF where a retained source has left the active corpus; an archive link does not make that paper a current main abstract reference. For A cards and body cards in this file, quotations only join layout line breaks and repair end-of-line hyphenation and ligatures. An ellipsis marks an omission; text on either side is not evidence of consecutive-sentence progression. Source grammar and evidence-strength issues remain in selection notes. Abstracts, body, captions, equations, and cross-section links are distinguished.
 
-### A09｜Sentences by function
+### A09｜Sentences by function: the actual English for each step of the outline
 
-These sentences give local constructions for the functions in
-`../sections/abstract.md`. Use a construction where it fits the author's
-relation in the passage. The quotations are verbatim from published abstracts,
-apart from repaired line breaks.
+For each sentence of the outline (`../sections/abstract.md`), choose a sentence below with the same
+function, keep its construction, and replace its science with the author's.
+The quotations are verbatim from published abstracts, apart from repaired line
+breaks. When none fits, take the construction from A01–A08.
 
 **Proposing the method** (method, object, task, difficulty)
 - "This article presents an adaptive control method for dual-arm robot systems to perform bimanual tasks under modeling uncertainties." (P05)
