@@ -14,8 +14,10 @@ content and reasons. Sentences, paragraph order, length and wording belong to
 **Principle.** A strong paper is built around the insight that makes its result
 possible. The problem is described so that this insight is needed, the design
 carries it out, and the evidence tests it. Presenting the work well means
-finding that insight and saying exactly what it gives. A claim raised above it
-reads as exaggeration, and a list of everything that was done hides it.
+finding that insight and saying, with full force, what it makes possible. A
+claim raised above the evidence reads as exaggeration, a list of everything
+that was done hides the idea, and a mechanism stated without its consequence
+leaves the reader to guess why the work matters.
 
 Work in Chinese unless the author asks otherwise, with technical terms in
 English. Read [examples/plans.md](examples/plans.md) before step 3: it shows
@@ -79,21 +81,50 @@ by choosing a broader word.
 
 **The chain.** Write five sentences, each needing the one before:
 requirement → difficulty and its cause → insight → core design → what is gained.
-The gain names the evidence and the conditions. Read the chain backwards as
-well: if the design could be swapped for another without touching the first
+The gain is stated at its full weight, as step 4 explains. Read the chain
+backwards as well: if the design could be swapped for another without touching the first
 three sentences, the cause or the insight is still too general.
 
-## Step 4. State the advance
+## Step 4. State the advance at its full weight
+
+The insight explains why the work is possible. Its importance lies in what it
+opens, and that has to be looked for as deliberately as the insight. Go through
+the results table again and write down:
+
+- **the change for the field**: what could not be had before, or only under a
+  requirement that is now gone. Write it as a step from the old state to the
+  new one: semiglobal stability becomes global; a controller that adapts force
+  and impedance now adapts its trajectory as well; generative models move from
+  planning trajectories to physical interaction.
+- **the hardest condition under which it was shown**: the real task, the
+  disturbance, the case that was never trained, the user, the surface on which
+  the usual method failed.
+- **the contrast that matters to a user of the method**: against what is
+  ordinarily used for this task, and then against the nearest variant, which
+  shows where the improvement comes from.
+
+The strongest of these that the results table supports is the value of the
+paper. It stands next to the insight in the one-sentence summary and in the
+gain of the chain, and the advances below lead up to it.
 
 For the core, and for each further part that is new in its own right, settle:
 
 - **against whom**, by reference, and what that work does at this point;
 - **what changes**, as a principle and not as an added module;
-- **what this gives**: a requirement removed, a property, an ability, or better
-  performance, and the one result that shows it;
-- **how far it holds**, and what it costs;
+- **what this makes possible**: a requirement removed, a property, an ability,
+  or better performance, with the one result that shows it best;
+- **where it applies**, as a positive scope: the class of tasks, systems or
+  conditions for which it was built and shown;
 - **how it serves the core**: it makes the core work, follows from it, or
   extends it.
+
+Write the entry so that its "what changes" and "what this makes possible" could
+stand in an Introduction: name the method and the object, then the change, then
+its consequence. A limit has two effects and no others. It fixes the wording of
+the claim, so that the sentence is true as it stands, and it is stated once, in
+part 7 of the plan and in the outline where the paper discusses it. Missing
+comparisons and open doubts go to parts 7 and 9. A sentence that is already
+true needs no further reservation beside it.
 
 Two to four entries are usual. Parts that are not new alone are joined to the
 one they serve. The strength follows the evidence: a guarantee has a theorem
@@ -151,8 +182,10 @@ claim. It is the chain of step 3 with its supports added.
 Set the draft aside and take the place of a reviewer who knows the closest
 work.
 
-1. State the paper in one sentence from the plan alone. It contains the insight,
-   not only the topic and the tools.
+1. Read the one-sentence summary as an engineer from a neighbouring field, who
+   sees it once and without the rest. They can say which task and which kind of
+   method it is, what idea makes it work, and what can now be done. Then look
+   at the results table: no stronger supported result has been left unsaid.
 2. For every claim, point to its row in the results table. What has no row is
    weakened, removed, or put to the author. Conditions are still attached.
 3. Raise the strongest objection ("this is [n] with a new module", "a simpler
@@ -171,13 +204,16 @@ with separate agents, let one that has only the material and the plan do this.
 Deliver one file, `论文内容与逻辑.md`, in this order. Parts 1 to 6 normally fit
 on two pages.
 
-1. **一句话概括**
+1. **一句话概括**: the task, the kind of method, the insight, and what it makes
+   possible, in one or two plain sentences without symbols
 2. **论证链**: requirement, difficulty and cause, insight, core design, gain
-3. **实质进展**: one entry for each advance, with the five points of step 4
+3. **实质进展**: first the value of the paper in one sentence, then one entry for
+   each advance, with the five points of step 4
 4. **方法名称**: the recommended name with its reason, and the other candidates
 5. **全文主线**: the numbered statements the reader must accept
 6. **章节提纲**: the table of step 6
-7. **主张与证据**: claim, evidence, conditions, strength allowed
+7. **主张与证据**: claim, evidence, conditions, strength allowed, and the limits
+   with the section that states them
 8. **不进正文主线的内容**, with reasons
 9. **需要作者确认的问题**: only those that would change parts 1 to 6
 

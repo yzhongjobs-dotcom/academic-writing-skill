@@ -4,12 +4,19 @@ They show how concrete a cause, how definite an insight and how clear a section
 job should be. They were reconstructed from the finished papers, so they record
 the argument and not how the authors found it. Take from them the level of
 detail and the links between the steps. The number of steps and sections
-follows each paper's own content.
+follows each paper's own content. Each opens with its summary, which a reader
+from a neighbouring field can follow: the idea and what it makes possible stand
+together there, while the conditions appear in the chain and in the outline.
 
 ## E1. A condition. The premise of the usual analysis does not hold
 
 Kronander and Billard, *Stability Considerations for Variable Impedance
 Control*, T-RO 2016.
+
+**Summary.** A robot can now be told, before it moves, whether a given variable
+stiffness profile is safe to execute: with an energy function that mixes
+position and velocity, stability depends only on the profile itself and no
+longer on the robot's state.
 
 **Chain**
 1. *Requirement.* Stiffness profiles obtained by demonstration, optimization or
@@ -54,6 +61,11 @@ difference from the closest work.
 Xing et al., *Impedance Learning for Human-Guided Robots in Contact With Unknown
 Environments*, T-RO 2023.
 
+**Summary.** A person can guide a robot over an unknown surface with less effort
+and smaller error at the same time. The robot follows the motion the person
+intends, and learns additional impedance only to cancel what the surface does;
+this holds in real carving and grinding, for repeated and for new paths.
+
 **Chain**
 1. *Requirement.* A person guides a tool on a surface. The robot should be easy
    to move and the path error small.
@@ -93,6 +105,10 @@ the parameters.
 
 Yang et al., *Spatial Iterative Learning Control for Robotic Path Learning*,
 T-CYB 2022.
+
+**Summary.** A robot learns a contact path over repeated trials even though the
+person who guides it never moves twice at the same speed, because it learns
+along the path, where the task does repeat, and not along time.
 
 **Chain**
 1. *Requirement.* Over repeated trials the robot learns the path that gives the
