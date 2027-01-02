@@ -33,18 +33,36 @@ whether the part that produces it is the author's own, adapted, or borrowed and
 from whom. Read what a design does from its equations and its tests. The name
 the author gave it and the intention behind it are not evidence.
 
-**Closest work.** The few works of which a reviewer would say "this has been
-done": they share the task and the quantity that is learned, estimated or
-controlled, or the structure of the design. The author's own earlier paper
-counts. For each: what it achieves, what it assumes or needs, and the first
-point at which it and this work part. Write only what the material supports,
-and leave a blank where it is silent.
+**Closest work.** These are the works of which a reviewer would say "this has
+been done". They come from several sides, so go through the whole literature
+material once for each: the same task; the same quantity learned, estimated or
+controlled; the same structure of design; and, for every part that is adapted
+or borrowed, the work its idea came from. The author's own earlier paper counts.
+One row for each work:
+
+| Field | Content |
+|---|---|
+| Achieves | what it can do, as its own authors would say it |
+| Stops at | the condition, property or range beyond which this work goes on |
+| Basis | *stated* in the material, *derived* from an equation there, or *unknown* |
+| Parts at | which part of this work it touches, and the first point of difference |
+
+Only a stated or derived stop may be used as a shortcoming, and it keeps its
+strength: "rarely studied" stays rarely. Where the stop is unknown, write what
+this work does and leave the other work's limit open; when the newness of the
+core depends on it, it is a question for the author.
+
+A statement about a group is true of every member. Check it member by member,
+name the exceptions, and then deal with them by themselves: "except for [38]
+and [40], these energy functions may have several minima", followed by what
+still limits those two. The exceptions are usually the closest works, and the
+argument is won there.
 
 ## Step 2. Find what made the problem hard
 
 State what the task requires, in terms that do not mention the new method.
-Then say how far the closest work goes toward it and why it stops there. The
-cause is a mechanism, something the author's design can act on. "Unknown",
+Then say how far the closest works go toward it, ending with the one that comes
+nearest, and why that one stops where it does. The cause is a mechanism, something the author's design can act on. "Unknown",
 "complex" and "rarely studied" are not causes.
 
 Difficulties differ in kind, and the kind decides how the paper argues:
@@ -126,7 +144,9 @@ gain of the chain, and the advances below lead up to it.
 
 For the core, and for each further part that is new in its own right, settle:
 
-- **against whom**, by reference, and what that work does at this point;
+- **against whom**: every row of the closest-work table that touches this part,
+  by reference, with what it already does at this point, including the source
+  of a borrowed idea;
 - **what changes**, as a principle and not as an added module;
 - **what this makes possible**: a requirement removed, a property, an ability,
   or better performance, with the one result that shows it best;
@@ -207,7 +227,9 @@ work.
 2. For every claim, point to its row in the results table. What has no row is
    weakened, removed, or put to the author. Conditions are still attached.
 3. Raise the strongest objection ("this is [n] with a new module", "a simpler
-   method would do"). The plan answers it with a fact, or records it openly.
+   method would do"), once for each row of the closest-work table. The plan
+   answers it with a fact, or records it openly. Every sentence about earlier
+   work agrees with that table.
 4. Follow the line of argument and ask at each step why the next one is needed.
    Then go through the sections: each has a different job, and no step is
    without a section.
@@ -224,7 +246,8 @@ on two pages.
 
 1. **一句话概括**: the task, the kind of method, the insight, and what it makes
    possible, in one or two plain sentences without symbols
-2. **论证链**: requirement, difficulty and cause, insight, core design, gain
+2. **论证链**: requirement, difficulty and cause, insight, core design, gain;
+   below it **研究现状**, the closest-work table of step 1
 3. **实质进展**: first the value of the paper in one sentence, then one entry for
    each advance, with the five points of step 4
 4. **方法名称**: the recommended name with its reason, and the other candidates
