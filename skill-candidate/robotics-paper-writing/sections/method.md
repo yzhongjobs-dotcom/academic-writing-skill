@@ -12,16 +12,7 @@ end. Complete passages are in [../examples/method.md](../examples/method.md)
 
 ## The line of the Method
 
-A Method follows one of two lines, depending on how its parts depend on each other.
-
-**A framework of several parts** is told from the whole to the parts. A diagram and
-the paragraph that walks through it along the signal flow come first: what each
-block receives, what it computes, what it hands on, and which requirement it
-meets. Then each part is developed, and each new part opens with the difficulty
-it has to solve in this whole. The steps below are used inside a part.
-
-**A design that grows out of what the previous step lacks** is reached step by
-step from what the task requires:
+The design is reached step by step from what the task requires:
 
 1. **The requirement.** What is given and measured, what is unknown, what has to
    be achieved.
@@ -107,42 +98,31 @@ describes.
 
 ## Where the words go
 
-Length follows the number of new parts. One control law with one update law takes
-about 1300 to 2400 words, equations and proofs not counted; a framework of several
-new parts, an analysis of conditions, or a learning method with its theory takes
-about 2700 to 5000. The useful comparison is with the one or two papers of the same
-journal whose structure is closest. Within this length the key designs get the
-space, and the rest is kept short:
+The median Method among 27 published ones has about 1850 words, equations and
+proofs not counted, and half of them lie between 1300 and 2400. The space for the
+key designs comes from the rest, which exemplars keep short:
 
 | Kept short | How exemplars do it |
 |---|---|
 | The rigid-body model, its properties, a standard geometric relation | The equation, the symbols, a citation: about 65 words in K16, 120 in AER. The derivation of a known relation is left out |
-| Motivation already given in the Introduction | The survey of methods and its citations stay there. A part opens with the difficulty of this step, in one to three sentences |
-| A borrowed tool used as it is | What it takes and gives, its citation, and one reason: about 70 words for the network and PPO in AER. A tool that the paper changes is written to the formula that will be changed, with what it lacks there |
-| Algebra | "Substituting (11) into (1) yields" and the final form (P11). A derivation that produces a design quantity stays in the text; one that only serves the proof goes to the appendix |
+| Motivation already given in the Introduction | One clause that names the obstacle at this step; the survey of methods and its citations stay there. The full opening on a new construct is used once or twice in a paper |
+| A borrowed algorithm, approximator or network | What it takes and gives, its citation, and one reason: about 70 words for the network and PPO in AER |
+| Algebra | "Substituting (11) into (1) yields" and the final form (P11). The steps between go to the proof |
 | Terms of a standard feedback law, filter or cost | The where clause. A sentence on the action is kept for the one term that is new |
-| Variants that are not used, tuning history, parameter values | Left out, or given in the experiments |
+| Variants that are not used, tuning history, parameter values | Left out, or given in the experiments. For a parameter that trades one property for another, a sentence beside its formula says what it does and how it is chosen: "should be manually tuned to be large enough to provide adequate convergence speed" (P11 p.5) |
 
 The role of a design is told at its equation and nowhere else at length: the
 overview before it names what each part is responsible for, and the comment after
-the theorem speaks of the result. A condition or a limit is told where it arises,
-next to the equation or the theorem it concerns, and is not repeated.
-
-**What a user has to choose or change to run the method belongs here.** For a
-parameter that trades one property for another, one or two sentences beside its
-formula say what increasing and decreasing it bring and what bounds the choice:
-"should be manually tuned to be large enough to provide adequate convergence speed"
-(P11 p.5). The discretization, approximation, regularization or treatment of a
-singular case without which the algorithm does not run on the robot follows the
-formula it changes, with what it changes and what this means for the result
-above.
+the theorem speaks of the result. The scope of the results stands in one place,
+after the theorem or at the end of the design, in two to four sentences
+(P11: 75 words after Theorem 1); the text before the equations carries only the
+condition itself.
 
 ## Problem formulation
 
-It fixes what the Method must deliver. Later subsections say which part of this
-requirement they take up and why the parts before them do not yet meet it. It
-gives the model, what is measured and what is unknown, and ends with the open
-part:
+It fixes what the Method must deliver, so each later subsection can say which part
+of a stated requirement it takes up. It gives the model, what is measured and what
+is unknown, and ends with the open part:
 
 - criteria the design has to satisfy, taken up one by one later (AER: three
   criteria that return in the reward; C01: passive, moves along f, tunable
@@ -172,8 +152,9 @@ from them → update or control law → maintenance of what persists → analysi
 - the control law before the law of its estimate, with a sentence that announces
   it (G01, G08); a tool shared by two parts once, in the first (G04).
 
-**The overview of a framework** is written beside its diagram, with the same names
-and symbols (HQP p.4, M04; EIS: one part generates subgoals, one keeps them
+**A method of several parts** opens with a short overview: what each part is
+responsible for, what it hands to the next, and how they meet the requirement
+together (HQP p.4, M04; EIS: one part generates subgoals, one keeps them
 feasible, one selects the best). Each part then opens from its responsibility.
 In a learning framework, the state, the action and each reward or loss term are
 explained by the requirement they serve; a network or a known algorithm is
@@ -198,9 +179,9 @@ by which the need really arises:
 
 | Kind of subsection | Opening |
 |---|---|
-| Introduces a core construct that is new relative to existing methods | Existing method class → its limit as a mechanism → purpose → design, at the start (P03, K16, L03, G04, G08, G10, R13) or right before the construct after a baseline (G05, G06, G01, P17). Shorter, and the usual form for the further parts of a framework: an unknown left over → its remedy; an observation → purpose → design |
+| Introduces a core construct that is new relative to existing methods | Existing method class → its limit as a mechanism → purpose → design, at the start (P03, K16, L03, G04, G08, G10, R13) or right before the construct after a baseline (G05, G06, G01, P17). Shorter: an unknown left over → its remedy; an observation → purpose → design. Once or twice in a paper |
 | Continues a derivation or adds the next construct | From the previous result, or from what the previous construct leaves undone (K16 III-B, C01 III-B; M06) |
-| Presents a borrowed module, model or preliminaries | A definition, with at most one sentence on why it is chosen. Its limit is named only when the next step changes it |
+| Presents a borrowed module, model or preliminaries | A definition, with at most one sentence on why it is chosen, never its limits |
 | States or analyses a theorem | The theorem, or the result it builds on (M13) |
 
 A paper may also keep all motivation in the Introduction and open every
@@ -222,14 +203,8 @@ subsection with a definition or a roadmap (Fuzzy2023, G02, G09).
   become a Remark next to the equation (ESO Remark 2, P05 Remark 4, G02).
 - **An estimate used later** is followed to its use by its symbol or by a forward
   reference.
-- **A concept used by a criterion, a selection rule or a theorem** (a class of
-  stability, feasibility, an excitation condition) is given as a formal definition
-  before its use, with its relation to the known one.
-- **A small example or a sketch** makes an abstract difficulty visible before the
-  design that removes it.
-- **An algorithm box** serves online optimization, switching between branches and
-  learning methods; its lines point to the equations.
-- **Outside the Method**: parameter values, tuning history, names of solvers, and
+- **Outside the Method**: parameter values, numerical-solution details, tuning
+  history, engineering safeguards that the result does not need, and
   derivations that only the proof uses (appendix).
 
 ## Theory
@@ -241,15 +216,15 @@ integrates known modules reuses the cited proof and states the result in prose
 states system, conditions, laws and conclusion with the exact kind of guarantee.
 A long proof goes to the appendix; a borrowed theorem is not proved again.
 
-**After the theorem** say in a few sentences what the result means for the use
-of the method, and where it stops when a reader could take it for more: a
-special case that makes a condition readable (K16, two scalar examples), what
-the user gains (P11 p.5), what is not shown (G03 p.4). When there is no proof
-and the reader would expect one, as for stability under a learned or varying
-controller, say what acts in its place: "This is left as future work. Instead we
-discuss here practical measures" (AER p.5). The scope of a result stands here,
-next to it; open problems of the whole approach belong to the discussion or
-conclusion.
+**After the theorem** say in a few sentences what the result means for the use of
+the method, and where it stops when a reader could take it for more: a special
+case that makes a condition readable (K16, two scalar examples), what the user
+gains (P11 p.5), what is not shown (G03 p.4). When there is no proof where the
+reader would expect one, as for stability under a varying controller, say once at
+the end of the design which measures act in its place: "This is
+left as future work. Instead we discuss here practical measures" (AER p.5). The
+scope of a result stands here, next to it; open problems of the whole approach
+belong to the discussion or conclusion.
 
 **When the core is a condition**, it is written as a chain: condition → a
 construction that satisfies it → the computable formula obtained by inserting
@@ -283,8 +258,7 @@ it; each step opens with why the previous one cannot yet be used (G10, K16, R13)
    and in the contributions agree.
 3. **Conditions.** Every assumption used by the theorem is stated, and none of
    them removes what the design was introduced to handle.
-4. **Length.** Count the words. Set the count beside the range for this kind of Method
-   and the closest paper of the journal. When the draft is well above, look for
+4. **Length.** Count the words. When the draft is well above the median, look for
    what the table above keeps short, for a role told twice and for scope repeated in
    several places, and remove those first; the answers to the four questions stay.
 5. **Against the exemplars.** Set the draft beside the closest card: how deep each
