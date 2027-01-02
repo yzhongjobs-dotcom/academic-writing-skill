@@ -16,10 +16,10 @@ observed and need not be opened while writing.
   author evidence supports it; otherwise bound the claim to the evidence given
   and request the missing information in author notes outside the manuscript.
 - Keep descriptions of supplied materials, drafting uncertainty, requests for
-  author confirmation, and submission-readiness advice outside manuscript
-  prose, in notes outside the manuscript. The prose
-  should state the scientific problem, design, evidence, and supported scope.
-  Retain necessary technical conditions and local evidence/citation placeholders.
+  author confirmation, and submission-readiness advice outside manuscript prose,
+  in notes outside the manuscript. The prose should state the scientific
+  problem, design, evidence, and supported scope. Retain necessary technical
+  conditions and local evidence/citation placeholders.
 
 ## Whole manuscript
 
@@ -27,11 +27,12 @@ A reader meets the core of the paper several times. In good papers every meeting
 says the same thing at a different depth: the Introduction gives the difficulty
 and its consequence, the Method the mechanism that answers it, the theorem the
 exact condition, the experiment the phenomenon this mechanism predicts, and the
-Conclusion the ability gained. In P06, too much stiffness makes the robot jam and
-a uniform reduction makes it stop before an obstacle; the Method adapts the
+Conclusion the ability gained. In P06, too much stiffness makes the robot jam
+and a uniform reduction makes it stop before an obstacle; the Method adapts the
 stiffness by direction for this reason, and the ablation without it stops at the
-first obstacle. The gap, the contributions, the Method subsections and the
-experiments also follow the same order of tasks (P11, CL-VIC, AFTAC).
+first obstacle. The contributions and the Method subsections follow the same
+order of tasks (P11, CL-VIC, AFTAC); the experiments follow it too, or the order
+of their own questions when one experiment tests several designs together.
 
 Parts written one at a time lose this correspondence, although each reads well
 alone. The pass below restores it on the complete text. It replaces the drafting
@@ -55,7 +56,7 @@ wider than the data.
 | Numbers | Every value and every "smaller", "faster" or "more accurate", above all in the Abstract, the section summaries and the Conclusion | Recomputed from the table: value, metric, phase or time interval, task and subjects, comparator, simulation or robot. The sentence names the scope over which the number was computed. AFTAC gives its force error with the interval, the surfaces, the metric and the compared controller |
 | Conditions | Every guarantee, with what converges, to what, and under which conditions | One standard statement is taken from the theorem. Other places may shorten it, and none is stronger. A condition without which the reader would misjudge the claim stays with it, in half a clause. An experiment agrees with a guarantee; it does not prove one |
 | Names | The core design, its modules, the compared variants and the main quantities, in the title, text, headings, captions, legends and tables; symbols and abbreviations | One object has one name. A second name is replaced, or explained where it first appears |
-| Repetition | Whatever is told in more than one part | Each occurrence does its own work. The motivation belongs to the Introduction and is taken up by a clause in the Method. Results are reported in the Experiments, whose summary answers the questions the section set out; the Conclusion keeps the one or two that carry the claim. A limitation is explained where it arises, and the Conclusion takes those that matter to a user of the method and lets the future work grow from them |
+| Repetition | Whatever is told in more than one part | Each occurrence does its own work. The Introduction explains the problem and the limits of earlier work; each part of the Method opens with the difficulty of its own step, in one to three sentences, without the literature. Results are reported in the Experiments, whose summary answers the questions the section set out; the Conclusion keeps the one or two that carry the claim. A limitation is explained where it arises, and the Conclusion takes those that matter to a user of the method and lets the future work grow from them; a paper without such a limitation ends with its evidence |
 
 **3. Correct toward the source.** The equation, the theorem and the table decide,
 and the text follows them in all its positions at once. An equation keeps its
@@ -159,17 +160,27 @@ Report the changes grouped by list, with position, original and revision.
 
 The IDs cited above stand for these papers:
 
-- P01: A DMPs-Based Framework for Robot Learning and Generalization of Humanlike Variable Impedance Skills
-- P02: Adaptive Parameter Estimation and Control Design for Robot Manipulators With Finite-Time Convergence
+- P01: A DMPs-Based Framework for Robot Learning and Generalization of Humanlike
+  Variable Impedance Skills
+- P02: Adaptive Parameter Estimation and Control Design for Robot Manipulators
+  With Finite-Time Convergence
 - P04: Complementary Stability and Loop Shaping for Improved Human–Robot Interaction
-- P05: Composite-Learning-Based Adaptive Neural Control for Dual-Arm Robots With Relative Motion
+- P05: Composite-Learning-Based Adaptive Neural Control for Dual-Arm Robots With
+  Relative Motion
 - P06: Diffusion-Based Impedance Learning for Contact-Rich Manipulation Tasks
-- P08: Fixed-Time Neural Control of Robot Manipulator With Global Stability and Guaranteed Transient Performance
+- P08: Fixed-Time Neural Control of Robot Manipulator With Global Stability and
+  Guaranteed Transient Performance
 - P09: Human-Like Adaptation of Force and Impedance in Stable and Unstable Interactions
 - P11: Impedance Learning for Human-Guided Robots in Contact With Unknown Environments
-- P12: Learning a Flexible Neural Energy Function With a Unique Minimum for Globally Stable and Accurate Demonstration Learning
-- P17: Robot Learning System Based on Adaptive Neural Control and Dynamic Movement Primitives
-- P18: Stability Criterion and Stability Enhancement for a Thruster-Assisted Underwater Hexapod Robot
-- P19: Variable Impedance Control of Redundant Manipulators for Intuitive Human–Robot Physical Interaction
-- CL-VIC: Composite Learning Variable Impedance Robot Control With Stability and Passivity Guarantees
-- AFTAC: Neural Learning-Based Adaptive Force Tracking Control for Robots With Finite-Time Prescribed Performance Under Varying Environments
+- P12: Learning a Flexible Neural Energy Function With a Unique Minimum for
+  Globally Stable and Accurate Demonstration Learning
+- P17: Robot Learning System Based on Adaptive Neural Control and Dynamic
+  Movement Primitives
+- P18: Stability Criterion and Stability Enhancement for a Thruster-Assisted
+  Underwater Hexapod Robot
+- P19: Variable Impedance Control of Redundant Manipulators for Intuitive
+  Human–Robot Physical Interaction
+- CL-VIC: Composite Learning Variable Impedance Robot Control With Stability and
+  Passivity Guarantees
+- AFTAC: Neural Learning-Based Adaptive Force Tracking Control for Robots With
+  Finite-Time Prescribed Performance Under Varying Environments

@@ -43,8 +43,8 @@ hand.
 | Contributions | [sections/contributions.md](sections/contributions.md) | [examples/contributions.md](examples/contributions.md) K01–K12; B03 in [examples/body.md](examples/body.md) |
 | Introduction | [sections/introduction.md](sections/introduction.md) | [examples/introduction.md](examples/introduction.md) N01–N18: P17 and P05 complete, then single paragraphs by function |
 | Method | [sections/method.md](sections/method.md) | [examples/method.md](examples/method.md) M01–M15; B04–B09 in [examples/body.md](examples/body.md) |
-| Experiments | [sections/experiments.md](sections/experiments.md) | [examples/experiments.md](examples/experiments.md) |
-| Conclusion | [sections/body.md](sections/body.md) | B15 and B11 in [examples/body.md](examples/body.md); the table of positions at the end of A07 in [examples/abstract.md](examples/abstract.md) |
+| Experiments | [sections/experiments.md](sections/experiments.md) | [examples/experiments.md](examples/experiments.md): sentences by function, section 9 complete passages |
+| Conclusion | [sections/conclusion.md](sections/conclusion.md) | B15 and B11 in [examples/body.md](examples/body.md); the table of positions at the end of A07 in [examples/abstract.md](examples/abstract.md) |
 | Whole manuscript, once its parts are written | "Whole manuscript" in [sections/body.md](sections/body.md), with the final checks of each part's guide | B01 and B13 in [examples/body.md](examples/body.md) |
 | Related Work, other body paragraphs | [sections/body.md](sections/body.md) | [examples/body.md](examples/body.md) |
 

@@ -90,8 +90,8 @@ lacks the quantity. Borrowed parts are "adopted" or "employed".
 ### M03｜Order inside a learning subsection (T02, P05)
 
 **Source 1.** Li et al., *Impedance Learning-Based Adaptive Force Tracking for
-Robot on Unknown Terrains*, T-RO 41, 2025 (T02),
-§II-C "DRL for Impedance Learning", PDF pp.4–5.
+Robot on Unknown Terrains*, T-RO 41, 2025 (T02), §II-C "DRL for Impedance
+Learning", PDF pp.4–5.
 
 **Source 2.** Jiang et al., *Composite-Learning-Based Adaptive Neural Control
 for Dual-Arm Robots With Relative Motion*, TNNLS 33(3), 2022 (P05), §III-B
@@ -105,8 +105,9 @@ for Dual-Arm Robots With Relative Motion*, TNNLS 33(3), 2022 (P05), §III-B
 | The update law | "the gradient of the expected cost concerning the controller hyperparameters θp is computed as" Δθp = −η∂Jcost/∂θp (22) | "The neural weight adaptation law is designed as follows:" (48), with the projection (49) |
 | Discussion | Remark 1 after (14): why the regression vector holds the input and the state | Remark 4 after (44): why the forgetting factor is used; Remark 5 after (49) |
 
-**Logic.** Model → data the learner uses → prediction or error computed from them → update law →
-a remark for a reason longer than one sentence, placed after its equation.
+**Logic.** Model → data the learner uses → prediction or error computed from
+them → update law → a remark for a reason longer than one sentence, placed after
+its equation.
 
 **What transfers.** The equations of a learning subsection follow the
 algorithm's dependency: the model, the data the prediction uses, the
@@ -314,7 +315,7 @@ The problem statement ends with what the policy must fulfill: "1) minimize the
 tracking error [...]; 2) ensure f_con > 0; 3) ensure the platform stability." The
 policy is added to the constant-gain controller:
 
-> The proposed approach adds a control gain adaptation policy to the standard impedance controller (4). The policy adapts the impedance controller gains based on the proprioceptive measurements and the tactile feedback via the adaptive unit described in Fig. 3. In particular, the desired stiffness K_des(z) is a function of the m-dimensional measurements z:
+> The proposed approach adds a control gain adaptation policy to the standard impedance controller (4). The policy adapts the impedance controller gains based on the proprioceptive measurements and the tactile feedback via the adaptive unit described in Fig. 3. In particular, the desired stiffness K_des(z) ∈ R^{6×6} is a function of the m-dimensional measurements z ∈ R^m:
 >
 > $$K_{des}(z)=K_{min}+(K_{max}-K_{min})\,\mathrm{diag}\{\pi(z)\} \quad (6)$$
 
@@ -324,7 +325,7 @@ After the where clause:
 
 After the closed loop (9):
 
-> Note that changing the stiffness K_des(z) affects the interaction wrench w_dist. To see this, consider (9) at steady state and projected along the surface normal direction. We obtain k⊥(z)δ = F⊥, (10) where k⊥(z) is the position stiffness gain in the surface normal direction. Assuming the end effector is in contact with the surface, which results in a constant position tracking error δ, F⊥ is thus proportional to k⊥(z). This is the intuition of why we adapt the stiffness gain to counteract surface disturbances.
+> Note that changing the stiffness K_des(z) affects the interaction wrench w_dist. To see this, consider (9) at steady state ẽ̇_v = ẽ_v = 0 and projected along the surface normal direction. We obtain k⊥(z)δ = F⊥, (10) where k⊥(z) is the position stiffness gain in the surface normal direction. Assuming the end effector is in contact with the surface, which results in a constant position tracking error δ, F⊥ is thus proportional to k⊥(z). This is the intuition of why we adapt the stiffness gain to counteract surface disturbances.
 
 After the reward (12), each term by its purpose ("The purpose of this term is to
 make sure that the policy keeps the end effector in contact with the surface."),
@@ -414,10 +415,11 @@ Unique Minimum for Globally Stable and Accurate Demonstration Learning*, T-RO
 Equilibrium Point", PDF p.9, equations (34)–(40), then Proposition 6.
 
 The subsection first states the base model and its posterior on the original
-data. It opens "Given the demonstration set D = {x_{t,n}, ẋ_{t,n}} with size
-M, we assume that the observations ẋ_{t,n} are generated from a disturbed ADS
-as follows:" (34) $\dot x_{t,n}=g_T(x)+\phi_{t,n}$; states that each
-component follows a GP whose mean and kernel "are defined as" (35)
+data. It opens "Given the demonstration set D = {x_{t,n},
+ẋ_{t,n}}_{t=1,n=1}^{T_n,N} with size M = Σ_{n=1}^{N} T_n, we assume that the
+observations ẋ_{t,n} are generated from a disturbed ADS as follows:" (34)
+$\dot x_{t,n}=g_T(x)+\phi_{t,n}$; states that each component follows a GP whose mean
+and kernel "are defined as" (35)
 $m_i(x)=0$, $k_i(x,x')=\sigma^2_{ker,i}\exp[-\tfrac12(x-x')^T\Sigma_i^{-1}(x-x')]$;
 gives the joint Gaussian distribution of a query output and the data outputs
 (36); and gives the posterior (37), whose mean is
@@ -529,7 +531,7 @@ to conclude" keeps a failed proof apart from an unstable system.
 **Source 2.** Li et al., *Force, Impedance, and Trajectory Learning for Contact
 Tooling and Haptic Identification*, T-RO 34, 2018 (G03), §III-A, PDF p.4.
 
-> However, note that the analysis of Appendix A does not show that F, K_S, and K_D converge to the respective values F*, K_S*, and K_D* of the environment. This can be seen from (10): F̃ + K̃_S x + K̃_D ẋ = 0 does not imply that F̃, K̃_S, and K̃_D become negligible. In order to achieve the convergence of F̃, K̃_S, and K̃_D to zero, the signals x and ẋ need to satisfy the condition of persistent excitation (PE) as in traditional adaptive control [26].
+> However, note that the analysis of Appendix A does not show that F, K_S, and K_D converge to the respective values F*, K_S*, and K_D* of the environment. This can be seen from (10): F̃ + K̃_S x + K̃_D ẋ = 0 does not imply that F̃, K̃_S, and K̃_D become negligible. In order to achieve the convergence of F̃, K̃_S, and K̃_D to zero, the signals x and ẋ need to satisfy the condition of persistent excitation (PE) as in traditional adaptive control [26]. This will be illustrated in Section IV.
 >
 > In summary, the proposed controller ensures that the interaction force f follows the desired force F_d and that the reference trajectory x_r follows x_d, the trajectory which yields F_d due to the physical properties of the environment.
 

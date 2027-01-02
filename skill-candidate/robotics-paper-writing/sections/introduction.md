@@ -27,9 +27,10 @@ to slide along the object; earlier coordination methods regulate force and
 position "under the assumption that the object is firmly held", so relative
 motion becomes the subject. The methods that treat relative motion assume that
 the dynamics "are fully available", so approximation becomes the subject. The
-approximators learn from tracking errors and need strong excitation, so the
-composite law and its relaxed condition arrive as the answer. Each paragraph
-starts from what the one before left missing.
+adaptation of the approximators makes the tracking errors converge but not the
+weights, which would need strong excitation, so the composite law and its relaxed
+condition arrive as the answer. Each paragraph starts from what the one before
+left missing.
 
 One need is the main one: the need that the core design answers. It gets the
 most space and the clearest statement. The reader should be able to point to
@@ -58,33 +59,35 @@ the two part is the difference:
 | Which part of the situation it covers | "do not consider a human operator" (P11) |
 | What it establishes | "only uniformly ultimate boundedness of the tracking errors was proved and the convergence of the estimated weights was not guaranteed" (P02) |
 | How it is run | "generate impedance trajectories in an offline manner, which is suitable for structured tasks" (G10); "study trajectory learning based on a time period" (G02) |
+| What it costs to compute, or what its structure can express | "limited practical applicability because of its computational complexity" (sensitivity-aware MPC, T-RO 2025) |
 
-**Report the work, then argue from the task.** Two kinds of sentences carry the
-difference, and exemplars keep them apart. A sentence about earlier work reports
-what it does, assumes or establishes, and its authors would accept every word.
-A sentence about the task says what this problem requires and why, from the
-way the task itself works. G02 reports that "most of the existing works study
-trajectory learning based on a time period", and then turns to its own task: a
-robot and a person carry an object together, the person cannot repeat the motion
-at the same speed, but the path stays the same. The reader draws the conclusion,
-and the design that learns along the path is already wanted. Nothing had to be
-said about what the earlier works cannot do.
+**State the limit with the fact that causes it.** Say first what the work
+achieves. Then give the fact about it that matters here (what it assumes, needs,
+computes, can express or establishes), and write directly what follows from this
+fact in the present problem: "only uniformly ultimate boundedness of the tracking
+errors was proved and the convergence of the estimated weights was not
+guaranteed [...] This may lead to slow convergence speed and longer weights
+training process" (P02); "These models apply only to ground robots with
+point-contact legs" (P18). The reader sees at once what is lacking and why, and
+the authors of the cited work would accept the account.
 
-This is also the way when the material reports only what a work achieved and
-names no limit. Among the reported facts (setting, inputs, what is adjusted, what
-is proved, test conditions), choose the one on which the requirement turns.
-Report it plainly, and let the next sentence start from the task. Three habits
-keep the account true:
+The limit can also come from the task. G02 turns to a robot and a person who
+carry an object together: the person cannot repeat the motion at the same speed,
+but the path stays the same. After this scene the remark that earlier works learn
+"based on a time period" needs no further comment. This is the natural way when
+the requirement is less familiar to the reader than the methods are.
 
-- A consequence derived by the author ("is hard to obtain here", "cannot be
-  guaranteed") belongs to the sentence about the task. Attached to a
-  citation, by "as in [n]" or by a general statement that directly follows the
-  cited works, it reads as their limitation and needs a source that says so.
-- What the material does not say of a work is unknown, and stays out of the text.
-  If the comparison with the closest work turns on it, the author is asked.
+What keeps the account true is the link between fact and consequence:
+
+- The fact is in the material, and the consequence follows from it by a reason a
+  peer can check. Consequences for the author's own task may be derived in this
+  way and need no further source. A consequence with no such fact behind it is
+  not written; if the comparison with the closest work turns on it, the author
+  is asked.
+- The strength fits the derivation: what an assumption excludes "cannot be used"
+  there; what it only makes harder "may" degrade.
 - A judgment such as "complicated" or "conservative" is replaced by the fact
-  behind it: what has to be computed, tuned, known or repeated. When the material
-  holds no such fact, another difference is chosen that it does hold.
+  behind it: what has to be computed, tuned, known or repeated.
 
 **When the closest work already does what is required**, or the material shows no
 fact on which it falls short, it is a foundation, and saying so makes the paper
@@ -117,12 +120,14 @@ demonstration, to motion modeling. The object the paper really studies, with the
 condition that makes it hard, is in view by the second paragraph.
 
 **Earlier work.** Each paragraph treats one class of methods, one difficulty or
-one requirement, named in its first sentence. The works in it are chosen because
-together they show one thing: an ability the design will use, or a limit it
-will remove. The ones closest to the design get their mechanism; the others
-share a sentence or a citation bracket. A paragraph need not end in a gap: P17
-I04 ends with the abilities of two classes of methods, and the design that
-combines them follows.
+one requirement, named in its first sentence. When there are several classes,
+one sentence lists them before they are taken up in turn. A concept on which the
+argument rests is defined in a sentence where it first matters, as P11 does with
+maneuverability. The works in a paragraph are chosen because together they show
+one thing: an ability the design will use, or a limit it will remove. The ones
+closest to the design get their mechanism; the others share a sentence or a
+citation bracket. A paragraph need not end in a gap: P17 N04 ends with the
+abilities of two classes of methods, and the design that combines them follows.
 
 **The order of the needs** follows the problem. When one need arises from the
 answer to another, they form a chain (P05). When a complete answer needs two
@@ -131,13 +136,13 @@ abilities, each has its own paragraph and they meet in the objective
 the passage between them says so ("The imitation performance of robots also
 depends on the accuracy of the trajectory tracking controller", P17).
 
-**The design** appears as soon as its reason is complete, either at the end of
-the passage that built the reason or in a paragraph after all of them. It is
-told in one to three sentences: what it does, on which object, and the fact
-that makes it work. P17: "the nonlinear function of DMP is modeled with GMM and
-its estimate is retrieved through GMR", which "enables the robot to extract more
-features of the motions from multiple demonstrations". Algorithm steps, control
-laws, network details and parameters stay in the Method.
+**A single design** of the paper that is brought in among the earlier work, when
+its reason is complete, takes one to three sentences: what it does, on which
+object, and the fact that makes it work. P17: "the nonlinear function of DMP is
+modeled with GMM and its estimate is retrieved through GMR", which "enables the
+robot to extract more features of the motions from multiple demonstrations".
+Algorithm steps, control laws, network details and parameters stay in the
+Method.
 
 - *A single coupled design*, whose parts cannot be motivated one by one, needs
   its difficulty explained before its solution: what depends on what, and which
@@ -151,13 +156,22 @@ laws, network details and parameters stay in the Method.
   the limit and the design separate paragraphs when each needs more than a few
   sentences.
 
-**Closing.** One sentence states the objective, a lead-in follows, and numbered
-items `1)`, `2)` … state the contributions, written by
-[contributions.md](contributions.md). The paragraphs before the list explain
-each limit and its cause; the item recalls it in a clause and states what is new
-and what is gained. When the paragraph before the list has already set the
-design against the closest work by name, as in P05, the items state the design
-and its effect only.
+**The approach of the paper.** When all needs have been told, a paragraph says how
+the paper meets them as a whole, before any contribution is listed: the objective,
+the core idea, why this idea supplies exactly what was missing, and how the parts
+work together. P11: "Our idea is to maintain the robot's maneuverability by
+inferring the human intent while only introducing additional impedance to deal
+with the environmental disturbance". A paper with one core design gives it about
+four to eight sentences, since this is where the reader is won for it; when the
+designs have already entered one by one, two or three sentences that join them are
+enough (N07 and N08). Steps, equations and parameters stay in the Method.
+
+**Closing.** The contributions follow, as numbered items `1)`, `2)` … after a
+lead-in or as a paragraph, written by [contributions.md](contributions.md). The
+paragraphs before the list explain each limit and its cause; the item states the
+design and its effect, and recalls a limit only where the novelty needs the
+comparison. Many papers state the contributions without a list, in a paragraph
+that continues the approach.
 
 **This study's experiments stay out**: tasks, benchmarks, comparisons,
 observations and results, also as motivation (a requirement of the author). What
@@ -166,13 +180,17 @@ support is an experiment is told by what the design does.
 
 ## How much
 
-Published introductions of this kind take 600 to 1300 words before the list, in
-four to eight paragraphs. The space goes where persuasion is needed. In P17 the
-opening has about 90 words, motion representation and learning from several
-demonstrations about 410, the first design 130, the control need 190, its
-controller and the link between the two parts 115, the framework 100. What
-earlier work can do and under which condition is told fully; the role of a
-design is told once.
+The length follows the number of classes of methods that have to be compared.
+With the related work inside the Introduction, most journal papers take 800 to
+1300 words before the list, in five to eight paragraphs; long T-RO papers that
+compare several classes of methods or criteria take 1400 to 2100, often under
+subheadings. With a separate Related Work section the Introduction has about 500
+to 600 words in three paragraphs and keeps only the routes and their main limit.
+The space goes where persuasion is needed. In P17 the opening has about 90
+words, motion representation and learning from several demonstrations about 410,
+the first design 130, the control need 190, its controller and the link between
+the two parts 115, the framework 100. What earlier work can do and under which
+condition is told fully; the role of a design is told once.
 
 ## Writing
 
@@ -206,9 +224,9 @@ design is told once.
    ones left. Every limit that is stressed is met by a design.
 3. **Against the material.** Take the statements about earlier work one by one,
    with the general statements that follow them, and point to the words of the
-   material that hold each, for every work cited. What cannot be pointed to is
-   rewritten as a fact about the task or removed. Each ability claimed for the
-   design has its evidence.
+   material that hold each fact, for every work cited, and check that each
+   consequence follows from the fact beside it. What fails is corrected or
+   removed. Each ability claimed for the design has its evidence.
 4. **Against the exemplars.** Set the draft beside P17 (N01–N08): how long it
    stays with each need, how concretely limits are named, how briefly designs
    are told. Then polish the English with [../expression.md](../expression.md).

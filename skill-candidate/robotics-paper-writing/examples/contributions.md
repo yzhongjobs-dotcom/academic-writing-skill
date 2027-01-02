@@ -4,12 +4,12 @@ These cards are read while a contribution statement is being written, for the
 item or list at hand. What a contribution says, where the comparison goes and
 how the items are ordered are decided first, with
 [../sections/contributions.md](../sections/contributions.md); the cards then
-show how exemplars said it. Each quotes complete original sentences, gives
-their function and logic, and states what transfers. A card
-teaches what its sentences do and how they are worded; how much an item has to
-say follows from what the reader already knows, as the guide describes. The
-scientific content never transfers. Quotations only join layout line breaks and repair
-hyphenation; PDF pages count from the first page of the file.
+show how exemplars said it. Each quotes complete original sentences, gives their
+function and logic, and states what transfers. A card teaches what its sentences
+do and how they are worded; how much an item has to say follows from what the
+reader already knows, as the guide describes. The scientific content never
+transfers. Quotations only join layout line breaks and repair hyphenation; PDF
+pages count from the first page of the file.
 
 | Need | Card |
 |---|---|
@@ -64,12 +64,12 @@ learning law, borrowed condition. The evidence matches each item: item 2 has
 the weight-error convergence of Theorem 1 and Remark 6, item 3 the argument of
 Remark 2 (../sections/contributions.md).
 
-**What transfers.** Comparisons with the closest works can sit in the
-paragraph before the list, so that each item states only the design and its
-effect. Without such a paragraph the comparison goes into the item (K04, K12). Each
-item has the design as subject, a passive "is developed / designed /
-introduced", and a such that clause carrying the effect. Borrowed parts are
-introduced, new parts are designed.
+**What transfers.** Comparisons with the closest works can sit in the paragraph
+before the list, so that each item states only the design and its effect.
+Without such a paragraph the item of the main novelty carries the comparison
+(K04, K12). Each item has the design as subject, a passive "is developed /
+designed / introduced", and a such that clause carrying the effect. Borrowed
+parts are introduced, new parts are designed.
 
 **Boundaries.** "To the best of our knowledge, few studies" is optional and
 needs real support. "Novel" is the source's habit, not required.
@@ -101,9 +101,10 @@ object of the change (an assumption that is relaxed, a requirement that is
 removed), described by what it assumes, not by a judgment. A second sentence
 opened by "Then," adds the consequence of the first.
 
-**Boundaries.** N11 in introduction.md gives an adapted
-version of these items; this card quotes the original. The source joins
-design and guarantee with a semicolon in item 1; write the guarantee as its own sentence or a such that clause instead.
+**Boundaries.** N11 in introduction.md gives an adapted version of these items;
+this card quotes the original. The source joins design and guarantee with a
+semicolon in item 1; write the guarantee as its own sentence or a such that
+clause instead.
 
 ### K03｜Contributions written into a paragraph (P17)
 
@@ -179,10 +180,10 @@ that realizes the result. The Introduction has just discussed adaptive control
 that needs the regressor and learning approaches used to avoid it, so "without
 using the regressor" is understood at once and needs no comparison in the item.
 
-**What transfers.** When each design serves one part of the system, the
-position in the system orders the list. The items are short because the
-paragraphs above have already set each design against earlier work. The requirement removed can stand in
-the words the Introduction used for it.
+**What transfers.** When each design serves one part of the system, the position
+in the system orders the list. The items are short because the paragraphs above
+have already set each design against earlier work. The requirement removed can
+stand in the words the Introduction used for it.
 
 ## Layer 2. A single contribution
 
@@ -207,22 +208,21 @@ only needs to set principle against principle. The guarantee ("ensuring
 passivity") is backed by Proposition 1 and Theorem 1, and the experiment
 compares against classical impedance control (../sections/contributions.md).
 
-**What transfers.** The contrast clause holds only the closest work's
-principle. The paper's design is the subject of the main clause,
-and its function (what it predicts or provides, and for which base method) is
-the infinitive after "is developed to" or "is proposed to" (C01: "we propose a
-control structure"), not a which clause set parallel to the other side and
-not a present-tense verb of the design itself. The
-reader sees the difference without any judgment. The effect follows in a
-separate short sentence. This is the pattern for a contribution that must name
-the closest work; when the closest works are of two kinds, the contrast clause
-names the principle they share. When they share only an outcome, the
-clause may state it as a fact (for example, that they guarantee only local
-stability). When the design's function is itself the guarantee, the effect
-sentence states what the guarantee allows, as C01 s3 states what passivity
-allows ("this allows to easily tune the mechanical impedance while ensuring
-passivity"), not the guarantee again. The source's "this allows to" is written as
-"this allows X to".
+**What transfers.** The contrast clause holds only the closest work's principle.
+The paper's design is the subject of the main clause, and its function (what it
+predicts or provides, and for which base method) is the infinitive after "is
+developed to" or "is proposed to" (C01: "we propose a control structure"), not a
+which clause set parallel to the other side and not a present-tense verb of the
+design itself. The reader sees the difference without any judgment. The effect
+follows in a separate short sentence. This is the pattern for the one or two
+items that must name the closest work; when the closest works are of two kinds,
+the contrast clause names the principle they share. When they share only an
+outcome, the clause may state it as a fact (for example, that they guarantee
+only local stability). When the design's function is itself the guarantee, the
+effect sentence states what the guarantee allows, as C01 s3 states what
+passivity allows ("this allows to easily tune the mechanical impedance while
+ensuring passivity"), not the guarantee again. The source's "this allows to" is
+written as "this allows X to".
 
 **Author-approved realization (TCYB revision, contribution (i)).** Imitating
 s2 and s3, with the paper's own concept name (the concept name, ../SKILL.md step 1):

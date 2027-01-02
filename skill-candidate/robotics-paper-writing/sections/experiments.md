@@ -1,83 +1,179 @@
-# 机器人论文实验部分：段落逻辑、表达与放图（经验层）
+# Experiments
 
-写、改或审机器人控制/学习/交互论文的实验（仿真）部分时读本文件；需要原句参照时读 [../examples/experiments.md](../examples/experiments.md)（案例层）。
-本文件只写多篇论文共有、或作者明确提出的做法。来源标注：E01–E18 为案例层编号的 18 篇论文（2026-12-15 逐篇精读实验部分，引文已对照原文核实）；**[作者]** 为作者的要求或经验；**[前调研]** 为 2026-12-14 对 30 篇论文版面的调研（看过版面，未逐篇留档）。
-重点是逻辑和表达，放图其次。单篇论文的特殊写法留在案例层，不上升为规则；某篇论文的具体决定（如某稿的括号写法）放在该项目里，不写进这里。
+The Experiments make a peer believe what the Method claims. A reader who
+finishes them can say which claims were tested, under which conditions and
+against what, how large the effect is, why it occurs, and how far the conclusion
+reaches. Simulation, robot experiments and the discussion of their results are
+written by the same principles.
 
-## 1. 总原则
-- 每句都服务于让读者快速、准确地接受本段结论；先定逻辑（写什么、什么顺序、写到哪一层），再定措辞。**[作者]**
-- 实验检验的是方法部分承诺的性质：每个小节回答一个验证问题（收敛、泛化、鲁棒、交互安全……），指标要能回指这一承诺。E11 先列研究问题再逐节回应；E17 按收敛 → 泛化 → 鲁棒分节；E13 用一张表把每个模块对应到验证小节。
-- 观察到的结果、对结果的解释、未检验的推测分开写；推测用 probably / may 标出（E02 p7 “probably due to”）。
+This guide comes from a close reading of the experiments of about 30 published
+papers. E01–E18 are listed in [../examples/experiments.md](../examples/experiments.md),
+which gives sentences by function and two complete passages; they are read while
+writing. Points marked *(author)* are settled requirements of the author.
 
-## 2. 段落逻辑
+## What the section tests
 
-### 2.1 整节顺序
-- 常见顺序：平台与任务 → 参数与对比方法（含公平性）→ 按验证问题分小节给结果 → 小结。多数论文如此。
-- 小节按难度或条件递进，每步只加一个新因素：无扰到有扰（E17）、仿真到真机（E05、E15、E18）、确定性弹簧环境到真人（E14）、单自由度到多自由度（E02）、单维泛化到双维泛化（E01）。
-- 后一小节复用前一小节的设置，只改一个条件，并明说改了什么：“the same cases and parameters as those in Section IV-B, except that …”（E17），“The other parameters use the previous definitions.”（E15）。这样前后结果可直接对照，也省去重复交代。
-- 先展示代表性单次运行的细节，再给多次运行或多受试者的统计（E03、E12、E11）。
-- 先给外部表现（轨迹、误差、力），再给内部变量（阻抗、权值、估计值、增益）解释外部表现为何如此：E06、E08、E09、E12、E14。
+Each subsection answers one question that the Method raised: whether the tracking
+error converges, whether the learned skill generalizes, what a module adds,
+whether the contact stays safe. List the claims of the contributions and the
+theorems first, and give each the experiment that tests it and the metric in
+which the effect would show. E11 states its questions and answers them one by
+one; E17 goes from convergence to generalization to robustness; E13 assigns each
+module to a subsection.
 
-### 2.2 结果段内部
-- 一个现象一个单元：引图 → 现象 → 数值 → 原因，必要时接一句它意味着什么。E12、E14、E17 的结果段都是这一结构。
-- 原因紧跟现象，不集中到段末；原因指向具体机制或前文公式（E10 回指式 (14)(15)，E14 回指 Section IV 的稳定性分析），而不是“由于方法更好”。
-- 对比句把基线和所提方法放在同一句或相邻句，指标相同、条件相同（E15 p9、E14 p8）。
-- 段末或节末一句小结，只概括本小节已经给出证据的结论（E17 “In summary, compared to …”）。
+The common order is platform and task, compared methods and parameters, results by
+question, and a closing statement. Among the results, a later subsection is
+understood from the earlier ones: simulation before robot, an undisturbed case
+before a disturbed one, a spring before a person (E17, E15, E14). Each opens with
+what it examines beyond the one before, and states only what changes: "the same
+cases and parameters as those in Section IV-B, except that …" (E17). When
+simulation gives way to the robot, say what the new experiment is for and how its
+metric differs, for instance because no nominal motion is available for comparison.
 
-### 2.3 消融
-- 去掉或替换一个模块，其余不变，并写明变体是如何得到的：E12 把所提控制器的权重固定为常数得到常阻抗基线；E09 给出去掉 NN 自适应的 u1 和同时去掉瞬态与 NN 的 u2；E02 只学前馈力以对应传统 ILC。
-- 每个变体的退化要归因到被去掉的模块（E15：bias 抑制收敛后振荡，adaptive gain 加快收敛）。
-- 消融与外部对比分开呈现，最后可汇入同一张表（E15 Fig. 11 消融、Fig. 12 对比、Table IV 汇总）。
-- 同一模块从两个方向检验：加到基线上的改善与从所提方法中去掉的退化，量级应相近（约 1.5 倍以内）；差得太多说明设置里混进了别的差异，先查清再写。**[作者]**
+## What is shown at length, and what in a sentence
 
-### 2.4 公平性与参数
-- 参数集中在设置段交代，结果段不再穿插参数（E06、E09、E10）。
-- 对比方法写清调参方式：按原文设置（E07），与本文相同的调参流程（E14 p8），反复试验所得（E18 p8），手动调参（E13）。
-- 条件对齐要明说：同一环境、同一轨迹、同一初值（E14、E18 “To be fair, …”、E16 从同一 1500 N/m 出发）。
-- 跨任务沿用同一组参数，本身就是“无需逐任务调参”的证据（E16 p7）。
-- 传感器只用于记录、不进控制器时要明说（E14、E16），以免被质疑依赖额外信息。
-- 对比方法各自公平调参，不强求相同学习率；调参依据和更大参数下的结果要披露，不能只报好看的那组。**[作者]**
+Space follows the questions. For each subsection choose the one or two figures or
+tables that answer its question, and give this comparison everything a reader needs
+to be convinced, in one paragraph or several: the condition, the main difference,
+the few values that show its size, the cause, and the judgment that follows. In
+published papers the longest paragraphs (about 190 to 430 words) belong to this
+core comparison; an ordinary result paragraph has 100 to 180.
 
-### 2.5 不利结果
-- 直接写出，再写原因，再界定影响范围。E17：所提方法阻抗突变更多，原因是导纳部分频率低，但这些低频变化幅值小，不会在接触力和位置上引起突变。E12：接触时跟踪误差更大，原因是低刚度低阻尼，换来更小的接触力矩。
-- 难工况下的局部退化如实标出并归因（E14 三角轨迹拐角处的误差峰值和增益尖峰，用黑圈标在图上）。
-- 承认基线还有调优空间（E18 “In fact, better control performance can be obtained with more proper designed parameters …”），复现结果可能与原文略有差异（E07 p14）。
-- 方法前提与失效边界放在实验末尾或讨论里写一两句（E16 p10，E01 p9）。
+The other figures support it. A control input, a weight, a bounded signal or a
+second axis takes one to three sentences that say what it confirms. A figure for
+which no such sentence can be written is left out. When several cases behave alike,
+one is drawn and called representative, and the rest go to a table, a statistical
+plot, a note or a video; E03 shows one subject in detail and then all subjects.
 
-### 2.6 实时性
-- 18 篇中只有 E04（每步 0.036 s）和 E13（MPC 平均 22 Hz 对 13 Hz）报告了计算时间；多数只给控制或采样频率。报告计算时间本身就是加分项。
-- 写法：控制周期 → 本方法单步时间 → 与周期比较 → 多出的计算来自哪里。E07 先说 QP 形式简洁、可保证实时，再给 5 ms 采样周期；E13 把计算代价和控制效果放在同一段比较。
+Outward behaviour (trajectory, error, force) usually comes first, and the inner
+quantities (stiffness, weights, estimates, gains) then explain it (E06, E08,
+E09). The opposite order serves when the inner quantity is what was designed and
+its effect is the question (E12).
 
-## 3. 表达
+## A result paragraph
 
-### 3.1 句型（原句见案例层对应小节）
-- 引图：主语是结果或物理量，图号放句尾或方括号里。“The experimental results are depicted in Figs. 5–9.”（E05）；“… [see Fig. 7(e)]”（E12）。同类多图合并引用（E08 “Figs. 11–15 show that …”），不逐图写套话。
-- 数值对比：数值紧跟比较对象和参照。“… nearly 70% lower than the case of the NNLC controller.”（E08）；“… only 19.19% higher than that of LQR, whereas the other two methods show increases of 72.44% and 51.70%”（E15）；“This was five times larger than …”（E14）。
-- 归因：现象在前，原因用 because / due to / owing to / attributed to / which is caused by 接具体机制（E12 “attributed to the decreasing damping”，E14 “due to the lack of consideration of …”）。
-- 不利结果：However / Although 起句，承认后接原因或影响范围（E17、E13、E16）。
-- 公平性：To be fair / For fair comparisons / The same … as … （E18、E07、E14）。
-- 消融：without X / by simply setting … / only … is adapted（E09、E12、E02）。
-- 小结：In summary, compared to [A], the proposed … （E17）；These results indicate/validate that …；只概括已有证据。
+It leads the eye from a figure to a judgment: what the figure shows, the difference
+that matters, its cause, what it means for the claim.
 
-### 3.2 用词
-- 常用动词：show、indicate、demonstrate、validate、confirm、is attributed to、results in。demonstrate/validate 用于有数值支撑的结论，indicate/suggest 用于推断。
-- 限定词：approximately、about、nearly、slightly、less than；配数值用，不单独当结论。
-- 少用：very well、good、excellent、superior、satisfactory、effectively 等不带数值的评价词。多数论文的通病是“更好”没有数值（E04、E07、E09、E10、E17、E18 的“不宜学”都指向这一点）；写的时候每个“更好”都给出数值。
-- 避免 Notely、This maybe because、well-turned 一类笔误（E04、E08）。
+- **The figure** can be the subject of the sentence or stand at its end. What is
+  seen in it follows at once: "Figs. 11–15 show that …" (E08).
+- **Values** are chosen for the conclusion. The size of every "better" can be seen
+  in the figure or table that the sentence points to; the text repeats the values on
+  which the judgment rests, next to the comparator and the condition: "… only 19.19%
+  higher than that of LQR, whereas the other two methods show increases of 72.44%
+  and 51.70%" (E15). A paragraph that reads out every curve hides the one that
+  matters.
+- **The cause** follows the phenomenon it explains and is a mechanism of the method
+  or something the comparator lacks, if possible by reference to its equation (E10,
+  E14). Not every observation needs one: the differences that carry the claim do.
+- **The comparison** keeps both methods in one sentence or in adjacent ones, with
+  the same metric and condition (E14, E15).
+- **The close** of a subsection states what its evidence supports, and no more:
+  "In summary, compared to …" (E17).
 
-## 4. 放图与表
-- 一张图回答一个问题，子图之间是因果链，而不是一个指标一张图。E17 成对放图：学习域（阻抗、代价）一张，物理域（接触力、位置）一张；E15、E16 用“场景 → 控制量 → 结果”的子图链。
-- 全节统一图例：在设置段一次说明颜色、线型、迭代深浅的含义，各图保持一致（E17 p5）。
-- 曲线图给趋势，表格给定量汇总；重要对比配一张汇总表（E12 Table I、E15 Table IV）。
-- 通栏图子图铺满整行（1×3、1×4、2×3、2×4）；计时单独给出时都很小（单栏小表或单栏小图），也可作为对比图的最后一格；实物照片可单独成单栏图，也可作为子图 (a)。**[前调研]**
-- 信号曲线可只画滤波后的结果；正文引用的数值要与图上画的一致（哪次运行、哪次迭代、滤波与否）。**[作者]**
-- 图注说明子图内容和取数方式；正文引用的子图编号要与图注一致（E17、E13 有错位，是反例）。
+**The data decide what is concluded.** First write what the data show, and limit the
+conclusion to where it holds. Then give a cause that agrees with all of the data.
+One that an equation, another curve or an ablation supports is stated directly; one
+that was not tested is marked by *may*, *likely* or *probably* ("probably due to",
+E02). Without a suitable cause, the phenomenon stands alone. An unexpected result is
+reported as a finding: E07 calls it "an interesting point" that one demonstration
+gives a more accurate reproduction than all of them, explains it, and shows on
+another trajectory what all demonstrations are good for. When an explanation or a
+percentage in the author's material disagrees with the table, the table is
+followed in the text, and the disagreement is listed for the author outside the
+manuscript.
 
-## 5. 自查
-- 每个“更好”有数值，每个数值有原因或说明。
-- 每个数值能在图表上找到，取数方式与图一致。**[作者]**
-- 不利结果写了吗？写了原因和影响范围吗？
-- 对比方法的调参方式和条件对齐写了吗？
-- 消融每次只动一个模块吗？两个方向的结果量级相近吗？**[作者]**
-- 推断是否标成推断？
-- 子图编号、图例、颜色在正文和图注中是否一致？
+**An unfavourable result** is stated, then explained, then bounded. E12 reports a
+larger tracking error during contact, traces it to the low stiffness and damping,
+and shows the smaller contact torque obtained in exchange. In E17 the impedance of
+the proposed method changes more abruptly; the cause is given and its small effect
+on force and position shown. Silence about a visible peak costs more trust than the
+peak.
+
+## Comparisons and parameters
+
+- The reader must be able to see that the comparison is fair: the same
+  environment, trajectory and initial values, and how each baseline was tuned (by its
+  original settings, E07; by the same procedure as the proposed method, E14). Each
+  method is tuned fairly for itself; equal learning rates are not required, and the
+  basis of the tuning and the results under larger parameters are disclosed
+  *(author)*.
+- Parameters shared by the whole section stand in the setup; those of one task open
+  its subsection. The same parameters kept across tasks are themselves evidence
+  that no retuning is needed (E16).
+- A sensor that only records and does not enter the controller is named as such (E14,
+  E16).
+- **Ablation.** One module is removed or replaced and the rest kept, and the text says
+  how the variant was obtained (E12 fixes the weights, which gives constant
+  impedance). Its loss is attributed to the missing module. If two things changed,
+  the effect belongs to both. The same module added to the baseline and removed
+  from the proposed method should change the result by similar amounts, within a
+  factor of about 1.5; otherwise another difference has entered and is found before
+  writing *(author)*.
+- **A parameter study** says why the parameter is varied, then the trend with its
+  turning point or saturation, then what this means for choosing it.
+- **Computation time**, when real-time use is claimed, is set against the control
+  period, with the source of the extra cost (E07, E13).
+- **Experiments with people** give the number of participants and the relevant facts
+  about them, consent or ethics approval, practice, repetitions and the order of
+  conditions; the statistics name the test and its p-value, and a representative
+  subject is kept apart from the group result.
+
+## Discussion
+
+A discussion, as a section or as closing paragraphs, is written when something
+remains to be said that no single result says: how the mechanism differs from
+existing methods, under which conditions the method is useful, how far it may
+carry, why simulation and experiment differ. It interprets and does not report
+the numbers again. The premises and the limits that matter to a user get a
+paragraph here when they need explaining (E16 p.10, E01 p.9). A paper without such
+content goes directly to the conclusion.
+
+## Figures and tables
+
+- A figure answers one question. Panels that form a chain (scene → control action →
+  result) belong together (E15, E16); one metric per figure also serves when each
+  metric is a question of its own.
+- Colors, line styles and method names are the same throughout; legends or captions
+  explain them. Captions say what each panel shows and from which run or average it
+  comes, and panel numbers in the text agree with them.
+- Curves give the trend, a table gives the quantitative summary; an important
+  comparison has a summary table (E12 Table I, E15 Table IV).
+- Filtered signals may be drawn alone; a value in the text agrees with the figure in
+  its run, iteration and filtering *(author)*.
+- A full-width figure fills its row (1×3, 1×4, 2×3, 2×4). Timing takes a small
+  table, a single-column figure or the last panel of a comparison; photographs of
+  the setup stand alone or as panel (a).
+
+## Language
+
+Plain sentences with the quantity, the direction and the comparator: "nearly 70%
+lower than the case of the NNLC controller" (E08). Causes are joined by *because*,
+*due to*, *attributed to* and a mechanism. An unfavourable result often begins with
+*Although* or *However*. Words such as *very well*, *excellent* or *superior*
+carry no information beside a figure; the difference itself does.
+
+## Writing
+
+1. In Chinese, list the claims to be tested; for each the experiment, the metric, the
+   figure or table that answers it, and the supporting figures. Recompute every
+   percentage and check every explanation against the raw data before using it.
+2. Outline the subsections: the question, what is new against the one before, the
+   core comparison and its cause, what each supporting figure confirms, what is left
+   out and where it goes.
+3. Write from the exemplar passage of the same function ([../SKILL.md](../SKILL.md),
+   step 3).
+
+## Check before delivery
+
+1. Each main claim has its experiment, and a reader can point to the sentence that
+   gives its condition, its comparator and its result.
+2. The core comparison has the most space; no supporting figure has a paragraph of
+   the same weight.
+3. Every value can be found in a figure or table, obtained in the same way
+   *(author)*; every cause agrees with all of the data, and untested ones are
+   marked.
+4. Unfavourable results have their cause and extent. Tuning and matched conditions
+   are stated. An ablation changes one thing.
+5. Names of methods, panels and conditions agree between text, captions and tables.
+   Then polish with [../expression.md](../expression.md).

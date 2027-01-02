@@ -58,7 +58,7 @@ p.7 §V.A 首两句：
 
 ### B02｜文献段：通过观测输入和控制动作比较路线
 
-**功能／定位。** [P11] PDF p.2 §I.A “Control of Human–Robot Interaction”，段首 “Facing uncertain human behaviors”。首三句为相邻句；下面另列的段末句与它们相隔数条方法，不能拼成四句连续链。§I.B 随后改谈环境侧，§I.C 才合并问题。
+**功能／定位。** [P11] PDF p.2 §I.A “Previous Works in Human–Robot Interaction”，段首 “Facing uncertain human behaviors”。首三句为相邻句；下面另列的段末句与它们相隔数条方法，不能拼成四句连续链。§I.B 随后改谈环境侧，§I.C 才合并问题。
 
 > Facing uncertain human behaviors, a number of works estimate the human impedance or intention to dynamically adjust the robot’s impedance parameters for efficient and stable interaction. For instance, it has been proposed to regulate the robot impedance using muscle activity measured with surface electromyography, although the underlying control is limited by the large signal variability and neural constraints [1], [2]. To address these limitations, several approaches used the force and position information of the human limb, which can be directly measured by sensors, to infer their impedance and adjust the robot’s impedance correspondingly [3], [4].
 

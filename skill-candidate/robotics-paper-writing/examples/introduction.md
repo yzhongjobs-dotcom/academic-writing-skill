@@ -20,6 +20,7 @@ the source. PDF pages count from the first page of the file.
 | Show that earlier work rests on a condition the task does not allow | N09b, N09c (P05), N11 (Fuzzy2023) |
 | Give the reason and then the design | N05, N07 (P17), N09g (P05), N10 (Fuzzy2023) |
 | Open the need for the second part of a system and choose its tool | N06 (P17) |
+| Tell the approach of the whole paper before the contributions | N07 and N08 (P17), N16 second quotation (P11) |
 | Join the parts of the design | N07 (P17) |
 | State what the whole paper offers against the closest work | N08 (P17) |
 | Close with the objective and the numbered items | N09h (P05), N11 (Fuzzy2023) |
@@ -120,7 +121,10 @@ modeling"); the difference is what this paper adds and what this makes possible.
 Relative Motion*, TNNLS 33(3), 2022, §I, PDF pp.1–2. *Adapted*, except (e).
 Each paragraph starts from the condition that the one before found missing.
 
-**(a) Value of the field.** The advantages are named as abilities.
+**(a) Value of the field.** The advantages are named as abilities. The source then
+turns to the difficulty ("However, controlling the dual-arm robots is
+challenging", because motion control and path planning become more complex) and
+so to the control methods of (b).
 
 > Coordination control of dual-arm robots has received increasing attention due to the advantages of dual-arm robot systems over traditional single-arm robot systems, including stronger payload capability, larger workspace, and more flexibility. Thus, dual-arm robots have been involved in many applications, such as intelligent assembly, repair in space, and assistance for elderly people [1]–[3].
 
@@ -134,8 +138,7 @@ works are named again with the assumption, so it is clear to whom it belongs.
 > In this respect, the coordination control of dual-arm robots with relative motion deserves further investigation. The relative motion is also known as the asymmetric bimanual task. In [15], a relative impedance controller was developed by using a relative Jacobian method such that the dual-arm system can be treated as a single-arm robotic system. In [16], a brain-actuated control architecture was proposed for dual-arm robots to perform the asymmetric bimanual task. Electroencephalogram signals and visual stimulation were employed to send control commands through a brain–machine interface. However, the relative impedance controller in [15] and the brain-actuated control architecture in [16] were designed under the assumption that the robot dynamics are fully available. The studies in [15] and [16] did not provide a stability analysis of the contact force between the robotic arm and the object.
 
 **(d) Why this condition fails in practice, and what removes it.** One concrete
-case ("in carrying tasks, the dynamics of the grasped object are hard to obtain
-in advance") carries the claim.
+case, the unknown dynamics of a grasped object, carries the claim.
 
 > The dynamic model of the robot system is of great importance in controller design [17]–[22]. However, the robot dynamic model is often unavailable in practice. For example, in carrying tasks, the dynamics of the grasped object are hard to obtain in advance. Without a precise dynamic model, model-based control becomes invalid and may degrade control performance. Hence, advanced control strategies have been presented to compensate for the model uncertainties. Neural networks (NNs) alleviate the modeling difficulties of nonlinear systems through their powerful approximation ability [23]. Thus, NN-based control has been widely used in controller design for nonlinear robotic systems [24]–[32].
 
@@ -148,7 +151,9 @@ in advance") carries the claim.
 > In our recent work [39], a filtered operation was presented to control the robotic arm with finite-time convergence under a linear-in-parameter (LIP) robotic dynamic model. Nevertheless, convergence guarantees for the NN weights are more difficult to establish. It is well known that the persistent excitation (PE) condition is important to guarantee convergence of NN weight estimation [40]. However, in practice, it is very stringent to ensure the PE condition of neural networks due to the sparse characteristics of the NN regressor vector. In [41], a partial persistent excitation (PPE) condition was presented as an alternative to the traditional PE condition for neural networks. For a radial basis function neural network (RBFNN) defined in a regular lattice, it has been proven that neural nodes can be partially activated by any recurrent NN input trajectory that remains in the local region [41]. In [42], the PPE-based partial activation of RBFNN nodes was employed in the control design of nonlinear strict-feedback systems to guarantee system stability and accurate NN approximation. However, the NN input trajectory still needs to be recurrent. A small input excitation strength may lead to slow NN learning.
 
 **(g) The finding that gives the design, the design, and its difference from the
-two closest works, one sentence each.**
+two closest works, one sentence each.** Before "Moreover", the source also sums up
+the gap: few studies have investigated learning control for dual-arm robots
+"subject to relative motion and unknown dynamics".
 
 > The work in [43] indicates that parameter convergence can be improved if information about the parameter estimation error can be integrated into the parameter adaptation. In [44], a novel parameter estimation law was proposed for a robotic system with unknown dynamics by using a sliding mode technique and a finite-time estimator. In [45], the NN weight estimation error was integrated into the adaptation scheme of a class of nonlinear systems to achieve convergence of the NN weights. We therefore develop a composite learning controller for the dual-arm robot to perform bimanual relative motion tasks. Moreover, in contrast to the work in [46], a PPE condition is also introduced in the NN weight estimation scheme to relax the requirement of the PE condition. In comparison to the method in [45], the estimation error of the NN weights is properly expressed and employed to enhance the approximation of the neural network.
 
@@ -244,10 +249,12 @@ Environments*, T-RO 2023, §I. First the conflict, before the earlier work:
 
 > Usually, the contact stability is guaranteed at the expense of the maneuverability, or vice versa. When the human user tries to improve their performance, i.e., to reduce the tracking error, they need more effort to compensate for the disturbance, which will result in decreasing maneuverability. Conversely, with less human control effort, the task performance will be deteriorated due to the negative effects of the disturbance. In other words, maneuverability and contact stability are hard to ensure concurrently.
 
-After two groups of earlier work, each closed by the partner it leaves out ("do
-not consider a human operator"), the answer returns to the conflict:
+After two groups of earlier work, the first closed by what it does not treat
+(concurrent interactions between robot, human and environment), the second by the
+partner it leaves out ("do not consider a human operator"), the answer returns to
+the conflict:
 
-> It is not a simple combination of two controllers for robot–environment interaction and human–robot interaction, as the two control objectives can be contradictory, leading to a conflicting trade-off between maneuverability and contact stability as discussed above. Our idea is to maintain the robot’s maneuverability by inferring the human intent while only introducing additional impedance to deal with the environmental disturbance and, thus, ensure contact stability.
+> It is not a simple combination of two controllers for robot–environment interaction and human–robot interaction, as the two control objectives can be contradictory, leading to a conflicting tradeoff between maneuverability and contact stability as discussed above. Our idea is to maintain the robot’s maneuverability by inferring the human intent while only introducing additional impedance to deal with the environmental disturbance and, thus, ensure contact stability.
 
 ### N17｜Solved for a neighbouring object, open for this one (P07)
 
