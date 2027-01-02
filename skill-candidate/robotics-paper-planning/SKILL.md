@@ -103,7 +103,24 @@ the results table again and write down:
   ordinarily used for this task, and then against the nearest variant, which
   shows where the improvement comes from.
 
-The strongest of these that the results table supports is the value of the
+Then make each candidate exact, because a strong sentence is the one a reviewer
+will test:
+
+- *Something is no longer needed.* Look for it in every stage of the work:
+  training, reward, initialization, tuning for each condition, success
+  criterion. Say at which stage it is no longer needed, and what is still
+  given. A controller for tooling can need no model of the surface and still
+  need the cutting speed; saying both makes the first believable.
+- *Something is better.* List everything that differs between the two things
+  compared. The gain belongs to all of it together, unless only one part
+  differs.
+- *Something holds.* Read the whole result: every subject, the beginning and
+  the end of the curve, the quantity that the task is about. When a part of it
+  would change what the reader concludes, the sentence says so as its scope:
+  "in the first ten trials", "in two of the three subjects", "while contact
+  lasts".
+
+The strongest candidate that is still strong after this is the value of the
 paper. It stands next to the insight in the one-sentence summary and in the
 gain of the chain, and the advances below lead up to it.
 
@@ -120,11 +137,10 @@ For the core, and for each further part that is new in its own right, settle:
 
 Write the entry so that its "what changes" and "what this makes possible" could
 stand in an Introduction: name the method and the object, then the change, then
-its consequence. A limit has two effects and no others. It fixes the wording of
-the claim, so that the sentence is true as it stands, and it is stated once, in
-part 7 of the plan and in the outline where the paper discusses it. Missing
-comparisons and open doubts go to parts 7 and 9. A sentence that is already
-true needs no further reservation beside it.
+its consequence with its scope. A sentence made exact in this way needs no
+reservation beside it. What remains, such as a comparison that was not made, a
+cost or an open doubt, is stated once in parts 7 and 9 and in the section of
+the outline that discusses it.
 
 Two to four entries are usual. Parts that are not new alone are joined to the
 one they serve. The strength follows the evidence: a guarantee has a theorem
@@ -184,8 +200,10 @@ work.
 
 1. Read the one-sentence summary as an engineer from a neighbouring field, who
    sees it once and without the rest. They can say which task and which kind of
-   method it is, what idea makes it work, and what can now be done. Then look
-   at the results table: no stronger supported result has been left unsaid.
+   method it is, what idea makes it work, and what can now be done. Then read
+   it as the reviewer who has the results table: nothing in the table
+   contradicts what the sentence leads them to conclude, and no stronger
+   supported result has been left unsaid.
 2. For every claim, point to its row in the results table. What has no row is
    weakened, removed, or put to the author. Conditions are still attached.
 3. Raise the strongest objection ("this is [n] with a new module", "a simpler
